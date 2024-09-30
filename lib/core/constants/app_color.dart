@@ -1,0 +1,146 @@
+import 'package:flutter/material.dart';
+import 'package:radix_colors/radix_colors.dart';
+
+class AppColor {
+  AppColor._();
+
+  // Primary color
+  static const Color primary = Color(0xFF218358);
+
+  static const Color white = Color(0xFFFFFFFF);
+  static const Color black = Color(0xFF000000);
+
+  // White colors
+  static Color white1 = RadixColors.whiteA.step1;
+  static Color white2 = RadixColors.whiteA.step2;
+  static Color white3 = RadixColors.whiteA.step3;
+  static Color white4 = RadixColors.whiteA.step4;
+  static Color white5 = RadixColors.whiteA.step5;
+  static Color white6 = RadixColors.whiteA.step6;
+  static Color white7 = RadixColors.whiteA.step7;
+  static Color white8 = RadixColors.whiteA.step8;
+  static Color white9 = RadixColors.whiteA.step9;
+
+  // Black colors
+  static Color black1 = RadixColors.blackA.step1;
+  static Color black2 = RadixColors.blackA.step2;
+  static Color black3 = RadixColors.blackA.step3;
+  static Color black4 = RadixColors.blackA.step4;
+  static Color black5 = RadixColors.blackA.step5;
+  static Color black6 = RadixColors.blackA.step6;
+  static Color black7 = RadixColors.blackA.step7;
+  static Color black8 = RadixColors.blackA.step8;
+  static Color black9 = RadixColors.blackA.step9;
+
+  // Gray colors (light)
+  static Color gray1 = RadixColors.gray.step1;
+  static Color gray2 = RadixColors.gray.step2;
+  static Color gray3 = RadixColors.gray.step3;
+  static Color gray4 = RadixColors.gray.step4;
+  static Color gray5 = RadixColors.gray.step5;
+  static Color gray6 = RadixColors.gray.step6;
+  static Color gray7 = RadixColors.gray.step7;
+  static Color gray8 = RadixColors.gray.step8;
+  static Color gray9 = RadixColors.gray.step9;
+
+  // Gray colors (dark)
+  static Color grayDark1 = RadixColors.grayA.step1;
+  static Color grayDark2 = RadixColors.grayA.step2;
+  static Color grayDark3 = RadixColors.grayA.step3;
+  static Color grayDark4 = RadixColors.grayA.step4;
+  static Color grayDark5 = RadixColors.grayA.step5;
+  static Color grayDark6 = RadixColors.grayA.step6;
+  static Color grayDark7 = RadixColors.grayA.step7;
+  static Color grayDark8 = RadixColors.grayA.step8;
+  static Color grayDark9 = RadixColors.grayA.step9;
+
+  // Red colors
+  static Color red1 = RadixColors.red.step1;
+  static Color red2 = RadixColors.red.step2;
+  static Color red3 = RadixColors.red.step3;
+  static Color red4 = RadixColors.red.step4;
+  static Color red5 = RadixColors.red.step5;
+  static Color red6 = RadixColors.red.step6;
+  static Color red7 = RadixColors.red.step7;
+  static Color red8 = RadixColors.red.step8;
+  static Color red9 = RadixColors.red.step9;
+
+  // Red colors (dark)
+  static Color redDark1 = RadixColors.redA.step1;
+  static Color redDark2 = RadixColors.redA.step2;
+  static Color redDark3 = RadixColors.redA.step3;
+  static Color redDark4 = RadixColors.redA.step4;
+  static Color redDark5 = RadixColors.redA.step5;
+  static Color redDark6 = RadixColors.redA.step6;
+  static Color redDark7 = RadixColors.redA.step7;
+  static Color redDark8 = RadixColors.redA.step8;
+  static Color redDark9 = RadixColors.redA.step9;
+
+  // Blue colors
+  static Color blue1 = RadixColors.blue.step1;
+  static Color blue2 = RadixColors.blue.step2;
+  static Color blue3 = RadixColors.blue.step3;
+  static Color blue4 = RadixColors.blue.step4;
+  static Color blue5 = RadixColors.blue.step5;
+  static Color blue6 = RadixColors.blue.step6;
+  static Color blue7 = RadixColors.blue.step7;
+  static Color blue8 = RadixColors.blue.step8;
+  static Color blue9 = RadixColors.blue.step9;
+
+  // Blue colors (dark)
+  static Color blueDark1 = RadixColors.blueA.step1;
+  static Color blueDark2 = RadixColors.blueA.step2;
+  static Color blueDark3 = RadixColors.blueA.step3;
+  static Color blueDark4 = RadixColors.blueA.step4;
+  static Color blueDark5 = RadixColors.blueA.step5;
+  static Color blueDark6 = RadixColors.blueA.step6;
+  static Color blueDark7 = RadixColors.blueA.step7;
+  static Color blueDark8 = RadixColors.blueA.step8;
+  static Color blueDark9 = RadixColors.blueA.step9;
+
+  // Green colors
+  static Color green1 = RadixColors.green.step1;
+  static Color green2 = RadixColors.green.step2;
+  static Color green3 = RadixColors.green.step3;
+  static Color green4 = RadixColors.green.step4;
+  static Color green5 = RadixColors.green.step5;
+  static Color green6 = RadixColors.green.step6;
+  static Color green7 = RadixColors.green.step7;
+  static Color green8 = RadixColors.green.step8;
+  static Color green9 = RadixColors.green.step9;
+
+  // Green colors (dark)
+  static Color greenDark1 = RadixColors.greenA.step1;
+  static Color greenDark2 = RadixColors.greenA.step2;
+  static Color greenDark3 = RadixColors.greenA.step3;
+  static Color greenDark4 = RadixColors.greenA.step4;
+  static Color greenDark5 = RadixColors.greenA.step5;
+  static Color greenDark6 = RadixColors.greenA.step6;
+  static Color greenDark7 = RadixColors.greenA.step7;
+  static Color greenDark8 = RadixColors.greenA.step8;
+  static Color greenDark9 = RadixColors.greenA.step9;
+
+  // Yellow colors
+  static Color yellow1 = RadixColors.yellow.step1;
+  static Color yellow2 = RadixColors.yellow.step2;
+  static Color yellow3 = RadixColors.yellow.step3;
+  static Color yellow4 = RadixColors.yellow.step4;
+  static Color yellow5 = RadixColors.yellow.step5;
+  static Color yellow6 = RadixColors.yellow.step6;
+  static Color yellow7 = RadixColors.yellow.step7;
+  static Color yellow8 = RadixColors.yellow.step8;
+  static Color yellow9 = RadixColors.yellow.step9;
+
+  // Yellow colors (dark)
+  static Color yellowDark1 = RadixColors.yellowA.step1;
+  static Color yellowDark2 = RadixColors.yellowA.step2;
+  static Color yellowDark3 = RadixColors.yellowA.step3;
+  static Color yellowDark4 = RadixColors.yellowA.step4;
+  static Color yellowDark5 = RadixColors.yellowA.step5;
+  static Color yellowDark6 = RadixColors.yellowA.step6;
+  static Color yellowDark7 = RadixColors.yellowA.step7;
+  static Color yellowDark8 = RadixColors.yellowA.step8;
+  static Color yellowDark9 = RadixColors.yellowA.step9;
+
+  // Add more colors as needed...
+}
