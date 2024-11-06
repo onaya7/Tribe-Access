@@ -6,6 +6,7 @@
 		<array>
 			<string>en</string>
 			<string>es</string>
+			<string>zh</string>
 		</array>
 		<key>CFBundleDevelopmentRegion</key>
 		<string>$(DEVELOPMENT_LANGUAGE)</string>
@@ -54,5 +55,35 @@
 		<true/>
 		<key>UIStatusBarHidden</key>
 		<false/>
+		<key>GIDClientID</key>
+
+		<!-- // My  Ios configurations -->
+
+		<!-- TODO Replace this value: -->
+		<!-- Copied from GoogleService-Info.plist key CLIENT_ID -->
+		<string>304193810472-vold2pooqokk43808nvvcudmv1jtn7te.apps.googleusercontent.com</string>
+		<!-- Put me in the [my_project]/ios/Runner/Info.plist file -->
+		<!-- Google Sign-in Section -->
+		<key>CFBundleURLTypes</key>
+		<array>
+			<dict>
+				<key>CFBundleTypeRole</key>
+				<string>Editor</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<!-- TODO Replace this value: -->
+					<!-- Copied from GoogleService-Info.plist key REVERSED_CLIENT_ID -->
+					<string>com.googleusercontent.apps.304193810472-vold2pooqokk43808nvvcudmv1jtn7te</string>
+				</array>
+			</dict>
+		</array>
+		<!-- End of the Google Sign-in Section -->
+
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string> This app requires access to your photo library to upload photos</string>
+		<key>NSCameraUsageDescription</key>
+		<string> This app requires access to your camera to take photos</string>
+
+
 	</dict>
 </plist>

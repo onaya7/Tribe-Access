@@ -1,0 +1,206 @@
+import 'dart:io';
+
+import 'package:dio/dio.dart';
+import 'package:dio_smart_retry/dio_smart_retry.dart';
+import 'package:injectable/injectable.dart';
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
+import 'package:tribe/core/constants/app_url.dart';
+import 'package:tribe/core/local_data/local_data_storage.dart';
+import 'package:tribe/core/network_info/api_client.dart';
+import 'package:tribe/core/network_info/network_info.dart';
+import 'package:tribe/features/auth/data/models/auth_model.dart';
+import 'package:tribe/utils/internet_safe_runner.dart';
+import 'package:tribe/utils/logger.dart';
+
+abstract class AuthRemoteDatasource {
+  Future<bool> register({
+    required String email,
+  });
+
+  Future<AuthModel> verifyEmail({
+    required String token,
+  });
+  Future<bool> updateUserPhone({
+    required String phone,
+  });
+
+  Future<bool> verifyPhone({
+    required String token,
+  });
+
+  Future<bool> updateUser({
+    required String name,
+    required String dateOfBirth,
+    required String bio,
+    required List<String> interests,
+  });
+
+  Future<AuthModel> googleAuth({
+    required String email,
+    required String googleId,
+    required String name,
+    required String picture,
+  });
+}
+
+final PrettyDioLogger _prettyDioLogger = PrettyDioLogger(
+  requestHeader: true,
+  requestBody: true,
+);
+
+final RetryInterceptor _retryInterceptor = RetryInterceptor(
+  dio: Dio(),
+  logPrint: print, // retry count (optional)
+  retryDelays: const [
+    Duration(seconds: 1), // wait 1 sec before first retry
+    Duration(seconds: 2), // wait 2 sec before second retry
+    Duration(seconds: 3), // wait 3 sec before third retry
+  ],
+);
+
+@LazySingleton(as: AuthRemoteDatasource)
+class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
+  AuthRemoteDatasourceImpl({
+    required this.networkInfo,
+    required this.localDataStorage,
+    required this.dio,
+  }) : super() {
+    dio.interceptors.add(_prettyDioLogger);
+    dio.interceptors.add(_retryInterceptor);
+    client = ApiClient(
+      dio,
+      baseUrl: AppUrl.baseUrl,
+    );
+    internetSafeRunner = InternetSafeRunner(networkInfo);
+  }
+  final NetworkInfo networkInfo;
+  final LocalDataStorage localDataStorage;
+  final Dio dio;
+  late final ApiClient client;
+  late final InternetSafeRunner internetSafeRunner;
+
+  @override
+  Future<bool> register({
+    required String email,
+  }) {
+    return internetSafeRunner<bool>(
+      safeCallback: () async {
+        final result = await client.postRequest(
+          path: AppUrl.register,
+          body: {
+            'email': email,
+          },
+        );
+        return result.response.statusCode == HttpStatus.ok;
+      },
+    );
+  }
+
+  @override
+  Future<AuthModel> verifyEmail({
+    required String token,
+  }) {
+    return internetSafeRunner<AuthModel>(
+      safeCallback: () async {
+        final result = await client.postRequest(
+          path: AppUrl.verifyEmail,
+          body: {
+            'token': token,
+          },
+        );
+        final data = result.response.data['data'] as Map<String, dynamic>;
+        return AuthModel.fromJson(data);
+      },
+    );
+  }
+
+  @override
+  Future<bool> updateUserPhone({
+    required String phone,
+  }) {
+    return internetSafeRunner<bool>(
+      safeCallback: () async {
+        final userToken = await localDataStorage.getAccessToken();
+        logger.d('userToken: $userToken');
+        final result = await client.putRequest(
+          token: 'Bearer $userToken',
+          path: AppUrl.updateUserPhone,
+          body: {
+            'phone': phone,
+          },
+        );
+        return result.response.statusCode == HttpStatus.ok;
+      },
+    );
+  }
+
+  @override
+  Future<bool> verifyPhone({
+    required String token,
+  }) {
+    return internetSafeRunner<bool>(
+      safeCallback: () async {
+        final userToken = await localDataStorage.getAccessToken();
+        logger.d('userToken: $userToken');
+        final result = await client.postRequest(
+          token: 'Bearer $userToken',
+          path: AppUrl.verifyPhone,
+          body: {
+            'token': token,
+          },
+        );
+        return result.response.statusCode == HttpStatus.ok;
+      },
+    );
+  }
+
+  @override
+  Future<bool> updateUser({
+    required String name,
+    required String dateOfBirth,
+    required String bio,
+    required List<String> interests,
+  }) {
+    return internetSafeRunner<bool>(
+      safeCallback: () async {
+        final userToken = await localDataStorage.getAccessToken();
+        logger.d('userToken: $userToken');
+        final result = await client.putRequest(
+          token: 'Bearer $userToken',
+          path: AppUrl.updateUser,
+          body: {
+            'name': name,
+            'dateOfBirth': dateOfBirth,
+            'bio': bio,
+            'interests': interests,
+          },
+        );
+        return result.response.statusCode == HttpStatus.ok;
+      },
+    );
+  }
+
+  @override
+  Future<AuthModel> googleAuth({
+    required String email,
+    required String googleId,
+    required String name,
+    required String picture,
+  }) {
+    return internetSafeRunner<AuthModel>(
+      safeCallback: () async {
+        final result = await client.postRequest(
+          path: AppUrl.googleAuth,
+          body: {
+            'email': email,
+            'googleId': googleId,
+            'name': name,
+            'picture': picture,
+          },
+        );
+        final data = result.response.data['data'] as Map<String, dynamic>;
+        return AuthModel.fromJson(data);
+      },
+    );
+  }
+}

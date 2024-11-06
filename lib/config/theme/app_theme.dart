@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:tribe/config/theme/custom_theme/appbar_theme.dart';
 import 'package:tribe/config/theme/custom_theme/checkbox_theme.dart';
+import 'package:tribe/config/theme/custom_theme/input_theme.dart';
 import 'package:tribe/config/theme/custom_theme/scrollbar_theme.dart';
 import 'package:tribe/config/theme/custom_theme/text_theme.dart';
 import 'package:tribe/core/constants/app_color.dart';
@@ -20,8 +21,9 @@ class AppTheme {
     scrollbarTheme: TScrollBarTheme.lightScrollBarTheme,
     checkboxTheme: TCheckBoxTheme.lightCheckBoxTheme,
     appBarTheme: TAppBarTheme.lightAppBarTheme,
+    inputDecorationTheme: TInputDecorationTheme.inputDecorationThemeLight,
     textTheme: TTextTheme.lightTextTheme,
-    scaffoldBackgroundColor: AppColor.black,
+    scaffoldBackgroundColor: AppColor.white,
   );
 
   //Dark theme
@@ -36,7 +38,8 @@ class AppTheme {
     scrollbarTheme: TScrollBarTheme.darkScrollBarTheme,
     checkboxTheme: TCheckBoxTheme.darkCheckBoxTheme,
     appBarTheme: TAppBarTheme.darkAppBarTheme,
-    textTheme: TTextTheme.lightTextTheme,
-    scaffoldBackgroundColor: AppColor.white,
+    inputDecorationTheme: TInputDecorationTheme.inputDecorationThemeDark,
+    textTheme: TTextTheme.darkTextTheme,
+    scaffoldBackgroundColor: AppColor.black,
   );
 }

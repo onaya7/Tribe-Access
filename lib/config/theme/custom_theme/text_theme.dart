@@ -5,7 +5,7 @@ class TTextTheme {
   TTextTheme._();
 
   //Light Text Theme
-  static TextTheme lightTextTheme = TextTheme(
+  static TextTheme lightTextTheme = const TextTheme(
     displayLarge: TextStyle(
       fontSize: 60,
       fontWeight: FontWeight.w700,
@@ -82,7 +82,7 @@ class TTextTheme {
   );
 
   // Dark Text Theme
-  static TextTheme darkTextTheme = TextTheme(
+  static TextTheme darkTextTheme = const TextTheme(
     displayLarge: TextStyle(
       fontSize: 60,
       fontWeight: FontWeight.w700,

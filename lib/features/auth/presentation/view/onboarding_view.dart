@@ -1,0 +1,167 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gap/gap.dart';
+import 'package:tribe/config/navigators/routes_manager.dart';
+import 'package:tribe/core/components/custom_button.dart';
+import 'package:tribe/core/components/custom_scaffold.dart';
+import 'package:tribe/core/constants/app_color.dart';
+import 'package:tribe/core/helpers/ui_helpers.dart';
+import 'package:tribe/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:tribe/features/profile/presentation/bloc/profile_bloc.dart';
+import 'package:tribe/gen/assets.gen.dart';
+import 'package:tribe/l10n/l10n.dart';
+
+class OnBoardingView extends StatefulWidget {
+  const OnBoardingView({super.key});
+
+  @override
+  State<OnBoardingView> createState() => _OnBoardingViewState();
+}
+
+class _OnBoardingViewState extends State<OnBoardingView> {
+  void googleSignin() {
+    BlocProvider.of<AuthBloc>(context).add(const GoogleAuthEvent());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return CustomScaffold(
+      backgroundColor: AppColor.black,
+      body: BlocConsumer<AuthBloc, AuthState>(
+        listener: (context, state) {
+          if (state.status == AuthStatus.googleAuthError) {
+            UiHelpers.showToast('error', l10n.googleAuthError);
+          } else if (state.status == AuthStatus.googleAuthSuccess) {
+            if (state.authModel?.user?.phoneVerified != true) {
+              UiHelpers.navigateToPage(RoutesManager.signUpRoute);
+            } else {
+              context.read<ProfileBloc>().add(const ProfileEvent.saveUser());
+              UiHelpers.navigateToPageAndRemoveUntil(
+                  RoutesManager.dashboardRoute);
+            }
+          }
+        },
+        builder: (context, state) {
+          return Column(
+            children: <Widget>[
+              Expanded(
+                child: Stack(
+                  children: <Widget>[
+                    Positioned(
+                      child: SizedBox.expand(
+                        child: Assets.images.onboarding1
+                            .image(
+                              fit: BoxFit.cover,
+                            )
+                            .animate()
+                            .shimmer(
+                              duration: 1000.ms,
+                            ),
+                      ),
+                    ),
+                    Positioned(
+                      child: Container(
+                        decoration: const BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [Color(0x00040404), Color(0xFF040404)],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                color: AppColor.black,
+                child: Column(
+                  children: <Widget>[
+                    ShaderMask(
+                      shaderCallback: (bounds) => const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [Color(0xFFFFFFF2), Color(0xff999999)],
+                      ).createShader(bounds),
+                      child: Text(
+                        l10n.onboardingTitle,
+                        style:
+                            Theme.of(context).textTheme.displayMedium?.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColor.gray1,
+                                ),
+                      ).animate().fadeIn(
+                            delay: 200.ms,
+                            duration: 1000.ms,
+                          ),
+                    ),
+                    const Gap(20),
+                    CustomButton(
+                      text: l10n.continueWithEmail,
+                      hasLeadingIcon: true,
+                      leadingIconPath: Assets.icons.mail.path,
+                      textColor: AppColor.gray12,
+                      backgroundColor: AppColor.gray5,
+                      onPressed: () =>
+                          UiHelpers.navigateToPage(RoutesManager.signInRoute),
+                    ).animate().fadeIn(
+                          delay: 300.ms,
+                          duration: 1000.ms,
+                        ),
+                    const Gap(12),
+                    CustomButton(
+                      text: l10n.continueWithApple,
+                      hasLeadingIcon: true,
+                      leadingIconPath: Assets.icons.appLogo.path,
+                      leadingIconColor: AppColor.gray1,
+                      borderColor: AppColor.gray1,
+                      textColor: AppColor.gray1,
+                      backgroundColor: Colors.transparent,
+                      onPressed: () {},
+                    ).animate().fadeIn(
+                          delay: 400.ms,
+                          duration: 1000.ms,
+                        ),
+                    const Gap(12),
+                    CustomButton(
+                      text: l10n.continueWithGoogle,
+                      hasLeadingIcon: true,
+                      leadingIconPath: Assets.icons.google.path,
+                      leadingIconColor: AppColor.gray1,
+                      borderColor: AppColor.gray1,
+                      textColor: AppColor.gray1,
+                      backgroundColor: Colors.transparent,
+                      onPressed: () => googleSignin(),
+                      isLoading: state.status == AuthStatus.googleAuthLoading,
+                    ).animate().fadeIn(
+                          delay: 500.ms,
+                          duration: 1000.ms,
+                        ),
+                    const Gap(12),
+                    SizedBox(
+                      width: 256,
+                      child: Text(
+                        l10n.termsAndPrivacy,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.w500,
+                              color: AppColor.gray1,
+                            ),
+                      ).animate().fadeIn(
+                            delay: 600.ms,
+                            duration: 1000.ms,
+                          ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}

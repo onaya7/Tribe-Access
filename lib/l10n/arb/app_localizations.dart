@@ -93,11 +93,443 @@ abstract class AppLocalizations {
     Locale('es')
   ];
 
-  /// Text shown in the AppBar of the Counter Page
+  /// Title text shown on the onboarding screen
   ///
   /// In en, this message translates to:
-  /// **'Counter'**
-  String get counterAppBarTitle;
+  /// **'Hangout with Friends, Rediscover your City.'**
+  String get onboardingTitle;
+
+  /// Button text for continuing with email
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Email'**
+  String get continueWithEmail;
+
+  /// Button text for continuing with Apple
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Apple'**
+  String get continueWithApple;
+
+  /// Button text for continuing with Google
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
+  /// Text shown for agreeing to terms and privacy policy
+  ///
+  /// In en, this message translates to:
+  /// **'By tapping Continue, you agree to our Terms and Privacy Policy'**
+  String get termsAndPrivacy;
+
+  /// Error message shown when Google authentication fails
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred during Google authentication.'**
+  String get googleAuthError;
+
+  /// Message shown when Google authentication is successful
+  ///
+  /// In en, this message translates to:
+  /// **'Google authentication was successful.'**
+  String get googleAuthSuccess;
+
+  /// Title for the second page of the sign-in process
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Code'**
+  String get enterCode;
+
+  /// Description for the first page of the sign-in process
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in or sign up with your email.'**
+  String get signInDescription;
+
+  /// Description for the second page of the sign-in process
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the verification code we sent to your email: {email}'**
+  String enterCodeDescription(String email);
+
+  /// Label for the email address input field
+  ///
+  /// In en, this message translates to:
+  /// **'Email Address'**
+  String get emailAddress;
+
+  /// Label for the verification code input field
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 6 digit code'**
+  String get enter6DigitCode;
+
+  /// Text for the 'Next' button
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// Text for the 'Submit' button
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get submit;
+
+  /// Message shown when the email is sent successfully
+  ///
+  /// In en, this message translates to:
+  /// **'Email sent successfully'**
+  String get emailSentSuccess;
+
+  /// Message shown when the user successfully signs in
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Tribe'**
+  String get welcomeToTribe;
+
+  /// Generic error message
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred'**
+  String get errorOccurred;
+
+  /// Label for the full name input field
+  ///
+  /// In en, this message translates to:
+  /// **'Full Name'**
+  String get fullName;
+
+  /// Hint text for full name input field.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s Your Name?'**
+  String get fullNameHint;
+
+  /// Description for the full name field.
+  ///
+  /// In en, this message translates to:
+  /// **'A friendly text here'**
+  String get fullNameDesc;
+
+  /// Hint text for phone number input field.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Number'**
+  String get phoneNumberHint;
+
+  /// Description for the phone number field.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your phone number'**
+  String get phoneNumberDesc;
+
+  /// Description for the phone verification code field.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the verification code we sent to your phone: {phone}'**
+  String enterCodePhoneDesc(String phone);
+
+  /// Label for the birthday input field.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday'**
+  String get birthday;
+
+  /// Hint text for birthday input field.
+  ///
+  /// In en, this message translates to:
+  /// **'When do you celebrate your birthday?'**
+  String get birthdayHint;
+
+  /// Description for the birthday field.
+  ///
+  /// In en, this message translates to:
+  /// **'A friendly text here'**
+  String get birthdayDesc;
+
+  /// Label for the short bio input field.
+  ///
+  /// In en, this message translates to:
+  /// **'Short Bio'**
+  String get about;
+
+  /// Hint text for the short bio input field.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell People About Yourself'**
+  String get aboutHint;
+
+  /// Description for the short bio field.
+  ///
+  /// In en, this message translates to:
+  /// **'A friendly text here that explain why we need this information'**
+  String get aboutDesc;
+
+  /// Label for the Next button.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get nextButton;
+
+  /// Toast message for an error.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred'**
+  String get errorToast;
+
+  /// Toast message for a successful operation.
+  ///
+  /// In en, this message translates to:
+  /// **'Operation successful'**
+  String get successToast;
+
+  /// Toast message when there is an error updating the phone number.
+  ///
+  /// In en, this message translates to:
+  /// **'Error updating phone number.'**
+  String get toastPhoneError;
+
+  /// Toast message when the phone number is updated successfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number updated successfully.'**
+  String get toastPhoneSuccess;
+
+  /// Toast message when there is an error verifying the phone number.
+  ///
+  /// In en, this message translates to:
+  /// **'Error verifying phone.'**
+  String get verifyPhoneError;
+
+  /// Toast message when the phone number is verified successfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone verified successfully.'**
+  String get verifyPhoneSuccess;
+
+  /// Toast message when there is an error verifying the email address.
+  ///
+  /// In en, this message translates to:
+  /// **'Error verifying email address invalid code.'**
+  String get verifyEmailError;
+
+  /// Toast message when there is an error registering the user.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred registering the user.'**
+  String get registerUserError;
+
+  /// Toast message when user information is saved successfully.
+  ///
+  /// In en, this message translates to:
+  /// **'User information saved successfully.'**
+  String get saveUserSuccess;
+
+  /// Text displayed when navigating to the topics page.
+  ///
+  /// In en, this message translates to:
+  /// **'Navigating to topics...'**
+  String get navigateToTopics;
+
+  /// Title text shown on the interests screen
+  ///
+  /// In en, this message translates to:
+  /// **'One last thing…\nWhat interests you?'**
+  String get interestsTitle;
+
+  /// Description text shown on the interests screen
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least 3 topics that interest you, so we can recommend the best events for you!'**
+  String get interestsDesc;
+
+  /// Text shown when an item is selected
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get selected;
+
+  /// Title text shown on the welcome screen
+  ///
+  /// In en, this message translates to:
+  /// **'Hey {firstname}! \nAre You Ready to Rediscover Your City?'**
+  String welcomeTitle(String firstname);
+
+  /// Text for the 'Home' tab
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get home;
+
+  /// Text for the 'Radar' tab
+  ///
+  /// In en, this message translates to:
+  /// **'Radar'**
+  String get radar;
+
+  /// Text for the 'Your Events' tab
+  ///
+  /// In en, this message translates to:
+  /// **'Your Events'**
+  String get yourEvents;
+
+  /// Text for the 'Profile' tab
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
+
+  /// Text for the 'Edit Profile' button
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Profile'**
+  String get editProfile;
+
+  /// Text for the 'Preferences & Interests' button
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences & Interests'**
+  String get preference;
+
+  /// Text for the 'Preferred Interests' button
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred Interests'**
+  String get preferredinterests;
+
+  /// Text for the 'Notifications' button
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
+
+  /// Text for the 'Language' button
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// Text for the 'Account Settings' button
+  ///
+  /// In en, this message translates to:
+  /// **'Account Settings'**
+  String get accountsettings;
+
+  /// Text for the 'Data & Privacy Settings' button
+  ///
+  /// In en, this message translates to:
+  /// **'Data & Privacy Settings'**
+  String get dataprivacysettings;
+
+  /// Text for the 'Account Deletion' button
+  ///
+  /// In en, this message translates to:
+  /// **'Account Deletion'**
+  String get accountdeletion;
+
+  /// Text for the 'Legal & Policies' button
+  ///
+  /// In en, this message translates to:
+  /// **'Legal & Policies'**
+  String get legalpolicies;
+
+  /// Text for the 'Terms of Service' button
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get termsofservice;
+
+  /// Text for the 'Privacy Policy' button
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacypolicy;
+
+  /// Text for the 'New events near you' button
+  ///
+  /// In en, this message translates to:
+  /// **'New events near you'**
+  String get neweventnearyou;
+
+  /// Text for the 'Events Based on Your Interests' button
+  ///
+  /// In en, this message translates to:
+  /// **'Events Based on Your Interests'**
+  String get eventsbasedonyourinterests;
+
+  /// Text for the 'Reminders for Attending Events' button
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders for Attending Events'**
+  String get remainderforattendingevents;
+
+  /// Text for the 'Exclusive Offers & Discounts' button
+  ///
+  /// In en, this message translates to:
+  /// **'Exclusive Offers & Discounts'**
+  String get exclusiveoffersdiscounts;
+
+  /// Text for the 'App Updates & Announcements' button
+  ///
+  /// In en, this message translates to:
+  /// **'App Updates & Announcements'**
+  String get appupdatesannouncement;
+
+  /// Text for the 'Use System Language' button
+  ///
+  /// In en, this message translates to:
+  /// **'Use System Language'**
+  String get usesystemlang;
+
+  /// Text for the 'Select Language' button
+  ///
+  /// In en, this message translates to:
+  /// **'Select Language'**
+  String get selectlang;
+
+  /// Text for the 'English' language
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get english;
+
+  /// Text for the 'Spanish' language
+  ///
+  /// In en, this message translates to:
+  /// **'Spanish'**
+  String get spanish;
+
+  /// Text for the 'Save Changes' button
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get savechanges;
+
+  /// Text for the 'Data & Privacy' button
+  ///
+  /// In en, this message translates to:
+  /// **'Data & Privacy'**
+  String get dataprivacy;
+
+  /// Text for the 'Share Anonymized Data for Analytics' button
+  ///
+  /// In en, this message translates to:
+  /// **'Share Anonymized Data for Analytics'**
+  String get shareanonymizeddata;
+
+  /// Text for the 'Blocked Accounts' button
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked Accounts'**
+  String get blockedaccounts;
+
+  /// Text for the 'Unblock' button
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get unblock;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

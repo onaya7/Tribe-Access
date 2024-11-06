@@ -15,7 +15,7 @@ final _privateConstructorUsedError = UnsupportedError(
     'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
-mixin _$TraffikException {
+mixin _$TribeException {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function(String message) server,
@@ -43,79 +43,78 @@ mixin _$TraffikException {
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_$TraffikExceptionServer value) server,
-    required TResult Function(_$TraffikExceptionNoInternet value) noInternet,
-    required TResult Function(_$TraffikExceptionApp value) app,
-    required TResult Function(_$TraffikExceptionUnknown value) unknown,
+    required TResult Function(_$TribeExceptionServer value) server,
+    required TResult Function(_$TribeExceptionNoInternet value) noInternet,
+    required TResult Function(_$TribeExceptionApp value) app,
+    required TResult Function(_$TribeExceptionUnknown value) unknown,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_$TraffikExceptionServer value)? server,
-    TResult? Function(_$TraffikExceptionNoInternet value)? noInternet,
-    TResult? Function(_$TraffikExceptionApp value)? app,
-    TResult? Function(_$TraffikExceptionUnknown value)? unknown,
+    TResult? Function(_$TribeExceptionServer value)? server,
+    TResult? Function(_$TribeExceptionNoInternet value)? noInternet,
+    TResult? Function(_$TribeExceptionApp value)? app,
+    TResult? Function(_$TribeExceptionUnknown value)? unknown,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_$TraffikExceptionServer value)? server,
-    TResult Function(_$TraffikExceptionNoInternet value)? noInternet,
-    TResult Function(_$TraffikExceptionApp value)? app,
-    TResult Function(_$TraffikExceptionUnknown value)? unknown,
+    TResult Function(_$TribeExceptionServer value)? server,
+    TResult Function(_$TribeExceptionNoInternet value)? noInternet,
+    TResult Function(_$TribeExceptionApp value)? app,
+    TResult Function(_$TribeExceptionUnknown value)? unknown,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $TraffikExceptionCopyWith<$Res> {
-  factory $TraffikExceptionCopyWith(
-          TraffikException value, $Res Function(TraffikException) then) =
-      _$TraffikExceptionCopyWithImpl<$Res, TraffikException>;
+abstract class $TribeExceptionCopyWith<$Res> {
+  factory $TribeExceptionCopyWith(
+          TribeException value, $Res Function(TribeException) then) =
+      _$TribeExceptionCopyWithImpl<$Res, TribeException>;
 }
 
 /// @nodoc
-class _$TraffikExceptionCopyWithImpl<$Res, $Val extends TraffikException>
-    implements $TraffikExceptionCopyWith<$Res> {
-  _$TraffikExceptionCopyWithImpl(this._value, this._then);
+class _$TribeExceptionCopyWithImpl<$Res, $Val extends TribeException>
+    implements $TribeExceptionCopyWith<$Res> {
+  _$TribeExceptionCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of TraffikException
+  /// Create a copy of TribeException
   /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
-abstract class _$$$TraffikExceptionServerImplCopyWith<$Res> {
-  factory _$$$TraffikExceptionServerImplCopyWith(
-          _$$TraffikExceptionServerImpl value,
-          $Res Function(_$$TraffikExceptionServerImpl) then) =
-      __$$$TraffikExceptionServerImplCopyWithImpl<$Res>;
+abstract class _$$$TribeExceptionServerImplCopyWith<$Res> {
+  factory _$$$TribeExceptionServerImplCopyWith(
+          _$$TribeExceptionServerImpl value,
+          $Res Function(_$$TribeExceptionServerImpl) then) =
+      __$$$TribeExceptionServerImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String message});
 }
 
 /// @nodoc
-class __$$$TraffikExceptionServerImplCopyWithImpl<$Res>
-    extends _$TraffikExceptionCopyWithImpl<$Res, _$$TraffikExceptionServerImpl>
-    implements _$$$TraffikExceptionServerImplCopyWith<$Res> {
-  __$$$TraffikExceptionServerImplCopyWithImpl(
-      _$$TraffikExceptionServerImpl _value,
-      $Res Function(_$$TraffikExceptionServerImpl) _then)
+class __$$$TribeExceptionServerImplCopyWithImpl<$Res>
+    extends _$TribeExceptionCopyWithImpl<$Res, _$$TribeExceptionServerImpl>
+    implements _$$$TribeExceptionServerImplCopyWith<$Res> {
+  __$$$TribeExceptionServerImplCopyWithImpl(_$$TribeExceptionServerImpl _value,
+      $Res Function(_$$TribeExceptionServerImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of TraffikException
+  /// Create a copy of TribeException
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? message = null,
   }) {
-    return _then(_$$TraffikExceptionServerImpl(
+    return _then(_$$TribeExceptionServerImpl(
       null == message
           ? _value.message
           : message // ignore: cast_nullable_to_non_nullable
@@ -126,36 +125,36 @@ class __$$$TraffikExceptionServerImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$$TraffikExceptionServerImpl implements _$TraffikExceptionServer {
-  const _$$TraffikExceptionServerImpl(this.message);
+class _$$TribeExceptionServerImpl implements _$TribeExceptionServer {
+  const _$$TribeExceptionServerImpl(this.message);
 
   @override
   final String message;
 
   @override
   String toString() {
-    return 'TraffikException.server(message: $message)';
+    return 'TribeException.server(message: $message)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$$TraffikExceptionServerImpl &&
+            other is _$$TribeExceptionServerImpl &&
             (identical(other.message, message) || other.message == message));
   }
 
   @override
   int get hashCode => Object.hash(runtimeType, message);
 
-  /// Create a copy of TraffikException
+  /// Create a copy of TribeException
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$$TraffikExceptionServerImplCopyWith<_$$TraffikExceptionServerImpl>
-      get copyWith => __$$$TraffikExceptionServerImplCopyWithImpl<
-          _$$TraffikExceptionServerImpl>(this, _$identity);
+  _$$$TribeExceptionServerImplCopyWith<_$$TribeExceptionServerImpl>
+      get copyWith => __$$$TribeExceptionServerImplCopyWithImpl<
+          _$$TribeExceptionServerImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -197,10 +196,10 @@ class _$$TraffikExceptionServerImpl implements _$TraffikExceptionServer {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_$TraffikExceptionServer value) server,
-    required TResult Function(_$TraffikExceptionNoInternet value) noInternet,
-    required TResult Function(_$TraffikExceptionApp value) app,
-    required TResult Function(_$TraffikExceptionUnknown value) unknown,
+    required TResult Function(_$TribeExceptionServer value) server,
+    required TResult Function(_$TribeExceptionNoInternet value) noInternet,
+    required TResult Function(_$TribeExceptionApp value) app,
+    required TResult Function(_$TribeExceptionUnknown value) unknown,
   }) {
     return server(this);
   }
@@ -208,10 +207,10 @@ class _$$TraffikExceptionServerImpl implements _$TraffikExceptionServer {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_$TraffikExceptionServer value)? server,
-    TResult? Function(_$TraffikExceptionNoInternet value)? noInternet,
-    TResult? Function(_$TraffikExceptionApp value)? app,
-    TResult? Function(_$TraffikExceptionUnknown value)? unknown,
+    TResult? Function(_$TribeExceptionServer value)? server,
+    TResult? Function(_$TribeExceptionNoInternet value)? noInternet,
+    TResult? Function(_$TribeExceptionApp value)? app,
+    TResult? Function(_$TribeExceptionUnknown value)? unknown,
   }) {
     return server?.call(this);
   }
@@ -219,10 +218,10 @@ class _$$TraffikExceptionServerImpl implements _$TraffikExceptionServer {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_$TraffikExceptionServer value)? server,
-    TResult Function(_$TraffikExceptionNoInternet value)? noInternet,
-    TResult Function(_$TraffikExceptionApp value)? app,
-    TResult Function(_$TraffikExceptionUnknown value)? unknown,
+    TResult Function(_$TribeExceptionServer value)? server,
+    TResult Function(_$TribeExceptionNoInternet value)? noInternet,
+    TResult Function(_$TribeExceptionApp value)? app,
+    TResult Function(_$TribeExceptionUnknown value)? unknown,
     required TResult orElse(),
   }) {
     if (server != null) {
@@ -232,57 +231,55 @@ class _$$TraffikExceptionServerImpl implements _$TraffikExceptionServer {
   }
 }
 
-abstract class _$TraffikExceptionServer implements TraffikException {
-  const factory _$TraffikExceptionServer(final String message) =
-      _$$TraffikExceptionServerImpl;
+abstract class _$TribeExceptionServer implements TribeException {
+  const factory _$TribeExceptionServer(final String message) =
+      _$$TribeExceptionServerImpl;
 
   String get message;
 
-  /// Create a copy of TraffikException
+  /// Create a copy of TribeException
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$$TraffikExceptionServerImplCopyWith<_$$TraffikExceptionServerImpl>
+  _$$$TribeExceptionServerImplCopyWith<_$$TribeExceptionServerImpl>
       get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$$TraffikExceptionNoInternetImplCopyWith<$Res> {
-  factory _$$$TraffikExceptionNoInternetImplCopyWith(
-          _$$TraffikExceptionNoInternetImpl value,
-          $Res Function(_$$TraffikExceptionNoInternetImpl) then) =
-      __$$$TraffikExceptionNoInternetImplCopyWithImpl<$Res>;
+abstract class _$$$TribeExceptionNoInternetImplCopyWith<$Res> {
+  factory _$$$TribeExceptionNoInternetImplCopyWith(
+          _$$TribeExceptionNoInternetImpl value,
+          $Res Function(_$$TribeExceptionNoInternetImpl) then) =
+      __$$$TribeExceptionNoInternetImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$$TraffikExceptionNoInternetImplCopyWithImpl<$Res>
-    extends _$TraffikExceptionCopyWithImpl<$Res,
-        _$$TraffikExceptionNoInternetImpl>
-    implements _$$$TraffikExceptionNoInternetImplCopyWith<$Res> {
-  __$$$TraffikExceptionNoInternetImplCopyWithImpl(
-      _$$TraffikExceptionNoInternetImpl _value,
-      $Res Function(_$$TraffikExceptionNoInternetImpl) _then)
+class __$$$TribeExceptionNoInternetImplCopyWithImpl<$Res>
+    extends _$TribeExceptionCopyWithImpl<$Res, _$$TribeExceptionNoInternetImpl>
+    implements _$$$TribeExceptionNoInternetImplCopyWith<$Res> {
+  __$$$TribeExceptionNoInternetImplCopyWithImpl(
+      _$$TribeExceptionNoInternetImpl _value,
+      $Res Function(_$$TribeExceptionNoInternetImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of TraffikException
+  /// Create a copy of TribeException
   /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
 
-class _$$TraffikExceptionNoInternetImpl
-    implements _$TraffikExceptionNoInternet {
-  const _$$TraffikExceptionNoInternetImpl();
+class _$$TribeExceptionNoInternetImpl implements _$TribeExceptionNoInternet {
+  const _$$TribeExceptionNoInternetImpl();
 
   @override
   String toString() {
-    return 'TraffikException.noInternet()';
+    return 'TribeException.noInternet()';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$$TraffikExceptionNoInternetImpl);
+            other is _$$TribeExceptionNoInternetImpl);
   }
 
   @override
@@ -328,10 +325,10 @@ class _$$TraffikExceptionNoInternetImpl
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_$TraffikExceptionServer value) server,
-    required TResult Function(_$TraffikExceptionNoInternet value) noInternet,
-    required TResult Function(_$TraffikExceptionApp value) app,
-    required TResult Function(_$TraffikExceptionUnknown value) unknown,
+    required TResult Function(_$TribeExceptionServer value) server,
+    required TResult Function(_$TribeExceptionNoInternet value) noInternet,
+    required TResult Function(_$TribeExceptionApp value) app,
+    required TResult Function(_$TribeExceptionUnknown value) unknown,
   }) {
     return noInternet(this);
   }
@@ -339,10 +336,10 @@ class _$$TraffikExceptionNoInternetImpl
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_$TraffikExceptionServer value)? server,
-    TResult? Function(_$TraffikExceptionNoInternet value)? noInternet,
-    TResult? Function(_$TraffikExceptionApp value)? app,
-    TResult? Function(_$TraffikExceptionUnknown value)? unknown,
+    TResult? Function(_$TribeExceptionServer value)? server,
+    TResult? Function(_$TribeExceptionNoInternet value)? noInternet,
+    TResult? Function(_$TribeExceptionApp value)? app,
+    TResult? Function(_$TribeExceptionUnknown value)? unknown,
   }) {
     return noInternet?.call(this);
   }
@@ -350,10 +347,10 @@ class _$$TraffikExceptionNoInternetImpl
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_$TraffikExceptionServer value)? server,
-    TResult Function(_$TraffikExceptionNoInternet value)? noInternet,
-    TResult Function(_$TraffikExceptionApp value)? app,
-    TResult Function(_$TraffikExceptionUnknown value)? unknown,
+    TResult Function(_$TribeExceptionServer value)? server,
+    TResult Function(_$TribeExceptionNoInternet value)? noInternet,
+    TResult Function(_$TribeExceptionApp value)? app,
+    TResult Function(_$TribeExceptionUnknown value)? unknown,
     required TResult orElse(),
   }) {
     if (noInternet != null) {
@@ -363,36 +360,35 @@ class _$$TraffikExceptionNoInternetImpl
   }
 }
 
-abstract class _$TraffikExceptionNoInternet implements TraffikException {
-  const factory _$TraffikExceptionNoInternet() =
-      _$$TraffikExceptionNoInternetImpl;
+abstract class _$TribeExceptionNoInternet implements TribeException {
+  const factory _$TribeExceptionNoInternet() = _$$TribeExceptionNoInternetImpl;
 }
 
 /// @nodoc
-abstract class _$$$TraffikExceptionAppImplCopyWith<$Res> {
-  factory _$$$TraffikExceptionAppImplCopyWith(_$$TraffikExceptionAppImpl value,
-          $Res Function(_$$TraffikExceptionAppImpl) then) =
-      __$$$TraffikExceptionAppImplCopyWithImpl<$Res>;
+abstract class _$$$TribeExceptionAppImplCopyWith<$Res> {
+  factory _$$$TribeExceptionAppImplCopyWith(_$$TribeExceptionAppImpl value,
+          $Res Function(_$$TribeExceptionAppImpl) then) =
+      __$$$TribeExceptionAppImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String? message});
 }
 
 /// @nodoc
-class __$$$TraffikExceptionAppImplCopyWithImpl<$Res>
-    extends _$TraffikExceptionCopyWithImpl<$Res, _$$TraffikExceptionAppImpl>
-    implements _$$$TraffikExceptionAppImplCopyWith<$Res> {
-  __$$$TraffikExceptionAppImplCopyWithImpl(_$$TraffikExceptionAppImpl _value,
-      $Res Function(_$$TraffikExceptionAppImpl) _then)
+class __$$$TribeExceptionAppImplCopyWithImpl<$Res>
+    extends _$TribeExceptionCopyWithImpl<$Res, _$$TribeExceptionAppImpl>
+    implements _$$$TribeExceptionAppImplCopyWith<$Res> {
+  __$$$TribeExceptionAppImplCopyWithImpl(_$$TribeExceptionAppImpl _value,
+      $Res Function(_$$TribeExceptionAppImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of TraffikException
+  /// Create a copy of TribeException
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? message = freezed,
   }) {
-    return _then(_$$TraffikExceptionAppImpl(
+    return _then(_$$TribeExceptionAppImpl(
       freezed == message
           ? _value.message
           : message // ignore: cast_nullable_to_non_nullable
@@ -403,37 +399,36 @@ class __$$$TraffikExceptionAppImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$$TraffikExceptionAppImpl implements _$TraffikExceptionApp {
-  const _$$TraffikExceptionAppImpl(this.message);
+class _$$TribeExceptionAppImpl implements _$TribeExceptionApp {
+  const _$$TribeExceptionAppImpl(this.message);
 
   @override
   final String? message;
 
   @override
   String toString() {
-    return 'TraffikException.app(message: $message)';
+    return 'TribeException.app(message: $message)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$$TraffikExceptionAppImpl &&
+            other is _$$TribeExceptionAppImpl &&
             (identical(other.message, message) || other.message == message));
   }
 
   @override
   int get hashCode => Object.hash(runtimeType, message);
 
-  /// Create a copy of TraffikException
+  /// Create a copy of TribeException
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$$TraffikExceptionAppImplCopyWith<_$$TraffikExceptionAppImpl>
-      get copyWith =>
-          __$$$TraffikExceptionAppImplCopyWithImpl<_$$TraffikExceptionAppImpl>(
-              this, _$identity);
+  _$$$TribeExceptionAppImplCopyWith<_$$TribeExceptionAppImpl> get copyWith =>
+      __$$$TribeExceptionAppImplCopyWithImpl<_$$TribeExceptionAppImpl>(
+          this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -475,10 +470,10 @@ class _$$TraffikExceptionAppImpl implements _$TraffikExceptionApp {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_$TraffikExceptionServer value) server,
-    required TResult Function(_$TraffikExceptionNoInternet value) noInternet,
-    required TResult Function(_$TraffikExceptionApp value) app,
-    required TResult Function(_$TraffikExceptionUnknown value) unknown,
+    required TResult Function(_$TribeExceptionServer value) server,
+    required TResult Function(_$TribeExceptionNoInternet value) noInternet,
+    required TResult Function(_$TribeExceptionApp value) app,
+    required TResult Function(_$TribeExceptionUnknown value) unknown,
   }) {
     return app(this);
   }
@@ -486,10 +481,10 @@ class _$$TraffikExceptionAppImpl implements _$TraffikExceptionApp {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_$TraffikExceptionServer value)? server,
-    TResult? Function(_$TraffikExceptionNoInternet value)? noInternet,
-    TResult? Function(_$TraffikExceptionApp value)? app,
-    TResult? Function(_$TraffikExceptionUnknown value)? unknown,
+    TResult? Function(_$TribeExceptionServer value)? server,
+    TResult? Function(_$TribeExceptionNoInternet value)? noInternet,
+    TResult? Function(_$TribeExceptionApp value)? app,
+    TResult? Function(_$TribeExceptionUnknown value)? unknown,
   }) {
     return app?.call(this);
   }
@@ -497,10 +492,10 @@ class _$$TraffikExceptionAppImpl implements _$TraffikExceptionApp {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_$TraffikExceptionServer value)? server,
-    TResult Function(_$TraffikExceptionNoInternet value)? noInternet,
-    TResult Function(_$TraffikExceptionApp value)? app,
-    TResult Function(_$TraffikExceptionUnknown value)? unknown,
+    TResult Function(_$TribeExceptionServer value)? server,
+    TResult Function(_$TribeExceptionNoInternet value)? noInternet,
+    TResult Function(_$TribeExceptionApp value)? app,
+    TResult Function(_$TribeExceptionUnknown value)? unknown,
     required TResult orElse(),
   }) {
     if (app != null) {
@@ -510,55 +505,55 @@ class _$$TraffikExceptionAppImpl implements _$TraffikExceptionApp {
   }
 }
 
-abstract class _$TraffikExceptionApp implements TraffikException {
-  const factory _$TraffikExceptionApp(final String? message) =
-      _$$TraffikExceptionAppImpl;
+abstract class _$TribeExceptionApp implements TribeException {
+  const factory _$TribeExceptionApp(final String? message) =
+      _$$TribeExceptionAppImpl;
 
   String? get message;
 
-  /// Create a copy of TraffikException
+  /// Create a copy of TribeException
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$$TraffikExceptionAppImplCopyWith<_$$TraffikExceptionAppImpl>
-      get copyWith => throw _privateConstructorUsedError;
+  _$$$TribeExceptionAppImplCopyWith<_$$TribeExceptionAppImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$$TraffikExceptionUnknownImplCopyWith<$Res> {
-  factory _$$$TraffikExceptionUnknownImplCopyWith(
-          _$$TraffikExceptionUnknownImpl value,
-          $Res Function(_$$TraffikExceptionUnknownImpl) then) =
-      __$$$TraffikExceptionUnknownImplCopyWithImpl<$Res>;
+abstract class _$$$TribeExceptionUnknownImplCopyWith<$Res> {
+  factory _$$$TribeExceptionUnknownImplCopyWith(
+          _$$TribeExceptionUnknownImpl value,
+          $Res Function(_$$TribeExceptionUnknownImpl) then) =
+      __$$$TribeExceptionUnknownImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$$TraffikExceptionUnknownImplCopyWithImpl<$Res>
-    extends _$TraffikExceptionCopyWithImpl<$Res, _$$TraffikExceptionUnknownImpl>
-    implements _$$$TraffikExceptionUnknownImplCopyWith<$Res> {
-  __$$$TraffikExceptionUnknownImplCopyWithImpl(
-      _$$TraffikExceptionUnknownImpl _value,
-      $Res Function(_$$TraffikExceptionUnknownImpl) _then)
+class __$$$TribeExceptionUnknownImplCopyWithImpl<$Res>
+    extends _$TribeExceptionCopyWithImpl<$Res, _$$TribeExceptionUnknownImpl>
+    implements _$$$TribeExceptionUnknownImplCopyWith<$Res> {
+  __$$$TribeExceptionUnknownImplCopyWithImpl(
+      _$$TribeExceptionUnknownImpl _value,
+      $Res Function(_$$TribeExceptionUnknownImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of TraffikException
+  /// Create a copy of TribeException
   /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
 
-class _$$TraffikExceptionUnknownImpl implements _$TraffikExceptionUnknown {
-  const _$$TraffikExceptionUnknownImpl();
+class _$$TribeExceptionUnknownImpl implements _$TribeExceptionUnknown {
+  const _$$TribeExceptionUnknownImpl();
 
   @override
   String toString() {
-    return 'TraffikException.unknown()';
+    return 'TribeException.unknown()';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$$TraffikExceptionUnknownImpl);
+            other is _$$TribeExceptionUnknownImpl);
   }
 
   @override
@@ -604,10 +599,10 @@ class _$$TraffikExceptionUnknownImpl implements _$TraffikExceptionUnknown {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_$TraffikExceptionServer value) server,
-    required TResult Function(_$TraffikExceptionNoInternet value) noInternet,
-    required TResult Function(_$TraffikExceptionApp value) app,
-    required TResult Function(_$TraffikExceptionUnknown value) unknown,
+    required TResult Function(_$TribeExceptionServer value) server,
+    required TResult Function(_$TribeExceptionNoInternet value) noInternet,
+    required TResult Function(_$TribeExceptionApp value) app,
+    required TResult Function(_$TribeExceptionUnknown value) unknown,
   }) {
     return unknown(this);
   }
@@ -615,10 +610,10 @@ class _$$TraffikExceptionUnknownImpl implements _$TraffikExceptionUnknown {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_$TraffikExceptionServer value)? server,
-    TResult? Function(_$TraffikExceptionNoInternet value)? noInternet,
-    TResult? Function(_$TraffikExceptionApp value)? app,
-    TResult? Function(_$TraffikExceptionUnknown value)? unknown,
+    TResult? Function(_$TribeExceptionServer value)? server,
+    TResult? Function(_$TribeExceptionNoInternet value)? noInternet,
+    TResult? Function(_$TribeExceptionApp value)? app,
+    TResult? Function(_$TribeExceptionUnknown value)? unknown,
   }) {
     return unknown?.call(this);
   }
@@ -626,10 +621,10 @@ class _$$TraffikExceptionUnknownImpl implements _$TraffikExceptionUnknown {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_$TraffikExceptionServer value)? server,
-    TResult Function(_$TraffikExceptionNoInternet value)? noInternet,
-    TResult Function(_$TraffikExceptionApp value)? app,
-    TResult Function(_$TraffikExceptionUnknown value)? unknown,
+    TResult Function(_$TribeExceptionServer value)? server,
+    TResult Function(_$TribeExceptionNoInternet value)? noInternet,
+    TResult Function(_$TribeExceptionApp value)? app,
+    TResult Function(_$TribeExceptionUnknown value)? unknown,
     required TResult orElse(),
   }) {
     if (unknown != null) {
@@ -639,6 +634,6 @@ class _$$TraffikExceptionUnknownImpl implements _$TraffikExceptionUnknown {
   }
 }
 
-abstract class _$TraffikExceptionUnknown implements TraffikException {
-  const factory _$TraffikExceptionUnknown() = _$$TraffikExceptionUnknownImpl;
+abstract class _$TribeExceptionUnknown implements TribeException {
+  const factory _$TribeExceptionUnknown() = _$$TribeExceptionUnknownImpl;
 }

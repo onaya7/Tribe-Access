@@ -12,6 +12,7 @@ class CustomScaffold extends StatelessWidget {
     this.appBar,
     this.bottomNavigationBar,
     this.extendBodyBehindAppBar = false,
+    this.floatingActionButton,
   });
   final Color? systemNavigationBarColor;
   final Color? statusBarColor;
@@ -22,6 +23,7 @@ class CustomScaffold extends StatelessWidget {
   final PreferredSizeWidget? appBar;
   final Widget? bottomNavigationBar;
   final bool extendBodyBehindAppBar;
+  final Widget? floatingActionButton;
 
   @override
   Widget build(BuildContext context) {
@@ -33,6 +35,8 @@ class CustomScaffold extends StatelessWidget {
       appBar: appBar,
       body: body,
       bottomNavigationBar: bottomNavigationBar,
+      floatingActionButton: floatingActionButton,
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
     );
   }
 }

@@ -8,7 +8,7 @@ void main() {
 
   test('main_development.dart initializes correctly', () async {
     // Load the development environment variables
-    await dotenv.load(fileName: '.env.dev');
+    await dotenv.load(fileName: '.dev.env');
 
     // Call the main function from main_development.dart
     development.main();
@@ -16,7 +16,7 @@ void main() {
     // Add your assertions here to verify the behavior
     expect(
       dotenv.load(
-        fileName: '.env.dev',
+        fileName: '.dev.env',
       ),
       isNotNull,
     );

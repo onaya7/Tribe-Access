@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
@@ -15,36 +17,40 @@ class EitherSafeRunner {
       logger.e('EitherSafeRunner', error: e, stackTrace: stackTrace);
 
       if (e is DioException) {
-        final data = e.response!.data as Map<String, dynamic>;
-        if (!kDebugMode) {
-          if (e.response != null && e.response!.statusCode! >= 500) {
+        final response = e.response;
+        if (response != null) {
+          final data = response.data as Map<String, dynamic>? ?? {};
+          if (!kDebugMode && response.statusCode! >= 500) {
             return const Left(
               Failure.serverError('Service Unavailable'),
             );
           }
+          if (response.statusCode == 401 &&
+              data['message'] == 'Token has expired') {
+            return const Left(
+              Failure.serverError('Session Expired, Please Login'),
+            );
+          }
+          if (data.isNotEmpty) {
+            return Left(
+              Failure.serverError(
+                data['message'] as String? ?? 'Server error, please try again',
+              ),
+            );
+          }
         }
-        if (e.response!.statusCode == 401 &&
-            data['message'] == 'Token has expired') {
-          // UiHelpers.navigateToPageAndRemoveUntil(
-          //   RoutesManager.accountDetailsRoute,
-          // );
-          return const Left(
-            Failure.serverError('Session Expired, Please Login'),
-          );
-        }
-        if (e.response!.data != null && e.response!.data != '') {
-          return Left(
-            Failure.serverError(
-              data['message'] as String,
-            ),
-          );
-        } else {
-          return const Left(
-            Failure.serverError('Server error, please try again'),
-          );
-        }
+        return const Left(
+          Failure.serverError('Server error, please try again'),
+        );
       }
-      if (e is TraffikException) {
+
+      if (e is FileSystemException) {
+        return const Left(
+          Failure.serverError('File system error, please try again'),
+        );
+      }
+
+      if (e is TribeException) {
         return Left(
           e.map(
             server: (exception) => Failure.serverError(
@@ -56,6 +62,7 @@ class EitherSafeRunner {
           ),
         );
       }
+
       return const Left(
         Failure.unknown(),
       );

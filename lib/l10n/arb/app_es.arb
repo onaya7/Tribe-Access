@@ -1,7 +1,313 @@
 {
-    "@@locale": "es",
-    "counterAppBarTitle": "Contador",
-    "@counterAppBarTitle": {
-        "description": "Texto mostrado en la AppBar de la página del contador"
+  "@@locale": "es",
+  "onboardingTitle": "Reúnete con amigos, redescubre tu ciudad.",
+  "@onboardingTitle": {
+    "description": "Texto del título mostrado en la pantalla de inicio"
+  },
+  "continueWithEmail": "Continuar con correo electrónico",
+  "@continueWithEmail": {
+    "description": "Texto del botón para continuar con correo electrónico"
+  },
+  "continueWithApple": "Continuar con Apple",
+  "@continueWithApple": {
+    "description": "Texto del botón para continuar con Apple"
+  },
+  "continueWithGoogle": "Continuar con Google",
+  "@continueWithGoogle": {
+    "description": "Texto del botón para continuar con Google"
+  },
+  "termsAndPrivacy": "Al tocar Continuar, aceptas nuestros Términos y Política de Privacidad",
+  "@termsAndPrivacy": {
+    "description": "Texto mostrado para acordar los términos y la política de privacidad"
+  },
+  "googleAuthError": "Ocurrió un error durante la autenticación con Google.",
+  "@googleAuthError": {
+    "description": "Mensaje de error mostrado cuando falla la autenticación de Google"
+  },
+  "googleAuthSuccess": "La autenticación de Google fue exitosa.",
+  "@googleAuthSuccess": {
+    "description": "Mensaje mostrado cuando la autenticación de Google es exitosa"
+  },
+  "enterCode": "Introducir código",
+  "@enterCode": {
+    "description": "Título para la segunda página del proceso de inicio de sesión"
+  },
+  "signInDescription": "Inicia sesión o regístrate con tu correo electrónico.",
+  "@signInDescription": {
+    "description": "Descripción para la primera página del proceso de inicio de sesión"
+  },
+  "enterCodeDescription": "Introduce el código de verificación que enviamos a tu correo: {email}",
+  "@enterCodeDescription": {
+    "description": "Descripción para la segunda página del proceso de inicio de sesión",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "ejemplo@ejemplo.com"
+      }
     }
+  },
+  "emailAddress": "Dirección de correo electrónico",
+  "@emailAddress": {
+    "description": "Etiqueta para el campo de dirección de correo electrónico"
+  },
+  "enter6DigitCode": "Introduce un código de 6 dígitos",
+  "@enter6DigitCode": {
+    "description": "Etiqueta para el campo del código de verificación"
+  },
+  "next": "Siguiente",
+  "@next": {
+    "description": "Texto para el botón 'Siguiente'"
+  },
+  "submit": "Enviar",
+  "@submit": {
+    "description": "Texto para el botón 'Enviar'"
+  },
+  "emailSentSuccess": "Correo enviado exitosamente",
+  "@emailSentSuccess": {
+    "description": "Mensaje mostrado cuando el correo es enviado exitosamente"
+  },
+  "welcomeToTribe": "Bienvenido a Tribe",
+  "@welcomeToTribe": {
+    "description": "Mensaje mostrado cuando el usuario inicia sesión exitosamente"
+  },
+  "errorOccurred": "Ocurrió un error",
+  "@errorOccurred": {
+    "description": "Mensaje de error genérico"
+  },
+  "fullName": "Nombre completo",
+  "@fullName": {
+    "description": "Etiqueta para el campo de nombre completo"
+  },
+  "fullNameHint": "¿Cuál es tu nombre?",
+  "@fullNameHint": {
+    "description": "Texto de sugerencia para el campo de nombre completo"
+  },
+  "fullNameDesc": "Un texto amistoso aquí",
+  "@fullNameDesc": {
+    "description": "Descripción para el campo de nombre completo"
+  },
+  "phoneNumberHint": "Número de teléfono",
+  "@phoneNumberHint": {
+    "description": "Texto de sugerencia para el campo de número de teléfono"
+  },
+  "phoneNumberDesc": "Introduce tu número de teléfono",
+  "@phoneNumberDesc": {
+    "description": "Descripción para el campo de número de teléfono"
+  },
+  "enterCodePhoneDesc": "Introduce el código de verificación que enviamos a tu teléfono: {phone}",
+  "@enterCodePhoneDesc": {
+    "description": "Descripción para el campo del código de verificación telefónico",
+    "placeholders": {
+      "phone": {
+        "type": "String",
+        "example": "1234567890"
+      }
+    }
+  },
+  "birthday": "Cumpleaños",
+  "@birthday": {
+    "description": "Etiqueta para el campo de cumpleaños"
+  },
+  "birthdayHint": "¿Cuándo celebras tu cumpleaños?",
+  "@birthdayHint": {
+    "description": "Texto de sugerencia para el campo de cumpleaños"
+  },
+  "birthdayDesc": "Un texto amistoso aquí",
+  "@birthdayDesc": {
+    "description": "Descripción para el campo de cumpleaños"
+  },
+  "about": "Biografía corta",
+  "@about": {
+    "description": "Etiqueta para el campo de biografía corta"
+  },
+  "aboutHint": "Cuéntale a la gente sobre ti",
+  "@aboutHint": {
+    "description": "Texto de sugerencia para el campo de biografía corta"
+  },
+  "aboutDesc": "Un texto amistoso aquí que explica por qué necesitamos esta información",
+  "@aboutDesc": {
+    "description": "Descripción para el campo de biografía corta"
+  },
+  "nextButton": "Siguiente",
+  "@nextButton": {
+    "description": "Etiqueta para el botón Siguiente"
+  },
+  "errorToast": "Ocurrió un error",
+  "@errorToast": {
+    "description": "Mensaje de toast para un error"
+  },
+  "successToast": "Operación exitosa",
+  "@successToast": {
+    "description": "Mensaje de toast para una operación exitosa"
+  },
+  "toastPhoneError": "Error al actualizar el número de teléfono.",
+  "@toastPhoneError": {
+    "description": "Mensaje de toast cuando hay un error actualizando el número de teléfono"
+  },
+  "toastPhoneSuccess": "Número de teléfono actualizado exitosamente.",
+  "@toastPhoneSuccess": {
+    "description": "Mensaje de toast cuando el número de teléfono se actualiza exitosamente"
+  },
+  "verifyPhoneError": "Error al verificar el teléfono.",
+  "@verifyPhoneError": {
+    "description": "Mensaje de toast cuando hay un error verificando el teléfono"
+  },
+  "verifyPhoneSuccess": "Teléfono verificado exitosamente.",
+  "@verifyPhoneSuccess": {
+    "description": "Mensaje de toast cuando el teléfono se verifica exitosamente"
+  },
+  "verifyEmailError": "Error al verificar: código de correo electrónico inválido.",
+  "@verifyEmailError": {
+    "description": "Mensaje de toast cuando hay un error al verificar la dirección de correo electrónico."
+  },
+  "registerUserError": "Ocurrió un error al registrar al usuario.",
+  "@registerUserError": {
+    "description": "Mensaje de toast cuando hay un error al registrar al usuario."
+  },
+  "saveUserSuccess": "Información del usuario guardada exitosamente.",
+  "@saveUserSuccess": {
+    "description": "Mensaje de toast cuando la información del usuario se guarda exitosamente"
+  },
+  "navigateToTopics": "Navegando a los temas...",
+  "@navigateToTopics": {
+    "description": "Texto mostrado al navegar a la página de temas"
+  },
+  "interestsTitle": "Una última cosa...\n¿Qué te interesa?",
+  "@interestsTitle": {
+    "description": "Texto del título mostrado en la pantalla de intereses"
+  },
+  "interestsDesc": "Selecciona al menos 3 temas que te interesen, ¡así podremos recomendarte los mejores eventos!",
+  "@interestsDesc": {
+    "description": "Texto descriptivo mostrado en la pantalla de intereses"
+  },
+  "selected": "Seleccionado",
+  "@selected": {
+    "description": "Texto mostrado cuando un elemento está seleccionado"
+  },
+  "welcomeTitle": "¡Hola {firstname}! \n¿Estás listo para redescubrir tu ciudad?",
+  "@welcomeTitle": {
+    "description": "Texto del título mostrado en la pantalla de bienvenida",
+    "placeholders": {
+      "firstname": {
+        "type": "String",
+        "example": "John"
+      }
+    }
+  },
+  "home": "Inicio",
+  "@home": {
+    "description": "Texto para la pestaña 'Inicio'"
+  },
+  "radar": "Radar",
+  "@radar": {
+    "description": "Texto para la pestaña 'Radar'"
+  },
+  "yourEvents": "Tus Eventos",
+  "@yourEvents": {
+    "description": "Texto para la pestaña 'Tus Eventos'"
+  },
+  "profile": "Perfil",
+  "@profile": {
+    "description": "Texto para la pestaña 'Perfil'"
+  },
+  "editProfile": "Editar Perfil",
+  "@editProfile": {
+    "description": "Texto para el botón 'Editar Perfil'"
+  },
+  "preference": "Preferencias e Intereses",
+  "@preference": {
+    "description": "Texto para el botón de 'Preferencias e Intereses'"
+  },
+  "preferredinterests": "Intereses Preferidos",
+  "@preferredinterests": {
+    "description": "Texto para el botón de 'Intereses Preferidos'"
+  },
+  "notifications": "Notificaciones",
+  "@notifications": {
+    "description": "Texto para el botón de 'Notificaciones'"
+  },
+  "language": "Idioma",
+  "@language": {
+    "description": "Texto para el botón de 'Idioma'"
+  },
+  "accountsettings": "Configuración de la Cuenta",
+  "@accountsettings": {
+    "description": "Texto para el botón de 'Configuración de la Cuenta'"
+  },
+  "dataprivacysettings": "Configuración de Datos y Privacidad",
+  "@dataprivacysettings": {
+    "description": "Texto para el botón de 'Configuración de Datos y Privacidad'"
+  },
+  "accountdeletion": "Eliminación de Cuenta",
+  "@accountdeletion": {
+    "description": "Texto para el botón de 'Eliminación de Cuenta'"
+  },
+  "legalpolicies": "Legal y Políticas",
+  "@legalpolicies": {
+    "description": "Texto para el botón de 'Legal y Políticas'"
+  },
+  "termsofservice": "Términos de Servicio",
+  "@termsofservice": {
+    "description": "Texto para el botón de 'Términos de Servicio'"
+  },
+  "privacypolicy": "Política de Privacidad",
+  "@privacypolicy": {
+    "description": "Texto para el botón de 'Política de Privacidad'"
+  },
+  "neweventnearyou": "Nuevos eventos cerca de ti",
+  "@neweventnearyou": {
+    "description": "Texto para el botón de 'Nuevos eventos cerca de ti'"
+  },
+  "eventsbasedonyourinterests": "Eventos basados en tus intereses",
+  "@eventsbasedonyourinterests": {
+    "description": "Texto para el botón de 'Eventos basados en tus intereses'"
+  },
+  "remainderforattendingevents": "Recordatorios para asistir a eventos",
+  "@remainderforattendingevents": {
+    "description": "Texto para el botón de 'Recordatorios para asistir a eventos'"
+  },
+  "exclusiveoffersdiscounts": "Ofertas exclusivas y descuentos",
+  "@exclusiveoffersdiscounts": {
+    "description": "Texto para el botón de 'Ofertas exclusivas y descuentos'"
+  },
+  "appupdatesannouncement": "Actualizaciones de la app y anuncios",
+  "@appupdatesannouncement": {
+    "description": "Texto para el botón de 'Actualizaciones de la app y anuncios'"
+  },
+  "usesystemlang": "Usar idioma del sistema",
+  "@usesystemlang": {
+    "description": "Texto para el botón 'Usar idioma del sistema'"
+  },
+  "selectlang": "Seleccionar idioma",
+  "@selectlang": {
+    "description": "Texto para el botón 'Seleccionar idioma'"
+  },
+  "english": "Inglés",
+  "@english": {
+    "description": "Texto para el idioma 'Inglés'"
+  },
+  "spanish": "Español",
+  "@spanish": {
+    "description": "Texto para el idioma 'Español'"
+  },
+  "savechanges": "Guardar Cambios",
+  "@savechanges": {
+    "description": "Texto para el botón 'Guardar Cambios'"
+  },
+  "dataprivacy": "Datos y Privacidad",
+  "@dataprivacy": {
+    "description": "Texto para el botón de 'Datos y Privacidad'"
+  },
+  "shareanonymizeddata": "Compartir Datos Anonimizados para Análisis",
+  "@shareanonymizeddata": {
+    "description": "Texto para el botón de 'Compartir Datos Anonimizados para Análisis'"
+  },
+  "blockedaccounts": "Cuentas Bloqueadas",
+  "@blockedaccounts": {
+    "description": "Texto para el botón de 'Cuentas Bloqueadas'"
+  },
+  "unblock": "Desbloquear",
+  "@unblock": {
+    "description": "Texto para el botón de 'Desbloquear'"
+  }
 }

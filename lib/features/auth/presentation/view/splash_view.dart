@@ -4,8 +4,10 @@ import 'package:flutternativedata/entities/fn_device_info.dart';
 import 'package:flutternativedata/entities/fn_memory_info.dart';
 import 'package:flutternativedata/entities/fn_package_info.dart';
 import 'package:flutternativedata/flutternativedata.dart';
+import 'package:tribe/config/navigators/routes_manager.dart';
 import 'package:tribe/core/components/custom_scaffold.dart';
 import 'package:tribe/core/constants/app_color.dart';
+import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/core/injections/injection.dart';
 import 'package:tribe/core/local_data/local_data_storage.dart';
 import 'package:tribe/core/local_data/model/devicedetails_model.dart';
@@ -48,25 +50,8 @@ class _SplashViewState extends State<SplashView> {
     );
     await localDataStorage.setDeviceDetails(value: details);
     setState(() {});
-    // _userSessionManager();
+    UiHelpers.navigateToPageAndRemoveUntil(RoutesManager.onboardingRoute);
   }
-
-  // void _userSessionManager() {
-  //   final isLoggedIn = localDataStorage.getIsLoggedIn();
-  //   final userOnboarded = localDataStorage.getOnboarded();
-
-  //   if (userOnboarded == true) {
-  //     if (isLoggedIn == true) {
-  //       final userDetails = localDataStorage.getUserDetails();
-  //       context.read<AuthBloc>().add(AuthEvent.saveUser(user: userDetails));
-  //    UiHelpers.navigateToPageAndRemoveUntil(RoutesManager.verificationRoute);
-  //     } else {
-  //       UiHelpers.navigateToPageAndRemoveUntil(RoutesManager.signinRoute);
-  //     }
-  //   } else {
-  //     UiHelpers.navigateToPageAndRemoveUntil(RoutesManager.onboardingRoute);
-  //   }
-  // }
 
   @override
   Widget build(BuildContext context) {
@@ -89,7 +74,7 @@ class _SplashViewState extends State<SplashView> {
                             height: 300,
                           )
                           .animate()
-                          .scale(
+                          .flipH(
                             delay: 100.ms,
                             duration: 500.ms,
                           )

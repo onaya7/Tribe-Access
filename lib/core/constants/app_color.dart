@@ -10,6 +10,12 @@ class AppColor {
   static const Color white = Color(0xFFFFFFFF);
   static const Color black = Color(0xFF000000);
 
+  static const Color mGray = Color(0xFF36343B);
+  static const Color grey100 = Color(0xFF333333);
+
+  static const Color surface = Color(0xFF141218);
+  static const Color outline = Color(0xFF938F99);
+
   // White colors
   static Color white1 = RadixColors.whiteA.step1;
   static Color white2 = RadixColors.whiteA.step2;
@@ -21,6 +27,10 @@ class AppColor {
   static Color white8 = RadixColors.whiteA.step8;
   static Color white9 = RadixColors.whiteA.step9;
 
+  static Color white10 = RadixColors.whiteA.step10;
+  static Color white11 = RadixColors.whiteA.step11;
+  static Color white12 = RadixColors.whiteA.step12;
+
   // Black colors
   static Color black1 = RadixColors.blackA.step1;
   static Color black2 = RadixColors.blackA.step2;
@@ -31,6 +41,9 @@ class AppColor {
   static Color black7 = RadixColors.blackA.step7;
   static Color black8 = RadixColors.blackA.step8;
   static Color black9 = RadixColors.blackA.step9;
+  static Color black10 = RadixColors.blackA.step10;
+  static Color black11 = RadixColors.blackA.step11;
+  static Color black12 = RadixColors.blackA.step12;
 
   // Gray colors (light)
   static Color gray1 = RadixColors.gray.step1;
@@ -42,6 +55,9 @@ class AppColor {
   static Color gray7 = RadixColors.gray.step7;
   static Color gray8 = RadixColors.gray.step8;
   static Color gray9 = RadixColors.gray.step9;
+  static Color gray10 = RadixColors.gray.step10;
+  static Color gray11 = RadixColors.gray.step11;
+  static Color gray12 = RadixColors.gray.step12;
 
   // Gray colors (dark)
   static Color grayDark1 = RadixColors.grayA.step1;
@@ -53,6 +69,9 @@ class AppColor {
   static Color grayDark7 = RadixColors.grayA.step7;
   static Color grayDark8 = RadixColors.grayA.step8;
   static Color grayDark9 = RadixColors.grayA.step9;
+  static Color grayDark10 = RadixColors.grayA.step10;
+  static Color grayDark11 = RadixColors.grayA.step11;
+  static Color grayDark12 = RadixColors.grayA.step12;
 
   // Red colors
   static Color red1 = RadixColors.red.step1;
@@ -64,6 +83,9 @@ class AppColor {
   static Color red7 = RadixColors.red.step7;
   static Color red8 = RadixColors.red.step8;
   static Color red9 = RadixColors.red.step9;
+  static Color red10 = RadixColors.red.step10;
+  static Color red11 = RadixColors.red.step11;
+  static Color red12 = RadixColors.red.step12;
 
   // Red colors (dark)
   static Color redDark1 = RadixColors.redA.step1;
@@ -75,6 +97,9 @@ class AppColor {
   static Color redDark7 = RadixColors.redA.step7;
   static Color redDark8 = RadixColors.redA.step8;
   static Color redDark9 = RadixColors.redA.step9;
+  static Color redDark10 = RadixColors.redA.step10;
+  static Color redDark11 = RadixColors.redA.step11;
+  static Color redDark12 = RadixColors.redA.step12;
 
   // Blue colors
   static Color blue1 = RadixColors.blue.step1;
@@ -86,6 +111,9 @@ class AppColor {
   static Color blue7 = RadixColors.blue.step7;
   static Color blue8 = RadixColors.blue.step8;
   static Color blue9 = RadixColors.blue.step9;
+  static Color blue10 = RadixColors.blue.step10;
+  static Color blue11 = RadixColors.blue.step11;
+  static Color blue12 = RadixColors.blue.step12;
 
   // Blue colors (dark)
   static Color blueDark1 = RadixColors.blueA.step1;
@@ -97,6 +125,9 @@ class AppColor {
   static Color blueDark7 = RadixColors.blueA.step7;
   static Color blueDark8 = RadixColors.blueA.step8;
   static Color blueDark9 = RadixColors.blueA.step9;
+  static Color blueDark10 = RadixColors.blueA.step10;
+  static Color blueDark11 = RadixColors.blueA.step11;
+  static Color blueDark12 = RadixColors.blueA.step12;
 
   // Green colors
   static Color green1 = RadixColors.green.step1;
@@ -108,6 +139,9 @@ class AppColor {
   static Color green7 = RadixColors.green.step7;
   static Color green8 = RadixColors.green.step8;
   static Color green9 = RadixColors.green.step9;
+  static Color green10 = RadixColors.green.step10;
+  static Color green11 = RadixColors.green.step11;
+  static Color green12 = RadixColors.green.step12;
 
   // Green colors (dark)
   static Color greenDark1 = RadixColors.greenA.step1;
@@ -119,6 +153,9 @@ class AppColor {
   static Color greenDark7 = RadixColors.greenA.step7;
   static Color greenDark8 = RadixColors.greenA.step8;
   static Color greenDark9 = RadixColors.greenA.step9;
+  static Color greenDark10 = RadixColors.greenA.step10;
+  static Color greenDark11 = RadixColors.greenA.step11;
+  static Color greenDark12 = RadixColors.greenA.step12;
 
   // Yellow colors
   static Color yellow1 = RadixColors.yellow.step1;
@@ -130,6 +167,9 @@ class AppColor {
   static Color yellow7 = RadixColors.yellow.step7;
   static Color yellow8 = RadixColors.yellow.step8;
   static Color yellow9 = RadixColors.yellow.step9;
+  static Color yellow10 = RadixColors.yellow.step10;
+  static Color yellow11 = RadixColors.yellow.step11;
+  static Color yellow12 = RadixColors.yellow.step12;
 
   // Yellow colors (dark)
   static Color yellowDark1 = RadixColors.yellowA.step1;
@@ -141,6 +181,9 @@ class AppColor {
   static Color yellowDark7 = RadixColors.yellowA.step7;
   static Color yellowDark8 = RadixColors.yellowA.step8;
   static Color yellowDark9 = RadixColors.yellowA.step9;
+  static Color yellowDark10 = RadixColors.yellowA.step10;
+  static Color yellowDark11 = RadixColors.yellowA.step11;
+  static Color yellowDark12 = RadixColors.yellowA.step12;
 
   // Add more colors as needed...
 }

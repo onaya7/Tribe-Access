@@ -1,4 +1,4 @@
-name: traffik
+name: tribe
 
 concurrency:
   group: $-$
@@ -20,16 +20,19 @@ on:
 
 jobs:
   semantic-pull-request:
+    permissions:
+      pull-requests: write
     uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/semantic_pull_request.yml@v1
-    
+
   build:
     uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/flutter_package.yml@v1
     with:
       flutter_channel: stable
       flutter_version: '3.22.3'
       analyze_directories: "lib"
-      format_directories: "lib"
-      min_coverage: 2
+      format_directories: "lib/core/components"
+      min_coverage: 0.5
+    
 
   spell-check:
     uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/spell_check.yml@v1

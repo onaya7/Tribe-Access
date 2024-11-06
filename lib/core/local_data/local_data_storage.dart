@@ -1,27 +1,30 @@
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:injectable/injectable.dart';
 import 'package:tribe/core/local_data/model/devicedetails_model.dart';
+import 'package:tribe/features/auth/data/models/user_model.dart';
 import 'package:tribe/utils/logger.dart';
 
 abstract class LocalDataStorage {
   Future<void> setDeviceDetails({required DeviceDetailsModel value});
-  DeviceDetailsModel getDeviceDetails();
+  Future<DeviceDetailsModel> getDeviceDetails();
 
   Future<void> setIsLoggedIn({required bool value});
-  bool getIsLoggedIn();
+  Future<bool> getIsLoggedIn();
 
   Future<void> setOnboarded({required bool value});
-  bool getOnboarded();
+  Future<bool> getOnboarded();
 
   Future<void> setUserDetails({required UserModel value});
-  UserModel getUserDetails();
+  Future<UserModel> getUserDetails();
+
+  Future<void> setAccessToken({required String value});
+  Future<String> getAccessToken();
+
+  Future<void> setRefreshToken({required String value});
+  Future<String> getRefreshToken();
 
   Future<void> clear();
 }
-
-class SavedJobsModel {}
-
-class UserModel {}
 
 @LazySingleton(as: LocalDataStorage)
 class LocalDataStorageImpl implements LocalDataStorage {
@@ -46,9 +49,9 @@ class LocalDataStorageImpl implements LocalDataStorage {
   }
 
   @override
-  DeviceDetailsModel getDeviceDetails() {
+  Future<DeviceDetailsModel> getDeviceDetails() async {
     try {
-      return box.get(_deviceDetails) as DeviceDetailsModel;
+      return await box.get(_deviceDetails) as DeviceDetailsModel;
     } catch (e) {
       logger.e('Error getting device details: $e');
       return DeviceDetailsModel();
@@ -65,9 +68,9 @@ class LocalDataStorageImpl implements LocalDataStorage {
   }
 
   @override
-  bool getIsLoggedIn() {
+  Future<bool> getIsLoggedIn() async {
     try {
-      return box.get(_isLoggedIn) as bool;
+      return await box.get(_isLoggedIn) as bool;
     } catch (e) {
       logger.e('Error getting isLoggedIn: $e');
       return false;
@@ -84,9 +87,9 @@ class LocalDataStorageImpl implements LocalDataStorage {
   }
 
   @override
-  bool getOnboarded() {
+  Future<bool> getOnboarded() async {
     try {
-      return box.get(_onboarded) == 'true';
+      return await box.get(_onboarded) == 'true';
     } catch (e) {
       logger.e('Error getting onboarded: $e');
       return false;
@@ -105,12 +108,50 @@ class LocalDataStorageImpl implements LocalDataStorage {
   }
 
   @override
-  UserModel getUserDetails() {
+  Future<UserModel> getUserDetails() async {
     try {
-      return box.get(_userDetails) as UserModel;
+      return await box.get(_userDetails) as UserModel;
     } catch (e) {
       logger.e('Error getting user details: $e');
-      return UserModel();
+      return const UserModel();
+    }
+  }
+
+  @override
+  Future<void> setAccessToken({required String value}) async {
+    try {
+      await box.put('accessToken', value);
+    } catch (e) {
+      logger.e('Error setting accessToken: $e');
+    }
+  }
+
+  @override
+  Future<String> getAccessToken() async {
+    try {
+      return await box.get('accessToken') as String;
+    } catch (e) {
+      logger.e('Error getting accessToken: $e');
+      return '';
+    }
+  }
+
+  @override
+  Future<void> setRefreshToken({required String value}) async {
+    try {
+      await box.put('refreshToken', value);
+    } catch (e) {
+      logger.e('Error setting refreshToken: $e');
+    }
+  }
+
+  @override
+  Future<String> getRefreshToken() async {
+    try {
+      return await box.get('refreshToken') as String;
+    } catch (e) {
+      logger.e('Error getting refreshToken: $e');
+      return '';
     }
   }
 

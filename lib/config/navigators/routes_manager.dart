@@ -1,22 +1,39 @@
 class RoutesManager {
   RoutesManager._();
 
-  //Auth------------------------------------------------------------------------
-  //splash
+  // Auth ----------------------------------------------------------------------
+  // Splash
   static const String splashRoute = '/splashView';
 
-  //Onboarding
+  // Onboarding
   static const String onboardingRoute = '/onboardingView';
 
-  //signin
-  static const String signinRoute = '/signinView';
+  // SignIn / SignUp
+  static const String signInRoute = '/signInView';
+  static const String signUpRoute = '/signUpView';
 
-  //signup
+  // Topic
+  static const String topicRoute = '/topicView';
 
-  //forgotpassword
+  //Welcome
+  static const String welcomeRoute = '/welcomeView';
 
-  //Home -----------------------------------------------------------------------
+  // Dashboard -----------------------------------------------------------------
+  static const String dashboardRoute = '/dashboardView';
 
-  //CustomView
+  // Profile
+  static const String editProfileRoute = '/editProfileView';
+  static const String updateEmailRoute = '/updateEmailView';
+  static const String verifyEmailRoute = '/verifyEmailView';
+  static const String updatePhoneRoute = '/updatePhoneView';
+  static const String verifyPhoneRoute = '/verifyPhoneView';
+  static const String preferredInterestsRoute = '/preferredInterestsView';
+  static const String notificationsRoute = '/notificationsView';
+  static const String languageRoute = '/languageView';
+  static const String dataPrivacyRoute = '/dataPrivacyView';
+  static const String accountDeletionRoute = '/accountDeletionView';
+  static const String confirmDeletionRoute = '/confirmDeletionView';
+
+  // CustomView
   static const String customViewRoute = '/customView';
 }

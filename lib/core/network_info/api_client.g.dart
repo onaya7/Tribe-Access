@@ -101,7 +101,7 @@ class _ApiClient implements ApiClient {
   @override
   Future<HttpResponse<dynamic>> putRequest({
     required String path,
-    required Map<String, dynamic> body,
+    required dynamic body,
     String? token,
     String accept = 'Application/json',
   }) async {
@@ -113,8 +113,7 @@ class _ApiClient implements ApiClient {
       r'Accept': accept,
     };
     _headers.removeWhere((k, v) => v == null);
-    final _data = <String, dynamic>{};
-    _data.addAll(body);
+    final _data = body;
     final _options = _setStreamType<HttpResponse<dynamic>>(Options(
       method: 'PUT',
       headers: _headers,

@@ -10,7 +10,7 @@ class InternetSafeRunner {
     if (await networkInfo.isConnected) {
       return safeCallback();
     } else {
-      throw const TraffikException.noInternet();
+      throw const TribeException.noInternet();
     }
   }
 }

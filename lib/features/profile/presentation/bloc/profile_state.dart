@@ -1,0 +1,57 @@
+part of 'profile_bloc.dart';
+
+enum ProfileStatus {
+  initial,
+  deletePhotoLoading,
+  deletePhotoSuccess,
+  deletePhotoError,
+  updateUserPhotoLoading,
+  updateUserPhotoSuccess,
+  updateUserPhotoError,
+  updateUserLoading,
+  updateUserSuccess,
+  updateUserError,
+  updateUserEmailLoading,
+  updateUserEmailSuccess,
+  updateUserEmailError,
+  verifyUserEmailLoading,
+  verifyUserEmailSuccess,
+  verifyUserEmailError,
+  updateUserPhoneLoading,
+  updateUserPhoneSuccess,
+  updateUserPhoneError,
+  verifyUserPhoneLoading,
+  verifyUserPhoneSuccess,
+  verifyUserPhoneError,
+  updateUserInterestsLoading,
+  updateUserInterestsSuccess,
+  updateUserInterestsError,
+  updateNotificationPreferenceLoading,
+  updateNotificationPreferenceSuccess,
+  updateNotificationPreferenceError,
+  updateLanguagePreferenceLoading,
+  updateLanguagePreferenceSuccess,
+  updateLanguagePreferenceError,
+  updateSharePrivateDataLoading,
+  updateSharePrivateDataSuccess,
+  updateSharePrivateDataError,
+  getUserLoading,
+  getUserSuccess,
+  getUserError,
+  deleteUserLoading,
+  deleteUserSuccess,
+  deleteUserError,
+  saveUser,
+  saveEmailPhone,
+}
+
+@freezed
+class ProfileState with _$ProfileState {
+  const factory ProfileState({
+    @Default(ProfileStatus.initial) ProfileStatus status,
+    @Default('') String errorMessage,
+    @Default(UserModel()) UserModel user,
+    @Default('') String email,
+    @Default('') String phone,
+  }) = _ProfileState;
+}

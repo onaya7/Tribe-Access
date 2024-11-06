@@ -10,7 +10,7 @@ class Validators {
 
   static String? validateField(String? fieldName, String? value) {
     if (value == null || value.isEmpty) {
-      return '● $fieldName is required';
+      return '$fieldName is required';
     }
     return null;
   }
@@ -32,11 +32,11 @@ class Validators {
 
   static String? validateEmail(String? value) {
     if (value == null || value.isEmpty) {
-      return '● Email address is required';
+      return 'Email address is required';
     }
     if (!RegExp(r'^[\w-]+(\.[\w-]+)*@([\w-]+\.)+[a-zA-Z]{2,7}$')
         .hasMatch(value)) {
-      return '● Please enter a valid email address';
+      return 'Enter a valid email address';
     }
     return null;
   }

@@ -3,17 +3,16 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'error.freezed.dart';
 
 @freezed
-class TraffikException with _$TraffikException implements Exception {
+class TribeException with _$TribeException implements Exception {
   /// thrown when there is a problem with the server
-  const factory TraffikException.server(String message) =
-      _$TraffikExceptionServer;
+  const factory TribeException.server(String message) = _$TribeExceptionServer;
 
   /// thrown when there is no internet
-  const factory TraffikException.noInternet() = _$TraffikExceptionNoInternet;
+  const factory TribeException.noInternet() = _$TribeExceptionNoInternet;
 
   /// thrown when there is a problem with the app
-  const factory TraffikException.app(String? message) = _$TraffikExceptionApp;
+  const factory TribeException.app(String? message) = _$TribeExceptionApp;
 
   /// thrown when the error is unknown
-  const factory TraffikException.unknown() = _$TraffikExceptionUnknown;
+  const factory TribeException.unknown() = _$TribeExceptionUnknown;
 }

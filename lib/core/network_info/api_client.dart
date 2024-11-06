@@ -26,7 +26,7 @@ abstract class ApiClient {
   @PUT('{path}')
   Future<HttpResponse<dynamic>> putRequest({
     @Path() required String path,
-    @Body() required Map<String, dynamic> body,
+    @Body() required dynamic body,
     @Header('Authorization') String? token,
     @Header('Accept') String accept = 'Application/json',
   });

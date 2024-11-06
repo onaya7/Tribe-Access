@@ -47,4 +47,18 @@ class AppSizes {
   static double get appBarHeight => kToolbarHeight;
   //getbottomNavheight
   static double get bottomNavHeight => kBottomNavigationBarHeight;
+
+  //SizedBox
+  static SizedBox w(double? width) {
+    return SizedBox(
+      width: width,
+    );
+  }
+
+  //SizedBox
+  static SizedBox h(double? height) {
+    return SizedBox(
+      height: height,
+    );
+  }
 }

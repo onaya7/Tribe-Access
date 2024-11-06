@@ -50,7 +50,7 @@ class UiHelpers {
         style: ToastificationStyle.flatColored,
         title: Text(
           message,
-          style: TextStyle(
+          style: const TextStyle(
             color: AppColor.black,
             fontSize: 10,
             fontWeight: FontWeight.w600,
@@ -88,8 +88,8 @@ class UiHelpers {
     Keys.navigatorKey.currentState!.pushNamed(routeName, arguments: arguments);
   }
 
-  static void popPage() {
-    Keys.navigatorKey.currentState!.pop();
+  static dynamic popPage([dynamic result]) {
+    Keys.navigatorKey.currentState!.pop(result);
   }
 
   static dynamic navigateToPageAndReplace(
@@ -114,6 +114,17 @@ class UiHelpers {
       routeName,
       (route) => false,
       arguments: arguments,
+    );
+  }
+
+  static dynamic navigateToPageAndPopUntil(
+    String routeName,
+  ) {
+    logger.i(
+      ':::::::::::::::::::::::::::Navigating to $routeName::::::::::::::::::::',
+    );
+    Keys.navigatorKey.currentState!.popUntil(
+      ModalRoute.withName(routeName),
     );
   }
 
@@ -144,19 +155,9 @@ class UiHelpers {
       selectedDate = await showDatePicker(
         context: context,
         initialDate: DateTime.now(),
-        firstDate: DateTime(2000),
-        lastDate: DateTime(2030),
+        firstDate: DateTime(1900),
+        lastDate: DateTime.now(),
       );
-    } else if (Platform.isFuchsia || Platform.isLinux || Platform.isWindows) {
-      final selectedDateRange = await showDateRangePicker(
-        context: context,
-        firstDate: DateTime(2000),
-        lastDate: DateTime(2030),
-      );
-
-      if (selectedDateRange != null) {
-        selectedDate = selectedDateRange.start;
-      }
     }
 
     return selectedDate;
@@ -193,5 +194,33 @@ class UiHelpers {
   //Haptic Feedback  -----------------------------------------------------------
   static void hapticFeedback(FeedbackType type) {
     Vibrate.feedback(type);
+  }
+
+  static String checkTheMimeType(File path) {
+    switch (path.path.split('.').last.toLowerCase()) {
+      case 'jpeg':
+      case 'jpg':
+        return 'image/jpeg';
+      case 'png':
+        return 'image/png';
+      case 'bmp':
+        return 'image/bmp';
+      case 'tiff':
+      case 'tif':
+        return 'image/tiff';
+      case 'webp':
+        return 'image/webp';
+      case 'heic':
+        return 'image/heic';
+      case 'heif':
+        return 'image/heif';
+      case 'avif':
+        return 'image/avif';
+      case 'svg':
+      case 'svgz':
+        return 'image/svg+xml';
+      default:
+        return 'application/octet-stream'; // Default MIME type
+    }
   }
 }

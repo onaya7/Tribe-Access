@@ -5,5 +5,227 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
-  String get counterAppBarTitle => 'Contador';
+  String get onboardingTitle => 'Reúnete con amigos, redescubre tu ciudad.';
+
+  @override
+  String get continueWithEmail => 'Continuar con correo electrónico';
+
+  @override
+  String get continueWithApple => 'Continuar con Apple';
+
+  @override
+  String get continueWithGoogle => 'Continuar con Google';
+
+  @override
+  String get termsAndPrivacy => 'Al tocar Continuar, aceptas nuestros Términos y Política de Privacidad';
+
+  @override
+  String get googleAuthError => 'Ocurrió un error durante la autenticación con Google.';
+
+  @override
+  String get googleAuthSuccess => 'La autenticación de Google fue exitosa.';
+
+  @override
+  String get enterCode => 'Introducir código';
+
+  @override
+  String get signInDescription => 'Inicia sesión o regístrate con tu correo electrónico.';
+
+  @override
+  String enterCodeDescription(String email) {
+    return 'Introduce el código de verificación que enviamos a tu correo: $email';
+  }
+
+  @override
+  String get emailAddress => 'Dirección de correo electrónico';
+
+  @override
+  String get enter6DigitCode => 'Introduce un código de 6 dígitos';
+
+  @override
+  String get next => 'Siguiente';
+
+  @override
+  String get submit => 'Enviar';
+
+  @override
+  String get emailSentSuccess => 'Correo enviado exitosamente';
+
+  @override
+  String get welcomeToTribe => 'Bienvenido a Tribe';
+
+  @override
+  String get errorOccurred => 'Ocurrió un error';
+
+  @override
+  String get fullName => 'Nombre completo';
+
+  @override
+  String get fullNameHint => '¿Cuál es tu nombre?';
+
+  @override
+  String get fullNameDesc => 'Un texto amistoso aquí';
+
+  @override
+  String get phoneNumberHint => 'Número de teléfono';
+
+  @override
+  String get phoneNumberDesc => 'Introduce tu número de teléfono';
+
+  @override
+  String enterCodePhoneDesc(String phone) {
+    return 'Introduce el código de verificación que enviamos a tu teléfono: $phone';
+  }
+
+  @override
+  String get birthday => 'Cumpleaños';
+
+  @override
+  String get birthdayHint => '¿Cuándo celebras tu cumpleaños?';
+
+  @override
+  String get birthdayDesc => 'Un texto amistoso aquí';
+
+  @override
+  String get about => 'Biografía corta';
+
+  @override
+  String get aboutHint => 'Cuéntale a la gente sobre ti';
+
+  @override
+  String get aboutDesc => 'Un texto amistoso aquí que explica por qué necesitamos esta información';
+
+  @override
+  String get nextButton => 'Siguiente';
+
+  @override
+  String get errorToast => 'Ocurrió un error';
+
+  @override
+  String get successToast => 'Operación exitosa';
+
+  @override
+  String get toastPhoneError => 'Error al actualizar el número de teléfono.';
+
+  @override
+  String get toastPhoneSuccess => 'Número de teléfono actualizado exitosamente.';
+
+  @override
+  String get verifyPhoneError => 'Error al verificar el teléfono.';
+
+  @override
+  String get verifyPhoneSuccess => 'Teléfono verificado exitosamente.';
+
+  @override
+  String get verifyEmailError => 'Error al verificar: código de correo electrónico inválido.';
+
+  @override
+  String get registerUserError => 'Ocurrió un error al registrar al usuario.';
+
+  @override
+  String get saveUserSuccess => 'Información del usuario guardada exitosamente.';
+
+  @override
+  String get navigateToTopics => 'Navegando a los temas...';
+
+  @override
+  String get interestsTitle => 'Una última cosa...\n¿Qué te interesa?';
+
+  @override
+  String get interestsDesc => 'Selecciona al menos 3 temas que te interesen, ¡así podremos recomendarte los mejores eventos!';
+
+  @override
+  String get selected => 'Seleccionado';
+
+  @override
+  String welcomeTitle(String firstname) {
+    return '¡Hola $firstname! \n¿Estás listo para redescubrir tu ciudad?';
+  }
+
+  @override
+  String get home => 'Inicio';
+
+  @override
+  String get radar => 'Radar';
+
+  @override
+  String get yourEvents => 'Tus Eventos';
+
+  @override
+  String get profile => 'Perfil';
+
+  @override
+  String get editProfile => 'Editar Perfil';
+
+  @override
+  String get preference => 'Preferencias e Intereses';
+
+  @override
+  String get preferredinterests => 'Intereses Preferidos';
+
+  @override
+  String get notifications => 'Notificaciones';
+
+  @override
+  String get language => 'Idioma';
+
+  @override
+  String get accountsettings => 'Configuración de la Cuenta';
+
+  @override
+  String get dataprivacysettings => 'Configuración de Datos y Privacidad';
+
+  @override
+  String get accountdeletion => 'Eliminación de Cuenta';
+
+  @override
+  String get legalpolicies => 'Legal y Políticas';
+
+  @override
+  String get termsofservice => 'Términos de Servicio';
+
+  @override
+  String get privacypolicy => 'Política de Privacidad';
+
+  @override
+  String get neweventnearyou => 'Nuevos eventos cerca de ti';
+
+  @override
+  String get eventsbasedonyourinterests => 'Eventos basados en tus intereses';
+
+  @override
+  String get remainderforattendingevents => 'Recordatorios para asistir a eventos';
+
+  @override
+  String get exclusiveoffersdiscounts => 'Ofertas exclusivas y descuentos';
+
+  @override
+  String get appupdatesannouncement => 'Actualizaciones de la app y anuncios';
+
+  @override
+  String get usesystemlang => 'Usar idioma del sistema';
+
+  @override
+  String get selectlang => 'Seleccionar idioma';
+
+  @override
+  String get english => 'Inglés';
+
+  @override
+  String get spanish => 'Español';
+
+  @override
+  String get savechanges => 'Guardar Cambios';
+
+  @override
+  String get dataprivacy => 'Datos y Privacidad';
+
+  @override
+  String get shareanonymizeddata => 'Compartir Datos Anonimizados para Análisis';
+
+  @override
+  String get blockedaccounts => 'Cuentas Bloqueadas';
+
+  @override
+  String get unblock => 'Desbloquear';
 }

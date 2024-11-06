@@ -1,7 +1,313 @@
 {
-    "@@locale": "en",
-    "counterAppBarTitle": "Counter",
-    "@counterAppBarTitle": {
-        "description": "Text shown in the AppBar of the Counter Page"
+  "@@locale": "en",
+  "onboardingTitle": "Hangout with Friends, Rediscover your City.",
+  "@onboardingTitle": {
+    "description": "Title text shown on the onboarding screen"
+  },
+  "continueWithEmail": "Continue with Email",
+  "@continueWithEmail": {
+    "description": "Button text for continuing with email"
+  },
+  "continueWithApple": "Continue with Apple",
+  "@continueWithApple": {
+    "description": "Button text for continuing with Apple"
+  },
+  "continueWithGoogle": "Continue with Google",
+  "@continueWithGoogle": {
+    "description": "Button text for continuing with Google"
+  },
+  "termsAndPrivacy": "By tapping Continue, you agree to our Terms and Privacy Policy",
+  "@termsAndPrivacy": {
+    "description": "Text shown for agreeing to terms and privacy policy"
+  },
+  "googleAuthError": "An error occurred during Google authentication.",
+  "@googleAuthError": {
+    "description": "Error message shown when Google authentication fails"
+  },
+  "googleAuthSuccess": "Google authentication was successful.",
+  "@googleAuthSuccess": {
+    "description": "Message shown when Google authentication is successful"
+  },
+  "enterCode": "Enter Code",
+  "@enterCode": {
+    "description": "Title for the second page of the sign-in process"
+  },
+  "signInDescription": "Sign in or sign up with your email.",
+  "@signInDescription": {
+    "description": "Description for the first page of the sign-in process"
+  },
+  "enterCodeDescription": "Enter the verification code we sent to your email: {email}",
+  "@enterCodeDescription": {
+    "description": "Description for the second page of the sign-in process",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "example@example.com"
+      }
     }
+  },
+  "emailAddress": "Email Address",
+  "@emailAddress": {
+    "description": "Label for the email address input field"
+  },
+  "enter6DigitCode": "Enter 6 digit code",
+  "@enter6DigitCode": {
+    "description": "Label for the verification code input field"
+  },
+  "next": "Next",
+  "@next": {
+    "description": "Text for the 'Next' button"
+  },
+  "submit": "Submit",
+  "@submit": {
+    "description": "Text for the 'Submit' button"
+  },
+  "emailSentSuccess": "Email sent successfully",
+  "@emailSentSuccess": {
+    "description": "Message shown when the email is sent successfully"
+  },
+  "welcomeToTribe": "Welcome to Tribe",
+  "@welcomeToTribe": {
+    "description": "Message shown when the user successfully signs in"
+  },
+  "errorOccurred": "An error occurred",
+  "@errorOccurred": {
+    "description": "Generic error message"
+  },
+  "fullName": "Full Name",
+  "@fullName": {
+    "description": "Label for the full name input field"
+  },
+  "fullNameHint": "What's Your Name?",
+  "@fullNameHint": {
+    "description": "Hint text for full name input field."
+  },
+  "fullNameDesc": "A friendly text here",
+  "@fullNameDesc": {
+    "description": "Description for the full name field."
+  },
+  "phoneNumberHint": "Phone Number",
+  "@phoneNumberHint": {
+    "description": "Hint text for phone number input field."
+  },
+  "phoneNumberDesc": "Enter your phone number",
+  "@phoneNumberDesc": {
+    "description": "Description for the phone number field."
+  },
+  "enterCodePhoneDesc": "Enter the verification code we sent to your phone: {phone}",
+  "@enterCodePhoneDesc": {
+    "description": "Description for the phone verification code field.",
+    "placeholders": {
+      "phone": {
+        "type": "String",
+        "example": "1234567890"
+      }
+    }
+  },
+  "birthday": "Birthday",
+  "@birthday": {
+    "description": "Label for the birthday input field."
+  },
+  "birthdayHint": "When do you celebrate your birthday?",
+  "@birthdayHint": {
+    "description": "Hint text for birthday input field."
+  },
+  "birthdayDesc": "A friendly text here",
+  "@birthdayDesc": {
+    "description": "Description for the birthday field."
+  },
+  "about": "Short Bio",
+  "@about": {
+    "description": "Label for the short bio input field."
+  },
+  "aboutHint": "Tell People About Yourself",
+  "@aboutHint": {
+    "description": "Hint text for the short bio input field."
+  },
+  "aboutDesc": "A friendly text here that explain why we need this information",
+  "@aboutDesc": {
+    "description": "Description for the short bio field."
+  },
+  "nextButton": "Next",
+  "@nextButton": {
+    "description": "Label for the Next button."
+  },
+  "errorToast": "An error occurred",
+  "@errorToast": {
+    "description": "Toast message for an error."
+  },
+  "successToast": "Operation successful",
+  "@successToast": {
+    "description": "Toast message for a successful operation."
+  },
+  "toastPhoneError": "Error updating phone number.",
+  "@toastPhoneError": {
+    "description": "Toast message when there is an error updating the phone number."
+  },
+  "toastPhoneSuccess": "Phone number updated successfully.",
+  "@toastPhoneSuccess": {
+    "description": "Toast message when the phone number is updated successfully."
+  },
+  "verifyPhoneError": "Error verifying phone.",
+  "@verifyPhoneError": {
+    "description": "Toast message when there is an error verifying the phone number."
+  },
+  "verifyPhoneSuccess": "Phone verified successfully.",
+  "@verifyPhoneSuccess": {
+    "description": "Toast message when the phone number is verified successfully."
+  },
+  "verifyEmailError": "Error verifying email address invalid code.",
+  "@verifyEmailError": {
+    "description": "Toast message when there is an error verifying the email address."
+  },
+  "registerUserError": "An error occurred registering the user.",
+  "@registerUserError": {
+    "description": "Toast message when there is an error registering the user."
+  },
+  "saveUserSuccess": "User information saved successfully.",
+  "@saveUserSuccess": {
+    "description": "Toast message when user information is saved successfully."
+  },
+  "navigateToTopics": "Navigating to topics...",
+  "@navigateToTopics": {
+    "description": "Text displayed when navigating to the topics page."
+  },
+  "interestsTitle": "One last thing…\nWhat interests you?",
+  "@interestsTitle": {
+    "description": "Title text shown on the interests screen"
+  },
+  "interestsDesc": "Select at least 3 topics that interest you, so we can recommend the best events for you!",
+  "@interestsDesc": {
+    "description": "Description text shown on the interests screen"
+  },
+  "selected": "Selected",
+  "@selected": {
+    "description": "Text shown when an item is selected"
+  },
+  "welcomeTitle": "Hey {firstname}! \nAre You Ready to Rediscover Your City?",
+  "@welcomeTitle": {
+    "description": "Title text shown on the welcome screen",
+    "placeholders": {
+      "firstname": {
+        "type": "String",
+        "example": "John"
+      }
+    }
+  },
+  "home": "Home",
+  "@home": {
+    "description": "Text for the 'Home' tab"
+  },
+  "radar": "Radar",
+  "@radar": {
+    "description": "Text for the 'Radar' tab"
+  },
+  "yourEvents": "Your Events",
+  "@yourEvents": {
+    "description": "Text for the 'Your Events' tab"
+  },
+  "profile": "Profile",
+  "@profile": {
+    "description": "Text for the 'Profile' tab"
+  },
+  "editProfile": "Edit Profile",
+  "@editProfile": {
+    "description": "Text for the 'Edit Profile' button"
+  },
+  "preference": "Preferences & Interests",
+  "@preference": {
+    "description": "Text for the 'Preferences & Interests' button"
+  },
+  "preferredinterests": "Preferred Interests",
+  "@preferredinterests": {
+    "description": "Text for the 'Preferred Interests' button"
+  },
+  "notifications": "Notifications",
+  "@notifications": {
+    "description": "Text for the 'Notifications' button"
+  },
+  "language": "Language",
+  "@language": {
+    "description": "Text for the 'Language' button"
+  },
+  "accountsettings": "Account Settings",
+  "@accountsettings": {
+    "description": "Text for the 'Account Settings' button"
+  },
+  "dataprivacysettings": "Data & Privacy Settings",
+  "@dataprivacysettings": {
+    "description": "Text for the 'Data & Privacy Settings' button"
+  },
+  "accountdeletion": "Account Deletion",
+  "@accountdeletion": {
+    "description": "Text for the 'Account Deletion' button"
+  },
+  "legalpolicies": "Legal & Policies",
+  "@legalpolicies": {
+    "description": "Text for the 'Legal & Policies' button"
+  },
+  "termsofservice": "Terms of Service",
+  "@termsofservice": {
+    "description": "Text for the 'Terms of Service' button"
+  },
+  "privacypolicy": "Privacy Policy",
+  "@privacypolicy": {
+    "description": "Text for the 'Privacy Policy' button"
+  },
+  "neweventnearyou": "New events near you",
+  "@neweventnearyou": {
+    "description": "Text for the 'New events near you' button"
+  },
+  "eventsbasedonyourinterests": "Events Based on Your Interests",
+  "@eventsbasedonyourinterests": {
+    "description": "Text for the 'Events Based on Your Interests' button"
+  },
+  "remainderforattendingevents": "Reminders for Attending Events",
+  "@remainderforattendingevents": {
+    "description": "Text for the 'Reminders for Attending Events' button"
+  },
+  "exclusiveoffersdiscounts": "Exclusive Offers & Discounts",
+  "@exclusiveoffersdiscounts": {
+    "description": "Text for the 'Exclusive Offers & Discounts' button"
+  },
+  "appupdatesannouncement": "App Updates & Announcements",
+  "@appupdatesannouncement": {
+    "description": "Text for the 'App Updates & Announcements' button"
+  },
+  "usesystemlang": "Use System Language",
+  "@usesystemlang": {
+    "description": "Text for the 'Use System Language' button"
+  },
+  "selectlang": "Select Language",
+  "@selectlang": {
+    "description": "Text for the 'Select Language' button"
+  },
+  "english": "English",
+  "@english": {
+    "description": "Text for the 'English' language"
+  },
+  "spanish": "Spanish",
+  "@spanish": {
+    "description": "Text for the 'Spanish' language"
+  },
+  "savechanges": "Save Changes",
+  "@savechanges": {
+    "description": "Text for the 'Save Changes' button"
+  },
+  "dataprivacy": "Data & Privacy",
+  "@dataprivacy": {
+    "description": "Text for the 'Data & Privacy' button"
+  },
+  "shareanonymizeddata": "Share Anonymized Data for Analytics",
+  "@shareanonymizeddata": {
+    "description": "Text for the 'Share Anonymized Data for Analytics' button"
+  },
+  "blockedaccounts": "Blocked Accounts",
+  "@blockedaccounts": {
+    "description": "Text for the 'Blocked Accounts' button"
+  },
+  "unblock": "Unblock",
+  "@unblock": {
+    "description": "Text for the 'Unblock' button"
+  }
 }
