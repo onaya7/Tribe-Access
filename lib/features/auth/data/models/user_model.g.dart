@@ -97,18 +97,14 @@ class UserModelAdapter extends TypeAdapter<UserModel> {
 
   @override
   bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is UserModelAdapter &&
-          runtimeType == other.runtimeType &&
-          typeId == other.typeId;
+      identical(this, other) || other is UserModelAdapter && runtimeType == other.runtimeType && typeId == other.typeId;
 }
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$UserModelImpl _$$UserModelImplFromJson(Map<String, dynamic> json) =>
-    _$UserModelImpl(
+_$UserModelImpl _$$UserModelImplFromJson(Map<String, dynamic> json) => _$UserModelImpl(
       id: json['id'] as String?,
       name: json['name'] as String?,
       email: json['email'] as String?,
@@ -116,15 +112,12 @@ _$UserModelImpl _$$UserModelImplFromJson(Map<String, dynamic> json) =>
       picture: json['picture'] as String?,
       emailVerified: json['emailVerified'] as bool?,
       phoneVerified: json['phoneVerified'] as bool?,
-      roles:
-          (json['roles'] as List<dynamic>?)?.map((e) => e as String).toList(),
+      roles: (json['roles'] as List<dynamic>?)?.map((e) => e as String).toList(),
       mfaEnabled: json['mfaEnabled'] as bool?,
       interests: json['interests'] as List<dynamic>?,
       phone: json['phone'] as String?,
       bio: json['bio'] as String?,
-      dateOfBirth: json['dateOfBirth'] == null
-          ? null
-          : DateTime.parse(json['dateOfBirth'] as String),
+      dateOfBirth: json['dateOfBirth'] == null ? null : DateTime.parse(json['dateOfBirth'] as String),
       newEventsNearYou: json['newEventsNearYou'] as bool?,
       eventsBasedOnInterest: json['eventsBasedOnInterest'] as bool?,
       reminders: json['reminders'] as bool?,
@@ -133,11 +126,10 @@ _$UserModelImpl _$$UserModelImplFromJson(Map<String, dynamic> json) =>
       userId: json['userId'] as String?,
       languagePreference: json['languagePreference'] as String?,
       sharePrivateData: json['sharePrivateData'] as bool?,
-      useSystemlanguage: json['useSystemlanguage'] as bool?,
+      useSystemlanguage: json['useSystemlanguage'] as bool? ?? true,
     );
 
-Map<String, dynamic> _$$UserModelImplToJson(_$UserModelImpl instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$$UserModelImplToJson(_$UserModelImpl instance) => <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
       'email': instance.email,

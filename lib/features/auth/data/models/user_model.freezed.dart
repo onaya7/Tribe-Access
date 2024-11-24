@@ -71,14 +71,12 @@ mixin _$UserModel {
   /// Create a copy of UserModel
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $UserModelCopyWith<UserModel> get copyWith =>
-      throw _privateConstructorUsedError;
+  $UserModelCopyWith<UserModel> get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $UserModelCopyWith<$Res> {
-  factory $UserModelCopyWith(UserModel value, $Res Function(UserModel) then) =
-      _$UserModelCopyWithImpl<$Res, UserModel>;
+  factory $UserModelCopyWith(UserModel value, $Res Function(UserModel) then) = _$UserModelCopyWithImpl<$Res, UserModel>;
   @useResult
   $Res call(
       {@HiveField(0) String? id,
@@ -106,8 +104,7 @@ abstract class $UserModelCopyWith<$Res> {
 }
 
 /// @nodoc
-class _$UserModelCopyWithImpl<$Res, $Val extends UserModel>
-    implements $UserModelCopyWith<$Res> {
+class _$UserModelCopyWithImpl<$Res, $Val extends UserModel> implements $UserModelCopyWith<$Res> {
   _$UserModelCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
@@ -237,10 +234,8 @@ class _$UserModelCopyWithImpl<$Res, $Val extends UserModel>
 }
 
 /// @nodoc
-abstract class _$$UserModelImplCopyWith<$Res>
-    implements $UserModelCopyWith<$Res> {
-  factory _$$UserModelImplCopyWith(
-          _$UserModelImpl value, $Res Function(_$UserModelImpl) then) =
+abstract class _$$UserModelImplCopyWith<$Res> implements $UserModelCopyWith<$Res> {
+  factory _$$UserModelImplCopyWith(_$UserModelImpl value, $Res Function(_$UserModelImpl) then) =
       __$$UserModelImplCopyWithImpl<$Res>;
   @override
   @useResult
@@ -270,12 +265,9 @@ abstract class _$$UserModelImplCopyWith<$Res>
 }
 
 /// @nodoc
-class __$$UserModelImplCopyWithImpl<$Res>
-    extends _$UserModelCopyWithImpl<$Res, _$UserModelImpl>
+class __$$UserModelImplCopyWithImpl<$Res> extends _$UserModelCopyWithImpl<$Res, _$UserModelImpl>
     implements _$$UserModelImplCopyWith<$Res> {
-  __$$UserModelImplCopyWithImpl(
-      _$UserModelImpl _value, $Res Function(_$UserModelImpl) _then)
-      : super(_value, _then);
+  __$$UserModelImplCopyWithImpl(_$UserModelImpl _value, $Res Function(_$UserModelImpl) _then) : super(_value, _then);
 
   /// Create a copy of UserModel
   /// with the given fields replaced by the non-null parameter values.
@@ -423,12 +415,11 @@ class _$UserModelImpl implements _UserModel {
       @HiveField(18) this.userId,
       @HiveField(19) this.languagePreference,
       @HiveField(20) this.sharePrivateData,
-      @HiveField(21) this.useSystemlanguage})
+      @HiveField(21) this.useSystemlanguage = true})
       : _roles = roles,
         _interests = interests;
 
-  factory _$UserModelImpl.fromJson(Map<String, dynamic> json) =>
-      _$$UserModelImplFromJson(json);
+  factory _$UserModelImpl.fromJson(Map<String, dynamic> json) => _$$UserModelImplFromJson(json);
 
   @override
   @HiveField(0)
@@ -510,6 +501,7 @@ class _$UserModelImpl implements _UserModel {
   @HiveField(20)
   final bool? sharePrivateData;
   @override
+  @JsonKey()
   @HiveField(21)
   final bool? useSystemlanguage;
 
@@ -526,39 +518,27 @@ class _$UserModelImpl implements _UserModel {
             (identical(other.id, id) || other.id == id) &&
             (identical(other.name, name) || other.name == name) &&
             (identical(other.email, email) || other.email == email) &&
-            (identical(other.googleId, googleId) ||
-                other.googleId == googleId) &&
+            (identical(other.googleId, googleId) || other.googleId == googleId) &&
             (identical(other.picture, picture) || other.picture == picture) &&
-            (identical(other.emailVerified, emailVerified) ||
-                other.emailVerified == emailVerified) &&
-            (identical(other.phoneVerified, phoneVerified) ||
-                other.phoneVerified == phoneVerified) &&
+            (identical(other.emailVerified, emailVerified) || other.emailVerified == emailVerified) &&
+            (identical(other.phoneVerified, phoneVerified) || other.phoneVerified == phoneVerified) &&
             const DeepCollectionEquality().equals(other._roles, _roles) &&
-            (identical(other.mfaEnabled, mfaEnabled) ||
-                other.mfaEnabled == mfaEnabled) &&
-            const DeepCollectionEquality()
-                .equals(other._interests, _interests) &&
+            (identical(other.mfaEnabled, mfaEnabled) || other.mfaEnabled == mfaEnabled) &&
+            const DeepCollectionEquality().equals(other._interests, _interests) &&
             (identical(other.phone, phone) || other.phone == phone) &&
             (identical(other.bio, bio) || other.bio == bio) &&
-            (identical(other.dateOfBirth, dateOfBirth) ||
-                other.dateOfBirth == dateOfBirth) &&
-            (identical(other.newEventsNearYou, newEventsNearYou) ||
-                other.newEventsNearYou == newEventsNearYou) &&
+            (identical(other.dateOfBirth, dateOfBirth) || other.dateOfBirth == dateOfBirth) &&
+            (identical(other.newEventsNearYou, newEventsNearYou) || other.newEventsNearYou == newEventsNearYou) &&
             (identical(other.eventsBasedOnInterest, eventsBasedOnInterest) ||
                 other.eventsBasedOnInterest == eventsBasedOnInterest) &&
-            (identical(other.reminders, reminders) ||
-                other.reminders == reminders) &&
-            (identical(other.offersDiscounts, offersDiscounts) ||
-                other.offersDiscounts == offersDiscounts) &&
-            (identical(other.appUpdates, appUpdates) ||
-                other.appUpdates == appUpdates) &&
+            (identical(other.reminders, reminders) || other.reminders == reminders) &&
+            (identical(other.offersDiscounts, offersDiscounts) || other.offersDiscounts == offersDiscounts) &&
+            (identical(other.appUpdates, appUpdates) || other.appUpdates == appUpdates) &&
             (identical(other.userId, userId) || other.userId == userId) &&
             (identical(other.languagePreference, languagePreference) ||
                 other.languagePreference == languagePreference) &&
-            (identical(other.sharePrivateData, sharePrivateData) ||
-                other.sharePrivateData == sharePrivateData) &&
-            (identical(other.useSystemlanguage, useSystemlanguage) ||
-                other.useSystemlanguage == useSystemlanguage));
+            (identical(other.sharePrivateData, sharePrivateData) || other.sharePrivateData == sharePrivateData) &&
+            (identical(other.useSystemlanguage, useSystemlanguage) || other.useSystemlanguage == useSystemlanguage));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -630,8 +610,7 @@ abstract class _UserModel implements UserModel {
       @HiveField(20) final bool? sharePrivateData,
       @HiveField(21) final bool? useSystemlanguage}) = _$UserModelImpl;
 
-  factory _UserModel.fromJson(Map<String, dynamic> json) =
-      _$UserModelImpl.fromJson;
+  factory _UserModel.fromJson(Map<String, dynamic> json) = _$UserModelImpl.fromJson;
 
   @override
   @HiveField(0)
@@ -704,6 +683,5 @@ abstract class _UserModel implements UserModel {
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$UserModelImplCopyWith<_$UserModelImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  _$$UserModelImplCopyWith<_$UserModelImpl> get copyWith => throw _privateConstructorUsedError;
 }

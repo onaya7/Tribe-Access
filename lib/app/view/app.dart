@@ -10,6 +10,7 @@ import 'package:tribe/core/injections/injection.dart';
 import 'package:tribe/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:tribe/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:tribe/l10n/arb/app_localizations.dart';
+import 'package:tribe/utils/logger.dart';
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -22,24 +23,36 @@ class App extends StatelessWidget {
           create: (context) => sl<AuthBloc>(),
         ),
         BlocProvider<ProfileBloc>(
-          create: (context) => sl<ProfileBloc>(),
+          create: (context) => sl<ProfileBloc>()..add(const GetUserEvent()),
         ),
       ],
-      child: ToastificationWrapper(
-        child: MaterialApp(
-          title: 'Tribe',
-          debugShowCheckedModeBanner: false,
-          locale: DevicePreview.locale(context),
-          builder: DevicePreview.appBuilder,
-          theme: AppTheme.lightTheme,
-          darkTheme: AppTheme.darkTheme,
-          themeMode: ThemeMode.dark,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          navigatorKey: Keys.navigatorKey,
-          onGenerateRoute: RoutesGenerator.onGenerateRoute,
-          initialRoute: RoutesManager.splashRoute,
-        ),
+      child: BlocBuilder<ProfileBloc, ProfileState>(
+        builder: (context, state) {
+          Locale? locale;
+          if (state.user.useSystemlanguage == false) {
+            logger.d('Language: ${state.user.languagePreference}');
+            locale = Locale(state.user.languagePreference!);
+          } else {
+            // locale = const Locale('en');
+            locale = null;
+          }
+          return ToastificationWrapper(
+            child: MaterialApp(
+              title: 'Tribe',
+              debugShowCheckedModeBanner: false,
+              locale: locale,
+              builder: DevicePreview.appBuilder,
+              theme: AppTheme.lightTheme,
+              darkTheme: AppTheme.darkTheme,
+              themeMode: ThemeMode.dark,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              navigatorKey: Keys.navigatorKey,
+              onGenerateRoute: RoutesGenerator.onGenerateRoute,
+              initialRoute: RoutesManager.splashRoute,
+            ),
+          );
+        },
       ),
     );
   }

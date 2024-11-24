@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_vibrate/flutter_vibrate.dart';
-import 'package:gap/gap.dart';
 import 'package:tribe/core/constants/app_color.dart';
-import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/gen/assets.gen.dart';
 
@@ -63,81 +61,80 @@ class CustomButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: height,
-      width: AppSizes.screenWidth(context),
-      child: ElevatedButton(
-        style: ButtonStyle(
-          side: WidgetStateProperty.all<BorderSide>(
-            BorderSide(
-              color: borderColor ?? Colors.transparent,
-            ),
-          ),
-          elevation: WidgetStateProperty.all<double>(0),
-          backgroundColor: WidgetStateProperty.resolveWith<Color>(
-            (Set<WidgetState> states) {
-              if (states.contains(WidgetState.disabled) || isLoading) {
-                return backgroundColor.withOpacity(0.8);
-              }
-              return backgroundColor;
-            },
-          ),
-          shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-            RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(borderRadius),
-            ),
+    return ElevatedButton(
+      style: ButtonStyle(
+        side: WidgetStateProperty.all<BorderSide>(
+          BorderSide(
+            color: borderColor ?? Colors.transparent,
           ),
         ),
-        onPressed: isLoading ? null : _handleButtonPress,
-        child: isLoading
-            ? const Center(
-                child: SpinKitThreeBounce(
-                  color: AppColor.white,
-                  size: 20,
-                ),
-              )
-            : Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  if (hasLeadingIcon)
-                    (useLeadingImage == false)
-                        ? SvgPicture.asset(
-                            leadingIconPath ?? Assets.icons.mail.path,
-                            width: iconWidth,
-                            height: iconHeight,
-                            colorFilter: ColorFilter.mode(
-                              leadingIconColor,
-                              BlendMode.srcIn,
-                            ),
-                          )
-                        : Image.asset(
-                            leadingImagePath ?? Assets.images.appLogo.path,
-                            width: iconWidth,
-                            height: iconHeight,
+        elevation: WidgetStateProperty.all<double>(0),
+        backgroundColor: WidgetStateProperty.resolveWith<Color>(
+          (Set<WidgetState> states) {
+            if (states.contains(WidgetState.disabled) || isLoading) {
+              return backgroundColor.withOpacity(0.8);
+            }
+            return backgroundColor;
+          },
+        ),
+        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+          RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(borderRadius),
+          ),
+        ),
+        padding: WidgetStateProperty.all(EdgeInsets.zero),
+        fixedSize: WidgetStateProperty.all(Size.fromHeight(height)),
+      ),
+      onPressed: isLoading ? null : _handleButtonPress,
+      child: isLoading
+          ? const Center(
+              child: SpinKitThreeBounce(
+                color: AppColor.white,
+                size: 20,
+              ),
+            )
+          : Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                if (hasLeadingIcon)
+                  (useLeadingImage == false)
+                      ? SvgPicture.asset(
+                          leadingIconPath ?? Assets.icons.mail.path,
+                          width: iconWidth,
+                          height: iconHeight,
+                          colorFilter: ColorFilter.mode(
+                            leadingIconColor,
+                            BlendMode.srcIn,
                           ),
-                  if (hasLeadingIcon) const Gap(8),
-                  Text(
-                    text,
-                    style: TextStyle(
-                      color: textColor,
-                      fontSize: textSize,
-                      fontWeight: textFontWeight,
+                        )
+                      : Image.asset(
+                          leadingImagePath ?? Assets.images.appLogo.path,
+                          width: iconWidth,
+                          height: iconHeight,
+                        ),
+                if (hasLeadingIcon) const SizedBox(width: 8),
+                Text(
+                  text,
+                  style: TextStyle(
+                    color: textColor,
+                    fontSize: textSize,
+                    fontWeight: textFontWeight,
+                  ),
+                ),
+                if (hasSuffixIcon) const SizedBox(width: 8),
+                if (hasSuffixIcon)
+                  SvgPicture.asset(
+                    sufficIconPath ?? Assets.icons.mail.path,
+                    width: iconWidth,
+                    height: iconHeight,
+                    colorFilter: ColorFilter.mode(
+                      suffixIconColor,
+                      BlendMode.srcIn,
                     ),
                   ),
-                  if (hasSuffixIcon) const Gap(8),
-                  if (hasSuffixIcon)
-                    SvgPicture.asset(
-                      sufficIconPath ?? Assets.icons.mail.path,
-                      width: iconWidth,
-                      height: iconHeight,
-                      colorFilter: ColorFilter.mode(
-                        suffixIconColor,
-                        BlendMode.srcIn,
-                      ),
-                    ),
-                ],
-              ),
-      ),
+              ],
+            ),
     );
   }
 }

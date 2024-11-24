@@ -47,8 +47,7 @@ class _SignInViewState extends State<SignInView> {
   void checkValidity() {
     if (_position == 0) {
       setState(() {
-        _emailCompleted = _emailController.text.isNotEmpty &&
-            Validators.validateEmail(_emailController.text) == null;
+        _emailCompleted = _emailController.text.isNotEmpty && Validators.validateEmail(_emailController.text) == null;
       });
     } else {
       setState(() {
@@ -130,17 +129,12 @@ class _SignInViewState extends State<SignInView> {
                               children: <Widget>[
                                 Text(
                                   details[index]['title']!,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .headlineMedium,
+                                  style: Theme.of(context).textTheme.headlineMedium,
                                 ),
                                 const Gap(4),
                                 Text(
                                   details[index]['description']!,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .titleMedium
-                                      ?.copyWith(
+                                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
                                         color: AppColor.gray9,
                                       ),
                                 ),
@@ -152,8 +146,7 @@ class _SignInViewState extends State<SignInView> {
                                     labelText: l10n.emailAddress,
                                     prefixIconPath: Assets.icons.mail.path,
                                     keyboardType: TextInputType.emailAddress,
-                                    validator: (value) =>
-                                        Validators.validateEmail(value),
+                                    validator: (value) => Validators.validateEmail(value),
                                     onChanged: (p0) => checkValidity(),
                                   )
                                 else
@@ -164,8 +157,7 @@ class _SignInViewState extends State<SignInView> {
                                     inputFormatters: [
                                       LengthLimitingTextInputFormatter(6),
                                     ],
-                                    validator: (value) =>
-                                        Validators.validateField(
+                                    validator: (value) => Validators.validateField(
                                       'Code',
                                       value,
                                     ),
@@ -199,25 +191,20 @@ class _SignInViewState extends State<SignInView> {
                   top: 12,
                   bottom: 20,
                 ),
-                child: CustomButton(
-                  text: _position == 0 ? l10n.next : l10n.submit,
-                  textColor: _isNextEnabled()
-                      ? (Theme.of(context).brightness == Brightness.light
-                          ? AppColor.white
-                          : AppColor.black)
-                      : (Theme.of(context).brightness == Brightness.light
-                          ? AppColor.black
-                          : AppColor.gray9),
-                  backgroundColor: _isNextEnabled()
-                      ? (Theme.of(context).brightness == Brightness.light
-                          ? AppColor.black
-                          : AppColor.white)
-                      : (Theme.of(context).brightness == Brightness.light
-                          ? AppColor.gray5
-                          : AppColor.gray12),
-                  onPressed: _handleButtonPress,
-                  isLoading: state.status == AuthStatus.registerLoading ||
-                      state.status == AuthStatus.verifyEmailLoading,
+                child: SizedBox(
+                  width: double.infinity,
+                  child: CustomButton(
+                    text: _position == 0 ? l10n.next : l10n.submit,
+                    textColor: _isNextEnabled()
+                        ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
+                        : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.gray9),
+                    backgroundColor: _isNextEnabled()
+                        ? (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white)
+                        : (Theme.of(context).brightness == Brightness.light ? AppColor.gray5 : AppColor.gray12),
+                    onPressed: _handleButtonPress,
+                    isLoading:
+                        state.status == AuthStatus.registerLoading || state.status == AuthStatus.verifyEmailLoading,
+                  ),
                 ),
               ),
             ],

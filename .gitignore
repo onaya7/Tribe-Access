@@ -114,7 +114,7 @@ app.*.map.json
 
 # enviroment variable 
 # .env
-# .dev.env
-# .stg.env
-# .prd.env
+.dev.env
+.stg.env
+.prd.env
 

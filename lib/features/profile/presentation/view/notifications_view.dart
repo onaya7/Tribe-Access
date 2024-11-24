@@ -73,18 +73,14 @@ class _NotificationsViewState extends State<NotificationsView> {
       body: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
           if (state.status == ProfileStatus.updateNotificationPreferenceError) {
-            UiHelpers.showToast(
-                'error', 'Error updating notification preferences');
-          } else if (state.status ==
-              ProfileStatus.updateNotificationPreferenceSuccess) {
-            UiHelpers.showToast(
-                'success', 'Notification preferences updated successfully');
+            UiHelpers.showToast('error', 'Error updating notification preferences');
+          } else if (state.status == ProfileStatus.updateNotificationPreferenceSuccess) {
+            UiHelpers.showToast('success', 'Notification preferences updated successfully');
             context.read<ProfileBloc>().add(const ProfileEvent.getUser());
           }
         },
         builder: (context, state) {
-          if (state.status ==
-                  ProfileStatus.updateNotificationPreferenceLoading ||
+          if (state.status == ProfileStatus.updateNotificationPreferenceLoading ||
               state.status == ProfileStatus.getUserLoading) {
             return const CustomLoading(
               title: 'Saving your preferences',
@@ -101,10 +97,7 @@ class _NotificationsViewState extends State<NotificationsView> {
                     children: [
                       Text(
                         l10n.notifications,
-                        style: Theme.of(context)
-                            .textTheme
-                            .titleMedium
-                            ?.copyWith(fontWeight: FontWeight.w600),
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
                       ),
                       AppSizes.h(20),
                       ListView.builder(
@@ -137,8 +130,7 @@ class _NotificationsViewState extends State<NotificationsView> {
 }
 
 class CheckboxModel {
-  CheckboxModel(
-      {required this.title, required this.isChecked, required this.key});
+  CheckboxModel({required this.title, required this.isChecked, required this.key});
   final String title;
   bool isChecked;
   final String key;

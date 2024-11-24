@@ -63,8 +63,7 @@ class Profile extends StatelessWidget {
               BlocBuilder<ProfileBloc, ProfileState>(
                 builder: (context, state) {
                   return Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 28),
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 28),
                     child: Row(
                       children: [
                         CustomCircularAvatar(
@@ -75,20 +74,16 @@ class Profile extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              UiHelpers.capitalizeFirstLetter(
-                                  state.user.name ?? ''),
+                              UiHelpers.capitalizeFirstLetter(state.user.name ?? ''),
                               style: Theme.of(context)
                                   .textTheme
                                   .titleLarge
-                                  ?.copyWith(
-                                      fontSize: 22,
-                                      fontWeight: FontWeight.w700),
+                                  ?.copyWith(fontSize: 22, fontWeight: FontWeight.w700),
                             ),
                             AppSizes.h(8),
                             ProfileBtn(
                               title: l10n.editProfile,
-                              onTap: () => UiHelpers.navigateToPage(
-                                  RoutesManager.editProfileRoute),
+                              onTap: () => UiHelpers.navigateToPage(RoutesManager.editProfileRoute),
                             ),
                           ],
                         )
@@ -106,8 +101,7 @@ class Profile extends StatelessWidget {
                 itemCount: preferencesInterests.length,
                 itemBuilder: (context, index) {
                   return Profiletile(
-                    leadingIcon:
-                        preferencesInterests[index]['icon']! as IconData,
+                    leadingIcon: preferencesInterests[index]['icon']! as IconData,
                     title: preferencesInterests[index]['title']! as String,
                     onTap: onPreferencesInterests(index),
                   );

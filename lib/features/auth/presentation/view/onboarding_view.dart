@@ -38,8 +38,7 @@ class _OnBoardingViewState extends State<OnBoardingView> {
               UiHelpers.navigateToPage(RoutesManager.signUpRoute);
             } else {
               context.read<ProfileBloc>().add(const ProfileEvent.saveUser());
-              UiHelpers.navigateToPageAndRemoveUntil(
-                  RoutesManager.dashboardRoute);
+              UiHelpers.navigateToPageAndRemoveUntil(RoutesManager.dashboardRoute);
             }
           }
         },
@@ -88,58 +87,65 @@ class _OnBoardingViewState extends State<OnBoardingView> {
                       ).createShader(bounds),
                       child: Text(
                         l10n.onboardingTitle,
-                        style:
-                            Theme.of(context).textTheme.displayMedium?.copyWith(
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColor.gray1,
-                                ),
+                        style: Theme.of(context).textTheme.displayMedium?.copyWith(
+                              fontWeight: FontWeight.w600,
+                              color: AppColor.gray1,
+                            ),
                       ).animate().fadeIn(
                             delay: 200.ms,
                             duration: 1000.ms,
                           ),
                     ),
                     const Gap(20),
-                    CustomButton(
-                      text: l10n.continueWithEmail,
-                      hasLeadingIcon: true,
-                      leadingIconPath: Assets.icons.mail.path,
-                      textColor: AppColor.gray12,
-                      backgroundColor: AppColor.gray5,
-                      onPressed: () =>
-                          UiHelpers.navigateToPage(RoutesManager.signInRoute),
-                    ).animate().fadeIn(
-                          delay: 300.ms,
-                          duration: 1000.ms,
-                        ),
+                    SizedBox(
+                      width: double.infinity,
+                      child: CustomButton(
+                        text: l10n.continueWithEmail,
+                        hasLeadingIcon: true,
+                        leadingIconPath: Assets.icons.mail.path,
+                        textColor: AppColor.gray12,
+                        backgroundColor: AppColor.gray5,
+                        onPressed: () => UiHelpers.navigateToPage(RoutesManager.signInRoute),
+                      ).animate().fadeIn(
+                            delay: 300.ms,
+                            duration: 1000.ms,
+                          ),
+                    ),
                     const Gap(12),
-                    CustomButton(
-                      text: l10n.continueWithApple,
-                      hasLeadingIcon: true,
-                      leadingIconPath: Assets.icons.appLogo.path,
-                      leadingIconColor: AppColor.gray1,
-                      borderColor: AppColor.gray1,
-                      textColor: AppColor.gray1,
-                      backgroundColor: Colors.transparent,
-                      onPressed: () {},
-                    ).animate().fadeIn(
-                          delay: 400.ms,
-                          duration: 1000.ms,
-                        ),
+                    SizedBox(
+                      width: double.infinity,
+                      child: CustomButton(
+                        text: l10n.continueWithApple,
+                        hasLeadingIcon: true,
+                        leadingIconPath: Assets.icons.appLogo.path,
+                        leadingIconColor: AppColor.gray1,
+                        borderColor: AppColor.gray1,
+                        textColor: AppColor.gray1,
+                        backgroundColor: Colors.transparent,
+                        onPressed: () {},
+                      ).animate().fadeIn(
+                            delay: 400.ms,
+                            duration: 1000.ms,
+                          ),
+                    ),
                     const Gap(12),
-                    CustomButton(
-                      text: l10n.continueWithGoogle,
-                      hasLeadingIcon: true,
-                      leadingIconPath: Assets.icons.google.path,
-                      leadingIconColor: AppColor.gray1,
-                      borderColor: AppColor.gray1,
-                      textColor: AppColor.gray1,
-                      backgroundColor: Colors.transparent,
-                      onPressed: () => googleSignin(),
-                      isLoading: state.status == AuthStatus.googleAuthLoading,
-                    ).animate().fadeIn(
-                          delay: 500.ms,
-                          duration: 1000.ms,
-                        ),
+                    SizedBox(
+                      width: double.infinity,
+                      child: CustomButton(
+                        text: l10n.continueWithGoogle,
+                        hasLeadingIcon: true,
+                        leadingIconPath: Assets.icons.google.path,
+                        leadingIconColor: AppColor.gray1,
+                        borderColor: AppColor.gray1,
+                        textColor: AppColor.gray1,
+                        backgroundColor: Colors.transparent,
+                        onPressed: () => googleSignin(),
+                        isLoading: state.status == AuthStatus.googleAuthLoading,
+                      ).animate().fadeIn(
+                            delay: 500.ms,
+                            duration: 1000.ms,
+                          ),
+                    ),
                     const Gap(12),
                     SizedBox(
                       width: 256,

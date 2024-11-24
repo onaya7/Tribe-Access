@@ -6,20 +6,15 @@ part of 'auth_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$AuthModelImpl _$$AuthModelImplFromJson(Map<String, dynamic> json) =>
-    _$AuthModelImpl(
-      user: json['user'] == null
-          ? null
-          : User.fromJson(json['user'] as Map<String, dynamic>),
+_$AuthModelImpl _$$AuthModelImplFromJson(Map<String, dynamic> json) => _$AuthModelImpl(
+      user: json['user'] == null ? null : User.fromJson(json['user'] as Map<String, dynamic>),
       userPreference: json['userPreference'] == null
           ? null
-          : UserPreference.fromJson(
-              json['userPreference'] as Map<String, dynamic>),
+          : UserPreference.fromJson(json['userPreference'] as Map<String, dynamic>),
       authToken: json['authToken'] as String?,
     );
 
-Map<String, dynamic> _$$AuthModelImplToJson(_$AuthModelImpl instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$$AuthModelImplToJson(_$AuthModelImpl instance) => <String, dynamic>{
       'user': instance.user,
       'userPreference': instance.userPreference,
       'authToken': instance.authToken,
@@ -33,26 +28,18 @@ _$UserImpl _$$UserImplFromJson(Map<String, dynamic> json) => _$UserImpl(
       picture: json['picture'] as String?,
       emailVerified: json['emailVerified'] as bool?,
       phoneVerified: json['phoneVerified'] as bool?,
-      roles:
-          (json['roles'] as List<dynamic>?)?.map((e) => e as String).toList(),
+      roles: (json['roles'] as List<dynamic>?)?.map((e) => e as String).toList(),
       mfaEnabled: json['mfaEnabled'] as bool?,
       interests: json['interests'] as List<dynamic>?,
-      createdAt: json['createdAt'] == null
-          ? null
-          : DateTime.parse(json['createdAt'] as String),
-      updatedAt: json['updatedAt'] == null
-          ? null
-          : DateTime.parse(json['updatedAt'] as String),
+      createdAt: json['createdAt'] == null ? null : DateTime.parse(json['createdAt'] as String),
+      updatedAt: json['updatedAt'] == null ? null : DateTime.parse(json['updatedAt'] as String),
       v: (json['__v'] as num?)?.toInt(),
       phone: json['phone'] as String?,
       bio: json['bio'] as String?,
-      dateOfBirth: json['dateOfBirth'] == null
-          ? null
-          : DateTime.parse(json['dateOfBirth'] as String),
+      dateOfBirth: json['dateOfBirth'] == null ? null : DateTime.parse(json['dateOfBirth'] as String),
     );
 
-Map<String, dynamic> _$$UserImplToJson(_$UserImpl instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$$UserImplToJson(_$UserImpl instance) => <String, dynamic>{
       '_id': instance.id,
       'name': instance.name,
       'email': instance.email,
@@ -71,43 +58,30 @@ Map<String, dynamic> _$$UserImplToJson(_$UserImpl instance) =>
       'dateOfBirth': instance.dateOfBirth?.toIso8601String(),
     };
 
-_$UserPreferenceModelImpl _$$UserPreferenceModelImplFromJson(
-        Map<String, dynamic> json) =>
-    _$UserPreferenceModelImpl(
+_$UserPreferenceModelImpl _$$UserPreferenceModelImplFromJson(Map<String, dynamic> json) => _$UserPreferenceModelImpl(
       userPreference: json['userPreference'] == null
           ? null
-          : UserPreference.fromJson(
-              json['userPreference'] as Map<String, dynamic>),
+          : UserPreference.fromJson(json['userPreference'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$$UserPreferenceModelImplToJson(
-        _$UserPreferenceModelImpl instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$$UserPreferenceModelImplToJson(_$UserPreferenceModelImpl instance) => <String, dynamic>{
       'userPreference': instance.userPreference,
     };
 
-_$UserPreferenceImpl _$$UserPreferenceImplFromJson(Map<String, dynamic> json) =>
-    _$UserPreferenceImpl(
+_$UserPreferenceImpl _$$UserPreferenceImplFromJson(Map<String, dynamic> json) => _$UserPreferenceImpl(
       notificationPreferences: json['notificationPreferences'] == null
           ? null
-          : NotificationPreferences.fromJson(
-              json['notificationPreferences'] as Map<String, dynamic>),
+          : NotificationPreferences.fromJson(json['notificationPreferences'] as Map<String, dynamic>),
       id: json['_id'] as String?,
       userId: json['userId'] as String?,
       languagePreference: json['languagePreference'] as String?,
       sharePrivateData: json['sharePrivateData'] as bool?,
-      createdAt: json['createdAt'] == null
-          ? null
-          : DateTime.parse(json['createdAt'] as String),
-      updatedAt: json['updatedAt'] == null
-          ? null
-          : DateTime.parse(json['updatedAt'] as String),
+      createdAt: json['createdAt'] == null ? null : DateTime.parse(json['createdAt'] as String),
+      updatedAt: json['updatedAt'] == null ? null : DateTime.parse(json['updatedAt'] as String),
       v: (json['__v'] as num?)?.toInt(),
     );
 
-Map<String, dynamic> _$$UserPreferenceImplToJson(
-        _$UserPreferenceImpl instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$$UserPreferenceImplToJson(_$UserPreferenceImpl instance) => <String, dynamic>{
       'notificationPreferences': instance.notificationPreferences,
       '_id': instance.id,
       'userId': instance.userId,
@@ -118,8 +92,7 @@ Map<String, dynamic> _$$UserPreferenceImplToJson(
       '__v': instance.v,
     };
 
-_$NotificationPreferencesImpl _$$NotificationPreferencesImplFromJson(
-        Map<String, dynamic> json) =>
+_$NotificationPreferencesImpl _$$NotificationPreferencesImplFromJson(Map<String, dynamic> json) =>
     _$NotificationPreferencesImpl(
       newEventsNearYou: json['newEventsNearYou'] as bool?,
       eventsBasedOnInterest: json['eventsBasedOnInterest'] as bool?,
@@ -128,9 +101,7 @@ _$NotificationPreferencesImpl _$$NotificationPreferencesImplFromJson(
       appUpdates: json['appUpdates'] as bool?,
     );
 
-Map<String, dynamic> _$$NotificationPreferencesImplToJson(
-        _$NotificationPreferencesImpl instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$$NotificationPreferencesImplToJson(_$NotificationPreferencesImpl instance) => <String, dynamic>{
       'newEventsNearYou': instance.newEventsNearYou,
       'eventsBasedOnInterest': instance.eventsBasedOnInterest,
       'reminders': instance.reminders,

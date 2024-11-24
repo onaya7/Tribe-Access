@@ -48,14 +48,17 @@ class WelcomeView extends StatelessWidget {
             backgroundColor: AppColor.black,
             floatingActionButton: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-              child: CustomButton(
-                text: l10n.next,
-                textColor: AppColor.gray12,
-                backgroundColor: AppColor.gray5,
-                onPressed: () {
-                  context.read<ProfileBloc>().add(const ProfileEvent.getUser());
-                },
-                isLoading: state.status == ProfileStatus.getUserLoading,
+              child: SizedBox(
+                width: double.infinity,
+                child: CustomButton(
+                  text: l10n.next,
+                  textColor: AppColor.gray12,
+                  backgroundColor: AppColor.gray5,
+                  onPressed: () {
+                    context.read<ProfileBloc>().add(const ProfileEvent.getUser());
+                  },
+                  isLoading: state.status == ProfileStatus.getUserLoading,
+                ),
               ),
             ),
             body: Stack(
@@ -79,10 +82,7 @@ class WelcomeView extends StatelessWidget {
                                 builder: (context, state) {
                                   return Text(
                                     l10n.welcomeTitle(state.name),
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displayMedium
-                                        ?.copyWith(
+                                    style: Theme.of(context).textTheme.displayMedium?.copyWith(
                                           fontWeight: FontWeight.w600,
                                           color: AppColor.gray1,
                                         ),
@@ -112,10 +112,8 @@ class WelcomeView extends StatelessWidget {
                                 child: SizedBox(
                                   width: MediaQuery.of(context).size.width,
                                   child: MasonryGridView(
-                                    physics:
-                                        const NeverScrollableScrollPhysics(),
-                                    gridDelegate:
-                                        const SliverSimpleGridDelegateWithFixedCrossAxisCount(
+                                    physics: const NeverScrollableScrollPhysics(),
+                                    gridDelegate: const SliverSimpleGridDelegateWithFixedCrossAxisCount(
                                       crossAxisCount: 3,
                                     ),
                                     mainAxisSpacing: 10,
@@ -125,8 +123,7 @@ class WelcomeView extends StatelessWidget {
                                       Container(
                                         height: 100,
                                         decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(10),
+                                          borderRadius: BorderRadius.circular(10),
                                           image: DecorationImage(
                                             image: AssetImage(imageUrl[2]),
                                             fit: BoxFit.cover,
@@ -146,8 +143,7 @@ class WelcomeView extends StatelessWidget {
                                       Container(
                                         height: 150,
                                         decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(10),
+                                          borderRadius: BorderRadius.circular(10),
                                           image: DecorationImage(
                                             image: AssetImage(imageUrl[6]),
                                             fit: BoxFit.cover,
@@ -167,8 +163,7 @@ class WelcomeView extends StatelessWidget {
                                       Container(
                                         height: 200,
                                         decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(10),
+                                          borderRadius: BorderRadius.circular(10),
                                           image: DecorationImage(
                                             image: AssetImage(imageUrl[3]),
                                             fit: BoxFit.cover,
@@ -188,8 +183,7 @@ class WelcomeView extends StatelessWidget {
                                       Container(
                                         height: 150,
                                         decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(10),
+                                          borderRadius: BorderRadius.circular(10),
                                           image: DecorationImage(
                                             image: AssetImage(imageUrl[0]),
                                             fit: BoxFit.cover,
@@ -209,8 +203,7 @@ class WelcomeView extends StatelessWidget {
                                       Container(
                                         height: 200,
                                         decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(10),
+                                          borderRadius: BorderRadius.circular(10),
                                           image: DecorationImage(
                                             image: AssetImage(imageUrl[2]),
                                             fit: BoxFit.cover,
@@ -230,8 +223,7 @@ class WelcomeView extends StatelessWidget {
                                       Container(
                                         height: 200,
                                         decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(10),
+                                          borderRadius: BorderRadius.circular(10),
                                           image: DecorationImage(
                                             image: AssetImage(imageUrl[4]),
                                             fit: BoxFit.cover,
@@ -251,8 +243,7 @@ class WelcomeView extends StatelessWidget {
                                       Container(
                                         height: 150,
                                         decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(10),
+                                          borderRadius: BorderRadius.circular(10),
                                           image: DecorationImage(
                                             image: AssetImage(imageUrl[2]),
                                             fit: BoxFit.cover,

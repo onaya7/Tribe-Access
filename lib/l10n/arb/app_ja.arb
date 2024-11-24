@@ -1,0 +1,591 @@
+{
+    "@@locale": "ja",
+    "onboardingTitle": "友達と遊ぶ、街を再発見する。",
+    "@onboardingTitle": {
+      "description": "オンボーディング画面に表示されるタイトルテキスト"
+    },
+    "continueWithEmail": "メールアドレスで続ける",
+    "@continueWithEmail": {
+      "description": "メールで続行するためのボタンテキスト"
+    },
+    "continueWithApple": "Appleで続ける",
+    "@continueWithApple": {
+      "description": "Appleで続行するためのボタンテキスト"
+    },
+    "continueWithGoogle": "Googleで続ける",
+    "@continueWithGoogle": {
+      "description": "Googleで続行するためのボタンテキスト"
+    },
+    "termsAndPrivacy": "「続ける」をタップすると、利用規約およびプライバシーポリシーに同意したことになります",
+    "@termsAndPrivacy": {
+      "description": "利用規約とプライバシーポリシーに同意するためのテキスト"
+    },
+    "googleAuthError": "Google認証中にエラーが発生しました。",
+    "@googleAuthError": {
+      "description": "Google認証が失敗した時に表示されるエラーメッセージ"
+    },
+    "googleAuthSuccess": "Google認証に成功しました。",
+    "@googleAuthSuccess": {
+      "description": "Google認証が成功した時に表示されるメッセージ"
+    },
+    "enterCode": "コードを入力",
+    "@enterCode": {
+      "description": "サインインプロセスの二ページ目のタイトル"
+    },
+    "signInDescription": "メールアドレスでサインインまたはサインアップしてください。",
+    "@signInDescription": {
+      "description": "サインインプロセスの初ページの説明"
+    },
+    "enterCodeDescription": "メールに送信された確認コードを入力してください: {email}",
+    "@enterCodeDescription": {
+      "description": "サインインプロセスの二ページ目の説明",
+      "placeholders": {
+        "email": {
+          "type": "String",
+          "example": "example@example.com"
+        }
+      }
+    },
+    "emailAddress": "メールアドレス",
+    "@emailAddress": {
+      "description": "メールアドレス入力フィールドのラベル"
+    },
+    "enter6DigitCode": "6桁のコードを入力",
+    "@enter6DigitCode": {
+      "description": "確認コード入力フィールドのラベル"
+    },
+    "next": "次へ",
+    "@next": {
+      "description": "「次へ」ボタンのテキスト"
+    },
+    "submit": "送信",
+    "@submit": {
+      "description": "「送信」ボタンのテキスト"
+    },
+    "emailSentSuccess": "メールが正常に送信されました",
+    "@emailSentSuccess": {
+      "description": "メールが正常に送信された時のメッセージ"
+    },
+    "welcomeToTribe": "Tribeへようこそ",
+    "@welcomeToTribe": {
+      "description": "ユーザーが正常にサインインした時のメッセージ"
+    },
+    "errorOccurred": "エラーが発生しました",
+    "@errorOccurred": {
+      "description": "一般的なエラーメッセージ"
+    },
+    "fullName": "フルネーム",
+    "@fullName": {
+      "description": "フルネーム入力フィールドのラベル"
+    },
+    "fullNameHint": "お名前は？",
+    "@fullNameHint": {
+      "description": "フルネーム入力フィールドのヒントテキスト"
+    },
+    "fullNameDesc": "フレンドリーなテキスト",
+    "@fullNameDesc": {
+      "description": "フルネームフィールドの説明"
+    },
+    "phoneNumberHint": "電話番号",
+    "@phoneNumberHint": {
+      "description": "電話番号入力フィールドのヒントテキスト"
+    },
+    "phoneNumberDesc": "電話番号を入力してください",
+    "@phoneNumberDesc": {
+      "description": "電話番号フィールドの説明"
+    },
+    "enterCodePhoneDesc": "電話に送信された確認コードを入力してください: {phone}",
+    "@enterCodePhoneDesc": {
+      "description": "電話確認コードフィールドの説明",
+      "placeholders": {
+        "phone": {
+          "type": "String",
+          "example": "1234567890"
+        }
+      }
+    },
+  
+  
+    "birthday": "誕生日",
+    "@birthday": {
+      "description": "誕生日入力フィールドのラベル"
+    },
+    "birthdayHint": "いつ誕生日を祝いますか？",
+    "@birthdayHint": {
+      "description": "誕生日入力フィールドのヒントテキスト"
+    },
+    "birthdayDesc": "フレンドリーなテキスト",
+    "@birthdayDesc": {
+      "description": "誕生日フィールドの説明"
+    },
+    "about": "簡単な自己紹介",
+    "@about": {
+      "description": "短い自己紹介入力フィールドのラベル"
+    },
+    "aboutHint": "自分について教えてください",
+    "@aboutHint": {
+      "description": "短い自己紹介入力フィールドのヒントテキスト"
+    },
+    "aboutDesc": "なぜこの情報が必要かを説明するフレンドリーなテキスト",
+    "@aboutDesc": {
+      "description": "短い自己紹介フィールドの説明"
+    },
+    "nextButton": "次へ",
+    "@nextButton": {
+      "description": "「次へ」ボタンのラベル"
+    },
+    "errorToast": "エラーが発生しました",
+    "@errorToast": {
+      "description": "エラー発生時のトーストメッセージ"
+    },
+    "successToast": "操作が成功しました",
+    "@successToast": {
+      "description": "操作成功時のトーストメッセージ"
+    },
+    "toastPhoneError": "電話番号の更新エラー",
+    "@toastPhoneError": {
+      "description": "電話番号の更新時にエラーが発生した際のトーストメッセージ"
+    },
+    "toastPhoneSuccess": "電話番号が正常に更新されました",
+    "@toastPhoneSuccess": {
+      "description": "電話番号が正常に更新された際のトーストメッセージ"
+    },
+    "verifyPhoneError": "電話番号の検証エラー",
+    "@verifyPhoneError": {
+      "description": "電話番号の検証時にエラーが発生した際のトーストメッセージ"
+    },
+    "verifyPhoneSuccess": "電話番号が正常に検証されました",
+    "@verifyPhoneSuccess": {
+      "description": "電話番号が正常に検証された際のトーストメッセージ"
+    },
+    "verifyEmailError": "メールアドレス検証エラー、無効なコード",
+    "@verifyEmailError": {
+      "description": "メールアドレスの検証時にエラーが発生した際のトーストメッセージ"
+    },
+    "registerUserError": "ユーザー登録時のエラー",
+    "@registerUserError": {
+      "description": "ユーザー登録時にエラーが発生した際のトーストメッセージ"
+    },
+    "saveUserSuccess": "ユーザー情報が正常に保存されました",
+    "@saveUserSuccess": {
+      "description": "ユーザー情報が正常に保存された際のトーストメッセージ"
+    },
+    "navigateToTopics": "トピックページに移動中...",
+    "@navigateToTopics": {
+      "description": "トピックページに移動する際に表示されるテキスト"
+    },
+    "interestsTitle": "最後に1つ…\n何に興味がありますか？",
+    "@interestsTitle": {
+      "description": "興味関心の画面に表示されるタイトルテキスト"
+    },
+    "interestsDesc": "最適なイベントをお勧めできるように、少なくとも3つのトピックを選択してください！",
+    "@interestsDesc": {
+      "description": "興味関心の画面に表示される説明テキスト"
+    },
+    "updateIntrestErrror": "興味関心の更新エラー。",
+    "@updateIntrestErrror": {
+      "description": "興味関心の更新時にエラーが発生した際のトーストメッセージ"
+    },
+    "updateIntrestSuccess": "興味関心が正常に更新されました。",
+    "@updateIntrestSuccess": {
+      "description": "興味関心が正常に更新された際のトーストメッセージ"
+    },
+    "selected": "選択済み",
+    "@selected": {
+      "description": "アイテムが選択された時に表示されるテキスト"
+    },
+    "welcomeTitle": "こんにちは{firstname}さん！ \n街を再発見する準備はできましたか？",
+    "@welcomeTitle": {
+      "description": "ウェルカム画面に表示されるタイトルテキスト",
+      "placeholders": {
+        "firstname": {
+          "type": "String",
+          "example": "John"
+        }
+      }
+    },
+  
+  
+    "home": "ホーム",
+    "@home": {
+      "description": "「ホーム」タブのテキスト"
+    },
+    "radar": "レーダー",
+    "@radar": {
+      "description": "「レーダー」タブのテキスト"
+    },
+    "yourEvents": "あなたのイベント",
+    "@yourEvents": {
+      "description": "「あなたのイベント」タブのテキスト"
+    },
+    "profile": "プロファイル",
+    "@profile": {
+      "description": "「プロファイル」タブのテキスト"
+    },
+    "editProfile": "プロファイル編集",
+    "@editProfile": {
+      "description": "「プロファイル編集」ボタンのテキスト"
+    },
+    "preference": "設定と興味",
+    "@preference": {
+      "description": "「設定と興味」ボタンのテキスト"
+    },
+    "preferredinterests": "優先する興味",
+    "@preferredinterests": {
+      "description": "「優先する興味」ボタンのテキスト"
+    },
+    "notifications": "通知",
+    "@notifications": {
+      "description": "「通知」ボタンのテキスト"
+    },
+    "language": "言語",
+    "@language": {
+      "description": "「言語」ボタンのテキスト"
+    },
+    "accountsettings": "アカウント設定",
+    "@accountsettings": {
+      "description": "「アカウント設定」ボタンのテキスト"
+    },
+    "dataprivacysettings": "データとプライバシーの設定",
+    "@dataprivacysettings": {
+      "description": "「データとプライバシーの設定」ボタンのテキスト"
+    },
+    "accountdeletion": "アカウント削除",
+    "@accountdeletion": {
+      "description": "「アカウント削除」ボタンのテキスト"
+    },
+    "legalpolicies": "法的ポリシー",
+    "@legalpolicies": {
+      "description": "「法的ポリシー」ボタンのテキスト"
+    },
+    "termsofservice": "利用規約",
+    "@termsofservice": {
+      "description": "「利用規約」ボタンのテキスト"
+    },
+    "privacypolicy": "プライバシーポリシー",
+    "@privacypolicy": {
+      "description": "「プライバシーポリシー」ボタンのテキスト"
+    },
+    "neweventnearyou": "近くの新しいイベント",
+    "@neweventnearyou": {
+      "description": "「近くの新しいイベント」ボタンのテキスト"
+    },
+    "eventsbasedonyourinterests": "あなたの興味に基づいたイベント",
+    "@eventsbasedonyourinterests": {
+      "description": "「あなたの興味に基づいたイベント」ボタンのテキスト"
+    },
+    "remainderforattendingevents": "イベント参加のリマインダー",
+    "@remainderforattendingevents": {
+      "description": "「イベント参加のリマインダー」ボタンのテキスト"
+    },
+    "exclusiveoffersdiscounts": "限定オファーと割引",
+    "@exclusiveoffersdiscounts": {
+      "description": "「限定オファーと割引」ボタンのテキスト"
+    },
+    "appupdatesannouncement": "アプリ更新とお知らせ",
+    "@appupdatesannouncement": {
+      "description": "「アプリ更新とお知らせ」ボタンのテキスト"
+    },
+    "usesystemlang": "システム言語を使用",
+    "@usesystemlang": {
+      "description": "「システム言語を使用」ボタンのテキスト"
+    },
+    "selectlang": "言語選択",
+    "@selectlang": {
+      "description": "「言語選択」ボタンのテキスト"
+    },
+    "english": "英語",
+    "@english": {
+      "description": "「英語」言語のテキスト"
+    },
+    "spanish": "スペイン語",
+    "@spanish": {
+      "description": "「スペイン語」言語のテキスト"
+    },
+    "savechanges": "変更を保存",
+    "@savechanges": {
+      "description": "「変更を保存」ボタンのテキスト"
+    },
+    "dataprivacy": "データとプライバシー",
+    "@dataprivacy": {
+      "description": "「データとプライバシー」ボタンのテキスト"
+    },
+    "shareanonymizeddata": "分析のため匿名データを共有",
+    "@shareanonymizeddata": {
+      "description": "「分析のため匿名データを共有」ボタンのテキスト"
+    },
+    "blockedaccounts": "ブロックされたアカウント",
+    "@blockedaccounts": {
+      "description": "「ブロックされたアカウント」ボタンのテキスト"
+    },
+    "unblock": "ブロック解除",
+    "@unblock": {
+      "description": "「ブロック解除」ボタンのテキスト"
+    },
+  
+  
+    "hiking": "ハイキング",
+    "@hiking": {
+      "description": "「ハイキング」興味のテキスト"
+    },
+    "biking": "バイキング",
+    "@biking": {
+      "description": "「バイキング」興味のテキスト"
+    },
+    "dancing": "ダンス",
+    "@dancing": {
+      "description": "「ダンス」興味のテキスト"
+    },
+    "cafe": "カフェ",
+    "@cafe": {
+      "description": "「カフェ」興味のテキスト"
+    },
+    "bar": "バー",
+    "@bar": {
+      "description": "「バー」興味のテキスト"
+    },
+    "movies": "映画",
+    "@movies": {
+      "description": "「映画」興味のテキスト"
+    },
+    "activity": "アクティビティ",
+    "@activity": {
+      "description": "「アクティビティ」興味のテキスト"
+    },
+    "dining": "ダイニング",
+    "@dining": {
+      "description": "「ダイニング」興味のテキスト"
+    },
+    "florist": "花屋",
+    "@florist": {
+      "description": "「花屋」興味のテキスト"
+    },
+    "grocery": "食料品店",
+    "@grocery": {
+      "description": "「食料品店」興味のテキスト"
+    },
+    "hospital": "病院",
+    "@hospital": {
+      "description": "「病院」興味のテキスト"
+    },
+    "laundry": "ランドリー",
+    "@laundry": {
+      "description": "「ランドリー」興味のテキスト"
+    },
+    "library": "図書館",
+    "@library": {
+      "description": "「図書館」興味のテキスト"
+    },
+    "mall": "モール",
+    "@mall": {
+      "description": "「モール」興味のテキスト"
+    },
+    "profilepicture": "プロフィール写真",
+    "@profilepicture": {
+      "description": "「プロフィール写真」ボタンのテキスト"
+    },
+    "removephoto": "写真を削除",
+    "@removephoto": {
+      "description": "「写真を削除」ボタンのテキスト"
+    },
+    "changephoto": "写真を変更",
+    "@changephoto": {
+      "description": "「写真を変更」ボタンのテキスト"
+    },
+    "uploadaphoto": "写真をアップロード",
+    "@uploadaphoto": {
+      "description": "「写真をアップロード」ボタンのテキスト"
+    },
+    "bio": "バイオ",
+    "@bio": {
+      "description": "「バイオ」ボタンのテキスト"
+    },
+    "email": "メール",
+    "@email": {
+      "description": "「メール」ボタンのテキスト"
+    },
+    "change": "変更",
+    "@change": {
+      "description": "「変更」ボタンのテキスト"
+    },
+    "savingchanges": "変更を保存中",
+    "@savingchanges": {
+      "description": "「変更を保存中」ボタンのテキスト"
+    },
+    "updateuserphotoerror": "ユーザー写真の更新エラーです。もう一度お試しください。",
+    "@updateuserphotoerror": {
+      "description": "ユーザー写真の更新時にエラーが発生した際のトーストメッセージ"
+    },
+    "deleteuserphotoerror": "ユーザー写真の削除エラーです。もう一度お試しください。",
+    "@deleteuserphotoerror": {
+      "description": "ユーザー写真の削除時にエラーが発生した際のトーストメッセージ"
+    },
+    "updateuserphotosuccess": "ユーザー写真が正常に更新されました。",
+    "@updateuserphotosuccess": {
+      "description": "ユーザー写真が正常に更新された際のトーストメッセージ"
+    },
+    "updateusererror": "ユーザーの更新エラーです。もう一度お試しください。",
+    "@updateusererror": {
+      "description": "ユーザー更新時にエラーが発生した際のトーストメッセージ"
+    },
+    "updateusersuccess": "ユーザーが正常に更新されました。",
+    "@updateusersuccess": {
+      "description": "ユーザーが正常に更新された際のトーストメッセージ"
+    },
+    "uploadphoto": "写真をアップロード",
+    "@uploadphoto": {
+      "description": "「写真をアップロード」ボタンのテキスト"
+    },
+    "fromdevice": "デバイスから",
+    "@fromdevice": {
+      "description": "「デバイスから」ボタンのテキスト"
+    },
+    "opencamera": "カメラを開く",
+    "@opencamera": {
+      "description": "「カメラを開く」ボタンのテキスト"
+    },
+    "updateemailaddress": "メールアドレスを更新",
+    "@updateemailaddress": {
+      "description": "「メールアドレスを更新」ボタンのテキスト"
+    },
+    "updateemailaddressdesc": "新しいメールアドレスを入力してください。確認コードを送信します。",
+    "@updateemailaddressdesc": {
+      "description": "「メールアドレス更新」フィールドの説明"
+    },
+    "updateemaillabelhint": "新しいメールアドレスを入力",
+    "@updateemaillabelhint": {
+      "description": "新しいメールアドレス入力フィールドのヒントテキスト"
+    },
+    "confirm": "確認",
+    "@confirm": {
+      "description": "「確認」ボタンのテキスト"
+    },
+    "updateuseremailerror": "メールアドレスの更新エラーです。もう一度お試しください。",
+    "@updateuseremailerror": {
+      "description": "メールアドレスの更新時にエラーが発生した際のトーストメッセージ"
+    },
+    "verifyemailaddress": "メールアドレスを確認",
+    "@verifyemailaddress": {
+      "description": "「メールアドレスを確認」ボタンのテキスト"
+    },
+    "verifyemailaddressdesc": "メールに送信された確認コードを入力してください: {email}",
+    "@verifyemailaddressdesc": {
+      "description": "「メールアドレスを確認」フィールドの説明",
+      "placeholders": {
+        "email": {
+          "type": "String",
+          "example": "example@example.com"
+        }
+      }
+    },
+    "updatephonenumber": "電話番号を更新",
+    "@updatephonenumber": {
+      "description": "「電話番号を更新」ボタンのテキスト"
+    },
+    "updatephonenumberdesc": "新しい電話番号を入力してください。確認コードを送信します。",
+    "@updatephonenumberdesc": {
+      "description": "「電話番号更新」フィールドの説明"
+    },
+    "updatephonenumberlabelhint": "新しい電話番号を入力",
+    "@updatephonenumberlabelhint": {
+      "description": "新しい電話番号入力フィールドのヒントテキスト"
+    },
+    "updateuserphoneerror": "電話番号の更新エラーです。もう一度お試しください。",
+    "@updateuserphoneerror": {
+      "description": "電話番号の更新時にエラーが発生した際のトーストメッセージ"
+    },
+    "verifyphonenumber": "電話番号を確認",
+    "@verifyphonenumber": {
+      "description": "「電話番号を確認」ボタンのテキスト"
+    },
+    "verifyphonenumberdesc": "電話に送信された確認コードを入力してください: {phone}",
+    "@verifyphonenumberdesc": {
+      "description": "「電話番号を確認」フィールドの説明",
+      "placeholders": {
+        "phone": {
+          "type": "String",
+          "example": "1234567890"
+        }
+      }
+    },
+    "verifyphoneerror": "電話番号の検証エラー、無効なコードです。",
+    "@verifyphoneerror": {
+      "description": "電話番号の検証時にエラーが発生した際のトーストメッセージ"
+    },
+    "updateLanguagePreferenceError": "言語設定の更新エラーです。",
+    "@updateLanguagePreferenceError": {
+      "description": "言語設定の更新時にエラーが発生した際のトーストメッセージ"
+    },
+    "updateLanguagePreferenceSuccess": "言語設定が正常に更新されました。",
+    "@updateLanguagePreferenceSuccess": {
+      "description": "言語設定が正常に更新された際のトーストメッセージ"
+    },
+    "savingYourPreferences": "設定を保存中",
+    "@savingYourPreferences": {
+      "description": "「設定を保存中」ボタンのテキスト"
+    },
+    "pleaseWait": "お待ちください...",
+    "@pleaseWait": {
+      "description": "「お待ちください」ボタンのテキスト"
+    },
+    "updateSharePrivateDataError": "データプライバシー設定の更新エラーです",
+    "@updateSharePrivateDataError": {
+      "description": "データプライバシー設定の更新時にエラーが発生した際のトーストメッセージ"
+    },
+    "updateSharePrivateDataSuccess": "データプライバシー設定が正常に更新されました",
+    "@updateSharePrivateDataSuccess": {
+      "description": "データプライバシー設定が正常に更新された際のトーストメッセージ"
+    },
+    "accountDeletionHeader1": "退会いただくのは残念です！ アカウントを削除すると、次のすべての個人データがシステムから完全に削除されます:",
+    "@accountDeletionHeader1": {
+      "description": "「アカウント削除ヘッダー1」ボタンのテキスト"
+    },
+    "accountDeletionDetails": "• あなたのプロファイル情報\n• イベント履歴とRSVP\n• 保存された設定と設定\n• 保存された支払い情報（存在する場合）",
+    "@accountDeletionDetails": {
+      "description": "「アカウント削除の詳細」ボタンのテキスト"
+    },
+    "accountDeletionHeader2": "アカウントが削除されると:",
+    "@accountDeletionHeader2": {
+      "description": "「アカウント削除ヘッダー2」ボタンのテキスト"
+    },
+    "accountDeletionDetails2": "• イベント履歴や保存された設定にアクセスできなくなります。\n• 予定されていたイベント登録はすべてキャンセルされます。\n• このアクションは取り消し不可能です。 アプリを再度使用するには新しいアカウントを作成する必要があります。",
+    "@accountDeletionDetails2": {
+      "description": "「アカウント削除の詳細2」ボタンのテキスト"
+    },
+    "accountDeletionHeader3": "本当にアカウントを削除しますか？",
+    "@accountDeletionHeader3": {
+      "description": "「アカウント削除ヘッダー3」ボタンのテキスト"
+    },
+    "continuebtn": "続ける",
+    "@continuebtn": {
+      "description": "「続ける」ボタンのテキスト"
+    },
+    "toconfirmDelete": "削除を確認するには、'{delete}'と入力してアカウントを永久に削除してください。",
+    "@toconfirmDelete": {
+      "description": "「削除を確認する」ボタンのテキスト",
+      "placeholders": {
+        "delete": {
+          "type": "String",
+          "example": "DELETE"
+        }
+      }
+    },
+    "deleteAccountError": "アカウントの削除エラーです。もう一度お試しください。",
+    "@deleteAccountError": {
+      "description": "アカウント削除時にエラーが発生した際のトーストメッセージ"
+    },
+    "deleteMyAccount": "アカウントを削除",
+    "@deleteMyAccount": {
+      "description": "「アカウントを削除」ボタンのテキスト"
+    },
+    "cancel": "キャンセル",
+    "@cancel": {
+      "description": "「キャンセル」ボタンのテキスト"
+    },
+    "delete": "削除",
+    "@delete": {
+      "description": "「削除」ボタンのテキスト"
+    }
+  }
+  
+  

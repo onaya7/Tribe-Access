@@ -19,8 +19,7 @@ class AppUrl {
   static String updateUserPhoto = '/api/v1/user/update-user-picture';
   static String updateUserEmail = '/api/v1/user/update-user-email';
   static String updateUserPreference = '/api/v1/user/update-user-preference';
-  static String updateUserNotificationPreference =
-      '/api/v1/user/update-user-notification-preference';
+  static String updateUserNotificationPreference = '/api/v1/user/update-user-notification-preference';
   static String getUser = '/api/v1/user/get-user';
   static String deleteUser = '/api/v1/user/delete-user';
 }

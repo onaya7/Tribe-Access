@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_vibrate/flutter_vibrate.dart';
+import 'package:intl/intl.dart';
 import 'package:toastification/toastification.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/keys.dart';
@@ -73,8 +74,7 @@ class UiHelpers {
   //CloseKeyboard --------------------------------------------------------------
 
   static void closeKeyboard(BuildContext context) {
-    if (FocusScope.of(context).hasPrimaryFocus ||
-        FocusScope.of(context).hasFocus) {
+    if (FocusScope.of(context).hasPrimaryFocus || FocusScope.of(context).hasFocus) {
       FocusScope.of(context).unfocus();
     }
   }
@@ -99,8 +99,7 @@ class UiHelpers {
     logger.i(
       ':::::::::::::::::::::::::::Navigating to $routeName::::::::::::::::::::',
     );
-    Keys.navigatorKey.currentState!
-        .pushReplacementNamed(routeName, arguments: arguments);
+    Keys.navigatorKey.currentState!.pushReplacementNamed(routeName, arguments: arguments);
   }
 
   static dynamic navigateToPageAndRemoveUntil(
@@ -179,8 +178,7 @@ class UiHelpers {
     }
     return name.split(' ').map((word) {
       final firstLetter = word.isNotEmpty ? word[0].toUpperCase() : '';
-      final remainingLetters =
-          word.length > 1 ? word.substring(1).toLowerCase() : '';
+      final remainingLetters = word.length > 1 ? word.substring(1).toLowerCase() : '';
       return firstLetter + remainingLetters;
     }).join(' ');
   }
@@ -222,5 +220,45 @@ class UiHelpers {
       default:
         return 'application/octet-stream'; // Default MIME type
     }
+  }
+
+  // format date to MM/DD
+  static String formatDateToMMDD(DateTime date) {
+    final formatter = DateFormat('MM/dd');
+    return formatter.format(date);
+  }
+
+  // formatdate to today
+  static String formatDate(DateTime date) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final aDate = DateTime(date.year, date.month, date.day);
+
+    if (aDate == today) {
+      return 'Today';
+    } else {
+      return DateFormat('EEEE, MMM d').format(date);
+    }
+  }
+
+  // format event time
+  static String formatEventTime(DateTime eventTime) {
+    final now = DateTime.now();
+    final difference = eventTime.difference(now).inMinutes;
+
+    if (difference <= 0) {
+      return 'Happening now';
+    } else if (difference <= 90) {
+      return 'In $difference min';
+    } else {
+      return DateFormat('h:mm a').format(eventTime);
+    }
+  }
+
+  // should show badge
+  static bool shouldShowBadge(DateTime eventTime) {
+    final now = DateTime.now();
+    final difference = eventTime.difference(now).inMinutes;
+    return difference <= 90;
   }
 }

@@ -30,8 +30,7 @@ class ConvertFailureToString {
     return failure.map(
       app: (value) => value.message ?? 'An unknown error occurred',
       serverError: (failure) => failure.message,
-      noInternet: (failure) =>
-          'Please check your internet connection and try again',
+      noInternet: (failure) => 'Please check your internet connection and try again',
       unknown: (failure) => 'Unknown error',
     );
   }

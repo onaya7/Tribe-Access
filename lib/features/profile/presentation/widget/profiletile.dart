@@ -32,10 +32,7 @@ class Profiletile extends StatelessWidget {
                 AppSizes.w(8),
                 Text(
                   title,
-                  style: Theme.of(context)
-                      .textTheme
-                      .labelLarge
-                      ?.copyWith(fontWeight: FontWeight.w500, fontSize: 15),
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w500, fontSize: 15),
                 ),
               ],
             ),

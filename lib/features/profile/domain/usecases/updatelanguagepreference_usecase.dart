@@ -16,8 +16,7 @@ class UpdateLanguagePreferenceParams extends Equatable {
 }
 
 @lazySingleton
-class UpdateLanguagePreferenceUsecase
-    extends UseCase<bool, UpdateLanguagePreferenceParams> {
+class UpdateLanguagePreferenceUsecase extends UseCase<bool, UpdateLanguagePreferenceParams> {
   UpdateLanguagePreferenceUsecase({
     required this.repository,
   });

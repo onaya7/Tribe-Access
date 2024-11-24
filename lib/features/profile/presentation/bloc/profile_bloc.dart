@@ -77,8 +77,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   final LocalDataStorage localDataStorage;
 
   // This method is called when the DeletePhotoEvent is dispatched
-  FutureOr<void> deletePhoto(
-      DeletePhotoEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> deletePhoto(DeletePhotoEvent event, Emitter<ProfileState> emit) async {
     emit(state.copyWith(status: ProfileStatus.deletePhotoLoading));
     final result = await deletePhotoUsecase(NoParams());
     result.fold(
@@ -97,8 +96,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   }
 
   // This method is called when the UpdateUserPhotoEvent is dispatched
-  FutureOr<void> updateUserPhoto(
-      UpdateUserPhotoEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> updateUserPhoto(UpdateUserPhotoEvent event, Emitter<ProfileState> emit) async {
     emit(state.copyWith(status: ProfileStatus.updateUserPhotoLoading));
     final result = await updateUserPhotoUsecase(UpdateUserPhotoParams(
       photoUrl: event.photoUrl,
@@ -119,8 +117,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   }
 
   // This method is called when the UpdateUserEvent is dispatched
-  FutureOr<void> updateUser(
-      UpdateUserEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> updateUser(UpdateUserEvent event, Emitter<ProfileState> emit) async {
     emit(state.copyWith(status: ProfileStatus.updateUserLoading));
     final result = await updateUserUsecase(UpdateUserProfileParams(
       name: event.name,
@@ -143,8 +140,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   }
 
   // This method is called when the UpdateUserEmailEvent is dispatched
-  FutureOr<void> updateUserEmail(
-      UpdateUserEmailEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> updateUserEmail(UpdateUserEmailEvent event, Emitter<ProfileState> emit) async {
     emit(state.copyWith(status: ProfileStatus.updateUserEmailLoading));
     final result = await updateUserEmailUsecase(UpdateUserEmailParams(
       email: event.email,
@@ -165,8 +161,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   }
 
   // This method is called when the VerifyUserEmailEvent is dispatched
-  FutureOr<void> verifyUserEmail(
-      VerifyUserEmailEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> verifyUserEmail(VerifyUserEmailEvent event, Emitter<ProfileState> emit) async {
     emit(state.copyWith(status: ProfileStatus.verifyUserEmailLoading));
     final result = await verifyUserEmailUsecase(VerifyUserEmailParams(
       token: event.token,
@@ -187,8 +182,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   }
 
   // This method is called when the UpdateUserPhoneEvent is dispatched
-  FutureOr<void> updateUserPhone(
-      UpdateUserPhoneEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> updateUserPhone(UpdateUserPhoneEvent event, Emitter<ProfileState> emit) async {
     emit(state.copyWith(status: ProfileStatus.updateUserPhoneLoading));
     final result = await updateUserPhoneUsecase(UpdateUserPhoneParams(
       phone: event.phone,
@@ -209,8 +203,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   }
 
   // This method is called when the VerifyUserPhoneEvent is dispatched
-  FutureOr<void> verifyUserPhone(
-      VerifyUserPhoneEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> verifyUserPhone(VerifyUserPhoneEvent event, Emitter<ProfileState> emit) async {
     emit(state.copyWith(status: ProfileStatus.verifyUserPhoneLoading));
     final result = await verifyUserPhoneUsecase(VerifyUserPhoneParams(
       token: event.token,
@@ -231,8 +224,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   }
 
   // This method is called when the UpdateUserInterestsEvent is dispatched
-  FutureOr<void> updateUserInterests(
-      UpdateUserInterestsEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> updateUserInterests(UpdateUserInterestsEvent event, Emitter<ProfileState> emit) async {
     emit(state.copyWith(status: ProfileStatus.updateUserInterestsLoading));
     final result = await updateUserInterestsUsecase(UpdateUserInterestsParams(
       interests: event.interests,
@@ -254,12 +246,9 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
 
   // This method is called when the UpdateNotificationPreferenceEvent is dispatched
   FutureOr<void> updateNotificationPreference(
-      UpdateNotificationPreferenceEvent event,
-      Emitter<ProfileState> emit) async {
-    emit(state.copyWith(
-        status: ProfileStatus.updateNotificationPreferenceLoading));
-    final result = await updateNotificationPreferenceUsecase(
-        UpdateNotificationPreferenceParams(
+      UpdateNotificationPreferenceEvent event, Emitter<ProfileState> emit) async {
+    emit(state.copyWith(status: ProfileStatus.updateNotificationPreferenceLoading));
+    final result = await updateNotificationPreferenceUsecase(UpdateNotificationPreferenceParams(
       preferenceName: event.preferenceName,
       value: event.value,
     ));
@@ -279,11 +268,9 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   }
 
   // This method is called when the UpdateLanguagePreferenceEvent is dispatched
-  FutureOr<void> updateLanguagePreference(
-      UpdateLanguagePreferenceEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> updateLanguagePreference(UpdateLanguagePreferenceEvent event, Emitter<ProfileState> emit) async {
     emit(state.copyWith(status: ProfileStatus.updateLanguagePreferenceLoading));
-    final result =
-        await updateLanguagePreferenceUsecase(UpdateLanguagePreferenceParams(
+    final result = await updateLanguagePreferenceUsecase(UpdateLanguagePreferenceParams(
       languagePreference: event.languagePreference,
     ));
     result.fold(
@@ -302,11 +289,9 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   }
 
   // This method is called when the UpdateSharePrivateDataEvent is dispatched
-  FutureOr<void> updateSharePrivateData(
-      UpdateSharePrivateDataEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> updateSharePrivateData(UpdateSharePrivateDataEvent event, Emitter<ProfileState> emit) async {
     emit(state.copyWith(status: ProfileStatus.updateSharePrivateDataLoading));
-    final result =
-        await updateSharePrivateDataUsecase(UpdateSharePrivateDataParams(
+    final result = await updateSharePrivateDataUsecase(UpdateSharePrivateDataParams(
       sharePrivateData: event.sharePrivateData,
     ));
     result.fold(
@@ -346,8 +331,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   }
 
   // This method is called when the DeleteUserEvent is dispatched
-  FutureOr<void> deleteUser(
-      DeleteUserEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> deleteUser(DeleteUserEvent event, Emitter<ProfileState> emit) async {
     emit(state.copyWith(status: ProfileStatus.deleteUserLoading));
     final result = await deleteUserUsecase(NoParams());
     await localDataStorage.clear();
@@ -367,8 +351,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   }
 
   // This method is called when the SaveUserEvent is dispatched
-  FutureOr<void> saveUser(
-      SaveUserEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> saveUser(SaveUserEvent event, Emitter<ProfileState> emit) async {
     final user = await localDataStorage.getUserDetails();
     emit(state.copyWith(
       status: ProfileStatus.saveUser,
@@ -377,8 +360,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   }
 
   // This method is called when the SaveEmailPhoneEvent is dispatched
-  FutureOr<void> saveEmailPhone(
-      SaveEmailPhoneEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> saveEmailPhone(SaveEmailPhoneEvent event, Emitter<ProfileState> emit) async {
     emit(state.copyWith(
       status: ProfileStatus.saveEmailPhone,
       email: event.email ?? '',

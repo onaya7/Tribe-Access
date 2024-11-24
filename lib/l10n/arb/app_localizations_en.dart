@@ -135,6 +135,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get interestsDesc => 'Select at least 3 topics that interest you, so we can recommend the best events for you!';
 
   @override
+  String get updateIntrestErrror => 'Error updating interests.';
+
+  @override
+  String get updateIntrestSuccess => 'Interests updated successfully.';
+
+  @override
   String get selected => 'Selected';
 
   @override
@@ -228,4 +234,193 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unblock => 'Unblock';
+
+  @override
+  String get hiking => 'Hiking';
+
+  @override
+  String get biking => 'Biking';
+
+  @override
+  String get dancing => 'Dancing';
+
+  @override
+  String get cafe => 'Cafe';
+
+  @override
+  String get bar => 'Bar';
+
+  @override
+  String get movies => 'Movies';
+
+  @override
+  String get activity => 'Activity';
+
+  @override
+  String get dining => 'Dining';
+
+  @override
+  String get florist => 'Florist';
+
+  @override
+  String get grocery => 'Grocery';
+
+  @override
+  String get hospital => 'Hospital';
+
+  @override
+  String get laundry => 'Laundry';
+
+  @override
+  String get library => 'Library';
+
+  @override
+  String get mall => 'Mall';
+
+  @override
+  String get profilepicture => 'Profile Picture';
+
+  @override
+  String get removephoto => 'Remove Photo';
+
+  @override
+  String get changephoto => 'Change Photo';
+
+  @override
+  String get uploadaphoto => 'Upload a Photo';
+
+  @override
+  String get bio => 'Bio';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String get savingchanges => 'Saving Changes';
+
+  @override
+  String get updateuserphotoerror => 'Error updating user photo, please try again.';
+
+  @override
+  String get deleteuserphotoerror => 'Error deleting user photo, please try again.';
+
+  @override
+  String get updateuserphotosuccess => 'User photo updated successfully.';
+
+  @override
+  String get updateusererror => 'Error updating user, please try again.';
+
+  @override
+  String get updateusersuccess => 'User updated successfully.';
+
+  @override
+  String get uploadphoto => 'Upload Photo';
+
+  @override
+  String get fromdevice => 'From Device';
+
+  @override
+  String get opencamera => 'Open Camera';
+
+  @override
+  String get updateemailaddress => 'Update Email Address';
+
+  @override
+  String get updateemailaddressdesc => 'Enter your new email address. We’ll send you a verification code.';
+
+  @override
+  String get updateemaillabelhint => 'Enter new email address';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get updateuseremailerror => 'Error updating email address, please try again.';
+
+  @override
+  String get verifyemailaddress => 'Verify your email address';
+
+  @override
+  String verifyemailaddressdesc(String email) {
+    return 'Enter the verification code we sent to your email: $email';
+  }
+
+  @override
+  String get updatephonenumber => 'Update phone number';
+
+  @override
+  String get updatephonenumberdesc => 'Enter your new phone number. We’ll send you a verification code.';
+
+  @override
+  String get updatephonenumberlabelhint => 'Enter new phone number';
+
+  @override
+  String get updateuserphoneerror => 'Error updating phone number, please try again.';
+
+  @override
+  String get verifyphonenumber => 'Verify your phone number';
+
+  @override
+  String verifyphonenumberdesc(String phone) {
+    return 'Enter the verification code we sent to $phone';
+  }
+
+  @override
+  String get verifyphoneerror => 'Error verifying phone number, Invalid code.';
+
+  @override
+  String get updateLanguagePreferenceError => 'Error updating language preference.';
+
+  @override
+  String get updateLanguagePreferenceSuccess => 'Language preference updated successfully.';
+
+  @override
+  String get savingYourPreferences => 'Saving your preferences';
+
+  @override
+  String get pleaseWait => 'Please wait ...';
+
+  @override
+  String get updateSharePrivateDataError => 'Error updating data privacy preferences';
+
+  @override
+  String get updateSharePrivateDataSuccess => 'Data privacy preferences updated successfully';
+
+  @override
+  String get accountDeletionHeader1 => 'We’re sorry to see you go! By deleting your account, you will permanently remove all of your personal data from our system, including:';
+
+  @override
+  String get accountDeletionDetails => '• Your profile information\n• Event history and RSVPs\n• Saved preferences and settings\n• Any payment information (if stored)';
+
+  @override
+  String get accountDeletionHeader2 => 'Once your account is deleted:';
+
+  @override
+  String get accountDeletionDetails2 => '• You will no longer have access to your event history or saved preferences.\n• Any upcoming event registrations will be canceled.\n• This action is irreversible. You will need to create a new account to use the app again.';
+
+  @override
+  String get accountDeletionHeader3 => 'Are you sure you want to delete your account?';
+
+  @override
+  String get continuebtn => 'Continue';
+
+  @override
+  String toconfirmDelete(String delete) {
+    return 'To confirm, please type \'$delete\' to permanently delete your account.​';
+  }
+
+  @override
+  String get deleteAccountError => 'Error deleting account, please try again.';
+
+  @override
+  String get deleteMyAccount => 'DELETE MY ACCOUNT';
+
+  @override
+  String get cancel => 'CANCEL';
+
+  @override
+  String get delete => 'Delete';
 }

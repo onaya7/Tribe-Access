@@ -135,6 +135,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get interestsDesc => 'Selecciona al menos 3 temas que te interesen, ¡así podremos recomendarte los mejores eventos!';
 
   @override
+  String get updateIntrestErrror => 'Error al actualizar los intereses.';
+
+  @override
+  String get updateIntrestSuccess => 'Intereses actualizados exitosamente.';
+
+  @override
   String get selected => 'Seleccionado';
 
   @override
@@ -228,4 +234,193 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get unblock => 'Desbloquear';
+
+  @override
+  String get hiking => 'Senderismo';
+
+  @override
+  String get biking => 'Ciclismo';
+
+  @override
+  String get dancing => 'Baile';
+
+  @override
+  String get cafe => 'Café';
+
+  @override
+  String get bar => 'Bar';
+
+  @override
+  String get movies => 'Películas';
+
+  @override
+  String get activity => 'Actividad';
+
+  @override
+  String get dining => 'Cenar';
+
+  @override
+  String get florist => 'Floristería';
+
+  @override
+  String get grocery => 'Supermercado';
+
+  @override
+  String get hospital => 'Hospital';
+
+  @override
+  String get laundry => 'Lavandería';
+
+  @override
+  String get library => 'Biblioteca';
+
+  @override
+  String get mall => 'Centro Comercial';
+
+  @override
+  String get profilepicture => 'Foto de Perfil';
+
+  @override
+  String get removephoto => 'Eliminar Foto';
+
+  @override
+  String get changephoto => 'Cambiar Foto';
+
+  @override
+  String get uploadaphoto => 'Subir una Foto';
+
+  @override
+  String get bio => 'Biografía';
+
+  @override
+  String get email => 'Correo Electrónico';
+
+  @override
+  String get change => 'Cambiar';
+
+  @override
+  String get savingchanges => 'Guardando Cambios';
+
+  @override
+  String get updateuserphotoerror => 'Error al actualizar la foto del usuario, por favor intente nuevamente.';
+
+  @override
+  String get deleteuserphotoerror => 'Error al eliminar la foto del usuario, por favor intente nuevamente.';
+
+  @override
+  String get updateuserphotosuccess => 'Foto del usuario actualizada con éxito.';
+
+  @override
+  String get updateusererror => 'Error al actualizar el usuario, por favor intente nuevamente.';
+
+  @override
+  String get updateusersuccess => 'Usuario actualizado con éxito.';
+
+  @override
+  String get uploadphoto => 'Subir Foto';
+
+  @override
+  String get fromdevice => 'Desde el Dispositivo';
+
+  @override
+  String get opencamera => 'Abrir Cámara';
+
+  @override
+  String get updateemailaddress => 'Actualizar Dirección de Correo Electrónico';
+
+  @override
+  String get updateemailaddressdesc => 'Ingrese su nueva dirección de correo electrónico. Le enviaremos un código de verificación.';
+
+  @override
+  String get updateemaillabelhint => 'Ingrese nueva dirección de correo electrónico';
+
+  @override
+  String get confirm => 'Confirmar';
+
+  @override
+  String get updateuseremailerror => 'Error al actualizar la dirección de correo electrónico, por favor intente nuevamente.';
+
+  @override
+  String get verifyemailaddress => 'Verificar tu dirección de correo electrónico';
+
+  @override
+  String verifyemailaddressdesc(String email) {
+    return 'Ingrese el código de verificación que enviamos a su correo electrónico: $email';
+  }
+
+  @override
+  String get updatephonenumber => 'Actualizar número de teléfono';
+
+  @override
+  String get updatephonenumberdesc => 'Ingrese su nuevo número de teléfono. Le enviaremos un código de verificación.';
+
+  @override
+  String get updatephonenumberlabelhint => 'Ingrese nuevo número de teléfono';
+
+  @override
+  String get updateuserphoneerror => 'Error al actualizar el número de teléfono, por favor intente nuevamente.';
+
+  @override
+  String get verifyphonenumber => 'Verificar tu número de teléfono';
+
+  @override
+  String verifyphonenumberdesc(String phone) {
+    return 'Ingrese el código de verificación que enviamos a $phone';
+  }
+
+  @override
+  String get verifyphoneerror => 'Error al verificar el número de teléfono, código inválido.';
+
+  @override
+  String get updateLanguagePreferenceError => 'Error al actualizar la preferencia de idioma.';
+
+  @override
+  String get updateLanguagePreferenceSuccess => 'Preferencia de idioma actualizada con éxito.';
+
+  @override
+  String get savingYourPreferences => 'Guardando tus preferencias';
+
+  @override
+  String get pleaseWait => 'Por favor espera ...';
+
+  @override
+  String get updateSharePrivateDataError => 'Error al actualizar las preferencias de privacidad de datos';
+
+  @override
+  String get updateSharePrivateDataSuccess => 'Preferencias de privacidad de datos actualizadas con éxito';
+
+  @override
+  String get accountDeletionHeader1 => '¡Lamentamos verte ir! Al eliminar tu cuenta, eliminarás permanentemente todos tus datos personales de nuestro sistema, incluyendo:';
+
+  @override
+  String get accountDeletionDetails => '• Tu información de perfil\n• Historial de eventos y RSVPs\n• Preferencias y configuraciones guardadas\n• Cualquier información de pago (si está almacenada)';
+
+  @override
+  String get accountDeletionHeader2 => 'Una vez que tu cuenta sea eliminada:';
+
+  @override
+  String get accountDeletionDetails2 => '• Ya no tendrás acceso a tu historial de eventos o preferencias guardadas.\n• Cualquier registro de eventos futuros será cancelado.\n• Esta acción es irreversible. Necesitarás crear una nueva cuenta para usar la aplicación nuevamente.';
+
+  @override
+  String get accountDeletionHeader3 => '¿Estás seguro de que deseas eliminar tu cuenta?';
+
+  @override
+  String get continuebtn => 'Continuar';
+
+  @override
+  String toconfirmDelete(String delete) {
+    return 'Para confirmar, por favor escribe \'$delete\' para eliminar tu cuenta permanentemente.';
+  }
+
+  @override
+  String get deleteAccountError => 'Error al eliminar la cuenta, por favor intente nuevamente.';
+
+  @override
+  String get deleteMyAccount => 'ELIMINAR MI CUENTA';
+
+  @override
+  String get cancel => 'CANCELAR';
+
+  @override
+  String get delete => 'Eliminar';
 }

@@ -56,21 +56,18 @@ class _DataPrivacyViewState extends State<DataPrivacyView> {
       body: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
           if (state.status == ProfileStatus.updateSharePrivateDataError) {
-            UiHelpers.showToast(
-                'error', 'Error updating data privacy preferences');
-          } else if (state.status ==
-              ProfileStatus.updateSharePrivateDataSuccess) {
-            UiHelpers.showToast(
-                'success', 'Data privacy preferences updated successfully');
+            UiHelpers.showToast('error', l10n.updateSharePrivateDataError);
+          } else if (state.status == ProfileStatus.updateSharePrivateDataSuccess) {
+            UiHelpers.showToast('success', l10n.updateSharePrivateDataSuccess);
             context.read<ProfileBloc>().add(const ProfileEvent.getUser());
           }
         },
         builder: (context, state) {
           if (state.status == ProfileStatus.updateSharePrivateDataLoading ||
               state.status == ProfileStatus.getUserLoading) {
-            return const CustomLoading(
-              title: 'Saving your preferences',
-              subtitile: 'Please wait...',
+            return CustomLoading(
+              title: l10n.savingYourPreferences,
+              subtitile: l10n.pleaseWait,
             );
           }
           return SingleChildScrollView(
@@ -81,10 +78,7 @@ class _DataPrivacyViewState extends State<DataPrivacyView> {
                 children: [
                   Text(
                     l10n.dataprivacy,
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w600),
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
                   ),
                   AppSizes.h(20),
                   ListView.builder(
@@ -96,11 +90,7 @@ class _DataPrivacyViewState extends State<DataPrivacyView> {
                         title: details[index].title,
                         isChecked: details[index].isChecked,
                         onChanged: (bool? value) {
-                          // setState(() {
-                          //   details[index].isChecked = value ?? false;
-                          // });
-                          _updateDataPrivacy(
-                              details[index].title, value ?? false);
+                          _updateDataPrivacy(details[index].title, value ?? false);
                         },
                       );
                     },

@@ -56,7 +56,5 @@ class DeviceDetailsModelAdapter extends TypeAdapter<DeviceDetailsModel> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is DeviceDetailsModelAdapter &&
-          runtimeType == other.runtimeType &&
-          typeId == other.typeId;
+      other is DeviceDetailsModelAdapter && runtimeType == other.runtimeType && typeId == other.typeId;
 }

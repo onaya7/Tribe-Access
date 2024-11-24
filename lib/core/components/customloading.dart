@@ -26,9 +26,7 @@ class CustomLoading extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.all(10),
                 child: SpinKitThreeBounce(
-                  color: Theme.of(context).brightness == Brightness.light
-                      ? AppColor.black
-                      : AppColor.white,
+                  color: Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white,
                   size: 30,
                 ),
               ),

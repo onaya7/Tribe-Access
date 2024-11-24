@@ -25,12 +25,14 @@ class $AssetsFontsGen {
   String get sFProDisplayRegular => 'assets/fonts/SF-Pro-Display-Regular.otf';
 
   /// List of all assets
-  List<String> get values =>
-      [sFProDisplayBold, sFProDisplayMedium, sFProDisplayRegular];
+  List<String> get values => [sFProDisplayBold, sFProDisplayMedium, sFProDisplayRegular];
 }
 
 class $AssetsIconsGen {
   const $AssetsIconsGen();
+
+  /// File path: assets/icons/alarm.svg
+  SvgGenImage get alarm => const SvgGenImage('assets/icons/alarm.svg');
 
   /// File path: assets/icons/app-logo.svg
   SvgGenImage get appLogo => const SvgGenImage('assets/icons/app-logo.svg');
@@ -38,19 +40,23 @@ class $AssetsIconsGen {
   /// File path: assets/icons/arrow-back.svg
   SvgGenImage get arrowBack => const SvgGenImage('assets/icons/arrow-back.svg');
 
+  /// File path: assets/icons/bookmark.svg
+  SvgGenImage get bookmark => const SvgGenImage('assets/icons/bookmark.svg');
+
   /// File path: assets/icons/calendar.svg
   SvgGenImage get calendar => const SvgGenImage('assets/icons/calendar.svg');
+
+  /// File path: assets/icons/clock.svg
+  SvgGenImage get clock => const SvgGenImage('assets/icons/clock.svg');
 
   /// File path: assets/icons/google.svg
   SvgGenImage get google => const SvgGenImage('assets/icons/google.svg');
 
   /// File path: assets/icons/icon-events.svg
-  SvgGenImage get iconEvents =>
-      const SvgGenImage('assets/icons/icon-events.svg');
+  SvgGenImage get iconEvents => const SvgGenImage('assets/icons/icon-events.svg');
 
   /// File path: assets/icons/icon-events2.svg
-  SvgGenImage get iconEvents2 =>
-      const SvgGenImage('assets/icons/icon-events2.svg');
+  SvgGenImage get iconEvents2 => const SvgGenImage('assets/icons/icon-events2.svg');
 
   /// File path: assets/icons/icon-home.svg
   SvgGenImage get iconHome => const SvgGenImage('assets/icons/icon-home.svg');
@@ -65,12 +71,10 @@ class $AssetsIconsGen {
   SvgGenImage get iconMap2 => const SvgGenImage('assets/icons/icon-map2.svg');
 
   /// File path: assets/icons/icon-profile.svg
-  SvgGenImage get iconProfile =>
-      const SvgGenImage('assets/icons/icon-profile.svg');
+  SvgGenImage get iconProfile => const SvgGenImage('assets/icons/icon-profile.svg');
 
   /// File path: assets/icons/icon-profile2.svg
-  SvgGenImage get iconProfile2 =>
-      const SvgGenImage('assets/icons/icon-profile2.svg');
+  SvgGenImage get iconProfile2 => const SvgGenImage('assets/icons/icon-profile2.svg');
 
   /// File path: assets/icons/mail.svg
   SvgGenImage get mail => const SvgGenImage('assets/icons/mail.svg');
@@ -78,11 +82,20 @@ class $AssetsIconsGen {
   /// File path: assets/icons/phone.svg
   SvgGenImage get phone => const SvgGenImage('assets/icons/phone.svg');
 
+  /// File path: assets/icons/search.svg
+  SvgGenImage get search => const SvgGenImage('assets/icons/search.svg');
+
+  /// File path: assets/icons/share-2.svg
+  SvgGenImage get share2 => const SvgGenImage('assets/icons/share-2.svg');
+
   /// List of all assets
   List<SvgGenImage> get values => [
+        alarm,
         appLogo,
         arrowBack,
+        bookmark,
         calendar,
+        clock,
         google,
         iconEvents,
         iconEvents2,
@@ -93,7 +106,9 @@ class $AssetsIconsGen {
         iconProfile,
         iconProfile2,
         mail,
-        phone
+        phone,
+        search,
+        share2
       ];
 }
 
@@ -101,19 +116,19 @@ class $AssetsImagesGen {
   const $AssetsImagesGen();
 
   /// File path: assets/images/app_logo.png
-  AssetGenImage get appLogo =>
-      const AssetGenImage('assets/images/app_logo.png');
+  AssetGenImage get appLogo => const AssetGenImage('assets/images/app_logo.png');
 
   /// File path: assets/images/arrow.png
   AssetGenImage get arrow => const AssetGenImage('assets/images/arrow.png');
 
+  /// File path: assets/images/background-glow.png
+  AssetGenImage get backgroundGlow => const AssetGenImage('assets/images/background-glow.png');
+
   /// File path: assets/images/gradient-bottom.png
-  AssetGenImage get gradientBottom =>
-      const AssetGenImage('assets/images/gradient-bottom.png');
+  AssetGenImage get gradientBottom => const AssetGenImage('assets/images/gradient-bottom.png');
 
   /// File path: assets/images/gradient-top.png
-  AssetGenImage get gradientTop =>
-      const AssetGenImage('assets/images/gradient-top.png');
+  AssetGenImage get gradientTop => const AssetGenImage('assets/images/gradient-top.png');
 
   /// File path: assets/images/img1.png
   AssetGenImage get img1 => const AssetGenImage('assets/images/img1.png');
@@ -136,14 +151,20 @@ class $AssetsImagesGen {
   /// File path: assets/images/img7.png
   AssetGenImage get img7 => const AssetGenImage('assets/images/img7.png');
 
+  /// File path: assets/images/img8.png
+  AssetGenImage get img8 => const AssetGenImage('assets/images/img8.png');
+
+  /// File path: assets/images/map.png
+  AssetGenImage get map => const AssetGenImage('assets/images/map.png');
+
   /// File path: assets/images/onboarding1.png
-  AssetGenImage get onboarding1 =>
-      const AssetGenImage('assets/images/onboarding1.png');
+  AssetGenImage get onboarding1 => const AssetGenImage('assets/images/onboarding1.png');
 
   /// List of all assets
   List<AssetGenImage> get values => [
         appLogo,
         arrow,
+        backgroundGlow,
         gradientBottom,
         gradientTop,
         img1,
@@ -153,6 +174,8 @@ class $AssetsImagesGen {
         img5,
         img6,
         img7,
+        img8,
+        map,
         onboarding1
       ];
 }
@@ -317,8 +340,7 @@ class SvgGenImage {
       placeholderBuilder: placeholderBuilder,
       semanticsLabel: semanticsLabel,
       excludeFromSemantics: excludeFromSemantics,
-      colorFilter: colorFilter ??
-          (color == null ? null : ColorFilter.mode(color, colorBlendMode)),
+      colorFilter: colorFilter ?? (color == null ? null : ColorFilter.mode(color, colorBlendMode)),
       clipBehavior: clipBehavior,
       cacheColorFilter: cacheColorFilter,
     );

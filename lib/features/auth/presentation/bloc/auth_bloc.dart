@@ -93,8 +93,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         );
       },
       (authModel) {
-        emit(state.copyWith(
-            status: AuthStatus.verifyEmailSuccess, authModel: authModel));
+        emit(state.copyWith(status: AuthStatus.verifyEmailSuccess, authModel: authModel));
       },
     );
   }
@@ -193,8 +192,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   // This method is called when the GoogleAuthEvent is dispatched
-  FutureOr<void> googleAuthEvent(
-      GoogleAuthEvent event, Emitter<AuthState> emit) async {
+  FutureOr<void> googleAuthEvent(GoogleAuthEvent event, Emitter<AuthState> emit) async {
     emit(state.copyWith(status: AuthStatus.googleAuthLoading));
 
     try {

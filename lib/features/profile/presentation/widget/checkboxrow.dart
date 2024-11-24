@@ -22,10 +22,7 @@ class CheckboxRow extends StatelessWidget {
         children: [
           Text(
             title,
-            style: Theme.of(context)
-                .textTheme
-                .titleSmall
-                ?.copyWith(fontWeight: FontWeight.w500),
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w500),
           ),
           CustomCheckbox(
             value: isChecked,

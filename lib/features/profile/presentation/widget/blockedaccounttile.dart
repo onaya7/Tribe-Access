@@ -22,15 +22,11 @@ class BlockedAccountTile extends StatelessWidget {
         children: [
           Text(
             title,
-            style: Theme.of(context)
-                .textTheme
-                .titleSmall
-                ?.copyWith(fontWeight: FontWeight.w500),
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w500),
           ),
           ProfileBtn(
             title: l10n.unblock,
             onTap: onTap,
-            width: 97,
           ),
         ],
       ),

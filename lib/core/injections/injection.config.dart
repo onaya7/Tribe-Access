@@ -15,66 +15,38 @@ import 'package:get_it/get_it.dart' as _i174;
 import 'package:google_sign_in/google_sign_in.dart' as _i116;
 import 'package:hive_flutter/hive_flutter.dart' as _i986;
 import 'package:injectable/injectable.dart' as _i526;
-import 'package:internet_connection_checker/internet_connection_checker.dart'
-    as _i973;
+import 'package:internet_connection_checker/internet_connection_checker.dart' as _i973;
 import 'package:tribe/core/injections/register_module.dart' as _i561;
 import 'package:tribe/core/local_data/local_data_storage.dart' as _i903;
 import 'package:tribe/core/network_info/network_info.dart' as _i749;
-import 'package:tribe/features/auth/data/datasources/auth_local_datasource.dart'
-    as _i634;
-import 'package:tribe/features/auth/data/datasources/auth_remote_datasource.dart'
-    as _i707;
-import 'package:tribe/features/auth/data/repositories/auth_repository_impl.dart'
-    as _i260;
-import 'package:tribe/features/auth/domain/repositories/auth_repository.dart'
-    as _i133;
-import 'package:tribe/features/auth/domain/usecases/googleauth_usecase.dart'
-    as _i441;
-import 'package:tribe/features/auth/domain/usecases/register_usecase.dart'
-    as _i768;
-import 'package:tribe/features/auth/domain/usecases/updateuser_usecase.dart'
-    as _i664;
-import 'package:tribe/features/auth/domain/usecases/updateuserphone_usecase.dart'
-    as _i533;
-import 'package:tribe/features/auth/domain/usecases/verifyemail_usecase.dart'
-    as _i404;
-import 'package:tribe/features/auth/domain/usecases/verifyphone_usecase.dart'
-    as _i98;
+import 'package:tribe/features/auth/data/datasources/auth_local_datasource.dart' as _i634;
+import 'package:tribe/features/auth/data/datasources/auth_remote_datasource.dart' as _i707;
+import 'package:tribe/features/auth/data/repositories/auth_repository_impl.dart' as _i260;
+import 'package:tribe/features/auth/domain/repositories/auth_repository.dart' as _i133;
+import 'package:tribe/features/auth/domain/usecases/googleauth_usecase.dart' as _i441;
+import 'package:tribe/features/auth/domain/usecases/register_usecase.dart' as _i768;
+import 'package:tribe/features/auth/domain/usecases/updateuser_usecase.dart' as _i664;
+import 'package:tribe/features/auth/domain/usecases/updateuserphone_usecase.dart' as _i533;
+import 'package:tribe/features/auth/domain/usecases/verifyemail_usecase.dart' as _i404;
+import 'package:tribe/features/auth/domain/usecases/verifyphone_usecase.dart' as _i98;
 import 'package:tribe/features/auth/presentation/bloc/auth_bloc.dart' as _i581;
-import 'package:tribe/features/profile/data/datasources/profile_remote_datasource.dart'
-    as _i66;
-import 'package:tribe/features/profile/data/repositories/profile_repository_impl.dart'
-    as _i966;
-import 'package:tribe/features/profile/domain/repositories/profile_repository.dart'
-    as _i644;
-import 'package:tribe/features/profile/domain/usecases/deletephoto_usecase.dart'
-    as _i914;
-import 'package:tribe/features/profile/domain/usecases/deleteuser_usecase.dart'
-    as _i116;
-import 'package:tribe/features/profile/domain/usecases/getuser_usecase.dart'
-    as _i803;
-import 'package:tribe/features/profile/domain/usecases/updatelanguagepreference_usecase.dart'
-    as _i618;
-import 'package:tribe/features/profile/domain/usecases/updatenotificationpreference_usecase.dart'
-    as _i483;
-import 'package:tribe/features/profile/domain/usecases/updateshareprivatedata_usecase.dart'
-    as _i701;
-import 'package:tribe/features/profile/domain/usecases/updateuseremail_usecase.dart'
-    as _i203;
-import 'package:tribe/features/profile/domain/usecases/updateuserinterests_usecase.dart'
-    as _i169;
-import 'package:tribe/features/profile/domain/usecases/updateuserphone_usecase.dart'
-    as _i959;
-import 'package:tribe/features/profile/domain/usecases/updateuserphoto_usecase.dart'
-    as _i1057;
-import 'package:tribe/features/profile/domain/usecases/updateuserprofile_usecase.dart'
-    as _i604;
-import 'package:tribe/features/profile/domain/usecases/verifyuseremail_usecase.dart'
-    as _i935;
-import 'package:tribe/features/profile/domain/usecases/verifyuserphone_usecase.dart'
-    as _i678;
-import 'package:tribe/features/profile/presentation/bloc/profile_bloc.dart'
-    as _i46;
+import 'package:tribe/features/profile/data/datasources/profile_remote_datasource.dart' as _i66;
+import 'package:tribe/features/profile/data/repositories/profile_repository_impl.dart' as _i966;
+import 'package:tribe/features/profile/domain/repositories/profile_repository.dart' as _i644;
+import 'package:tribe/features/profile/domain/usecases/deletephoto_usecase.dart' as _i914;
+import 'package:tribe/features/profile/domain/usecases/deleteuser_usecase.dart' as _i116;
+import 'package:tribe/features/profile/domain/usecases/getuser_usecase.dart' as _i803;
+import 'package:tribe/features/profile/domain/usecases/updatelanguagepreference_usecase.dart' as _i618;
+import 'package:tribe/features/profile/domain/usecases/updatenotificationpreference_usecase.dart' as _i483;
+import 'package:tribe/features/profile/domain/usecases/updateshareprivatedata_usecase.dart' as _i701;
+import 'package:tribe/features/profile/domain/usecases/updateuseremail_usecase.dart' as _i203;
+import 'package:tribe/features/profile/domain/usecases/updateuserinterests_usecase.dart' as _i169;
+import 'package:tribe/features/profile/domain/usecases/updateuserphone_usecase.dart' as _i959;
+import 'package:tribe/features/profile/domain/usecases/updateuserphoto_usecase.dart' as _i1057;
+import 'package:tribe/features/profile/domain/usecases/updateuserprofile_usecase.dart' as _i604;
+import 'package:tribe/features/profile/domain/usecases/verifyuseremail_usecase.dart' as _i935;
+import 'package:tribe/features/profile/domain/usecases/verifyuserphone_usecase.dart' as _i678;
+import 'package:tribe/features/profile/presentation/bloc/profile_bloc.dart' as _i46;
 
 // initializes the registration of main-scope dependencies inside of GetIt
 _i174.GetIt init(
@@ -89,81 +61,62 @@ _i174.GetIt init(
   );
   final registerModule = _$RegisterModule();
   gh.factory<_i986.Box<dynamic>>(() => registerModule.box);
-  gh.factory<_i973.InternetConnectionChecker>(
-      () => registerModule.internetConnectionChecker);
+  gh.factory<_i973.InternetConnectionChecker>(() => registerModule.internetConnectionChecker);
   gh.factory<_i633.DioCacheManager>(() => registerModule.dioCacheManager);
   gh.factory<_i361.Dio>(() => registerModule.dio);
   gh.factory<_i855.Flutternativedata>(() => registerModule.flutternativedata);
   gh.factory<_i116.GoogleSignIn>(() => registerModule.googleSignIn);
-  gh.lazySingleton<_i749.NetworkInfo>(
-      () => _i749.NetworkInfoImpl(gh<_i973.InternetConnectionChecker>()));
-  gh.lazySingleton<_i903.LocalDataStorage>(
-      () => _i903.LocalDataStorageImpl(gh<_i986.Box<dynamic>>()));
-  gh.lazySingleton<_i634.AuthLocalDataSource>(
-      () => _i634.AuthLocalDataSourceImpl(gh<_i986.Box<dynamic>>()));
-  gh.lazySingleton<_i707.AuthRemoteDatasource>(
-      () => _i707.AuthRemoteDatasourceImpl(
-            networkInfo: gh<_i749.NetworkInfo>(),
-            localDataStorage: gh<_i903.LocalDataStorage>(),
-            dio: gh<_i361.Dio>(),
-          ));
-  gh.lazySingleton<_i66.ProfileRemoteDatasource>(
-      () => _i66.ProfileRemoteDatasourceImpl(
-            networkInfo: gh<_i749.NetworkInfo>(),
-            localDataStorage: gh<_i903.LocalDataStorage>(),
-            dio: gh<_i361.Dio>(),
-          ));
+  gh.lazySingleton<_i749.NetworkInfo>(() => _i749.NetworkInfoImpl(gh<_i973.InternetConnectionChecker>()));
+  gh.lazySingleton<_i903.LocalDataStorage>(() => _i903.LocalDataStorageImpl(gh<_i986.Box<dynamic>>()));
+  gh.lazySingleton<_i634.AuthLocalDataSource>(() => _i634.AuthLocalDataSourceImpl(gh<_i986.Box<dynamic>>()));
+  gh.lazySingleton<_i707.AuthRemoteDatasource>(() => _i707.AuthRemoteDatasourceImpl(
+        networkInfo: gh<_i749.NetworkInfo>(),
+        localDataStorage: gh<_i903.LocalDataStorage>(),
+        dio: gh<_i361.Dio>(),
+      ));
+  gh.lazySingleton<_i66.ProfileRemoteDatasource>(() => _i66.ProfileRemoteDatasourceImpl(
+        networkInfo: gh<_i749.NetworkInfo>(),
+        localDataStorage: gh<_i903.LocalDataStorage>(),
+        dio: gh<_i361.Dio>(),
+      ));
   gh.lazySingleton<_i644.ProfileRepository>(() => _i966.ProfileRepositoryImpl(
         datasource: gh<_i66.ProfileRemoteDatasource>(),
         localDataStorage: gh<_i903.LocalDataStorage>(),
       ));
-  gh.lazySingleton<_i678.VerifyUserPhoneUsecase>(() =>
-      _i678.VerifyUserPhoneUsecase(repository: gh<_i644.ProfileRepository>()));
-  gh.lazySingleton<_i935.VerifyUserEmailUsecase>(() =>
-      _i935.VerifyUserEmailUsecase(repository: gh<_i644.ProfileRepository>()));
-  gh.lazySingleton<_i1057.UpdateUserPhotoUsecase>(() =>
-      _i1057.UpdateUserPhotoUsecase(repository: gh<_i644.ProfileRepository>()));
-  gh.lazySingleton<_i604.UpdateUserProfileUsecase>(() =>
-      _i604.UpdateUserProfileUsecase(
-          repository: gh<_i644.ProfileRepository>()));
-  gh.lazySingleton<_i914.DeletePhotoUsecase>(() =>
-      _i914.DeletePhotoUsecase(repository: gh<_i644.ProfileRepository>()));
-  gh.lazySingleton<_i116.DeleteUserUsecase>(
-      () => _i116.DeleteUserUsecase(repository: gh<_i644.ProfileRepository>()));
-  gh.lazySingleton<_i701.UpdateSharePrivateDataUsecase>(() =>
-      _i701.UpdateSharePrivateDataUsecase(
-          repository: gh<_i644.ProfileRepository>()));
-  gh.lazySingleton<_i618.UpdateLanguagePreferenceUsecase>(() =>
-      _i618.UpdateLanguagePreferenceUsecase(
-          repository: gh<_i644.ProfileRepository>()));
-  gh.lazySingleton<_i803.GetUserUsecase>(
-      () => _i803.GetUserUsecase(repository: gh<_i644.ProfileRepository>()));
-  gh.lazySingleton<_i169.UpdateUserInterestsUsecase>(() =>
-      _i169.UpdateUserInterestsUsecase(
-          repository: gh<_i644.ProfileRepository>()));
-  gh.lazySingleton<_i203.UpdateUserEmailUsecase>(() =>
-      _i203.UpdateUserEmailUsecase(repository: gh<_i644.ProfileRepository>()));
-  gh.lazySingleton<_i959.UpdateUserPhoneUsecase>(() =>
-      _i959.UpdateUserPhoneUsecase(repository: gh<_i644.ProfileRepository>()));
-  gh.lazySingleton<_i483.UpdateNotificationPreferenceUsecase>(() =>
-      _i483.UpdateNotificationPreferenceUsecase(
-          repository: gh<_i644.ProfileRepository>()));
+  gh.lazySingleton<_i678.VerifyUserPhoneUsecase>(
+      () => _i678.VerifyUserPhoneUsecase(repository: gh<_i644.ProfileRepository>()));
+  gh.lazySingleton<_i935.VerifyUserEmailUsecase>(
+      () => _i935.VerifyUserEmailUsecase(repository: gh<_i644.ProfileRepository>()));
+  gh.lazySingleton<_i1057.UpdateUserPhotoUsecase>(
+      () => _i1057.UpdateUserPhotoUsecase(repository: gh<_i644.ProfileRepository>()));
+  gh.lazySingleton<_i604.UpdateUserProfileUsecase>(
+      () => _i604.UpdateUserProfileUsecase(repository: gh<_i644.ProfileRepository>()));
+  gh.lazySingleton<_i914.DeletePhotoUsecase>(() => _i914.DeletePhotoUsecase(repository: gh<_i644.ProfileRepository>()));
+  gh.lazySingleton<_i116.DeleteUserUsecase>(() => _i116.DeleteUserUsecase(repository: gh<_i644.ProfileRepository>()));
+  gh.lazySingleton<_i701.UpdateSharePrivateDataUsecase>(
+      () => _i701.UpdateSharePrivateDataUsecase(repository: gh<_i644.ProfileRepository>()));
+  gh.lazySingleton<_i618.UpdateLanguagePreferenceUsecase>(
+      () => _i618.UpdateLanguagePreferenceUsecase(repository: gh<_i644.ProfileRepository>()));
+  gh.lazySingleton<_i803.GetUserUsecase>(() => _i803.GetUserUsecase(repository: gh<_i644.ProfileRepository>()));
+  gh.lazySingleton<_i169.UpdateUserInterestsUsecase>(
+      () => _i169.UpdateUserInterestsUsecase(repository: gh<_i644.ProfileRepository>()));
+  gh.lazySingleton<_i203.UpdateUserEmailUsecase>(
+      () => _i203.UpdateUserEmailUsecase(repository: gh<_i644.ProfileRepository>()));
+  gh.lazySingleton<_i959.UpdateUserPhoneUsecase>(
+      () => _i959.UpdateUserPhoneUsecase(repository: gh<_i644.ProfileRepository>()));
+  gh.lazySingleton<_i483.UpdateNotificationPreferenceUsecase>(
+      () => _i483.UpdateNotificationPreferenceUsecase(repository: gh<_i644.ProfileRepository>()));
   gh.lazySingleton<_i133.AuthRepository>(() => _i260.AuthRepositoryImpl(
         datasource: gh<_i707.AuthRemoteDatasource>(),
         localDataStorage: gh<_i903.LocalDataStorage>(),
       ));
-  gh.lazySingleton<_i98.VerifyphoneUsecase>(
-      () => _i98.VerifyphoneUsecase(repository: gh<_i133.AuthRepository>()));
-  gh.lazySingleton<_i768.RegisterUsecase>(
-      () => _i768.RegisterUsecase(repository: gh<_i133.AuthRepository>()));
-  gh.lazySingleton<_i404.VerifyemailUsecase>(
-      () => _i404.VerifyemailUsecase(repository: gh<_i133.AuthRepository>()));
-  gh.lazySingleton<_i533.UpdateUserPhoneUsecase>(() =>
-      _i533.UpdateUserPhoneUsecase(repository: gh<_i133.AuthRepository>()));
-  gh.lazySingleton<_i664.UpdateUserUsecase>(
-      () => _i664.UpdateUserUsecase(repository: gh<_i133.AuthRepository>()));
-  gh.lazySingleton<_i441.GoogleAuthUsecase>(
-      () => _i441.GoogleAuthUsecase(repository: gh<_i133.AuthRepository>()));
+  gh.lazySingleton<_i98.VerifyphoneUsecase>(() => _i98.VerifyphoneUsecase(repository: gh<_i133.AuthRepository>()));
+  gh.lazySingleton<_i768.RegisterUsecase>(() => _i768.RegisterUsecase(repository: gh<_i133.AuthRepository>()));
+  gh.lazySingleton<_i404.VerifyemailUsecase>(() => _i404.VerifyemailUsecase(repository: gh<_i133.AuthRepository>()));
+  gh.lazySingleton<_i533.UpdateUserPhoneUsecase>(
+      () => _i533.UpdateUserPhoneUsecase(repository: gh<_i133.AuthRepository>()));
+  gh.lazySingleton<_i664.UpdateUserUsecase>(() => _i664.UpdateUserUsecase(repository: gh<_i133.AuthRepository>()));
+  gh.lazySingleton<_i441.GoogleAuthUsecase>(() => _i441.GoogleAuthUsecase(repository: gh<_i133.AuthRepository>()));
   gh.lazySingleton<_i581.AuthBloc>(() => _i581.AuthBloc(
         registerUsecase: gh<_i768.RegisterUsecase>(),
         verifyemailUsecase: gh<_i404.VerifyemailUsecase>(),
@@ -182,12 +135,9 @@ _i174.GetIt init(
         updateUserPhoneUsecase: gh<_i533.UpdateUserPhoneUsecase>(),
         verifyUserPhoneUsecase: gh<_i678.VerifyUserPhoneUsecase>(),
         updateUserInterestsUsecase: gh<_i169.UpdateUserInterestsUsecase>(),
-        updateNotificationPreferenceUsecase:
-            gh<_i483.UpdateNotificationPreferenceUsecase>(),
-        updateLanguagePreferenceUsecase:
-            gh<_i618.UpdateLanguagePreferenceUsecase>(),
-        updateSharePrivateDataUsecase:
-            gh<_i701.UpdateSharePrivateDataUsecase>(),
+        updateNotificationPreferenceUsecase: gh<_i483.UpdateNotificationPreferenceUsecase>(),
+        updateLanguagePreferenceUsecase: gh<_i618.UpdateLanguagePreferenceUsecase>(),
+        updateSharePrivateDataUsecase: gh<_i701.UpdateSharePrivateDataUsecase>(),
         getUserUsecase: gh<_i803.GetUserUsecase>(),
         deleteUserUsecase: gh<_i116.DeleteUserUsecase>(),
         localDataStorage: gh<_i903.LocalDataStorage>(),

@@ -7,6 +7,11 @@ import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_ja.dart';
+import 'app_localizations_pa.dart';
+import 'app_localizations_pt.dart';
+import 'app_localizations_zh.dart';
 
 /// Callers can lookup localized strings with an instance of AppLocalizations
 /// returned by `AppLocalizations.of(context)`.
@@ -90,7 +95,12 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('es')
+    Locale('es'),
+    Locale('fr'),
+    Locale('ja'),
+    Locale('pa'),
+    Locale('pt'),
+    Locale('zh')
   ];
 
   /// Title text shown on the onboarding screen
@@ -345,6 +355,18 @@ abstract class AppLocalizations {
   /// **'Select at least 3 topics that interest you, so we can recommend the best events for you!'**
   String get interestsDesc;
 
+  /// Toast message when there is an error updating the interests.
+  ///
+  /// In en, this message translates to:
+  /// **'Error updating interests.'**
+  String get updateIntrestErrror;
+
+  /// Toast message when the interests are updated successfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Interests updated successfully.'**
+  String get updateIntrestSuccess;
+
   /// Text shown when an item is selected
   ///
   /// In en, this message translates to:
@@ -530,6 +552,372 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unblock'**
   String get unblock;
+
+  /// Text for the 'Hiking' interest
+  ///
+  /// In en, this message translates to:
+  /// **'Hiking'**
+  String get hiking;
+
+  /// Text for the 'Biking' interest
+  ///
+  /// In en, this message translates to:
+  /// **'Biking'**
+  String get biking;
+
+  /// Text for the 'Dancing' interest
+  ///
+  /// In en, this message translates to:
+  /// **'Dancing'**
+  String get dancing;
+
+  /// Text for the 'Cafe' interest
+  ///
+  /// In en, this message translates to:
+  /// **'Cafe'**
+  String get cafe;
+
+  /// Text for the 'Bar' interest
+  ///
+  /// In en, this message translates to:
+  /// **'Bar'**
+  String get bar;
+
+  /// Text for the 'Movies' interest
+  ///
+  /// In en, this message translates to:
+  /// **'Movies'**
+  String get movies;
+
+  /// Text for the 'Activity' interest
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get activity;
+
+  /// Text for the 'Dining' interest
+  ///
+  /// In en, this message translates to:
+  /// **'Dining'**
+  String get dining;
+
+  /// Text for the 'Florist' interest
+  ///
+  /// In en, this message translates to:
+  /// **'Florist'**
+  String get florist;
+
+  /// Text for the 'Grocery' interest
+  ///
+  /// In en, this message translates to:
+  /// **'Grocery'**
+  String get grocery;
+
+  /// Text for the 'Hospital' interest
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital'**
+  String get hospital;
+
+  /// Text for the 'Laundry' interest
+  ///
+  /// In en, this message translates to:
+  /// **'Laundry'**
+  String get laundry;
+
+  /// Text for the 'Library' interest
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get library;
+
+  /// Text for the 'Mall' interest
+  ///
+  /// In en, this message translates to:
+  /// **'Mall'**
+  String get mall;
+
+  /// Text for the 'Profile Picture' button
+  ///
+  /// In en, this message translates to:
+  /// **'Profile Picture'**
+  String get profilepicture;
+
+  /// Text for the 'Remove Photo' button
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Photo'**
+  String get removephoto;
+
+  /// Text for the 'Change Photo' button
+  ///
+  /// In en, this message translates to:
+  /// **'Change Photo'**
+  String get changephoto;
+
+  /// Text for the 'Upload a Photo' button
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a Photo'**
+  String get uploadaphoto;
+
+  /// Text for the 'Bio' button
+  ///
+  /// In en, this message translates to:
+  /// **'Bio'**
+  String get bio;
+
+  /// Text for the 'Email' button
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// Text for the 'Change' button
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
+  /// Text for the 'Saving Changes' button
+  ///
+  /// In en, this message translates to:
+  /// **'Saving Changes'**
+  String get savingchanges;
+
+  /// Toast message when there is an error updating the user photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Error updating user photo, please try again.'**
+  String get updateuserphotoerror;
+
+  /// Toast message when there is an error deleting the user photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Error deleting user photo, please try again.'**
+  String get deleteuserphotoerror;
+
+  /// Toast message when the user photo is updated successfully.
+  ///
+  /// In en, this message translates to:
+  /// **'User photo updated successfully.'**
+  String get updateuserphotosuccess;
+
+  /// Toast message when there is an error updating the user.
+  ///
+  /// In en, this message translates to:
+  /// **'Error updating user, please try again.'**
+  String get updateusererror;
+
+  /// Toast message when the user is updated successfully.
+  ///
+  /// In en, this message translates to:
+  /// **'User updated successfully.'**
+  String get updateusersuccess;
+
+  /// Text for the 'Upload Photo' button
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Photo'**
+  String get uploadphoto;
+
+  /// Text for the 'From Device' button
+  ///
+  /// In en, this message translates to:
+  /// **'From Device'**
+  String get fromdevice;
+
+  /// Text for the 'Open Camera' button
+  ///
+  /// In en, this message translates to:
+  /// **'Open Camera'**
+  String get opencamera;
+
+  /// Text for the 'Update Email Address' button
+  ///
+  /// In en, this message translates to:
+  /// **'Update Email Address'**
+  String get updateemailaddress;
+
+  /// Description for the 'Update Email Address' field.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your new email address. We’ll send you a verification code.'**
+  String get updateemailaddressdesc;
+
+  /// Hint text for the new email address input field.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter new email address'**
+  String get updateemaillabelhint;
+
+  /// Text for the 'Confirm' button
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// Toast message when there is an error updating the email address.
+  ///
+  /// In en, this message translates to:
+  /// **'Error updating email address, please try again.'**
+  String get updateuseremailerror;
+
+  /// Text for the 'Verify Email Address' button
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your email address'**
+  String get verifyemailaddress;
+
+  /// Description for the 'Verify Email Address' field.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the verification code we sent to your email: {email}'**
+  String verifyemailaddressdesc(String email);
+
+  /// Text for the 'Update Phone Number' button
+  ///
+  /// In en, this message translates to:
+  /// **'Update phone number'**
+  String get updatephonenumber;
+
+  /// Description for the 'Update Phone Number' field.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your new phone number. We’ll send you a verification code.'**
+  String get updatephonenumberdesc;
+
+  /// Hint text for the new phone number input field.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter new phone number'**
+  String get updatephonenumberlabelhint;
+
+  /// Toast message when there is an error updating the phone number.
+  ///
+  /// In en, this message translates to:
+  /// **'Error updating phone number, please try again.'**
+  String get updateuserphoneerror;
+
+  /// Text for the 'Verify Phone Number' button
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your phone number'**
+  String get verifyphonenumber;
+
+  /// Description for the 'Verify Phone Number' field.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the verification code we sent to {phone}'**
+  String verifyphonenumberdesc(String phone);
+
+  /// Toast message when there is an error verifying the phone number.
+  ///
+  /// In en, this message translates to:
+  /// **'Error verifying phone number, Invalid code.'**
+  String get verifyphoneerror;
+
+  /// Toast message when there is an error updating the language preference.
+  ///
+  /// In en, this message translates to:
+  /// **'Error updating language preference.'**
+  String get updateLanguagePreferenceError;
+
+  /// Toast message when the language preference is updated successfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Language preference updated successfully.'**
+  String get updateLanguagePreferenceSuccess;
+
+  /// Text for the 'Saving your preferences' button
+  ///
+  /// In en, this message translates to:
+  /// **'Saving your preferences'**
+  String get savingYourPreferences;
+
+  /// Text for the 'Please wait' button
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait ...'**
+  String get pleaseWait;
+
+  /// Toast message when there is an error updating the share private data preference.
+  ///
+  /// In en, this message translates to:
+  /// **'Error updating data privacy preferences'**
+  String get updateSharePrivateDataError;
+
+  /// Toast message when the share private data preference is updated successfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Data privacy preferences updated successfully'**
+  String get updateSharePrivateDataSuccess;
+
+  /// Text for the 'Account Deletion Header 1' button
+  ///
+  /// In en, this message translates to:
+  /// **'We’re sorry to see you go! By deleting your account, you will permanently remove all of your personal data from our system, including:'**
+  String get accountDeletionHeader1;
+
+  /// Text for the 'Account Deletion Details' button
+  ///
+  /// In en, this message translates to:
+  /// **'• Your profile information\n• Event history and RSVPs\n• Saved preferences and settings\n• Any payment information (if stored)'**
+  String get accountDeletionDetails;
+
+  /// Text for the 'Account Deletion Header 2' button
+  ///
+  /// In en, this message translates to:
+  /// **'Once your account is deleted:'**
+  String get accountDeletionHeader2;
+
+  /// Text for the 'Account Deletion Details 2' button
+  ///
+  /// In en, this message translates to:
+  /// **'• You will no longer have access to your event history or saved preferences.\n• Any upcoming event registrations will be canceled.\n• This action is irreversible. You will need to create a new account to use the app again.'**
+  String get accountDeletionDetails2;
+
+  /// Text for the 'Account Deletion Header 3' button
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete your account?'**
+  String get accountDeletionHeader3;
+
+  /// Text for the 'Continue' button
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continuebtn;
+
+  /// Text for the 'To confirm delete' button
+  ///
+  /// In en, this message translates to:
+  /// **'To confirm, please type \'{delete}\' to permanently delete your account.​'**
+  String toconfirmDelete(String delete);
+
+  /// Toast message when there is an error deleting the account.
+  ///
+  /// In en, this message translates to:
+  /// **'Error deleting account, please try again.'**
+  String get deleteAccountError;
+
+  /// Text for the 'Delete My Account' button
+  ///
+  /// In en, this message translates to:
+  /// **'DELETE MY ACCOUNT'**
+  String get deleteMyAccount;
+
+  /// Text for the 'Cancel' button
+  ///
+  /// In en, this message translates to:
+  /// **'CANCEL'**
+  String get cancel;
+
+  /// Text for the 'Delete' button
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
@@ -541,7 +929,7 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'es'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'es', 'fr', 'ja', 'pa', 'pt', 'zh'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -554,6 +942,11 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'en': return AppLocalizationsEn();
     case 'es': return AppLocalizationsEs();
+    case 'fr': return AppLocalizationsFr();
+    case 'ja': return AppLocalizationsJa();
+    case 'pa': return AppLocalizationsPa();
+    case 'pt': return AppLocalizationsPt();
+    case 'zh': return AppLocalizationsZh();
   }
 
   throw FlutterError(

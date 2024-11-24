@@ -1,0 +1,583 @@
+{
+    "@@locale": "zh",
+    "onboardingTitle": "与朋友一起闲逛，重新发现你的城市。",
+    "@onboardingTitle": {
+        "description": "引导屏幕上显示的标题文本"
+    },
+    "continueWithEmail": "继续使用电子邮件",
+    "@continueWithEmail": {
+        "description": "继续使用电子邮件的按钮文本"
+    },
+    "continueWithApple": "继续使用苹果",
+    "@continueWithApple": {
+        "description": "继续使用苹果的按钮文本"
+    },
+    "continueWithGoogle": "继续使用谷歌",
+    "@continueWithGoogle": {
+        "description": "继续使用谷歌的按钮文本"
+    },
+    "termsAndPrivacy": "点击继续，即表示您同意我们的条款和隐私政策",
+    "@termsAndPrivacy": {
+        "description": "同意条款和隐私政策的文本显示"
+    },
+    "googleAuthError": "谷歌认证过程中发生错误。",
+    "@googleAuthError": {
+        "description": "谷歌认证失败时显示的错误信息"
+    },
+    "googleAuthSuccess": "谷歌认证成功。",
+    "@googleAuthSuccess": {
+        "description": "谷歌认证成功时显示的信息"
+    },
+    "enterCode": "输入代码",
+    "@enterCode": {
+        "description": "登录过程第二页的标题"
+    },
+    "signInDescription": "使用您的电子邮件登录或注册。",
+    "@signInDescription": {
+        "description": "登录过程第一页的描述"
+    },
+    "enterCodeDescription": "请输入我们发送到您电子邮件的验证码：{email}",
+    "@enterCodeDescription": {
+        "description": "登录过程第二页的描述",
+        "placeholders": {
+            "email": {
+                "type": "String",
+                "example": "example@example.com"
+            }
+        }
+    },
+    "emailAddress": "电子邮件地址",
+    "@emailAddress": {
+        "description": "电子邮件地址输入字段的标签"
+    },
+    "enter6DigitCode": "输入6位数验证码",
+    "@enter6DigitCode": {
+        "description": "验证码输入字段的标签"
+    },
+    "next": "下一步",
+    "@next": {
+        "description": "'下一步'按钮的文本"
+    },
+    "submit": "提交",
+    "@submit": {
+        "description": "'提交'按钮的文本"
+    },
+    "emailSentSuccess": "电子邮件发送成功",
+    "@emailSentSuccess": {
+        "description": "电子邮件发送成功时显示的信息"
+    },
+    "welcomeToTribe": "欢迎加入Tribe",
+    "@welcomeToTribe": {
+        "description": "用户成功登录时显示的信息"
+    },
+    "errorOccurred": "发生错误",
+    "@errorOccurred": {
+        "description": "通用错误信息"
+    },
+    "fullName": "全名",
+    "@fullName": {
+        "description": "全名输入字段的标签"
+    },
+    "fullNameHint": "您的姓名是？",
+    "@fullNameHint": {
+        "description": "全名输入字段的提示文本。"
+    },
+    "fullNameDesc": "这里是友好的文本",
+    "@fullNameDesc": {
+        "description": "全名字段的描述。"
+    },
+    "phoneNumberHint": "电话号码",
+    "@phoneNumberHint": {
+        "description": "电话号码输入字段的提示文本。"
+    },
+    "phoneNumberDesc": "请输入您的电话号码",
+    "@phoneNumberDesc": {
+        "description": "电话号码字段的描述。"
+    },
+    "enterCodePhoneDesc": "请输入我们发送到您电话的验证码：{phone}",
+    "@enterCodePhoneDesc": {
+        "description": "电话验证码字段的描述。",
+        "placeholders": {
+            "phone": {
+                "type": "String",
+                "example": "1234567890"
+            }
+        }
+    },
+    "birthday": "生日",
+    "@birthday": {
+        "description": "生日输入字段的标签。"
+    },
+    "birthdayHint": "您何时庆祝您的生日？",
+    "@birthdayHint": {
+        "description": "生日输入字段的提示文本。"
+    },
+    "birthdayDesc": "这里是友好的文本",
+    "@birthdayDesc": {
+        "description": "生日字段的描述。"
+    },
+    "about": "简短的自我介绍",
+    "@about": {
+        "description": "简短自我介绍输入字段的标签。"
+    },
+    "aboutHint": "向人们介绍一下自己",
+    "@aboutHint": {
+        "description": "简短自我介绍输入字段的提示文本。"
+    },
+    "aboutDesc": "这里是解释我们为什么需要此信息的友好文本",
+    "@aboutDesc": {
+        "description": "简短自我介绍字段的描述。"
+    },
+    "nextButton": "下一步",
+    "@nextButton": {
+        "description": "'下一步'按钮的标签。"
+    },
+    "errorToast": "发生错误",
+    "@errorToast": {
+        "description": "发生错误时的Toast消息。"
+    },
+    "successToast": "操作成功",
+    "@successToast": {
+        "description": "操作成功时的Toast消息。"
+    },
+    "toastPhoneError": "更新电话号码时出错。",
+    "@toastPhoneError": {
+        "description": "更新电话号码出错时的Toast消息。"
+    },
+    "toastPhoneSuccess": "电话号码更新成功。",
+    "@toastPhoneSuccess": {
+        "description": "电话号码更新成功时的Toast消息。"
+    },
+    "verifyPhoneError": "电话验证错误。",
+    "@verifyPhoneError": {
+        "description": "验证电话号码时出错的Toast消息。"
+    },
+    "verifyPhoneSuccess": "电话验证成功。",
+    "@verifyPhoneSuccess": {
+        "description": "电话验证成功时的Toast消息。"
+    },
+    "verifyEmailError": "验证电子邮件地址错误，无效的验证码。",
+    "@verifyEmailError": {
+        "description": "验证电子邮件地址时出错的Toast消息。"
+    },
+    "registerUserError": "注册用户时发生错误。",
+    "@registerUserError": {
+        "description": "注册用户时出错的Toast消息。"
+    },
+    "saveUserSuccess": "用户信息保存成功。",
+    "@saveUserSuccess": {
+        "description": "用户信息保存成功时的Toast消息。"
+    },
+    "navigateToTopics": "正在导航到话题...",
+    "@navigateToTopics": {
+        "description": "导航到话题页面时显示的文本。"
+    },
+    "interestsTitle": "最后一件事…\n您感兴趣的是什么？",
+    "@interestsTitle": {
+        "description": "兴趣屏幕上显示的标题文本"
+    },
+    "interestsDesc": "请选择至少3个您感兴趣的话题，这样我们才能为您推荐最佳活动！",
+    "@interestsDesc": {
+        "description": "兴趣屏幕上显示的描述文本"
+    },
+    "updateIntrestErrror": "更新兴趣时出错。",
+    "@updateIntrestErrror": {
+        "description": "更新兴趣时出错的Toast消息。"
+    },
+    "updateIntrestSuccess": "兴趣更新成功。",
+    "@updateIntrestSuccess": {
+        "description": "兴趣更新成功时的Toast消息。"
+    },
+    "selected": "已选择",
+    "@selected": {
+        "description": "项目被选择时显示的文本"
+    },
+    "welcomeTitle": "嘿 {firstname}!\n你准备好重新发现你的城市了吗？",
+    "@welcomeTitle": {
+        "description": "欢迎屏幕上显示的标题文本",
+        "placeholders": {
+            "firstname": {
+                "type": "String",
+                "example": "John"
+            }
+        }
+    },
+    "home": "首页",
+    "@home": {
+        "description": "'首页'标签的文本"
+    },
+    "radar": "雷达",
+    "@radar": {
+        "description": "'雷达'标签的文本"
+    },
+    "yourEvents": "你的活动",
+    "@yourEvents": {
+        "description": "'你的活动'标签的文本"
+    },
+    "profile": "个人资料",
+    "@profile": {
+        "description": "'个人资料'标签的文本"
+    },
+    "editProfile": "编辑资料",
+    "@editProfile": {
+        "description": "'编辑资料'按钮的文本"
+    },
+    "preference": "偏好与兴趣",
+    "@preference": {
+        "description": "'偏好与兴趣'按钮的文本"
+    },
+    "preferredinterests": "首选兴趣",
+    "@preferredinterests": {
+        "description": "'首选兴趣'按钮的文本"
+    },
+    "notifications": "通知",
+    "@notifications": {
+        "description": "'通知'按钮的文本"
+    },
+    "language": "语言",
+    "@language": {
+        "description": "'语言'按钮的文本"
+    },
+    "accountsettings": "账户设置",
+    "@accountsettings": {
+        "description": "'账户设置'按钮的文本"
+    },
+    "dataprivacysettings": "数据与隐私设置",
+    "@dataprivacysettings": {
+        "description": "'数据与隐私设置'按钮的文本"
+    },
+    "accountdeletion": "账户删除",
+    "@accountdeletion": {
+        "description": "'账户删除'按钮的文本"
+    },
+    "legalpolicies": "法律与政策",
+    "@legalpolicies": {
+        "description": "'法律与政策'按钮的文本"
+    },
+    "termsofservice": "服务条款",
+    "@termsofservice": {
+        "description": "'服务条款'按钮的文本"
+    },
+    "privacypolicy": "隐私政策",
+    "@privacypolicy": {
+        "description": "'隐私政策'按钮的文本"
+    },
+    "neweventnearyou": "您附近的新活动",
+    "@neweventnearyou": {
+        "description": "'您附近的新活动'按钮的文本"
+    },
+    "eventsbasedonyourinterests": "基于您兴趣的活动",
+    "@eventsbasedonyourinterests": {
+        "description": "'基于您兴趣的活动'按钮的文本"
+    },
+    "remainderforattendingevents": "参加活动的提醒",
+    "@remainderforattendingevents": {
+        "description": "'参加活动的提醒'按钮的文本"
+    },
+    "exclusiveoffersdiscounts": "专属优惠与折扣",
+    "@exclusiveoffersdiscounts": {
+        "description": "'专属优惠与折扣'按钮的文本"
+    },
+    "appupdatesannouncement": "应用更新与公告",
+    "@appupdatesannouncement": {
+        "description": "'应用更新与公告'按钮的文本"
+    },
+    "usesystemlang": "使用系统语言",
+    "@usesystemlang": {
+        "description": "'使用系统语言'按钮的文本"
+    },
+    "selectlang": "选择语言",
+    "@selectlang": {
+        "description": "'选择语言'按钮的文本"
+    },
+    "english": "英语",
+    "@english": {
+        "description": "'英语'语言的文本"
+    },
+    "spanish": "西班牙语",
+    "@spanish": {
+        "description": "'西班牙语'语言的文本"
+    },
+    "savechanges": "保存更改",
+    "@savechanges": {
+        "description": "'保存更改'按钮的文本"
+    },
+    "dataprivacy": "数据与隐私",
+    "@dataprivacy": {
+        "description": "'数据与隐私'按钮的文本"
+    },
+    "shareanonymizeddata": "共享匿名数据以进行分析",
+    "@shareanonymizeddata": {
+        "description": "'共享匿名数据以进行分析'按钮的文本"
+    },
+    "blockedaccounts": "已屏蔽账户",
+    "@blockedaccounts": {
+        "description": "'已屏蔽账户'按钮的文本"
+    },
+    "unblock": "解除屏蔽",
+    "@unblock": {
+        "description": "'解除屏蔽'按钮的文本"
+    },
+    "hiking": "徒步",
+    "@hiking": {
+        "description": "'徒步'兴趣的文本"
+    },
+    "biking": "骑行",
+    "@biking": {
+        "description": "'骑行'兴趣的文本"
+    },
+    "dancing": "跳舞",
+    "@dancing": {
+        "description": "'跳舞'兴趣的文本"
+    },
+    "cafe": "咖啡馆",
+    "@cafe": {
+        "description": "'咖啡馆'兴趣的文本"
+    },
+    "bar": "酒吧",
+    "@bar": {
+        "description": "'酒吧'兴趣的文本"
+    },
+    "movies": "电影",
+    "@movies": {
+        "description": "'电影'兴趣的文本"
+    },
+    "activity": "活动",
+    "@activity": {
+        "description": "'活动'兴趣的文本"
+    },
+    "dining": "用餐",
+    "@dining": {
+        "description": "'用餐'兴趣的文本"
+    },
+    "florist": "花店",
+    "@florist": {
+        "description": "'花店'兴趣的文本"
+    },
+    "grocery": "杂货店",
+    "@grocery": {
+        "description": "'杂货店'兴趣的文本"
+    },
+    "hospital": "医院",
+    "@hospital": {
+        "description": "'医院'兴趣的文本"
+    },
+    "laundry": "洗衣店",
+    "@laundry": {
+        "description": "'洗衣店'兴趣的文本"
+    },
+    "library": "图书馆",
+    "@library": {
+        "description": "'图书馆'兴趣的文本"
+    },
+    "mall": "购物中心",
+    "@mall": {
+        "description": "'购物中心'兴趣的文本"
+    },
+    "profilepicture": "个人照片",
+    "@profilepicture": {
+        "description": "'个人照片'按钮的文本"
+    },
+    "removephoto": "移除照片",
+    "@removephoto": {
+        "description": "'移除照片'按钮的文本"
+    },
+    "changephoto": "更换照片",
+    "@changephoto": {
+        "description": "'更换照片'按钮的文本"
+    },
+    "uploadaphoto": "上传照片",
+    "@uploadaphoto": {
+        "description": "'上传照片'按钮的文本"
+    },
+    "bio": "简介",
+    "@bio": {
+        "description": "'简介'按钮的文本"
+    },
+    "email": "电子邮件",
+    "@email": {
+        "description": "'电子邮件'按钮的文本"
+    },
+    "change": "更改",
+    "@change": {
+        "description": "'更改'按钮的文本"
+    },
+    "savingchanges": "正在保存更改",
+    "@savingchanges": {
+        "description": "'正在保存更改'按钮的文本"
+    },
+    "updateuserphotoerror": "更新用户照片时出错，请再试一次。",
+    "@updateuserphotoerror": {
+        "description": "更新用户照片出错时的Toast消息。"
+    },
+    "deleteuserphotoerror": "删除用户照片时出错，请再试一次。",
+    "@deleteuserphotoerror": {
+        "description": "删除用户照片出错时的Toast消息。"
+    },
+    "updateuserphotosuccess": "用户照片更新成功。",
+    "@updateuserphotosuccess": {
+        "description": "用户照片更新成功时的Toast消息。"
+    },
+    "updateusererror": "更新用户时出错，请再试一次。",
+    "@updateusererror": {
+        "description": "更新用户时出错的Toast消息。"
+    },
+    "updateusersuccess": "用户更新成功。",
+    "@updateusersuccess": {
+        "description": "用户更新成功时的Toast消息。"
+    },
+    "uploadphoto": "上传照片",
+    "@uploadphoto": {
+        "description": "'上传照片'按钮的文本"
+    },
+    "fromdevice": "从设备",
+    "@fromdevice": {
+        "description": "'从设备'按钮的文本"
+    },
+    "opencamera": "打开相机",
+    "@opencamera": {
+        "description": "'打开相机'按钮的文本"
+    },
+    "updateemailaddress": "更新电子邮件地址",
+    "@updateemailaddress": {
+        "description": "'更新电子邮件地址'按钮的文本"
+    },
+    "updateemailaddressdesc": "输入您的新电子邮件地址。我们会向您发送验证代码。",
+    "@updateemailaddressdesc": {
+        "description": "'更新电子邮件地址'字段的描述。"
+    },
+    "updateemaillabelhint": "输入新的电子邮件地址",
+    "@updateemaillabelhint": {
+        "description": "新电子邮件地址输入字段的提示文本。"
+    },
+    "confirm": "确认",
+    "@confirm": {
+        "description": "'确认'按钮的文本"
+    },
+    "updateuseremailerror": "更新电子邮件地址时出错，请再试一次。",
+    "@updateuseremailerror": {
+        "description": "更新电子邮件地址出错时的Toast消息。"
+    },
+    "verifyemailaddress": "验证您的电子邮件地址",
+    "@verifyemailaddress": {
+        "description": "'验证电子邮件地址'按钮的文本"
+    },
+    "verifyemailaddressdesc": "输入我们发送到您电子邮件的验证码：{email}",
+    "@verifyemailaddressdesc": {
+        "description": "'验证电子邮件地址'字段的描述。",
+        "placeholders": {
+            "email": {
+                "type": "String",
+                "example": "example@example.com"
+            }
+        }
+    },
+    "updatephonenumber": "更新电话号码",
+    "@updatephonenumber": {
+        "description": "'更新电话号码'按钮的文本"
+    },
+    "updatephonenumberdesc": "输入您的新电话号码。我们会向您发送验证代码。",
+    "@updatephonenumberdesc": {
+        "description": "'更新电话号码'字段的描述。"
+    },
+    "updatephonenumberlabelhint": "输入新的电话号码",
+    "@updatephonenumberlabelhint": {
+        "description": "新电话号码输入字段的提示文本。"
+    },
+    "updateuserphoneerror": "更新电话号码时出错，请再试一次。",
+    "@updateuserphoneerror": {
+        "description": "更新电话号码出错时的Toast消息。"
+    },
+    "verifyphonenumber": "验证您的电话号码",
+    "@verifyphonenumber": {
+        "description": "'验证电话号码'按钮的文本"
+    },
+    "verifyphonenumberdesc": "输入我们发送到 {phone} 的验证码",
+    "@verifyphonenumberdesc": {
+        "description": "'验证电话号码'字段的描述。",
+        "placeholders": {
+            "phone": {
+                "type": "String",
+                "example": "1234567890"
+            }
+        }
+    },
+    "verifyphoneerror": "验证电话号码时出错，无效的验证码。",
+    "@verifyphoneerror": {
+        "description": "验证电话号码时出错的Toast消息。"
+    },
+    "updateLanguagePreferenceError": "更新语言偏好时出错。",
+    "@updateLanguagePreferenceError": {
+        "description": "更新语言偏好出错时的Toast消息。"
+    },
+    "updateLanguagePreferenceSuccess": "语言偏好更新成功。",
+    "@updateLanguagePreferenceSuccess": {
+        "description": "语言偏好更新成功时的Toast消息。"
+    },
+    "savingYourPreferences": "正在保存您的偏好设置",
+    "@savingYourPreferences": {
+        "description": "'正在保存您的偏好设置'按钮的文本"
+    },
+    "pleaseWait": "请等待...",
+    "@pleaseWait": {
+        "description": "'请等待'按钮的文本"
+    },
+    "updateSharePrivateDataError": "更新数据隐私偏好时出错",
+    "@updateSharePrivateDataError": {
+        "description": "更新数据隐私偏好出错时的Toast消息。"
+    },
+    "updateSharePrivateDataSuccess": "数据隐私偏好更新成功",
+    "@updateSharePrivateDataSuccess": {
+        "description": "数据隐私偏好更新成功时的Toast消息。"
+    },
+    "accountDeletionHeader1": "很遗憾看到您离开！通过删除您的账户，您将永久删除我们系统中的所有个人数据，包括：",
+    "@accountDeletionHeader1": {
+        "description": "'账户删除标题1'按钮的文本"
+    },
+    "accountDeletionDetails": "• 您的个人资料\n• 活动历史和RSVPs\n• 保存的偏好和设置\n• 任何存储的付款信息（如果存储）",
+    "@accountDeletionDetails": {
+        "description": "'账户删除详情'按钮的文本"
+    },
+    "accountDeletionHeader2": "一旦您的账户被删除：",
+    "@accountDeletionHeader2": {
+        "description": "'账户删除标题2'按钮的文本"
+    },
+    "accountDeletionDetails2": "• 您将无法访问您的活动历史或保存的偏好。\n• 任何即将到来的活动注册都将被取消。\n• 此操作是不可逆转的。您需要创建新账户才能再次使用应用。",
+    "@accountDeletionDetails2": {
+        "description": "'账户删除详情2'按钮的文本"
+    },
+    "accountDeletionHeader3": "您确定要删除您的账户吗？",
+    "@accountDeletionHeader3": {
+        "description": "'账户删除标题3'按钮的文本"
+    },
+    "continuebtn": "继续",
+    "@continuebtn": {
+        "description": "'继续'按钮的文本"
+    },
+    "toconfirmDelete": "要确认，请输入 '{delete}' 以永久删除您的账户。",
+    "@toconfirmDelete": {
+        "description": "'确认删除'按钮的文本",
+        "placeholders": {
+            "delete": {
+                "type": "String",
+                "example": "DELETE"
+            }
+        }
+    },
+    "deleteAccountError": "删除账户时出错，请再试一次。",
+    "@deleteAccountError": {
+        "description": "删除账户时出错的Toast消息。"
+    },
+    "deleteMyAccount": "删除我的账户",
+    "@deleteMyAccount": {
+        "description": "'删除我的账户'按钮的文本"
+    },
+    "cancel": "取消",
+    "@cancel": {
+        "description": "'取消'按钮的文本"
+    },
+    "delete": "删除",
+    "@delete": {
+        "description": "'删除'按钮的文本"
+    }
+}

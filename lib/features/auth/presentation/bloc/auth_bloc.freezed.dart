@@ -22,11 +22,8 @@ mixin _$AuthEvent {
     required TResult Function(String token) verifyEmail,
     required TResult Function(String phone) updateUserPhone,
     required TResult Function(String token) verifyPhone,
-    required TResult Function(
-            String name, String dateOfBirth, String bio, List<String> interests)
-        updateUser,
-    required TResult Function(String name, String dateOfBirth, String bio)
-        saveUser,
+    required TResult Function(String name, String dateOfBirth, String bio, List<String> interests) updateUser,
+    required TResult Function(String name, String dateOfBirth, String bio) saveUser,
     required TResult Function() googleAuth,
   }) =>
       throw _privateConstructorUsedError;
@@ -36,9 +33,7 @@ mixin _$AuthEvent {
     TResult? Function(String token)? verifyEmail,
     TResult? Function(String phone)? updateUserPhone,
     TResult? Function(String token)? verifyPhone,
-    TResult? Function(String name, String dateOfBirth, String bio,
-            List<String> interests)?
-        updateUser,
+    TResult? Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult? Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult? Function()? googleAuth,
   }) =>
@@ -49,9 +44,7 @@ mixin _$AuthEvent {
     TResult Function(String token)? verifyEmail,
     TResult Function(String phone)? updateUserPhone,
     TResult Function(String token)? verifyPhone,
-    TResult Function(String name, String dateOfBirth, String bio,
-            List<String> interests)?
-        updateUser,
+    TResult Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult Function()? googleAuth,
     required TResult orElse(),
@@ -95,13 +88,11 @@ mixin _$AuthEvent {
 
 /// @nodoc
 abstract class $AuthEventCopyWith<$Res> {
-  factory $AuthEventCopyWith(AuthEvent value, $Res Function(AuthEvent) then) =
-      _$AuthEventCopyWithImpl<$Res, AuthEvent>;
+  factory $AuthEventCopyWith(AuthEvent value, $Res Function(AuthEvent) then) = _$AuthEventCopyWithImpl<$Res, AuthEvent>;
 }
 
 /// @nodoc
-class _$AuthEventCopyWithImpl<$Res, $Val extends AuthEvent>
-    implements $AuthEventCopyWith<$Res> {
+class _$AuthEventCopyWithImpl<$Res, $Val extends AuthEvent> implements $AuthEventCopyWith<$Res> {
   _$AuthEventCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
@@ -115,19 +106,16 @@ class _$AuthEventCopyWithImpl<$Res, $Val extends AuthEvent>
 
 /// @nodoc
 abstract class _$$RegisterEventImplCopyWith<$Res> {
-  factory _$$RegisterEventImplCopyWith(
-          _$RegisterEventImpl value, $Res Function(_$RegisterEventImpl) then) =
+  factory _$$RegisterEventImplCopyWith(_$RegisterEventImpl value, $Res Function(_$RegisterEventImpl) then) =
       __$$RegisterEventImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String email});
 }
 
 /// @nodoc
-class __$$RegisterEventImplCopyWithImpl<$Res>
-    extends _$AuthEventCopyWithImpl<$Res, _$RegisterEventImpl>
+class __$$RegisterEventImplCopyWithImpl<$Res> extends _$AuthEventCopyWithImpl<$Res, _$RegisterEventImpl>
     implements _$$RegisterEventImplCopyWith<$Res> {
-  __$$RegisterEventImplCopyWithImpl(
-      _$RegisterEventImpl _value, $Res Function(_$RegisterEventImpl) _then)
+  __$$RegisterEventImplCopyWithImpl(_$RegisterEventImpl _value, $Res Function(_$RegisterEventImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of AuthEvent
@@ -185,11 +173,8 @@ class _$RegisterEventImpl implements RegisterEvent {
     required TResult Function(String token) verifyEmail,
     required TResult Function(String phone) updateUserPhone,
     required TResult Function(String token) verifyPhone,
-    required TResult Function(
-            String name, String dateOfBirth, String bio, List<String> interests)
-        updateUser,
-    required TResult Function(String name, String dateOfBirth, String bio)
-        saveUser,
+    required TResult Function(String name, String dateOfBirth, String bio, List<String> interests) updateUser,
+    required TResult Function(String name, String dateOfBirth, String bio) saveUser,
     required TResult Function() googleAuth,
   }) {
     return register(email);
@@ -202,9 +187,7 @@ class _$RegisterEventImpl implements RegisterEvent {
     TResult? Function(String token)? verifyEmail,
     TResult? Function(String phone)? updateUserPhone,
     TResult? Function(String token)? verifyPhone,
-    TResult? Function(String name, String dateOfBirth, String bio,
-            List<String> interests)?
-        updateUser,
+    TResult? Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult? Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult? Function()? googleAuth,
   }) {
@@ -218,9 +201,7 @@ class _$RegisterEventImpl implements RegisterEvent {
     TResult Function(String token)? verifyEmail,
     TResult Function(String phone)? updateUserPhone,
     TResult Function(String token)? verifyPhone,
-    TResult Function(String name, String dateOfBirth, String bio,
-            List<String> interests)?
-        updateUser,
+    TResult Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult Function()? googleAuth,
     required TResult orElse(),
@@ -279,33 +260,28 @@ class _$RegisterEventImpl implements RegisterEvent {
 }
 
 abstract class RegisterEvent implements AuthEvent {
-  const factory RegisterEvent({required final String email}) =
-      _$RegisterEventImpl;
+  const factory RegisterEvent({required final String email}) = _$RegisterEventImpl;
 
   String get email;
 
   /// Create a copy of AuthEvent
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$RegisterEventImplCopyWith<_$RegisterEventImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  _$$RegisterEventImplCopyWith<_$RegisterEventImpl> get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class _$$VerifyEmailEventImplCopyWith<$Res> {
-  factory _$$VerifyEmailEventImplCopyWith(_$VerifyEmailEventImpl value,
-          $Res Function(_$VerifyEmailEventImpl) then) =
+  factory _$$VerifyEmailEventImplCopyWith(_$VerifyEmailEventImpl value, $Res Function(_$VerifyEmailEventImpl) then) =
       __$$VerifyEmailEventImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String token});
 }
 
 /// @nodoc
-class __$$VerifyEmailEventImplCopyWithImpl<$Res>
-    extends _$AuthEventCopyWithImpl<$Res, _$VerifyEmailEventImpl>
+class __$$VerifyEmailEventImplCopyWithImpl<$Res> extends _$AuthEventCopyWithImpl<$Res, _$VerifyEmailEventImpl>
     implements _$$VerifyEmailEventImplCopyWith<$Res> {
-  __$$VerifyEmailEventImplCopyWithImpl(_$VerifyEmailEventImpl _value,
-      $Res Function(_$VerifyEmailEventImpl) _then)
+  __$$VerifyEmailEventImplCopyWithImpl(_$VerifyEmailEventImpl _value, $Res Function(_$VerifyEmailEventImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of AuthEvent
@@ -354,8 +330,7 @@ class _$VerifyEmailEventImpl implements VerifyEmailEvent {
   @override
   @pragma('vm:prefer-inline')
   _$$VerifyEmailEventImplCopyWith<_$VerifyEmailEventImpl> get copyWith =>
-      __$$VerifyEmailEventImplCopyWithImpl<_$VerifyEmailEventImpl>(
-          this, _$identity);
+      __$$VerifyEmailEventImplCopyWithImpl<_$VerifyEmailEventImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -364,11 +339,8 @@ class _$VerifyEmailEventImpl implements VerifyEmailEvent {
     required TResult Function(String token) verifyEmail,
     required TResult Function(String phone) updateUserPhone,
     required TResult Function(String token) verifyPhone,
-    required TResult Function(
-            String name, String dateOfBirth, String bio, List<String> interests)
-        updateUser,
-    required TResult Function(String name, String dateOfBirth, String bio)
-        saveUser,
+    required TResult Function(String name, String dateOfBirth, String bio, List<String> interests) updateUser,
+    required TResult Function(String name, String dateOfBirth, String bio) saveUser,
     required TResult Function() googleAuth,
   }) {
     return verifyEmail(token);
@@ -381,9 +353,7 @@ class _$VerifyEmailEventImpl implements VerifyEmailEvent {
     TResult? Function(String token)? verifyEmail,
     TResult? Function(String phone)? updateUserPhone,
     TResult? Function(String token)? verifyPhone,
-    TResult? Function(String name, String dateOfBirth, String bio,
-            List<String> interests)?
-        updateUser,
+    TResult? Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult? Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult? Function()? googleAuth,
   }) {
@@ -397,9 +367,7 @@ class _$VerifyEmailEventImpl implements VerifyEmailEvent {
     TResult Function(String token)? verifyEmail,
     TResult Function(String phone)? updateUserPhone,
     TResult Function(String token)? verifyPhone,
-    TResult Function(String name, String dateOfBirth, String bio,
-            List<String> interests)?
-        updateUser,
+    TResult Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult Function()? googleAuth,
     required TResult orElse(),
@@ -458,33 +426,30 @@ class _$VerifyEmailEventImpl implements VerifyEmailEvent {
 }
 
 abstract class VerifyEmailEvent implements AuthEvent {
-  const factory VerifyEmailEvent({required final String token}) =
-      _$VerifyEmailEventImpl;
+  const factory VerifyEmailEvent({required final String token}) = _$VerifyEmailEventImpl;
 
   String get token;
 
   /// Create a copy of AuthEvent
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$VerifyEmailEventImplCopyWith<_$VerifyEmailEventImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  _$$VerifyEmailEventImplCopyWith<_$VerifyEmailEventImpl> get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class _$$UpdateUserPhoneEventImplCopyWith<$Res> {
-  factory _$$UpdateUserPhoneEventImplCopyWith(_$UpdateUserPhoneEventImpl value,
-          $Res Function(_$UpdateUserPhoneEventImpl) then) =
+  factory _$$UpdateUserPhoneEventImplCopyWith(
+          _$UpdateUserPhoneEventImpl value, $Res Function(_$UpdateUserPhoneEventImpl) then) =
       __$$UpdateUserPhoneEventImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String phone});
 }
 
 /// @nodoc
-class __$$UpdateUserPhoneEventImplCopyWithImpl<$Res>
-    extends _$AuthEventCopyWithImpl<$Res, _$UpdateUserPhoneEventImpl>
+class __$$UpdateUserPhoneEventImplCopyWithImpl<$Res> extends _$AuthEventCopyWithImpl<$Res, _$UpdateUserPhoneEventImpl>
     implements _$$UpdateUserPhoneEventImplCopyWith<$Res> {
-  __$$UpdateUserPhoneEventImplCopyWithImpl(_$UpdateUserPhoneEventImpl _value,
-      $Res Function(_$UpdateUserPhoneEventImpl) _then)
+  __$$UpdateUserPhoneEventImplCopyWithImpl(
+      _$UpdateUserPhoneEventImpl _value, $Res Function(_$UpdateUserPhoneEventImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of AuthEvent
@@ -532,10 +497,8 @@ class _$UpdateUserPhoneEventImpl implements UpdateUserPhoneEvent {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$UpdateUserPhoneEventImplCopyWith<_$UpdateUserPhoneEventImpl>
-      get copyWith =>
-          __$$UpdateUserPhoneEventImplCopyWithImpl<_$UpdateUserPhoneEventImpl>(
-              this, _$identity);
+  _$$UpdateUserPhoneEventImplCopyWith<_$UpdateUserPhoneEventImpl> get copyWith =>
+      __$$UpdateUserPhoneEventImplCopyWithImpl<_$UpdateUserPhoneEventImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -544,11 +507,8 @@ class _$UpdateUserPhoneEventImpl implements UpdateUserPhoneEvent {
     required TResult Function(String token) verifyEmail,
     required TResult Function(String phone) updateUserPhone,
     required TResult Function(String token) verifyPhone,
-    required TResult Function(
-            String name, String dateOfBirth, String bio, List<String> interests)
-        updateUser,
-    required TResult Function(String name, String dateOfBirth, String bio)
-        saveUser,
+    required TResult Function(String name, String dateOfBirth, String bio, List<String> interests) updateUser,
+    required TResult Function(String name, String dateOfBirth, String bio) saveUser,
     required TResult Function() googleAuth,
   }) {
     return updateUserPhone(phone);
@@ -561,9 +521,7 @@ class _$UpdateUserPhoneEventImpl implements UpdateUserPhoneEvent {
     TResult? Function(String token)? verifyEmail,
     TResult? Function(String phone)? updateUserPhone,
     TResult? Function(String token)? verifyPhone,
-    TResult? Function(String name, String dateOfBirth, String bio,
-            List<String> interests)?
-        updateUser,
+    TResult? Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult? Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult? Function()? googleAuth,
   }) {
@@ -577,9 +535,7 @@ class _$UpdateUserPhoneEventImpl implements UpdateUserPhoneEvent {
     TResult Function(String token)? verifyEmail,
     TResult Function(String phone)? updateUserPhone,
     TResult Function(String token)? verifyPhone,
-    TResult Function(String name, String dateOfBirth, String bio,
-            List<String> interests)?
-        updateUser,
+    TResult Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult Function()? googleAuth,
     required TResult orElse(),
@@ -638,33 +594,28 @@ class _$UpdateUserPhoneEventImpl implements UpdateUserPhoneEvent {
 }
 
 abstract class UpdateUserPhoneEvent implements AuthEvent {
-  const factory UpdateUserPhoneEvent({required final String phone}) =
-      _$UpdateUserPhoneEventImpl;
+  const factory UpdateUserPhoneEvent({required final String phone}) = _$UpdateUserPhoneEventImpl;
 
   String get phone;
 
   /// Create a copy of AuthEvent
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$UpdateUserPhoneEventImplCopyWith<_$UpdateUserPhoneEventImpl>
-      get copyWith => throw _privateConstructorUsedError;
+  _$$UpdateUserPhoneEventImplCopyWith<_$UpdateUserPhoneEventImpl> get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class _$$VerifyPhoneEventImplCopyWith<$Res> {
-  factory _$$VerifyPhoneEventImplCopyWith(_$VerifyPhoneEventImpl value,
-          $Res Function(_$VerifyPhoneEventImpl) then) =
+  factory _$$VerifyPhoneEventImplCopyWith(_$VerifyPhoneEventImpl value, $Res Function(_$VerifyPhoneEventImpl) then) =
       __$$VerifyPhoneEventImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String token});
 }
 
 /// @nodoc
-class __$$VerifyPhoneEventImplCopyWithImpl<$Res>
-    extends _$AuthEventCopyWithImpl<$Res, _$VerifyPhoneEventImpl>
+class __$$VerifyPhoneEventImplCopyWithImpl<$Res> extends _$AuthEventCopyWithImpl<$Res, _$VerifyPhoneEventImpl>
     implements _$$VerifyPhoneEventImplCopyWith<$Res> {
-  __$$VerifyPhoneEventImplCopyWithImpl(_$VerifyPhoneEventImpl _value,
-      $Res Function(_$VerifyPhoneEventImpl) _then)
+  __$$VerifyPhoneEventImplCopyWithImpl(_$VerifyPhoneEventImpl _value, $Res Function(_$VerifyPhoneEventImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of AuthEvent
@@ -713,8 +664,7 @@ class _$VerifyPhoneEventImpl implements VerifyPhoneEvent {
   @override
   @pragma('vm:prefer-inline')
   _$$VerifyPhoneEventImplCopyWith<_$VerifyPhoneEventImpl> get copyWith =>
-      __$$VerifyPhoneEventImplCopyWithImpl<_$VerifyPhoneEventImpl>(
-          this, _$identity);
+      __$$VerifyPhoneEventImplCopyWithImpl<_$VerifyPhoneEventImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -723,11 +673,8 @@ class _$VerifyPhoneEventImpl implements VerifyPhoneEvent {
     required TResult Function(String token) verifyEmail,
     required TResult Function(String phone) updateUserPhone,
     required TResult Function(String token) verifyPhone,
-    required TResult Function(
-            String name, String dateOfBirth, String bio, List<String> interests)
-        updateUser,
-    required TResult Function(String name, String dateOfBirth, String bio)
-        saveUser,
+    required TResult Function(String name, String dateOfBirth, String bio, List<String> interests) updateUser,
+    required TResult Function(String name, String dateOfBirth, String bio) saveUser,
     required TResult Function() googleAuth,
   }) {
     return verifyPhone(token);
@@ -740,9 +687,7 @@ class _$VerifyPhoneEventImpl implements VerifyPhoneEvent {
     TResult? Function(String token)? verifyEmail,
     TResult? Function(String phone)? updateUserPhone,
     TResult? Function(String token)? verifyPhone,
-    TResult? Function(String name, String dateOfBirth, String bio,
-            List<String> interests)?
-        updateUser,
+    TResult? Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult? Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult? Function()? googleAuth,
   }) {
@@ -756,9 +701,7 @@ class _$VerifyPhoneEventImpl implements VerifyPhoneEvent {
     TResult Function(String token)? verifyEmail,
     TResult Function(String phone)? updateUserPhone,
     TResult Function(String token)? verifyPhone,
-    TResult Function(String name, String dateOfBirth, String bio,
-            List<String> interests)?
-        updateUser,
+    TResult Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult Function()? googleAuth,
     required TResult orElse(),
@@ -817,34 +760,28 @@ class _$VerifyPhoneEventImpl implements VerifyPhoneEvent {
 }
 
 abstract class VerifyPhoneEvent implements AuthEvent {
-  const factory VerifyPhoneEvent({required final String token}) =
-      _$VerifyPhoneEventImpl;
+  const factory VerifyPhoneEvent({required final String token}) = _$VerifyPhoneEventImpl;
 
   String get token;
 
   /// Create a copy of AuthEvent
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$VerifyPhoneEventImplCopyWith<_$VerifyPhoneEventImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  _$$VerifyPhoneEventImplCopyWith<_$VerifyPhoneEventImpl> get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class _$$UpdateUserEventImplCopyWith<$Res> {
-  factory _$$UpdateUserEventImplCopyWith(_$UpdateUserEventImpl value,
-          $Res Function(_$UpdateUserEventImpl) then) =
+  factory _$$UpdateUserEventImplCopyWith(_$UpdateUserEventImpl value, $Res Function(_$UpdateUserEventImpl) then) =
       __$$UpdateUserEventImplCopyWithImpl<$Res>;
   @useResult
-  $Res call(
-      {String name, String dateOfBirth, String bio, List<String> interests});
+  $Res call({String name, String dateOfBirth, String bio, List<String> interests});
 }
 
 /// @nodoc
-class __$$UpdateUserEventImplCopyWithImpl<$Res>
-    extends _$AuthEventCopyWithImpl<$Res, _$UpdateUserEventImpl>
+class __$$UpdateUserEventImplCopyWithImpl<$Res> extends _$AuthEventCopyWithImpl<$Res, _$UpdateUserEventImpl>
     implements _$$UpdateUserEventImplCopyWith<$Res> {
-  __$$UpdateUserEventImplCopyWithImpl(
-      _$UpdateUserEventImpl _value, $Res Function(_$UpdateUserEventImpl) _then)
+  __$$UpdateUserEventImplCopyWithImpl(_$UpdateUserEventImpl _value, $Res Function(_$UpdateUserEventImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of AuthEvent
@@ -882,10 +819,7 @@ class __$$UpdateUserEventImplCopyWithImpl<$Res>
 
 class _$UpdateUserEventImpl implements UpdateUserEvent {
   const _$UpdateUserEventImpl(
-      {required this.name,
-      required this.dateOfBirth,
-      required this.bio,
-      required final List<String> interests})
+      {required this.name, required this.dateOfBirth, required this.bio, required final List<String> interests})
       : _interests = interests;
 
   @override
@@ -913,16 +847,13 @@ class _$UpdateUserEventImpl implements UpdateUserEvent {
         (other.runtimeType == runtimeType &&
             other is _$UpdateUserEventImpl &&
             (identical(other.name, name) || other.name == name) &&
-            (identical(other.dateOfBirth, dateOfBirth) ||
-                other.dateOfBirth == dateOfBirth) &&
+            (identical(other.dateOfBirth, dateOfBirth) || other.dateOfBirth == dateOfBirth) &&
             (identical(other.bio, bio) || other.bio == bio) &&
-            const DeepCollectionEquality()
-                .equals(other._interests, _interests));
+            const DeepCollectionEquality().equals(other._interests, _interests));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, name, dateOfBirth, bio,
-      const DeepCollectionEquality().hash(_interests));
+  int get hashCode => Object.hash(runtimeType, name, dateOfBirth, bio, const DeepCollectionEquality().hash(_interests));
 
   /// Create a copy of AuthEvent
   /// with the given fields replaced by the non-null parameter values.
@@ -930,8 +861,7 @@ class _$UpdateUserEventImpl implements UpdateUserEvent {
   @override
   @pragma('vm:prefer-inline')
   _$$UpdateUserEventImplCopyWith<_$UpdateUserEventImpl> get copyWith =>
-      __$$UpdateUserEventImplCopyWithImpl<_$UpdateUserEventImpl>(
-          this, _$identity);
+      __$$UpdateUserEventImplCopyWithImpl<_$UpdateUserEventImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -940,11 +870,8 @@ class _$UpdateUserEventImpl implements UpdateUserEvent {
     required TResult Function(String token) verifyEmail,
     required TResult Function(String phone) updateUserPhone,
     required TResult Function(String token) verifyPhone,
-    required TResult Function(
-            String name, String dateOfBirth, String bio, List<String> interests)
-        updateUser,
-    required TResult Function(String name, String dateOfBirth, String bio)
-        saveUser,
+    required TResult Function(String name, String dateOfBirth, String bio, List<String> interests) updateUser,
+    required TResult Function(String name, String dateOfBirth, String bio) saveUser,
     required TResult Function() googleAuth,
   }) {
     return updateUser(name, dateOfBirth, bio, interests);
@@ -957,9 +884,7 @@ class _$UpdateUserEventImpl implements UpdateUserEvent {
     TResult? Function(String token)? verifyEmail,
     TResult? Function(String phone)? updateUserPhone,
     TResult? Function(String token)? verifyPhone,
-    TResult? Function(String name, String dateOfBirth, String bio,
-            List<String> interests)?
-        updateUser,
+    TResult? Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult? Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult? Function()? googleAuth,
   }) {
@@ -973,9 +898,7 @@ class _$UpdateUserEventImpl implements UpdateUserEvent {
     TResult Function(String token)? verifyEmail,
     TResult Function(String phone)? updateUserPhone,
     TResult Function(String token)? verifyPhone,
-    TResult Function(String name, String dateOfBirth, String bio,
-            List<String> interests)?
-        updateUser,
+    TResult Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult Function()? googleAuth,
     required TResult orElse(),
@@ -1048,25 +971,21 @@ abstract class UpdateUserEvent implements AuthEvent {
   /// Create a copy of AuthEvent
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$UpdateUserEventImplCopyWith<_$UpdateUserEventImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  _$$UpdateUserEventImplCopyWith<_$UpdateUserEventImpl> get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class _$$SaveUserEventImplCopyWith<$Res> {
-  factory _$$SaveUserEventImplCopyWith(
-          _$SaveUserEventImpl value, $Res Function(_$SaveUserEventImpl) then) =
+  factory _$$SaveUserEventImplCopyWith(_$SaveUserEventImpl value, $Res Function(_$SaveUserEventImpl) then) =
       __$$SaveUserEventImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String name, String dateOfBirth, String bio});
 }
 
 /// @nodoc
-class __$$SaveUserEventImplCopyWithImpl<$Res>
-    extends _$AuthEventCopyWithImpl<$Res, _$SaveUserEventImpl>
+class __$$SaveUserEventImplCopyWithImpl<$Res> extends _$AuthEventCopyWithImpl<$Res, _$SaveUserEventImpl>
     implements _$$SaveUserEventImplCopyWith<$Res> {
-  __$$SaveUserEventImplCopyWithImpl(
-      _$SaveUserEventImpl _value, $Res Function(_$SaveUserEventImpl) _then)
+  __$$SaveUserEventImplCopyWithImpl(_$SaveUserEventImpl _value, $Res Function(_$SaveUserEventImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of AuthEvent
@@ -1098,8 +1017,7 @@ class __$$SaveUserEventImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$SaveUserEventImpl implements SaveUserEvent {
-  const _$SaveUserEventImpl(
-      {required this.name, required this.dateOfBirth, required this.bio});
+  const _$SaveUserEventImpl({required this.name, required this.dateOfBirth, required this.bio});
 
   @override
   final String name;
@@ -1119,8 +1037,7 @@ class _$SaveUserEventImpl implements SaveUserEvent {
         (other.runtimeType == runtimeType &&
             other is _$SaveUserEventImpl &&
             (identical(other.name, name) || other.name == name) &&
-            (identical(other.dateOfBirth, dateOfBirth) ||
-                other.dateOfBirth == dateOfBirth) &&
+            (identical(other.dateOfBirth, dateOfBirth) || other.dateOfBirth == dateOfBirth) &&
             (identical(other.bio, bio) || other.bio == bio));
   }
 
@@ -1142,11 +1059,8 @@ class _$SaveUserEventImpl implements SaveUserEvent {
     required TResult Function(String token) verifyEmail,
     required TResult Function(String phone) updateUserPhone,
     required TResult Function(String token) verifyPhone,
-    required TResult Function(
-            String name, String dateOfBirth, String bio, List<String> interests)
-        updateUser,
-    required TResult Function(String name, String dateOfBirth, String bio)
-        saveUser,
+    required TResult Function(String name, String dateOfBirth, String bio, List<String> interests) updateUser,
+    required TResult Function(String name, String dateOfBirth, String bio) saveUser,
     required TResult Function() googleAuth,
   }) {
     return saveUser(name, dateOfBirth, bio);
@@ -1159,9 +1073,7 @@ class _$SaveUserEventImpl implements SaveUserEvent {
     TResult? Function(String token)? verifyEmail,
     TResult? Function(String phone)? updateUserPhone,
     TResult? Function(String token)? verifyPhone,
-    TResult? Function(String name, String dateOfBirth, String bio,
-            List<String> interests)?
-        updateUser,
+    TResult? Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult? Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult? Function()? googleAuth,
   }) {
@@ -1175,9 +1087,7 @@ class _$SaveUserEventImpl implements SaveUserEvent {
     TResult Function(String token)? verifyEmail,
     TResult Function(String phone)? updateUserPhone,
     TResult Function(String token)? verifyPhone,
-    TResult Function(String name, String dateOfBirth, String bio,
-            List<String> interests)?
-        updateUser,
+    TResult Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult Function()? googleAuth,
     required TResult orElse(),
@@ -1237,9 +1147,7 @@ class _$SaveUserEventImpl implements SaveUserEvent {
 
 abstract class SaveUserEvent implements AuthEvent {
   const factory SaveUserEvent(
-      {required final String name,
-      required final String dateOfBirth,
-      required final String bio}) = _$SaveUserEventImpl;
+      {required final String name, required final String dateOfBirth, required final String bio}) = _$SaveUserEventImpl;
 
   String get name;
   String get dateOfBirth;
@@ -1248,23 +1156,19 @@ abstract class SaveUserEvent implements AuthEvent {
   /// Create a copy of AuthEvent
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$SaveUserEventImplCopyWith<_$SaveUserEventImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  _$$SaveUserEventImplCopyWith<_$SaveUserEventImpl> get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class _$$GoogleAuthEventImplCopyWith<$Res> {
-  factory _$$GoogleAuthEventImplCopyWith(_$GoogleAuthEventImpl value,
-          $Res Function(_$GoogleAuthEventImpl) then) =
+  factory _$$GoogleAuthEventImplCopyWith(_$GoogleAuthEventImpl value, $Res Function(_$GoogleAuthEventImpl) then) =
       __$$GoogleAuthEventImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$GoogleAuthEventImplCopyWithImpl<$Res>
-    extends _$AuthEventCopyWithImpl<$Res, _$GoogleAuthEventImpl>
+class __$$GoogleAuthEventImplCopyWithImpl<$Res> extends _$AuthEventCopyWithImpl<$Res, _$GoogleAuthEventImpl>
     implements _$$GoogleAuthEventImplCopyWith<$Res> {
-  __$$GoogleAuthEventImplCopyWithImpl(
-      _$GoogleAuthEventImpl _value, $Res Function(_$GoogleAuthEventImpl) _then)
+  __$$GoogleAuthEventImplCopyWithImpl(_$GoogleAuthEventImpl _value, $Res Function(_$GoogleAuthEventImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of AuthEvent
@@ -1283,8 +1187,7 @@ class _$GoogleAuthEventImpl implements GoogleAuthEvent {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$GoogleAuthEventImpl);
+    return identical(this, other) || (other.runtimeType == runtimeType && other is _$GoogleAuthEventImpl);
   }
 
   @override
@@ -1297,11 +1200,8 @@ class _$GoogleAuthEventImpl implements GoogleAuthEvent {
     required TResult Function(String token) verifyEmail,
     required TResult Function(String phone) updateUserPhone,
     required TResult Function(String token) verifyPhone,
-    required TResult Function(
-            String name, String dateOfBirth, String bio, List<String> interests)
-        updateUser,
-    required TResult Function(String name, String dateOfBirth, String bio)
-        saveUser,
+    required TResult Function(String name, String dateOfBirth, String bio, List<String> interests) updateUser,
+    required TResult Function(String name, String dateOfBirth, String bio) saveUser,
     required TResult Function() googleAuth,
   }) {
     return googleAuth();
@@ -1314,9 +1214,7 @@ class _$GoogleAuthEventImpl implements GoogleAuthEvent {
     TResult? Function(String token)? verifyEmail,
     TResult? Function(String phone)? updateUserPhone,
     TResult? Function(String token)? verifyPhone,
-    TResult? Function(String name, String dateOfBirth, String bio,
-            List<String> interests)?
-        updateUser,
+    TResult? Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult? Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult? Function()? googleAuth,
   }) {
@@ -1330,9 +1228,7 @@ class _$GoogleAuthEventImpl implements GoogleAuthEvent {
     TResult Function(String token)? verifyEmail,
     TResult Function(String phone)? updateUserPhone,
     TResult Function(String token)? verifyPhone,
-    TResult Function(String name, String dateOfBirth, String bio,
-            List<String> interests)?
-        updateUser,
+    TResult Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult Function()? googleAuth,
     required TResult orElse(),
@@ -1407,14 +1303,12 @@ mixin _$AuthState {
   /// Create a copy of AuthState
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $AuthStateCopyWith<AuthState> get copyWith =>
-      throw _privateConstructorUsedError;
+  $AuthStateCopyWith<AuthState> get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $AuthStateCopyWith<$Res> {
-  factory $AuthStateCopyWith(AuthState value, $Res Function(AuthState) then) =
-      _$AuthStateCopyWithImpl<$Res, AuthState>;
+  factory $AuthStateCopyWith(AuthState value, $Res Function(AuthState) then) = _$AuthStateCopyWithImpl<$Res, AuthState>;
   @useResult
   $Res call(
       {String name,
@@ -1430,8 +1324,7 @@ abstract class $AuthStateCopyWith<$Res> {
 }
 
 /// @nodoc
-class _$AuthStateCopyWithImpl<$Res, $Val extends AuthState>
-    implements $AuthStateCopyWith<$Res> {
+class _$AuthStateCopyWithImpl<$Res, $Val extends AuthState> implements $AuthStateCopyWith<$Res> {
   _$AuthStateCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
@@ -1514,10 +1407,8 @@ class _$AuthStateCopyWithImpl<$Res, $Val extends AuthState>
 }
 
 /// @nodoc
-abstract class _$$AuthStateImplCopyWith<$Res>
-    implements $AuthStateCopyWith<$Res> {
-  factory _$$AuthStateImplCopyWith(
-          _$AuthStateImpl value, $Res Function(_$AuthStateImpl) then) =
+abstract class _$$AuthStateImplCopyWith<$Res> implements $AuthStateCopyWith<$Res> {
+  factory _$$AuthStateImplCopyWith(_$AuthStateImpl value, $Res Function(_$AuthStateImpl) then) =
       __$$AuthStateImplCopyWithImpl<$Res>;
   @override
   @useResult
@@ -1537,12 +1428,9 @@ abstract class _$$AuthStateImplCopyWith<$Res>
 }
 
 /// @nodoc
-class __$$AuthStateImplCopyWithImpl<$Res>
-    extends _$AuthStateCopyWithImpl<$Res, _$AuthStateImpl>
+class __$$AuthStateImplCopyWithImpl<$Res> extends _$AuthStateCopyWithImpl<$Res, _$AuthStateImpl>
     implements _$$AuthStateImplCopyWith<$Res> {
-  __$$AuthStateImplCopyWithImpl(
-      _$AuthStateImpl _value, $Res Function(_$AuthStateImpl) _then)
-      : super(_value, _then);
+  __$$AuthStateImplCopyWithImpl(_$AuthStateImpl _value, $Res Function(_$AuthStateImpl) _then) : super(_value, _then);
 
   /// Create a copy of AuthState
   /// with the given fields replaced by the non-null parameter values.
@@ -1633,21 +1521,16 @@ class _$AuthStateImpl implements _AuthState {
         (other.runtimeType == runtimeType &&
             other is _$AuthStateImpl &&
             (identical(other.name, name) || other.name == name) &&
-            (identical(other.dateOfBirth, dateOfBirth) ||
-                other.dateOfBirth == dateOfBirth) &&
+            (identical(other.dateOfBirth, dateOfBirth) || other.dateOfBirth == dateOfBirth) &&
             (identical(other.bio, bio) || other.bio == bio) &&
             (identical(other.status, status) || other.status == status) &&
-            (identical(other.errorMessage, errorMessage) ||
-                other.errorMessage == errorMessage) &&
-            (identical(other.authModel, authModel) ||
-                other.authModel == authModel) &&
-            (identical(other.userModel, userModel) ||
-                other.userModel == userModel));
+            (identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage) &&
+            (identical(other.authModel, authModel) || other.authModel == authModel) &&
+            (identical(other.userModel, userModel) || other.userModel == userModel));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, name, dateOfBirth, bio, status,
-      errorMessage, authModel, userModel);
+  int get hashCode => Object.hash(runtimeType, name, dateOfBirth, bio, status, errorMessage, authModel, userModel);
 
   /// Create a copy of AuthState
   /// with the given fields replaced by the non-null parameter values.
@@ -1687,6 +1570,5 @@ abstract class _AuthState implements AuthState {
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$AuthStateImplCopyWith<_$AuthStateImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  _$$AuthStateImplCopyWith<_$AuthStateImpl> get copyWith => throw _privateConstructorUsedError;
 }

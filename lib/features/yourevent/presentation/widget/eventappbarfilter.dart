@@ -1,0 +1,60 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_vibrate/flutter_vibrate.dart';
+import 'package:tribe/core/constants/app_color.dart';
+import 'package:tribe/core/constants/app_size.dart';
+import 'package:tribe/core/helpers/ui_helpers.dart';
+
+class EventAppBarFilter extends StatefulWidget {
+  const EventAppBarFilter({
+    required this.selectedIndex,
+    required this.onChange,
+    super.key,
+  });
+  final int selectedIndex;
+  final void Function(int) onChange;
+
+  @override
+  State<EventAppBarFilter> createState() => _EventAppBarFilterState();
+}
+
+class _EventAppBarFilterState extends State<EventAppBarFilter> {
+  @override
+  Widget build(BuildContext context) {
+    final filters = <String>['All', 'Attending', 'Saved'];
+
+    return Expanded(
+      child: SizedBox(
+        height: 38,
+        child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            shrinkWrap: true,
+            itemCount: filters.length,
+            separatorBuilder: (context, index) => AppSizes.w(8),
+            itemBuilder: (context, index) {
+              final isSelected = index == widget.selectedIndex;
+              return GestureDetector(
+                onTap: () {
+                  UiHelpers.hapticFeedback(FeedbackType.medium);
+                  widget.onChange(index);
+                },
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 300),
+                  curve: Curves.easeInOut,
+                  decoration: BoxDecoration(
+                    color: isSelected ? AppColor.black : AppColor.borderColor,
+                    borderRadius: BorderRadius.circular(100),
+                    border: Border.all(color: AppColor.grey100, width: 1),
+                  ),
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: Text(
+                    filters[index],
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(),
+                  ),
+                ),
+              );
+            }),
+      ),
+    );
+  }
+}

@@ -21,16 +21,14 @@ class UpdateNotificationPreferenceParams extends Equatable {
 }
 
 @lazySingleton
-class UpdateNotificationPreferenceUsecase
-    extends UseCase<bool, UpdateNotificationPreferenceParams> {
+class UpdateNotificationPreferenceUsecase extends UseCase<bool, UpdateNotificationPreferenceParams> {
   UpdateNotificationPreferenceUsecase({
     required this.repository,
   });
   final ProfileRepository repository;
 
   @override
-  Future<Either<Failure, bool>> call(
-      UpdateNotificationPreferenceParams params) {
+  Future<Either<Failure, bool>> call(UpdateNotificationPreferenceParams params) {
     return repository.updateNotificationPreference(
       preferenceName: params.preferenceName,
       value: params.value,

@@ -19,6 +19,7 @@ import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:tribe/features/profile/presentation/widget/profilebtn.dart';
 import 'package:tribe/gen/assets.gen.dart';
+import 'package:tribe/l10n/l10n.dart';
 import 'package:tribe/utils/validators.dart';
 
 import '../../../../utils/logger.dart';
@@ -62,11 +63,6 @@ class _EditProfileViewState extends State<EditProfileView> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     final user = context.watch<ProfileBloc>().state.user;
-    // _imageUrl = File('');
-    // _isFormValid = true;
-    // _fullNameController.text = user.name ?? '';
-    // _bioController.text = user.bio ?? '';
-    // _birthdayController.text = formatDate(user.dateOfBirth ?? DateTime.now());
     _emailController.text = user.email ?? '';
     _phoneController.text = user.phone ?? '';
   }
@@ -107,35 +103,29 @@ class _EditProfileViewState extends State<EditProfileView> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return CustomScaffold(
       appBar: const CustomAppBar(),
       body: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
           if (state.status == ProfileStatus.updateUserPhotoError) {
-            UiHelpers.showToast(
-                'error', 'Error updating user photo, please try again');
+            UiHelpers.showToast('error', l10n.updateuserphotoerror);
           } else if (state.status == ProfileStatus.updateUserPhotoSuccess) {
-            // UiHelpers.showToast('success', 'User photo updated successfully');
             context.read<ProfileBloc>().add(const ProfileEvent.getUser());
           } else if (state.status == ProfileStatus.deletePhotoError) {
-            UiHelpers.showToast(
-                'error', 'Error deleting user photo, please try again');
+            UiHelpers.showToast('error', l10n.deleteuserphotoerror);
           } else if (state.status == ProfileStatus.deletePhotoSuccess) {
-            // UiHelpers.showToast('success', 'User photo deleted successfully');
             context.read<ProfileBloc>().add(const ProfileEvent.getUser());
           } else if (state.status == ProfileStatus.updateUserError) {
-            UiHelpers.showToast(
-                'error', 'Error updating user, please try again');
+            UiHelpers.showToast('error', l10n.updateusererror);
           } else if (state.status == ProfileStatus.updateUserSuccess) {
-            UiHelpers.showToast('success', 'User updated successfully');
+            UiHelpers.showToast('success', l10n.updateusersuccess);
             context.read<ProfileBloc>().add(const ProfileEvent.getUser());
           }
         },
         builder: (context, state) {
           if (state.status == ProfileStatus.updateUserLoading) {
-            return const CustomLoading(
-              title: 'Saving Changes',
-            );
+            return CustomLoading(title: l10n.savingchanges);
           }
           return SingleChildScrollView(
             child: Container(
@@ -144,19 +134,15 @@ class _EditProfileViewState extends State<EditProfileView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Profile Picture',
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w700),
+                    l10n.profilepicture,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
                   ),
                   AppSizes.h(20),
                   Row(
                     children: [
                       CustomCircularAvatar(
                         imageUrl: state.user.picture ?? '',
-                        isLoading: state.status ==
-                                ProfileStatus.updateUserPhotoLoading ||
+                        isLoading: state.status == ProfileStatus.updateUserPhotoLoading ||
                             state.status == ProfileStatus.deletePhotoLoading,
                       ),
                       AppSizes.w(26),
@@ -169,16 +155,13 @@ class _EditProfileViewState extends State<EditProfileView> {
                                   ? Column(
                                       children: [
                                         ProfileBtn(
-                                          title: 'Remove Photo',
-                                          width: AppSizes.screenWidth(context),
+                                          title: l10n.removephoto,
                                           onTap: () => _removeUserPhoto(),
                                         ),
                                         AppSizes.h(10),
                                         ProfileBtn(
-                                          title: 'Change Photo',
-                                          width: AppSizes.screenWidth(context),
-                                          onTap: () =>
-                                              CustomImagePicker().showOptions(
+                                          title: l10n.changephoto,
+                                          onTap: () => CustomImagePicker().showOptions(
                                             context,
                                             (File pickedImage) {
                                               setState(() {
@@ -191,10 +174,8 @@ class _EditProfileViewState extends State<EditProfileView> {
                                       ],
                                     )
                                   : ProfileBtn(
-                                      title: 'Upload a Photo',
-                                      width: AppSizes.screenWidth(context),
-                                      onTap: () =>
-                                          CustomImagePicker().showOptions(
+                                      title: l10n.uploadaphoto,
+                                      onTap: () => CustomImagePicker().showOptions(
                                         context,
                                         (File pickedImage) {
                                           setState(() {
@@ -216,23 +197,23 @@ class _EditProfileViewState extends State<EditProfileView> {
                       key: _formKey,
                       child: Column(
                         children: [
-                          const CustomInputFieldLabel(
-                            label: 'Full Name',
+                          CustomInputFieldLabel(
+                            label: l10n.fullName,
                           ),
                           AppSizes.h(10),
                           CustomInputField(
                             controller: _fullNameController,
                             currentFocus: _fullNameFocusNode,
-                            hintText: 'Full Name',
+                            hintText: l10n.fullName,
                             validator: (value) => Validators.validateField(
-                              'Full Name',
+                              l10n.fullName,
                               value,
                             ),
                             onChanged: (p0) => checkValidity(),
                           ),
                           AppSizes.h(20),
-                          const CustomInputFieldLabel(
-                            label: 'Bio',
+                          CustomInputFieldLabel(
+                            label: l10n.bio,
                           ),
                           AppSizes.h(10),
                           CustomInputField(
@@ -241,25 +222,24 @@ class _EditProfileViewState extends State<EditProfileView> {
                             inputFormatters: [
                               LengthLimitingTextInputFormatter(250),
                             ],
-                            hintText: 'Bio',
+                            hintText: l10n.bio,
                             validator: (value) => Validators.validateField(
-                              'Bio',
+                              l10n.bio,
                               value,
                             ),
                             onChanged: (p0) => checkValidity(),
                             maxlines: 3,
                           ),
                           AppSizes.h(20),
-                          const CustomInputFieldLabel(
-                            label: 'Birthday',
+                          CustomInputFieldLabel(
+                            label: l10n.birthday,
                           ),
                           AppSizes.h(10),
                           GestureDetector(
                             onTap: () async {
                               final date = await UiHelpers.datePicker(context);
                               if (date != null) {
-                                final formattedDate =
-                                    DateFormat('MM/dd/yyyy').format(date);
+                                final formattedDate = DateFormat('MM/dd/yyyy').format(date);
                                 _birthdayController.text = formattedDate;
                                 checkValidity();
                               } else {}
@@ -272,7 +252,7 @@ class _EditProfileViewState extends State<EditProfileView> {
                               currentFocus: _birthdayFocusNode,
                               keyboardType: TextInputType.datetime,
                               validator: (value) => Validators.validateField(
-                                'Birthday',
+                                l10n.birthday,
                                 value,
                               ),
                               onChanged: (p0) => checkValidity(),
@@ -280,25 +260,23 @@ class _EditProfileViewState extends State<EditProfileView> {
                           ),
                           AppSizes.h(20),
                           CustomInputFieldLabel(
-                            label: 'Email',
-                            content: 'change',
-                            onTap: () => UiHelpers.navigateToPage(
-                                RoutesManager.updateEmailRoute),
+                            label: l10n.email,
+                            content: l10n.change,
+                            onTap: () => UiHelpers.navigateToPage(RoutesManager.updateEmailRoute),
                           ),
                           AppSizes.h(10),
                           CustomInputField(
                             controller: _emailController,
                             currentFocus: _emailFocusNode,
                             enabled: false,
-                            hintText: 'Email',
-                            validator: (value) =>
-                                Validators.validateEmail(value),
+                            hintText: l10n.email,
+                            validator: (value) => Validators.validateEmail(value),
                             onChanged: (p0) => checkValidity(),
                           ),
                           AppSizes.h(20),
                           CustomInputFieldLabel(
-                            label: 'Phone Number',
-                            content: 'change',
+                            label: l10n.phoneNumberHint,
+                            content: l10n.change,
                             onTap: () => UiHelpers.navigateToPage(
                               RoutesManager.updatePhoneRoute,
                             ),
@@ -308,9 +286,9 @@ class _EditProfileViewState extends State<EditProfileView> {
                             controller: _phoneController,
                             currentFocus: _phoneFocusNode,
                             enabled: false,
-                            hintText: 'Phone Number',
+                            hintText: l10n.phoneNumberHint,
                             validator: (value) => Validators.validateField(
-                              'Phone Number',
+                              l10n.phoneNumberHint,
                               value,
                             ),
                             onChanged: (p0) => checkValidity(),
@@ -318,31 +296,22 @@ class _EditProfileViewState extends State<EditProfileView> {
                         ],
                       )),
                   AppSizes.h(40),
-                  CustomButton(
-                    text: 'Save Changes',
-                    textColor: _isFormValid
-                        ? (Theme.of(context).brightness == Brightness.light
-                            ? AppColor.white
-                            : AppColor.black)
-                        : (Theme.of(context).brightness == Brightness.light
-                            ? AppColor.black
-                            : AppColor.white),
-                    backgroundColor: _isFormValid
-                        ? (Theme.of(context).brightness == Brightness.light
-                            ? AppColor.black
-                            : AppColor.white)
-                        : (Theme.of(context).brightness == Brightness.light
-                            ? AppColor.white
-                            : Colors.transparent),
-                    borderColor: _isFormValid
-                        ? (Theme.of(context).brightness == Brightness.light
-                            ? AppColor.white
-                            : AppColor.black)
-                        : (Theme.of(context).brightness == Brightness.light
-                            ? AppColor.black
-                            : AppColor.grey100),
-                    onPressed: _isFormValid ? () => onPressed() : null,
-                    isLoading: state.status == ProfileStatus.updateUserLoading,
+                  SizedBox(
+                    width: double.infinity,
+                    child: CustomButton(
+                      text: l10n.savechanges,
+                      textColor: _isFormValid
+                          ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
+                          : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white),
+                      backgroundColor: _isFormValid
+                          ? (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white)
+                          : (Theme.of(context).brightness == Brightness.light ? AppColor.white : Colors.transparent),
+                      borderColor: _isFormValid
+                          ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
+                          : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.grey100),
+                      onPressed: _isFormValid ? () => onPressed() : null,
+                      isLoading: state.status == ProfileStatus.updateUserLoading,
+                    ),
                   )
                 ],
               ),

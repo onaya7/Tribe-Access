@@ -11,8 +11,7 @@ class AuthModel with _$AuthModel {
     @JsonKey(name: 'authToken') String? authToken,
   }) = _AuthModel;
 
-  factory AuthModel.fromJson(Map<String, dynamic> json) =>
-      _$AuthModelFromJson(json);
+  factory AuthModel.fromJson(Map<String, dynamic> json) => _$AuthModelFromJson(json);
 }
 
 @freezed
@@ -45,15 +44,13 @@ class UserPreferenceModel with _$UserPreferenceModel {
     @JsonKey(name: 'userPreference') UserPreference? userPreference,
   }) = _UserPreferenceModel;
 
-  factory UserPreferenceModel.fromJson(Map<String, dynamic> json) =>
-      _$UserPreferenceModelFromJson(json);
+  factory UserPreferenceModel.fromJson(Map<String, dynamic> json) => _$UserPreferenceModelFromJson(json);
 }
 
 @freezed
 class UserPreference with _$UserPreference {
   const factory UserPreference({
-    @JsonKey(name: 'notificationPreferences')
-    NotificationPreferences? notificationPreferences,
+    @JsonKey(name: 'notificationPreferences') NotificationPreferences? notificationPreferences,
     @JsonKey(name: '_id') String? id,
     @JsonKey(name: 'userId') String? userId,
     @JsonKey(name: 'languagePreference') String? languagePreference,
@@ -63,8 +60,7 @@ class UserPreference with _$UserPreference {
     @JsonKey(name: '__v') int? v,
   }) = _UserPreference;
 
-  factory UserPreference.fromJson(Map<String, dynamic> json) =>
-      _$UserPreferenceFromJson(json);
+  factory UserPreference.fromJson(Map<String, dynamic> json) => _$UserPreferenceFromJson(json);
 }
 
 @freezed
@@ -77,6 +73,5 @@ class NotificationPreferences with _$NotificationPreferences {
     @JsonKey(name: 'appUpdates') bool? appUpdates,
   }) = _NotificationPreferences;
 
-  factory NotificationPreferences.fromJson(Map<String, dynamic> json) =>
-      _$NotificationPreferencesFromJson(json);
+  factory NotificationPreferences.fromJson(Map<String, dynamic> json) => _$NotificationPreferencesFromJson(json);
 }

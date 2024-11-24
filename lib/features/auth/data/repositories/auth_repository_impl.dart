@@ -57,15 +57,11 @@ class AuthRepositoryImpl implements AuthRepository {
           phone: result.user?.phone,
           bio: result.user?.bio,
           dateOfBirth: result.user?.dateOfBirth,
-          newEventsNearYou:
-              result.userPreference?.notificationPreferences?.newEventsNearYou,
-          eventsBasedOnInterest: result
-              .userPreference?.notificationPreferences?.eventsBasedOnInterest,
+          newEventsNearYou: result.userPreference?.notificationPreferences?.newEventsNearYou,
+          eventsBasedOnInterest: result.userPreference?.notificationPreferences?.eventsBasedOnInterest,
           reminders: result.userPreference?.notificationPreferences?.reminders,
-          offersDiscounts:
-              result.userPreference?.notificationPreferences?.offersDiscounts,
-          appUpdates:
-              result.userPreference?.notificationPreferences?.appUpdates,
+          offersDiscounts: result.userPreference?.notificationPreferences?.offersDiscounts,
+          appUpdates: result.userPreference?.notificationPreferences?.appUpdates,
           userId: result.userPreference?.userId,
           languagePreference: result.userPreference?.languagePreference,
           sharePrivateData: result.userPreference?.sharePrivateData,
@@ -159,15 +155,11 @@ class AuthRepositoryImpl implements AuthRepository {
           phone: result.user?.phone,
           bio: result.user?.bio,
           dateOfBirth: result.user?.dateOfBirth,
-          newEventsNearYou:
-              result.userPreference?.notificationPreferences?.newEventsNearYou,
-          eventsBasedOnInterest: result
-              .userPreference?.notificationPreferences?.eventsBasedOnInterest,
+          newEventsNearYou: result.userPreference?.notificationPreferences?.newEventsNearYou,
+          eventsBasedOnInterest: result.userPreference?.notificationPreferences?.eventsBasedOnInterest,
           reminders: result.userPreference?.notificationPreferences?.reminders,
-          offersDiscounts:
-              result.userPreference?.notificationPreferences?.offersDiscounts,
-          appUpdates:
-              result.userPreference?.notificationPreferences?.appUpdates,
+          offersDiscounts: result.userPreference?.notificationPreferences?.offersDiscounts,
+          appUpdates: result.userPreference?.notificationPreferences?.appUpdates,
           userId: result.userPreference?.userId,
           languagePreference: result.userPreference?.languagePreference,
           sharePrivateData: result.userPreference?.sharePrivateData,

@@ -1,0 +1,5 @@
+fix: Rider SignUp issues
+fix: Rider SignIn issues
+fix: Rider Support issues
+fix: Rider Profile issues
+fix: Rider Trips issues

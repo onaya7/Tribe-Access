@@ -16,8 +16,7 @@ class UpdateUserInterestsParams extends Equatable {
 }
 
 @lazySingleton
-class UpdateUserInterestsUsecase
-    extends UseCase<bool, UpdateUserInterestsParams> {
+class UpdateUserInterestsUsecase extends UseCase<bool, UpdateUserInterestsParams> {
   UpdateUserInterestsUsecase({
     required this.repository,
   });

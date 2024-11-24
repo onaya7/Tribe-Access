@@ -63,21 +63,15 @@ class _SignUpViewState extends State<SignUpView> {
     final l10n = context.l10n;
     setState(() {
       _fullNameCompleted = _fullNameController.text.isNotEmpty &&
-          Validators.validateField(l10n.fullName, _fullNameController.text) ==
-              null;
+          Validators.validateField(l10n.fullName, _fullNameController.text) == null;
       _phoneCompleted = _phoneController.text.isNotEmpty &&
-          Validators.validateField(
-                  l10n.phoneNumberHint, _phoneController.text) ==
-              null;
+          Validators.validateField(l10n.phoneNumberHint, _phoneController.text) == null;
       _codeCompleted = _codeController.text.isNotEmpty &&
-          Validators.validateField(
-                  l10n.enter6DigitCode, _codeController.text) ==
-              null;
+          Validators.validateField(l10n.enter6DigitCode, _codeController.text) == null;
       _birthdayCompleted = _birthdayController.text.isNotEmpty &&
-          Validators.validateField(l10n.birthday, _birthdayController.text) ==
-              null;
-      _aboutCompleted = _aboutController.text.isNotEmpty &&
-          Validators.validateField(l10n.about, _aboutController.text) == null;
+          Validators.validateField(l10n.birthday, _birthdayController.text) == null;
+      _aboutCompleted =
+          _aboutController.text.isNotEmpty && Validators.validateField(l10n.about, _aboutController.text) == null;
     });
   }
 
@@ -173,10 +167,7 @@ class _SignUpViewState extends State<SignUpView> {
                             const Gap(4),
                             Text(
                               details[index]['description']!,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .titleMedium
-                                  ?.copyWith(color: AppColor.gray9),
+                              style: Theme.of(context).textTheme.titleMedium?.copyWith(color: AppColor.gray9),
                             ),
                             const Gap(24),
                             if (_position == 0)
@@ -224,11 +215,9 @@ class _SignUpViewState extends State<SignUpView> {
                             else if (_position == 3)
                               GestureDetector(
                                 onTap: () async {
-                                  final date =
-                                      await UiHelpers.datePicker(context);
+                                  final date = await UiHelpers.datePicker(context);
                                   if (date != null) {
-                                    final formattedDate =
-                                        DateFormat('MM/dd/yyyy').format(date);
+                                    final formattedDate = DateFormat('MM/dd/yyyy').format(date);
                                     _birthdayController.text = formattedDate;
                                     checkValidity();
                                   }
@@ -240,8 +229,7 @@ class _SignUpViewState extends State<SignUpView> {
                                   currentFocus: _birthdayFocusNode,
                                   labelText: l10n.birthday,
                                   keyboardType: TextInputType.datetime,
-                                  validator: (value) =>
-                                      Validators.validateField(
+                                  validator: (value) => Validators.validateField(
                                     l10n.birthday,
                                     value,
                                   ),
@@ -284,29 +272,21 @@ class _SignUpViewState extends State<SignUpView> {
                     top: 12,
                     bottom: 20,
                   ),
-                  child: CustomButton(
-                    text: _position == details.length - 1
-                        ? l10n.submit
-                        : l10n.next,
-                    textColor: _isNextEnabled()
-                        ? (Theme.of(context).brightness == Brightness.light
-                            ? AppColor.white
-                            : AppColor.black)
-                        : (Theme.of(context).brightness == Brightness.light
-                            ? AppColor.black
-                            : AppColor.gray9),
-                    backgroundColor: _isNextEnabled()
-                        ? (Theme.of(context).brightness == Brightness.light
-                            ? AppColor.black
-                            : AppColor.white)
-                        : (Theme.of(context).brightness == Brightness.light
-                            ? AppColor.gray5
-                            : AppColor.gray12),
-                    onPressed: _handleButtonPress,
-                    isLoading:
-                        state.status == AuthStatus.updateUserPhoneLoading ||
-                            state.status == AuthStatus.verifyPhoneLoading ||
-                            state.status == AuthStatus.updateUserLoading,
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: CustomButton(
+                      text: _position == details.length - 1 ? l10n.submit : l10n.next,
+                      textColor: _isNextEnabled()
+                          ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
+                          : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.gray9),
+                      backgroundColor: _isNextEnabled()
+                          ? (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white)
+                          : (Theme.of(context).brightness == Brightness.light ? AppColor.gray5 : AppColor.gray12),
+                      onPressed: _handleButtonPress,
+                      isLoading: state.status == AuthStatus.updateUserPhoneLoading ||
+                          state.status == AuthStatus.verifyPhoneLoading ||
+                          state.status == AuthStatus.updateUserLoading,
+                    ),
                   ),
                 ),
               ],
@@ -379,20 +359,15 @@ class _SignUpViewState extends State<SignUpView> {
   void focusFieldBasedOnPosition(int index) {
     switch (index) {
       case 0:
-        WidgetsBinding.instance
-            .addPostFrameCallback((_) => _fullNameFocusNode.requestFocus());
+        WidgetsBinding.instance.addPostFrameCallback((_) => _fullNameFocusNode.requestFocus());
       case 1:
-        WidgetsBinding.instance
-            .addPostFrameCallback((_) => _phoneFocusNode.requestFocus());
+        WidgetsBinding.instance.addPostFrameCallback((_) => _phoneFocusNode.requestFocus());
       case 2:
-        WidgetsBinding.instance
-            .addPostFrameCallback((_) => _codeFocusNode.requestFocus());
+        WidgetsBinding.instance.addPostFrameCallback((_) => _codeFocusNode.requestFocus());
       case 3:
-        WidgetsBinding.instance
-            .addPostFrameCallback((_) => _birthdayFocusNode.requestFocus());
+        WidgetsBinding.instance.addPostFrameCallback((_) => _birthdayFocusNode.requestFocus());
       case 4:
-        WidgetsBinding.instance
-            .addPostFrameCallback((_) => _aboutFocusNode.requestFocus());
+        WidgetsBinding.instance.addPostFrameCallback((_) => _aboutFocusNode.requestFocus());
     }
   }
 }

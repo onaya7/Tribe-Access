@@ -10,6 +10,7 @@ import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:tribe/gen/assets.gen.dart';
+import 'package:tribe/l10n/l10n.dart';
 import 'package:tribe/utils/validators.dart';
 
 class UpdateEmailView extends StatefulWidget {
@@ -41,13 +42,13 @@ class _UpdateEmailViewState extends State<UpdateEmailView> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return CustomScaffold(
       appBar: const CustomAppBar(),
       body: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
           if (state.status == ProfileStatus.updateUserEmailError) {
-            UiHelpers.showToast(
-                'error', 'Error updating email address. Please try again');
+            UiHelpers.showToast('error', l10n.updateuseremailerror);
           } else if (state.status == ProfileStatus.updateUserEmailSuccess) {
             context.read<ProfileBloc>().add(ProfileEvent.saveEmailPhone(
                   email: _textController.text,
@@ -62,12 +63,12 @@ class _UpdateEmailViewState extends State<UpdateEmailView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Update email address',
+                  l10n.updateemailaddress,
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
                 AppSizes.h(4),
                 Text(
-                  'Enter your new email address. We’ll send you a verification code. ',
+                  l10n.updateemailaddressdesc,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         color: AppColor.gray9,
                       ),
@@ -81,7 +82,7 @@ class _UpdateEmailViewState extends State<UpdateEmailView> {
                         CustomInputField(
                           controller: _textController,
                           currentFocus: _focusNode,
-                          labelText: 'Enter new email address',
+                          labelText: l10n.updateemaillabelhint,
                           prefixIconPath: Assets.icons.mail.path,
                           keyboardType: TextInputType.emailAddress,
                           validator: (value) => Validators.validateEmail(value),
@@ -91,25 +92,19 @@ class _UpdateEmailViewState extends State<UpdateEmailView> {
                     ),
                   ),
                 ),
-                CustomButton(
-                  text: 'Confirm',
-                  textColor: _formCompleted
-                      ? (Theme.of(context).brightness == Brightness.light
-                          ? AppColor.white
-                          : AppColor.black)
-                      : (Theme.of(context).brightness == Brightness.light
-                          ? AppColor.black
-                          : AppColor.gray9),
-                  backgroundColor: _formCompleted
-                      ? (Theme.of(context).brightness == Brightness.light
-                          ? AppColor.black
-                          : AppColor.white)
-                      : (Theme.of(context).brightness == Brightness.light
-                          ? AppColor.gray5
-                          : AppColor.gray12),
-                  onPressed: _formCompleted ? () => onPressed() : null,
-                  isLoading:
-                      state.status == ProfileStatus.updateUserEmailLoading,
+                SizedBox(
+                  width: double.infinity,
+                  child: CustomButton(
+                    text: l10n.confirm,
+                    textColor: _formCompleted
+                        ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
+                        : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.gray9),
+                    backgroundColor: _formCompleted
+                        ? (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white)
+                        : (Theme.of(context).brightness == Brightness.light ? AppColor.gray5 : AppColor.gray12),
+                    onPressed: _formCompleted ? () => onPressed() : null,
+                    isLoading: state.status == ProfileStatus.updateUserEmailLoading,
+                  ),
                 )
               ],
             ),
@@ -121,8 +116,7 @@ class _UpdateEmailViewState extends State<UpdateEmailView> {
 
   void checkValidity() {
     setState(() {
-      _formCompleted = _textController.text.isNotEmpty &&
-          Validators.validateEmail(_textController.text) == null;
+      _formCompleted = _textController.text.isNotEmpty && Validators.validateEmail(_textController.text) == null;
     });
   }
 

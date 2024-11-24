@@ -180,6 +180,14 @@
   "@interestsDesc": {
     "description": "Texto descriptivo mostrado en la pantalla de intereses"
   },
+  "updateIntrestErrror": "Error al actualizar los intereses.",
+  "@updateIntrestErrror": {
+    "description": "Mensaje de toast cuando hay un error al actualizar los intereses."
+  },
+  "updateIntrestSuccess": "Intereses actualizados exitosamente.",
+  "@updateIntrestSuccess": {
+    "description": "Mensaje de toast cuando los intereses se actualizan exitosamente."
+  },
   "selected": "Seleccionado",
   "@selected": {
     "description": "Texto mostrado cuando un elemento está seleccionado"
@@ -309,5 +317,267 @@
   "unblock": "Desbloquear",
   "@unblock": {
     "description": "Texto para el botón de 'Desbloquear'"
+  },
+  "hiking": "Senderismo",
+  "@hiking": {
+    "description": "Texto para el interés 'Senderismo'"
+  },
+  "biking": "Ciclismo",
+  "@biking": {
+    "description": "Texto para el interés 'Ciclismo'"
+  },
+  "dancing": "Baile",
+  "@dancing": {
+    "description": "Texto para el interés 'Baile'"
+  },
+  "cafe": "Café",
+  "@cafe": {
+    "description": "Texto para el interés 'Café'"
+  },
+  "bar": "Bar",
+  "@bar": {
+    "description": "Texto para el interés 'Bar'"
+  },
+  "movies": "Películas",
+  "@movies": {
+    "description": "Texto para el interés 'Películas'"
+  },
+  "activity": "Actividad",
+  "@activity": {
+    "description": "Texto para el interés 'Actividad'"
+  },
+  "dining": "Cenar",
+  "@dining": {
+    "description": "Texto para el interés 'Cenar'"
+  },
+  "florist": "Floristería",
+  "@florist": {
+    "description": "Texto para el interés 'Floristería'"
+  },
+  "grocery": "Supermercado",
+  "@grocery": {
+    "description": "Texto para el interés 'Supermercado'"
+  },
+  "hospital": "Hospital",
+  "@hospital": {
+    "description": "Texto para el interés 'Hospital'"
+  },
+  "laundry": "Lavandería",
+  "@laundry": {
+    "description": "Texto para el interés 'Lavandería'"
+  },
+  "library": "Biblioteca",
+  "@library": {
+    "description": "Texto para el interés 'Biblioteca'"
+  },
+  "mall": "Centro Comercial",
+  "@mall": {
+    "description": "Texto para el interés 'Centro Comercial'"
+  },
+  "profilepicture": "Foto de Perfil",
+  "@profilepicture": {
+    "description": "Texto para el botón 'Foto de Perfil'"
+  },
+  "removephoto": "Eliminar Foto",
+  "@removephoto": {
+    "description": "Texto para el botón 'Eliminar Foto'"
+  },
+  "changephoto": "Cambiar Foto",
+  "@changephoto": {
+    "description": "Texto para el botón 'Cambiar Foto'"
+  },
+  "uploadaphoto": "Subir una Foto",
+  "@uploadaphoto": {
+    "description": "Texto para el botón 'Subir una Foto'"
+  },
+  "bio": "Biografía",
+  "@bio": {
+    "description": "Texto para el botón 'Biografía'"
+  },
+  "email": "Correo Electrónico",
+  "@email": {
+    "description": "Texto para el botón 'Correo Electrónico'"
+  },
+  "change": "Cambiar",
+  "@change": {
+    "description": "Texto para el botón 'Cambiar'"
+  },
+  "savingchanges": "Guardando Cambios",
+  "@savingchanges": {
+    "description": "Texto para el botón 'Guardando Cambios'"
+  },
+  "updateuserphotoerror": "Error al actualizar la foto del usuario, por favor intente nuevamente.",
+  "@updateuserphotoerror": {
+    "description": "Mensaje de toast cuando hay un error al actualizar la foto del usuario."
+  },
+  "deleteuserphotoerror": "Error al eliminar la foto del usuario, por favor intente nuevamente.",
+  "@deleteuserphotoerror": {
+    "description": "Mensaje de toast cuando hay un error al eliminar la foto del usuario."
+  },
+  "updateuserphotosuccess": "Foto del usuario actualizada con éxito.",
+  "@updateuserphotosuccess": {
+    "description": "Mensaje de toast cuando la foto del usuario se actualiza con éxito."
+  },
+  "updateusererror": "Error al actualizar el usuario, por favor intente nuevamente.",
+  "@updateusererror": {
+    "description": "Mensaje de toast cuando hay un error al actualizar el usuario."
+  },
+  "updateusersuccess": "Usuario actualizado con éxito.",
+  "@updateusersuccess": {
+    "description": "Mensaje de toast cuando el usuario se actualiza con éxito."
+  },
+  "uploadphoto": "Subir Foto",
+  "@uploadphoto": {
+    "description": "Texto para el botón 'Subir Foto'"
+  },
+  "fromdevice": "Desde el Dispositivo",
+  "@fromdevice": {
+    "description": "Texto para el botón 'Desde el Dispositivo'"
+  },
+  "opencamera": "Abrir Cámara",
+  "@opencamera": {
+    "description": "Texto para el botón 'Abrir Cámara'"
+  },
+  "updateemailaddress": "Actualizar Dirección de Correo Electrónico",
+  "@updateemailaddress": {
+    "description": "Texto para el botón 'Actualizar Dirección de Correo Electrónico'"
+  },
+  "updateemailaddressdesc": "Ingrese su nueva dirección de correo electrónico. Le enviaremos un código de verificación.",
+  "@updateemailaddressdesc": {
+    "description": "Descripción para el campo 'Actualizar Dirección de Correo Electrónico'."
+  },
+  "updateemaillabelhint": "Ingrese nueva dirección de correo electrónico",
+  "@updateemaillabelhint": {
+    "description": "Texto de sugerencia para el campo de entrada de nueva dirección de correo electrónico."
+  },
+  "confirm": "Confirmar",
+  "@confirm": {
+    "description": "Texto para el botón 'Confirmar'"
+  },
+  "updateuseremailerror": "Error al actualizar la dirección de correo electrónico, por favor intente nuevamente.",
+  "@updateuseremailerror": {
+    "description": "Mensaje de toast cuando hay un error al actualizar la dirección de correo electrónico."
+  },
+  "verifyemailaddress": "Verificar tu dirección de correo electrónico",
+  "@verifyemailaddress": {
+    "description": "Texto para el botón 'Verificar Dirección de Correo Electrónico'"
+  },
+  "verifyemailaddressdesc": "Ingrese el código de verificación que enviamos a su correo electrónico: {email}",
+  "@verifyemailaddressdesc": {
+    "description": "Descripción para el campo 'Verificar Dirección de Correo Electrónico'.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "example@example.com"
+      }
+    }
+  },
+"updatephonenumber": "Actualizar número de teléfono",
+  "@updatephonenumber": {
+    "description": "Texto para el botón 'Actualizar número de teléfono'"
+  },
+  "updatephonenumberdesc": "Ingrese su nuevo número de teléfono. Le enviaremos un código de verificación.",
+  "@updatephonenumberdesc": {
+    "description": "Descripción para el campo 'Actualizar Número de Teléfono'."
+  },
+  "updatephonenumberlabelhint": "Ingrese nuevo número de teléfono",
+  "@updatephonenumberlabelhint": {
+    "description": "Texto de sugerencia para el campo de entrada de nuevo número de teléfono."
+  },
+  "updateuserphoneerror": "Error al actualizar el número de teléfono, por favor intente nuevamente.",
+  "@updateuserphoneerror": {
+    "description": "Mensaje de toast cuando hay un error al actualizar el número de teléfono."
+  },
+  "verifyphonenumber": "Verificar tu número de teléfono",
+  "@verifyphonenumber": {
+    "description": "Texto para el botón 'Verificar número de teléfono'"
+  },
+ "verifyphonenumberdesc": "Ingrese el código de verificación que enviamos a {phone}",
+  "@verifyphonenumberdesc": {
+    "description": "Descripción para el campo 'Verificar número de teléfono'.",
+    "placeholders": {
+      "phone": {
+        "type": "String",
+        "example": "1234567890"
+      }
+    }
+  },
+  "verifyphoneerror": "Error al verificar el número de teléfono, código inválido.",
+  "@verifyphoneerror": {
+    "description": "Mensaje de toast cuando hay un error al verificar el número de teléfono."
+  },
+  "updateLanguagePreferenceError": "Error al actualizar la preferencia de idioma.",
+  "@updateLanguagePreferenceError": {
+    "description": "Mensaje de toast cuando hay un error al actualizar la preferencia de idioma."
+  },
+  "updateLanguagePreferenceSuccess": "Preferencia de idioma actualizada con éxito.",
+  "@updateLanguagePreferenceSuccess": {
+    "description": "Mensaje de toast cuando la preferencia de idioma se actualiza con éxito."
+  },
+  "savingYourPreferences": "Guardando tus preferencias",
+  "@savingYourPreferences": {
+    "description": "Texto para el botón 'Guardando tus preferencias'"
+  },
+  "pleaseWait": "Por favor espera ...",
+  "@pleaseWait": {
+    "description": "Texto para el botón 'Por favor espera'"
+  },
+  "updateSharePrivateDataError": "Error al actualizar las preferencias de privacidad de datos",
+  "@updateSharePrivateDataError": {
+    "description": "Mensaje de toast cuando hay un error al actualizar la preferencia de compartir datos privados."
+  },
+  "updateSharePrivateDataSuccess": "Preferencias de privacidad de datos actualizadas con éxito",
+  "@updateSharePrivateDataSuccess": {
+    "description": "Mensaje de toast cuando la preferencia de compartir datos privados se actualiza con éxito."
+  },
+  "accountDeletionHeader1": "¡Lamentamos verte ir! Al eliminar tu cuenta, eliminarás permanentemente todos tus datos personales de nuestro sistema, incluyendo:",
+  "@accountDeletionHeader1": {
+    "description": "Texto para el encabezado 'Eliminación de Cuenta 1'"
+  },
+  "accountDeletionDetails": "• Tu información de perfil\n• Historial de eventos y RSVPs\n• Preferencias y configuraciones guardadas\n• Cualquier información de pago (si está almacenada)",
+  "@accountDeletionDetails": {
+    "description": "Texto para los 'Detalles de Eliminación de Cuenta'"
+  },
+  "accountDeletionHeader2": "Una vez que tu cuenta sea eliminada:",
+  "@accountDeletionHeader2": {
+    "description": "Texto para el encabezado 'Eliminación de Cuenta 2'"
+  },
+  "accountDeletionDetails2": "• Ya no tendrás acceso a tu historial de eventos o preferencias guardadas.\n• Cualquier registro de eventos futuros será cancelado.\n• Esta acción es irreversible. Necesitarás crear una nueva cuenta para usar la aplicación nuevamente.",
+  "@accountDeletionDetails2": {
+    "description": "Texto para los 'Detalles de Eliminación de Cuenta 2'"
+  },
+  "accountDeletionHeader3": "¿Estás seguro de que deseas eliminar tu cuenta?",
+  "@accountDeletionHeader3": {
+    "description": "Texto para el encabezado 'Eliminación de Cuenta 3'"
+  },
+  "continuebtn": "Continuar",
+  "@continuebtn": {
+    "description": "Texto para el botón 'Continuar'"
+  },
+  "toconfirmDelete": "Para confirmar, por favor escribe '{delete}' para eliminar tu cuenta permanentemente.",
+  "@toconfirmDelete": {
+    "description": "Texto para el botón 'Para confirmar eliminación'",
+    "placeholders": {
+      "delete": {
+        "type": "String",
+        "example": "ELIMINAR"
+      }
+    }
+  },
+  "deleteAccountError": "Error al eliminar la cuenta, por favor intente nuevamente.",
+  "@deleteAccountError": {
+    "description": "Mensaje de toast cuando hay un error al eliminar la cuenta."
+  },
+  "deleteMyAccount": "ELIMINAR MI CUENTA",
+  "@deleteMyAccount": {
+    "description": "Texto para el botón 'Eliminar Mi Cuenta'"
+  },
+  "cancel": "CANCELAR",
+  "@cancel": {
+    "description": "Texto para el botón 'Cancelar'"
+  },
+  "delete": "Eliminar",
+  "@delete": {
+    "description": "Texto para el botón 'Eliminar'"
   }
 }

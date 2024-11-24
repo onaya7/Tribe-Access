@@ -9,6 +9,7 @@ import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/features/profile/presentation/bloc/profile_bloc.dart';
+import 'package:tribe/l10n/l10n.dart';
 import 'package:tribe/utils/validators.dart';
 
 class VerifyEmailView extends StatefulWidget {
@@ -40,13 +41,13 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return CustomScaffold(
       appBar: const CustomAppBar(),
       body: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
           if (state.status == ProfileStatus.verifyUserEmailError) {
-            UiHelpers.showToast(
-                'error', 'Error verifying email address. Invalid code');
+            UiHelpers.showToast('error', l10n.verifyEmailError);
           } else if (state.status == ProfileStatus.verifyUserEmailSuccess) {
             context.read<ProfileBloc>().add(const ProfileEvent.getUser());
             UiHelpers.popPage();
@@ -60,12 +61,12 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Verify your email address',
+                  l10n.verifyemailaddress,
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
                 AppSizes.h(4),
                 Text(
-                  'Enter the verification code we sent to ${state.email}',
+                  l10n.verifyemailaddressdesc(state.email),
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         color: AppColor.gray9,
                       ),
@@ -82,7 +83,7 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
                           inputFormatters: [
                             LengthLimitingTextInputFormatter(6),
                           ],
-                          labelText: 'Enter 6 digit code ',
+                          labelText: l10n.enter6DigitCode,
                           keyboardType: TextInputType.emailAddress,
                           validator: (value) => Validators.validateField(
                             'Code',
@@ -94,25 +95,19 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
                     ),
                   ),
                 ),
-                CustomButton(
-                  text: 'Confirm',
-                  textColor: _formCompleted
-                      ? (Theme.of(context).brightness == Brightness.light
-                          ? AppColor.white
-                          : AppColor.black)
-                      : (Theme.of(context).brightness == Brightness.light
-                          ? AppColor.black
-                          : AppColor.gray9),
-                  backgroundColor: _formCompleted
-                      ? (Theme.of(context).brightness == Brightness.light
-                          ? AppColor.black
-                          : AppColor.white)
-                      : (Theme.of(context).brightness == Brightness.light
-                          ? AppColor.gray5
-                          : AppColor.gray12),
-                  onPressed: _formCompleted ? () => onPressed() : null,
-                  isLoading:
-                      state.status == ProfileStatus.verifyUserEmailLoading,
+                SizedBox(
+                  width: double.infinity,
+                  child: CustomButton(
+                    text: l10n.confirm,
+                    textColor: _formCompleted
+                        ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
+                        : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.gray9),
+                    backgroundColor: _formCompleted
+                        ? (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white)
+                        : (Theme.of(context).brightness == Brightness.light ? AppColor.gray5 : AppColor.gray12),
+                    onPressed: _formCompleted ? () => onPressed() : null,
+                    isLoading: state.status == ProfileStatus.verifyUserEmailLoading,
+                  ),
                 )
               ],
             ),
@@ -124,8 +119,8 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
 
   void checkValidity() {
     setState(() {
-      _formCompleted = _textController.text.isNotEmpty &&
-          Validators.validateField('Code', _textController.text) == null;
+      _formCompleted =
+          _textController.text.isNotEmpty && Validators.validateField('Code', _textController.text) == null;
     });
   }
 

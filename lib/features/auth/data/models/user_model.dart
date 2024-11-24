@@ -29,9 +29,8 @@ class UserModel with _$UserModel {
     @HiveField(18) String? userId,
     @HiveField(19) String? languagePreference,
     @HiveField(20) bool? sharePrivateData,
-    @HiveField(21) bool? useSystemlanguage,
+    @HiveField(21) @Default(true) bool? useSystemlanguage,
   }) = _UserModel;
 
-  factory UserModel.fromJson(Map<String, dynamic> json) =>
-      _$UserModelFromJson(json);
+  factory UserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);
 }

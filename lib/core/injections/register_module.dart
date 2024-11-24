@@ -10,8 +10,7 @@ import 'package:tribe/core/constants/env.dart';
 @module
 abstract class RegisterModule {
   Box<dynamic> get box => Hive.box(Env.tribeDb);
-  InternetConnectionChecker get internetConnectionChecker =>
-      InternetConnectionChecker();
+  InternetConnectionChecker get internetConnectionChecker => InternetConnectionChecker();
   DioCacheManager get dioCacheManager => DioCacheManager(
         CacheConfig(),
       );

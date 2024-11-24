@@ -33,14 +33,12 @@ mixin _$AuthModel {
   /// Create a copy of AuthModel
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $AuthModelCopyWith<AuthModel> get copyWith =>
-      throw _privateConstructorUsedError;
+  $AuthModelCopyWith<AuthModel> get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $AuthModelCopyWith<$Res> {
-  factory $AuthModelCopyWith(AuthModel value, $Res Function(AuthModel) then) =
-      _$AuthModelCopyWithImpl<$Res, AuthModel>;
+  factory $AuthModelCopyWith(AuthModel value, $Res Function(AuthModel) then) = _$AuthModelCopyWithImpl<$Res, AuthModel>;
   @useResult
   $Res call(
       {@JsonKey(name: 'user') User? user,
@@ -52,8 +50,7 @@ abstract class $AuthModelCopyWith<$Res> {
 }
 
 /// @nodoc
-class _$AuthModelCopyWithImpl<$Res, $Val extends AuthModel>
-    implements $AuthModelCopyWith<$Res> {
+class _$AuthModelCopyWithImpl<$Res, $Val extends AuthModel> implements $AuthModelCopyWith<$Res> {
   _$AuthModelCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
@@ -116,10 +113,8 @@ class _$AuthModelCopyWithImpl<$Res, $Val extends AuthModel>
 }
 
 /// @nodoc
-abstract class _$$AuthModelImplCopyWith<$Res>
-    implements $AuthModelCopyWith<$Res> {
-  factory _$$AuthModelImplCopyWith(
-          _$AuthModelImpl value, $Res Function(_$AuthModelImpl) then) =
+abstract class _$$AuthModelImplCopyWith<$Res> implements $AuthModelCopyWith<$Res> {
+  factory _$$AuthModelImplCopyWith(_$AuthModelImpl value, $Res Function(_$AuthModelImpl) then) =
       __$$AuthModelImplCopyWithImpl<$Res>;
   @override
   @useResult
@@ -135,12 +130,9 @@ abstract class _$$AuthModelImplCopyWith<$Res>
 }
 
 /// @nodoc
-class __$$AuthModelImplCopyWithImpl<$Res>
-    extends _$AuthModelCopyWithImpl<$Res, _$AuthModelImpl>
+class __$$AuthModelImplCopyWithImpl<$Res> extends _$AuthModelCopyWithImpl<$Res, _$AuthModelImpl>
     implements _$$AuthModelImplCopyWith<$Res> {
-  __$$AuthModelImplCopyWithImpl(
-      _$AuthModelImpl _value, $Res Function(_$AuthModelImpl) _then)
-      : super(_value, _then);
+  __$$AuthModelImplCopyWithImpl(_$AuthModelImpl _value, $Res Function(_$AuthModelImpl) _then) : super(_value, _then);
 
   /// Create a copy of AuthModel
   /// with the given fields replaced by the non-null parameter values.
@@ -176,8 +168,7 @@ class _$AuthModelImpl implements _AuthModel {
       @JsonKey(name: 'userPreference') this.userPreference,
       @JsonKey(name: 'authToken') this.authToken});
 
-  factory _$AuthModelImpl.fromJson(Map<String, dynamic> json) =>
-      _$$AuthModelImplFromJson(json);
+  factory _$AuthModelImpl.fromJson(Map<String, dynamic> json) => _$$AuthModelImplFromJson(json);
 
   @override
   @JsonKey(name: 'user')
@@ -200,10 +191,8 @@ class _$AuthModelImpl implements _AuthModel {
         (other.runtimeType == runtimeType &&
             other is _$AuthModelImpl &&
             (identical(other.user, user) || other.user == user) &&
-            (identical(other.userPreference, userPreference) ||
-                other.userPreference == userPreference) &&
-            (identical(other.authToken, authToken) ||
-                other.authToken == authToken));
+            (identical(other.userPreference, userPreference) || other.userPreference == userPreference) &&
+            (identical(other.authToken, authToken) || other.authToken == authToken));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -232,8 +221,7 @@ abstract class _AuthModel implements AuthModel {
       @JsonKey(name: 'userPreference') final UserPreference? userPreference,
       @JsonKey(name: 'authToken') final String? authToken}) = _$AuthModelImpl;
 
-  factory _AuthModel.fromJson(Map<String, dynamic> json) =
-      _$AuthModelImpl.fromJson;
+  factory _AuthModel.fromJson(Map<String, dynamic> json) = _$AuthModelImpl.fromJson;
 
   @override
   @JsonKey(name: 'user')
@@ -249,8 +237,7 @@ abstract class _AuthModel implements AuthModel {
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$AuthModelImplCopyWith<_$AuthModelImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  _$$AuthModelImplCopyWith<_$AuthModelImpl> get copyWith => throw _privateConstructorUsedError;
 }
 
 User _$UserFromJson(Map<String, dynamic> json) {
@@ -303,8 +290,7 @@ mixin _$User {
 
 /// @nodoc
 abstract class $UserCopyWith<$Res> {
-  factory $UserCopyWith(User value, $Res Function(User) then) =
-      _$UserCopyWithImpl<$Res, User>;
+  factory $UserCopyWith(User value, $Res Function(User) then) = _$UserCopyWithImpl<$Res, User>;
   @useResult
   $Res call(
       {@JsonKey(name: '_id') String? id,
@@ -326,8 +312,7 @@ abstract class $UserCopyWith<$Res> {
 }
 
 /// @nodoc
-class _$UserCopyWithImpl<$Res, $Val extends User>
-    implements $UserCopyWith<$Res> {
+class _$UserCopyWithImpl<$Res, $Val extends User> implements $UserCopyWith<$Res> {
   _$UserCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
@@ -428,9 +413,7 @@ class _$UserCopyWithImpl<$Res, $Val extends User>
 
 /// @nodoc
 abstract class _$$UserImplCopyWith<$Res> implements $UserCopyWith<$Res> {
-  factory _$$UserImplCopyWith(
-          _$UserImpl value, $Res Function(_$UserImpl) then) =
-      __$$UserImplCopyWithImpl<$Res>;
+  factory _$$UserImplCopyWith(_$UserImpl value, $Res Function(_$UserImpl) then) = __$$UserImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call(
@@ -453,11 +436,8 @@ abstract class _$$UserImplCopyWith<$Res> implements $UserCopyWith<$Res> {
 }
 
 /// @nodoc
-class __$$UserImplCopyWithImpl<$Res>
-    extends _$UserCopyWithImpl<$Res, _$UserImpl>
-    implements _$$UserImplCopyWith<$Res> {
-  __$$UserImplCopyWithImpl(_$UserImpl _value, $Res Function(_$UserImpl) _then)
-      : super(_value, _then);
+class __$$UserImplCopyWithImpl<$Res> extends _$UserCopyWithImpl<$Res, _$UserImpl> implements _$$UserImplCopyWith<$Res> {
+  __$$UserImplCopyWithImpl(_$UserImpl _value, $Res Function(_$UserImpl) _then) : super(_value, _then);
 
   /// Create a copy of User
   /// with the given fields replaced by the non-null parameter values.
@@ -573,8 +553,7 @@ class _$UserImpl implements _User {
       : _roles = roles,
         _interests = interests;
 
-  factory _$UserImpl.fromJson(Map<String, dynamic> json) =>
-      _$$UserImplFromJson(json);
+  factory _$UserImpl.fromJson(Map<String, dynamic> json) => _$$UserImplFromJson(json);
 
   @override
   @JsonKey(name: '_id')
@@ -654,27 +633,19 @@ class _$UserImpl implements _User {
             (identical(other.id, id) || other.id == id) &&
             (identical(other.name, name) || other.name == name) &&
             (identical(other.email, email) || other.email == email) &&
-            (identical(other.googleId, googleId) ||
-                other.googleId == googleId) &&
+            (identical(other.googleId, googleId) || other.googleId == googleId) &&
             (identical(other.picture, picture) || other.picture == picture) &&
-            (identical(other.emailVerified, emailVerified) ||
-                other.emailVerified == emailVerified) &&
-            (identical(other.phoneVerified, phoneVerified) ||
-                other.phoneVerified == phoneVerified) &&
+            (identical(other.emailVerified, emailVerified) || other.emailVerified == emailVerified) &&
+            (identical(other.phoneVerified, phoneVerified) || other.phoneVerified == phoneVerified) &&
             const DeepCollectionEquality().equals(other._roles, _roles) &&
-            (identical(other.mfaEnabled, mfaEnabled) ||
-                other.mfaEnabled == mfaEnabled) &&
-            const DeepCollectionEquality()
-                .equals(other._interests, _interests) &&
-            (identical(other.createdAt, createdAt) ||
-                other.createdAt == createdAt) &&
-            (identical(other.updatedAt, updatedAt) ||
-                other.updatedAt == updatedAt) &&
+            (identical(other.mfaEnabled, mfaEnabled) || other.mfaEnabled == mfaEnabled) &&
+            const DeepCollectionEquality().equals(other._interests, _interests) &&
+            (identical(other.createdAt, createdAt) || other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt) &&
             (identical(other.v, v) || other.v == v) &&
             (identical(other.phone, phone) || other.phone == phone) &&
             (identical(other.bio, bio) || other.bio == bio) &&
-            (identical(other.dateOfBirth, dateOfBirth) ||
-                other.dateOfBirth == dateOfBirth));
+            (identical(other.dateOfBirth, dateOfBirth) || other.dateOfBirth == dateOfBirth));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -703,8 +674,7 @@ class _$UserImpl implements _User {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$UserImplCopyWith<_$UserImpl> get copyWith =>
-      __$$UserImplCopyWithImpl<_$UserImpl>(this, _$identity);
+  _$$UserImplCopyWith<_$UserImpl> get copyWith => __$$UserImplCopyWithImpl<_$UserImpl>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
@@ -788,8 +758,7 @@ abstract class _User implements User {
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$UserImplCopyWith<_$UserImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  _$$UserImplCopyWith<_$UserImpl> get copyWith => throw _privateConstructorUsedError;
 }
 
 UserPreferenceModel _$UserPreferenceModelFromJson(Map<String, dynamic> json) {
@@ -807,14 +776,12 @@ mixin _$UserPreferenceModel {
   /// Create a copy of UserPreferenceModel
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $UserPreferenceModelCopyWith<UserPreferenceModel> get copyWith =>
-      throw _privateConstructorUsedError;
+  $UserPreferenceModelCopyWith<UserPreferenceModel> get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $UserPreferenceModelCopyWith<$Res> {
-  factory $UserPreferenceModelCopyWith(
-          UserPreferenceModel value, $Res Function(UserPreferenceModel) then) =
+  factory $UserPreferenceModelCopyWith(UserPreferenceModel value, $Res Function(UserPreferenceModel) then) =
       _$UserPreferenceModelCopyWithImpl<$Res, UserPreferenceModel>;
   @useResult
   $Res call({@JsonKey(name: 'userPreference') UserPreference? userPreference});
@@ -863,10 +830,9 @@ class _$UserPreferenceModelCopyWithImpl<$Res, $Val extends UserPreferenceModel>
 }
 
 /// @nodoc
-abstract class _$$UserPreferenceModelImplCopyWith<$Res>
-    implements $UserPreferenceModelCopyWith<$Res> {
-  factory _$$UserPreferenceModelImplCopyWith(_$UserPreferenceModelImpl value,
-          $Res Function(_$UserPreferenceModelImpl) then) =
+abstract class _$$UserPreferenceModelImplCopyWith<$Res> implements $UserPreferenceModelCopyWith<$Res> {
+  factory _$$UserPreferenceModelImplCopyWith(
+          _$UserPreferenceModelImpl value, $Res Function(_$UserPreferenceModelImpl) then) =
       __$$UserPreferenceModelImplCopyWithImpl<$Res>;
   @override
   @useResult
@@ -880,8 +846,8 @@ abstract class _$$UserPreferenceModelImplCopyWith<$Res>
 class __$$UserPreferenceModelImplCopyWithImpl<$Res>
     extends _$UserPreferenceModelCopyWithImpl<$Res, _$UserPreferenceModelImpl>
     implements _$$UserPreferenceModelImplCopyWith<$Res> {
-  __$$UserPreferenceModelImplCopyWithImpl(_$UserPreferenceModelImpl _value,
-      $Res Function(_$UserPreferenceModelImpl) _then)
+  __$$UserPreferenceModelImplCopyWithImpl(
+      _$UserPreferenceModelImpl _value, $Res Function(_$UserPreferenceModelImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of UserPreferenceModel
@@ -903,11 +869,9 @@ class __$$UserPreferenceModelImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$UserPreferenceModelImpl implements _UserPreferenceModel {
-  const _$UserPreferenceModelImpl(
-      {@JsonKey(name: 'userPreference') this.userPreference});
+  const _$UserPreferenceModelImpl({@JsonKey(name: 'userPreference') this.userPreference});
 
-  factory _$UserPreferenceModelImpl.fromJson(Map<String, dynamic> json) =>
-      _$$UserPreferenceModelImplFromJson(json);
+  factory _$UserPreferenceModelImpl.fromJson(Map<String, dynamic> json) => _$$UserPreferenceModelImplFromJson(json);
 
   @override
   @JsonKey(name: 'userPreference')
@@ -923,8 +887,7 @@ class _$UserPreferenceModelImpl implements _UserPreferenceModel {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$UserPreferenceModelImpl &&
-            (identical(other.userPreference, userPreference) ||
-                other.userPreference == userPreference));
+            (identical(other.userPreference, userPreference) || other.userPreference == userPreference));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -937,8 +900,7 @@ class _$UserPreferenceModelImpl implements _UserPreferenceModel {
   @override
   @pragma('vm:prefer-inline')
   _$$UserPreferenceModelImplCopyWith<_$UserPreferenceModelImpl> get copyWith =>
-      __$$UserPreferenceModelImplCopyWithImpl<_$UserPreferenceModelImpl>(
-          this, _$identity);
+      __$$UserPreferenceModelImplCopyWithImpl<_$UserPreferenceModelImpl>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
@@ -949,12 +911,10 @@ class _$UserPreferenceModelImpl implements _UserPreferenceModel {
 }
 
 abstract class _UserPreferenceModel implements UserPreferenceModel {
-  const factory _UserPreferenceModel(
-      {@JsonKey(name: 'userPreference')
-      final UserPreference? userPreference}) = _$UserPreferenceModelImpl;
+  const factory _UserPreferenceModel({@JsonKey(name: 'userPreference') final UserPreference? userPreference}) =
+      _$UserPreferenceModelImpl;
 
-  factory _UserPreferenceModel.fromJson(Map<String, dynamic> json) =
-      _$UserPreferenceModelImpl.fromJson;
+  factory _UserPreferenceModel.fromJson(Map<String, dynamic> json) = _$UserPreferenceModelImpl.fromJson;
 
   @override
   @JsonKey(name: 'userPreference')
@@ -964,8 +924,7 @@ abstract class _UserPreferenceModel implements UserPreferenceModel {
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$UserPreferenceModelImplCopyWith<_$UserPreferenceModelImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  _$$UserPreferenceModelImplCopyWith<_$UserPreferenceModelImpl> get copyWith => throw _privateConstructorUsedError;
 }
 
 UserPreference _$UserPreferenceFromJson(Map<String, dynamic> json) {
@@ -975,8 +934,7 @@ UserPreference _$UserPreferenceFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$UserPreference {
   @JsonKey(name: 'notificationPreferences')
-  NotificationPreferences? get notificationPreferences =>
-      throw _privateConstructorUsedError;
+  NotificationPreferences? get notificationPreferences => throw _privateConstructorUsedError;
   @JsonKey(name: '_id')
   String? get id => throw _privateConstructorUsedError;
   @JsonKey(name: 'userId')
@@ -998,19 +956,16 @@ mixin _$UserPreference {
   /// Create a copy of UserPreference
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $UserPreferenceCopyWith<UserPreference> get copyWith =>
-      throw _privateConstructorUsedError;
+  $UserPreferenceCopyWith<UserPreference> get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $UserPreferenceCopyWith<$Res> {
-  factory $UserPreferenceCopyWith(
-          UserPreference value, $Res Function(UserPreference) then) =
+  factory $UserPreferenceCopyWith(UserPreference value, $Res Function(UserPreference) then) =
       _$UserPreferenceCopyWithImpl<$Res, UserPreference>;
   @useResult
   $Res call(
-      {@JsonKey(name: 'notificationPreferences')
-      NotificationPreferences? notificationPreferences,
+      {@JsonKey(name: 'notificationPreferences') NotificationPreferences? notificationPreferences,
       @JsonKey(name: '_id') String? id,
       @JsonKey(name: 'userId') String? userId,
       @JsonKey(name: 'languagePreference') String? languagePreference,
@@ -1023,8 +978,7 @@ abstract class $UserPreferenceCopyWith<$Res> {
 }
 
 /// @nodoc
-class _$UserPreferenceCopyWithImpl<$Res, $Val extends UserPreference>
-    implements $UserPreferenceCopyWith<$Res> {
+class _$UserPreferenceCopyWithImpl<$Res, $Val extends UserPreference> implements $UserPreferenceCopyWith<$Res> {
   _$UserPreferenceCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
@@ -1091,24 +1045,20 @@ class _$UserPreferenceCopyWithImpl<$Res, $Val extends UserPreference>
       return null;
     }
 
-    return $NotificationPreferencesCopyWith<$Res>(
-        _value.notificationPreferences!, (value) {
+    return $NotificationPreferencesCopyWith<$Res>(_value.notificationPreferences!, (value) {
       return _then(_value.copyWith(notificationPreferences: value) as $Val);
     });
   }
 }
 
 /// @nodoc
-abstract class _$$UserPreferenceImplCopyWith<$Res>
-    implements $UserPreferenceCopyWith<$Res> {
-  factory _$$UserPreferenceImplCopyWith(_$UserPreferenceImpl value,
-          $Res Function(_$UserPreferenceImpl) then) =
+abstract class _$$UserPreferenceImplCopyWith<$Res> implements $UserPreferenceCopyWith<$Res> {
+  factory _$$UserPreferenceImplCopyWith(_$UserPreferenceImpl value, $Res Function(_$UserPreferenceImpl) then) =
       __$$UserPreferenceImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call(
-      {@JsonKey(name: 'notificationPreferences')
-      NotificationPreferences? notificationPreferences,
+      {@JsonKey(name: 'notificationPreferences') NotificationPreferences? notificationPreferences,
       @JsonKey(name: '_id') String? id,
       @JsonKey(name: 'userId') String? userId,
       @JsonKey(name: 'languagePreference') String? languagePreference,
@@ -1122,11 +1072,9 @@ abstract class _$$UserPreferenceImplCopyWith<$Res>
 }
 
 /// @nodoc
-class __$$UserPreferenceImplCopyWithImpl<$Res>
-    extends _$UserPreferenceCopyWithImpl<$Res, _$UserPreferenceImpl>
+class __$$UserPreferenceImplCopyWithImpl<$Res> extends _$UserPreferenceCopyWithImpl<$Res, _$UserPreferenceImpl>
     implements _$$UserPreferenceImplCopyWith<$Res> {
-  __$$UserPreferenceImplCopyWithImpl(
-      _$UserPreferenceImpl _value, $Res Function(_$UserPreferenceImpl) _then)
+  __$$UserPreferenceImplCopyWithImpl(_$UserPreferenceImpl _value, $Res Function(_$UserPreferenceImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of UserPreference
@@ -1193,8 +1141,7 @@ class _$UserPreferenceImpl implements _UserPreference {
       @JsonKey(name: 'updatedAt') this.updatedAt,
       @JsonKey(name: '__v') this.v});
 
-  factory _$UserPreferenceImpl.fromJson(Map<String, dynamic> json) =>
-      _$$UserPreferenceImplFromJson(json);
+  factory _$UserPreferenceImpl.fromJson(Map<String, dynamic> json) => _$$UserPreferenceImplFromJson(json);
 
   @override
   @JsonKey(name: 'notificationPreferences')
@@ -1231,26 +1178,22 @@ class _$UserPreferenceImpl implements _UserPreference {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$UserPreferenceImpl &&
-            (identical(
-                    other.notificationPreferences, notificationPreferences) ||
+            (identical(other.notificationPreferences, notificationPreferences) ||
                 other.notificationPreferences == notificationPreferences) &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.userId, userId) || other.userId == userId) &&
             (identical(other.languagePreference, languagePreference) ||
                 other.languagePreference == languagePreference) &&
-            (identical(other.sharePrivateData, sharePrivateData) ||
-                other.sharePrivateData == sharePrivateData) &&
-            (identical(other.createdAt, createdAt) ||
-                other.createdAt == createdAt) &&
-            (identical(other.updatedAt, updatedAt) ||
-                other.updatedAt == updatedAt) &&
+            (identical(other.sharePrivateData, sharePrivateData) || other.sharePrivateData == sharePrivateData) &&
+            (identical(other.createdAt, createdAt) || other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt) &&
             (identical(other.v, v) || other.v == v));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, notificationPreferences, id,
-      userId, languagePreference, sharePrivateData, createdAt, updatedAt, v);
+  int get hashCode => Object.hash(
+      runtimeType, notificationPreferences, id, userId, languagePreference, sharePrivateData, createdAt, updatedAt, v);
 
   /// Create a copy of UserPreference
   /// with the given fields replaced by the non-null parameter values.
@@ -1258,8 +1201,7 @@ class _$UserPreferenceImpl implements _UserPreference {
   @override
   @pragma('vm:prefer-inline')
   _$$UserPreferenceImplCopyWith<_$UserPreferenceImpl> get copyWith =>
-      __$$UserPreferenceImplCopyWithImpl<_$UserPreferenceImpl>(
-          this, _$identity);
+      __$$UserPreferenceImplCopyWithImpl<_$UserPreferenceImpl>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
@@ -1271,8 +1213,7 @@ class _$UserPreferenceImpl implements _UserPreference {
 
 abstract class _UserPreference implements UserPreference {
   const factory _UserPreference(
-      {@JsonKey(name: 'notificationPreferences')
-      final NotificationPreferences? notificationPreferences,
+      {@JsonKey(name: 'notificationPreferences') final NotificationPreferences? notificationPreferences,
       @JsonKey(name: '_id') final String? id,
       @JsonKey(name: 'userId') final String? userId,
       @JsonKey(name: 'languagePreference') final String? languagePreference,
@@ -1281,8 +1222,7 @@ abstract class _UserPreference implements UserPreference {
       @JsonKey(name: 'updatedAt') final DateTime? updatedAt,
       @JsonKey(name: '__v') final int? v}) = _$UserPreferenceImpl;
 
-  factory _UserPreference.fromJson(Map<String, dynamic> json) =
-      _$UserPreferenceImpl.fromJson;
+  factory _UserPreference.fromJson(Map<String, dynamic> json) = _$UserPreferenceImpl.fromJson;
 
   @override
   @JsonKey(name: 'notificationPreferences')
@@ -1313,12 +1253,10 @@ abstract class _UserPreference implements UserPreference {
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$UserPreferenceImplCopyWith<_$UserPreferenceImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  _$$UserPreferenceImplCopyWith<_$UserPreferenceImpl> get copyWith => throw _privateConstructorUsedError;
 }
 
-NotificationPreferences _$NotificationPreferencesFromJson(
-    Map<String, dynamic> json) {
+NotificationPreferences _$NotificationPreferencesFromJson(Map<String, dynamic> json) {
   return _NotificationPreferences.fromJson(json);
 }
 
@@ -1341,14 +1279,12 @@ mixin _$NotificationPreferences {
   /// Create a copy of NotificationPreferences
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $NotificationPreferencesCopyWith<NotificationPreferences> get copyWith =>
-      throw _privateConstructorUsedError;
+  $NotificationPreferencesCopyWith<NotificationPreferences> get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $NotificationPreferencesCopyWith<$Res> {
-  factory $NotificationPreferencesCopyWith(NotificationPreferences value,
-          $Res Function(NotificationPreferences) then) =
+  factory $NotificationPreferencesCopyWith(NotificationPreferences value, $Res Function(NotificationPreferences) then) =
       _$NotificationPreferencesCopyWithImpl<$Res, NotificationPreferences>;
   @useResult
   $Res call(
@@ -1360,8 +1296,7 @@ abstract class $NotificationPreferencesCopyWith<$Res> {
 }
 
 /// @nodoc
-class _$NotificationPreferencesCopyWithImpl<$Res,
-        $Val extends NotificationPreferences>
+class _$NotificationPreferencesCopyWithImpl<$Res, $Val extends NotificationPreferences>
     implements $NotificationPreferencesCopyWith<$Res> {
   _$NotificationPreferencesCopyWithImpl(this._value, this._then);
 
@@ -1407,11 +1342,9 @@ class _$NotificationPreferencesCopyWithImpl<$Res,
 }
 
 /// @nodoc
-abstract class _$$NotificationPreferencesImplCopyWith<$Res>
-    implements $NotificationPreferencesCopyWith<$Res> {
+abstract class _$$NotificationPreferencesImplCopyWith<$Res> implements $NotificationPreferencesCopyWith<$Res> {
   factory _$$NotificationPreferencesImplCopyWith(
-          _$NotificationPreferencesImpl value,
-          $Res Function(_$NotificationPreferencesImpl) then) =
+          _$NotificationPreferencesImpl value, $Res Function(_$NotificationPreferencesImpl) then) =
       __$$NotificationPreferencesImplCopyWithImpl<$Res>;
   @override
   @useResult
@@ -1425,12 +1358,10 @@ abstract class _$$NotificationPreferencesImplCopyWith<$Res>
 
 /// @nodoc
 class __$$NotificationPreferencesImplCopyWithImpl<$Res>
-    extends _$NotificationPreferencesCopyWithImpl<$Res,
-        _$NotificationPreferencesImpl>
+    extends _$NotificationPreferencesCopyWithImpl<$Res, _$NotificationPreferencesImpl>
     implements _$$NotificationPreferencesImplCopyWith<$Res> {
   __$$NotificationPreferencesImplCopyWithImpl(
-      _$NotificationPreferencesImpl _value,
-      $Res Function(_$NotificationPreferencesImpl) _then)
+      _$NotificationPreferencesImpl _value, $Res Function(_$NotificationPreferencesImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of NotificationPreferences
@@ -1508,31 +1439,26 @@ class _$NotificationPreferencesImpl implements _NotificationPreferences {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$NotificationPreferencesImpl &&
-            (identical(other.newEventsNearYou, newEventsNearYou) ||
-                other.newEventsNearYou == newEventsNearYou) &&
+            (identical(other.newEventsNearYou, newEventsNearYou) || other.newEventsNearYou == newEventsNearYou) &&
             (identical(other.eventsBasedOnInterest, eventsBasedOnInterest) ||
                 other.eventsBasedOnInterest == eventsBasedOnInterest) &&
-            (identical(other.reminders, reminders) ||
-                other.reminders == reminders) &&
-            (identical(other.offersDiscounts, offersDiscounts) ||
-                other.offersDiscounts == offersDiscounts) &&
-            (identical(other.appUpdates, appUpdates) ||
-                other.appUpdates == appUpdates));
+            (identical(other.reminders, reminders) || other.reminders == reminders) &&
+            (identical(other.offersDiscounts, offersDiscounts) || other.offersDiscounts == offersDiscounts) &&
+            (identical(other.appUpdates, appUpdates) || other.appUpdates == appUpdates));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, newEventsNearYou,
-      eventsBasedOnInterest, reminders, offersDiscounts, appUpdates);
+  int get hashCode =>
+      Object.hash(runtimeType, newEventsNearYou, eventsBasedOnInterest, reminders, offersDiscounts, appUpdates);
 
   /// Create a copy of NotificationPreferences
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$NotificationPreferencesImplCopyWith<_$NotificationPreferencesImpl>
-      get copyWith => __$$NotificationPreferencesImplCopyWithImpl<
-          _$NotificationPreferencesImpl>(this, _$identity);
+  _$$NotificationPreferencesImplCopyWith<_$NotificationPreferencesImpl> get copyWith =>
+      __$$NotificationPreferencesImplCopyWithImpl<_$NotificationPreferencesImpl>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
@@ -1548,11 +1474,9 @@ abstract class _NotificationPreferences implements NotificationPreferences {
       @JsonKey(name: 'eventsBasedOnInterest') final bool? eventsBasedOnInterest,
       @JsonKey(name: 'reminders') final bool? reminders,
       @JsonKey(name: 'offersDiscounts') final bool? offersDiscounts,
-      @JsonKey(name: 'appUpdates')
-      final bool? appUpdates}) = _$NotificationPreferencesImpl;
+      @JsonKey(name: 'appUpdates') final bool? appUpdates}) = _$NotificationPreferencesImpl;
 
-  factory _NotificationPreferences.fromJson(Map<String, dynamic> json) =
-      _$NotificationPreferencesImpl.fromJson;
+  factory _NotificationPreferences.fromJson(Map<String, dynamic> json) = _$NotificationPreferencesImpl.fromJson;
 
   @override
   @JsonKey(name: 'newEventsNearYou')
@@ -1574,6 +1498,6 @@ abstract class _NotificationPreferences implements NotificationPreferences {
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$NotificationPreferencesImplCopyWith<_$NotificationPreferencesImpl>
-      get copyWith => throw _privateConstructorUsedError;
+  _$$NotificationPreferencesImplCopyWith<_$NotificationPreferencesImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }

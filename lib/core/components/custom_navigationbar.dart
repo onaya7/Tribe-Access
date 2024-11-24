@@ -25,17 +25,14 @@ class CustomNavigationBarState extends State<CustomNavigationBar> {
     return Container(
       height: 70,
       decoration: BoxDecoration(
-        color: Theme.of(context).brightness == Brightness.dark
-            ? AppColor.black
-            : AppColor.white,
+        color: Theme.of(context).brightness == Brightness.dark ? AppColor.black : AppColor.white,
         boxShadow: [
           BoxShadow(
             color: Theme.of(context).brightness == Brightness.dark
                 ? AppColor.white1.withOpacity(0.1)
                 : AppColor.black.withOpacity(0.1),
             spreadRadius: 1,
-            blurRadius:
-                Theme.of(context).brightness == Brightness.dark ? 5 : 10,
+            blurRadius: Theme.of(context).brightness == Brightness.dark ? 5 : 10,
             offset: const Offset(0, 3),
           )
         ],
@@ -64,9 +61,7 @@ class CustomNavigationBarState extends State<CustomNavigationBar> {
             mainAxisSize: MainAxisSize.min,
             children: [
               SvgPicture.asset(
-                isSelected
-                    ? getselectedIconForIndex(index)
-                    : getIconForIndex(index),
+                isSelected ? getselectedIconForIndex(index) : getIconForIndex(index),
                 colorFilter: ColorFilter.mode(
                   isSelected
                       ? Theme.of(context).brightness == Brightness.dark

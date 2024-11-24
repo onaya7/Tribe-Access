@@ -29,12 +29,8 @@ class CustomCheckboxState extends State<CustomCheckbox> {
           shape: BoxShape.rectangle,
           border: Border.all(
               color: widget.value
-                  ? (Theme.of(context).brightness == Brightness.dark
-                      ? Colors.black
-                      : Colors.white)
-                  : (Theme.of(context).brightness == Brightness.dark
-                      ? Colors.white
-                      : Colors.black),
+                  ? (Theme.of(context).brightness == Brightness.dark ? Colors.black : Colors.white)
+                  : (Theme.of(context).brightness == Brightness.dark ? Colors.white : Colors.black),
               width: 1),
           color: widget.value
               ? Theme.of(context).brightness == Brightness.dark
@@ -46,9 +42,7 @@ class CustomCheckboxState extends State<CustomCheckbox> {
             ? Icon(
                 Icons.check,
                 size: 16,
-                color: Theme.of(context).brightness == Brightness.dark
-                    ? Colors.black
-                    : Colors.white,
+                color: Theme.of(context).brightness == Brightness.dark ? Colors.black : Colors.white,
               )
             : null,
       ),

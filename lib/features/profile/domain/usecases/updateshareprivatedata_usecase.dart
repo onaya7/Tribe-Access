@@ -16,8 +16,7 @@ class UpdateSharePrivateDataParams extends Equatable {
 }
 
 @lazySingleton
-class UpdateSharePrivateDataUsecase
-    extends UseCase<bool, UpdateSharePrivateDataParams> {
+class UpdateSharePrivateDataUsecase extends UseCase<bool, UpdateSharePrivateDataParams> {
   UpdateSharePrivateDataUsecase({
     required this.repository,
   });

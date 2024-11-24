@@ -86,9 +86,7 @@ class _SplashViewState extends State<SplashView> {
                 ),
               ),
             ),
-            if (fnDeviceInfo == null ||
-                fnPackageInfo == null ||
-                fnMemoryInfo == null)
+            if (fnDeviceInfo == null || fnPackageInfo == null || fnMemoryInfo == null)
               const SizedBox(
                 height: 20,
                 width: 20,

@@ -1,0 +1,584 @@
+{
+    "@@locale": "pa",
+    "onboardingTitle": "ਦੋਸਤਾਂ ਨਾਲ ਹੈਂਗਆਊਟ ਕਰੋ, ਆਪਣੇ ਸ਼ਹਿਰ ਨੂੰ ਮੁੜ ਖੋਜੋ।",
+    "@onboardingTitle": {
+      "description": "ਪ੍ਰਵੇਸ਼ ਸਕ੍ਰੀਨ ਉੱਤੇ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਸਿਰਲੇਖ ਪਾਠ"
+    },
+    "continueWithEmail": "ਈਮੇਲ ਨਾਲ ਜਾਰੀ ਰੱਖੋ",
+    "@continueWithEmail": {
+      "description": "ਈਮੇਲ ਨਾਲ ਜਾਰੀ ਰੱਖਣ ਲਈ ਬਟਨ ਪਾਠ"
+    },
+    "continueWithApple": "ਐਪਲ ਨਾਲ ਜਾਰੀ ਰੱਖੋ",
+    "@continueWithApple": {
+      "description": "ਐਪਲ ਨਾਲ ਜਾਰੀ ਰੱਖਣ ਲਈ ਬਟਨ ਪਾਠ"
+    },
+    "continueWithGoogle": "ਗੂਗਲ ਨਾਲ ਜਾਰੀ ਰੱਖੋ",
+    "@continueWithGoogle": {
+      "description": "ਗੂਗਲ ਨਾਲ ਜਾਰੀ ਰੱਖਣ ਲਈ ਬਟਨ ਪਾਠ"
+    },
+    "termsAndPrivacy": "ਜਾਰੀ ਕਰਨ ਨਾਲ, ਤੁਸੀਂ ਸਾਡੀਆਂ ਸ਼ਰਤਾਂ ਅਤੇ ਪ੍ਰਾਈਵੇਸੀ ਪਾਲਿਸੀ ਨਾਲ ਸਹਿਮਤ ਹੋ ਜਾਂਦੇ ਹੋ",
+    "@termsAndPrivacy": {
+      "description": "ਸ਼ਰਤਾਂ ਅਤੇ ਪ੍ਰਾਈਵੇਸੀ ਪਾਲਿਸੀ ਨਾਲ ਸਹਿਮਤ ਹੋਣ ਦਾ ਪਾਠ ਦਿਖਾਇਆ ਜਾਂਦਾ ਹੈ"
+    },
+    "googleAuthError": "ਗੂਗਲ ਪ੍ਰਮਾਣਿਕਤਾ ਦੌਰਾਨ ਇੱਕ ਗਲਤੀ ਹੋਈ।",
+    "@googleAuthError": {
+      "description": "ਜਦੋਂ ਗੂਗਲ ਪ੍ਰਮਾਣਿਕਤਾ ਅਸਫਲ ਹੋ ਜਾਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਗਲਤੀ ਸੁਨੇਹਾ"
+    },
+    "googleAuthSuccess": "ਗੂਗਲ ਪ੍ਰਮਾਣਿਕਤਾ ਸਫਲ ਰਹੀ।",
+    "@googleAuthSuccess": {
+      "description": "ਜਦੋਂ ਗੂਗਲ ਪ੍ਰਮਾਣਿਕਤਾ ਸਫਲ ਹੋਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਸੁਨੇਹਾ"
+    },
+    "enterCode": "ਕੋਡ ਦਰਜ ਕਰੋ",
+    "@enterCode": {
+      "description": "ਸਾਈਨ-ਇਨ ਪ੍ਰਕ੍ਰਿਆ ਦੇ ਦੂਜੇ ਪੰਨੇ ਦਾ ਸਿਰਲੇਖ"
+    },
+    "signInDescription": "ਆਪਣੇ ਈਮੇਲ ਨਾਲ ਸਾਈਨ ਇਨ ਜਾਂ ਸਾਈਨ ਅੱਪ ਕਰੋ।",
+    "@signInDescription": {
+      "description": "ਸਾਈਨ-ਇਨ ਪ੍ਰਕ੍ਰਿਆ ਦੇ ਪਹਿਲੇ ਪੰਨੇ ਦਾ ਵੇਰਵਾ"
+    },
+    "enterCodeDescription": "ਦਰਜ ਕਰੋ ਵੈਰੀਫਿਕੇਸ਼ਨ ਕੋਡ ਜੋ ਅਸੀਂ ਤੁਹਾਡੇ ਈਮੇਲ ਤੇ ਭੇਜਿਆ ਹੈ: {email}",
+    "@enterCodeDescription": {
+      "description": "ਸਾਈਨ-ਇਨ ਪ੍ਰਕ੍ਰਿਆ ਦੇ ਦੂਜੇ ਪੰਨੇ ਦਾ ਵੇਰਵਾ",
+      "placeholders": {
+        "email": {
+          "type": "String",
+          "example": "example@example.com"
+        }
+      }
+    },
+    "emailAddress": "ਈਮੇਲ ਪਤਾ",
+    "@emailAddress": {
+      "description": "ਈਮੇਲ ਪਤੇ ਦੀ ਇਨਪੁਟ ਫੀਲਡ ਲਈ ਲੇਬਲ"
+    },
+    "enter6DigitCode": "6 ਅੰਕਾਂ ਦਾ ਕੋਡ ਦਰਜ ਕਰੋ",
+    "@enter6DigitCode": {
+      "description": "ਵੈਰੀਫਿਕੇਸ਼ਨ ਕੋਡ ਇਨਪੁਟ ਫੀਲਡ ਲਈ ਲੇਬਲ"
+    },
+    "next": "ਅਗਲਾ",
+    "@next": {
+      "description": "'ਅਗਲਾ' ਬਟਨ ਦਾ ਪਾਠ"
+    },
+    "submit": "ਜਮ੍ਹਾਂ ਕਰੋ",
+    "@submit": {
+      "description": "'ਜਮ੍ਹਾਂ ਕਰੋ' ਬਟਨ ਦਾ ਪਾਠ"
+    },
+    "emailSentSuccess": "ਈਮੇਲ ਸਫਲਤਾਪੂਰਵਕ ਭੇਜੀ ਗਈ",
+    "@emailSentSuccess": {
+      "description": "ਜਦੋਂ ਈਮੇਲ ਸਫਲਤਾਪੂਰਵਕ ਭੇਜੀ ਜਾਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਸੁਨੇਹਾ"
+    },
+    "welcomeToTribe": "ਟਰਾਈਬ ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ",
+    "@welcomeToTribe": {
+      "description": "ਜਦੋਂ ਉਪਭੋਗਤਾ ਸਫਲਤਾਪੂਰਵਕ ਸਾਈਨ ਇਨ ਕਰ ਲੈਂਦਾ ਹੈ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਸੁਨੇਹਾ"
+    },
+    "errorOccurred": "ਇੱਕ ਗਲਤੀ ਹੋਈ",
+    "@errorOccurred": {
+      "description": "ਜਨਰਲ ਗਲਤੀ ਸੁਨੇਹਾ"
+    },
+    "fullName": "ਪੂਰਾ ਨਾਮ",
+    "@fullName": {
+      "description": "ਪੂਰੇ ਨਾਮ ਦੀ ਇਨਪੁਟ ਫੀਲਡ ਲਈ ਲੇਬਲ"
+    },
+    "fullNameHint": "ਤੁਹਾਡਾ ਨਾਮ ਕੀ ਹੈ?",
+    "@fullNameHint": {
+      "description": "ਪੂਰੇ ਨਾਮ ਦੀ ਇਨਪੁਟ ਫੀਲਡ ਲਈ ਹਿੰਟ ਪਾਠ"
+    },
+    "fullNameDesc": "ਇੱਥੇ ਇੱਕ ਦੋਸਤਾਨਾ ਪਾਠ ਹੈ",
+    "@fullNameDesc": {
+      "description": "ਪੂਰੇ ਨਾਮ ਫੀਲਡ ਲਈ ਵੇਰਵਾ"
+    },
+    "phoneNumberHint": "ਫੋਨ ਨੰਬਰ",
+    "@phoneNumberHint": {
+      "description": "ਫੋਨ ਨੰਬਰ ਇਨਪੁਟ ਫੀਲਡ ਲਈ ਹਿੰਟ ਪਾਠ"
+    },
+    "phoneNumberDesc": "ਆਪਣਾ ਫੋਨ ਨੰਬਰ ਦਰਜ ਕਰੋ",
+    "@phoneNumberDesc": {
+      "description": "ਫੋਨ ਨੰਬਰ ਫੀਲਡ ਲਈ ਵੇਰਵਾ"
+    },
+    "enterCodePhoneDesc": "ਦਰਜ ਕਰੋ ਵੈਰੀਫਿਕੇਸ਼ਨ ਕੋਡ ਜੋ ਅਸੀਂ ਤੁਹਾਡੇ ਫੋਨ ਤੇ ਭੇਜਿਆ ਹੈ: {phone}",
+    "@enterCodePhoneDesc": {
+      "description": "ਫੋਨ ਵੈਰੀਫਿਕੇਸ਼ਨ ਕੋਡ ਫੀਲਡ ਲਈ ਵੇਰਵਾ",
+      "placeholders": {
+        "phone": {
+          "type": "String",
+          "example": "1234567890"
+        }
+      }
+    },
+    "birthday": "ਜਨਮ ਦਿਨ",
+    "@birthday": {
+      "description": "ਜਨਮ ਦਿਨ ਇਨਪੁਟ ਫੀਲਡ ਲਈ ਲੇਬਲ"
+    },
+    "birthdayHint": "ਤੁਸੀਂ ਆਪਣਾ ਜਨਮ ਦਿਨ ਕਦੋਂ ਮਨਾਉਂਦੇ ਹੋ?",
+    "@birthdayHint": {
+      "description": "ਜਨਮ ਦਿਨ ਇਨਪੁਟ ਫੀਲਡ ਲਈ ਹਿੰਟ ਪਾਠ"
+    },
+    "birthdayDesc": "ਇੱਥੇ ਇੱਕ ਦੋਸਤਾਨਾ ਪਾਠ ਹੈ",
+    "@birthdayDesc": {
+      "description": "ਜਨਮ ਦਿਨ ਫੀਲਡ ਲਈ ਵੇਰਵਾ"
+    },
+    "about": "ਛੋਟੀ ਜੀਵਨੀ",
+    "@about": {
+      "description": "ਛੋਟੀ ਜੀਵਨੀ ਇਨਪੁਟ ਫੀਲਡ ਲਈ ਲੇਬਲ"
+    },
+    "aboutHint": "ਲੋਕਾਂ ਨੂੰ ਆਪਣੇ ਬਾਰੇ ਦੱਸੋ",
+    "@aboutHint": {
+      "description": "ਛੋਟੀ ਜੀਵਨੀ ਇਨਪੁਟ ਫੀਲਡ ਲਈ ਹਿੰਟ ਪਾਠ"
+    },
+    "aboutDesc": "ਇੱਥੇ ਇੱਕ ਦੋਸਤਾਨਾ ਪਾਠ ਹੈ ਜੋ ਸਮਝਾਉਂਦਾ ਹੈ ਕਿ ਸਾਨੂੰ ਇਹ ਜਾਣਕਾਰੀ ਕਿਉਂ ਚਾਹੀਦੀ ਹੈ",
+    "@aboutDesc": {
+      "description": "ਛੋਟੀ ਜੀਵਨੀ ਫੀਲਡ ਲਈ ਵੇਰਵਾ"
+    },
+    "nextButton": "ਅਗਲਾ",
+    "@nextButton": {
+      "description": "ਅਗਲਾ ਬਟਨ ਦਾ ਲੇਬਲ"
+    },
+    "errorToast": "ਇੱਕ ਗਲਤੀ ਹੋਈ",
+    "@errorToast": {
+      "description": "ਗਲਤੀ ਦੇ ਸੁਨੇਹੇ ਲਈ ਟੋਸਟ ਪਾਠ"
+    },
+    "successToast": "ਕਾਰਵਾਈ ਸਫਲ ਰਹੀ",
+    "@successToast": {
+      "description": "ਸਫਲ ਕਾਰਵਾਈ ਦੇ ਸੁਨੇਹੇ ਲਈ ਟੋਸਟ ਪਾਠ"
+    },
+    "toastPhoneError": "ਫੋਨ ਨੰਬਰ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ।",
+    "@toastPhoneError": {
+      "description": "ਜਦੋਂ ਫੋਨ ਨੰਬਰ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਟੋਸਟ ਸੁਨੇਹਾ"
+    },
+    "toastPhoneSuccess": "ਫੋਨ ਨੰਬਰ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਹੋ ਗਿਆ।",
+    "@toastPhoneSuccess": {
+      "description": "ਜਦੋਂ ਫੋਨ ਨੰਬਰ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਹੋਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਟੋਸਟ ਸੁਨੇਹਾ"
+    },
+    "verifyPhoneError": "ਫੋਨ ਪ੍ਰਮਾਣਿਕਤਾ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ।",
+    "@verifyPhoneError": {
+      "description": "ਜਦੋਂ ਫੋਨ ਪ੍ਰਮਾਣਿਕਤਾ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਟੋਸਟ ਸੁਨੇਹਾ"
+    },
+    "verifyPhoneSuccess": "ਫੋਨ ਸਫਲਤਾਪੂਰਵਕ ਪ੍ਰਮਾਣਿਕਤਾ ਹੋ ਗਿਆ।",
+    "@verifyPhoneSuccess": {
+      "description": "ਜਦੋਂ ਫੋਨ ਸਫਲਤਾਪੂਰਵਕ ਪ੍ਰਮਾਣਿਕਤਾ ਹੋਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਟੋਸਟ ਸੁਨੇਹਾ"
+    },
+    "verifyEmailError": "ਈਮੇਲ ਪਤਾ ਪ੍ਰਮਾਣਿਕਤਾ ਕਰਨ ਵਿੱਚ ਗਲਤੀ, ਅਵੈਧ ਕੋਡ।",
+    "@verifyEmailError": {
+      "description": "ਜਦੋਂ ਈਮੇਲ ਪਤਾ ਪ੍ਰਮਾਣਿਕਤਾ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਟੋਸਟ ਸੁਨੇਹਾ"
+    },
+    "registerUserError": "ਉਪਭੋਗਤਾ ਨੂੰ ਰਜਿਸਟਰ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ।",
+    "@registerUserError": {
+      "description": "ਜਦੋਂ ਉਪਭੋਗਤਾ ਨੂੰ ਰਜਿਸਟਰ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਟੋਸਟ ਸੁਨੇਹਾ"
+    },
+    "saveUserSuccess": "ਉਪਭੋਗਤਾ ਜਾਣਕਾਰੀ ਸਫਲਤਾਪੂਰਵਕ ਸੰਭਾਲੀ ਗਈ।",
+    "@saveUserSuccess": {
+      "description": "ਜਦੋਂ ਉਪਭੋਗਤਾ ਜਾਣਕਾਰੀ ਸਫਲਤਾਪੂਰਵਕ ਸੰਭਾਲੀ ਜਾਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਟੋਸਟ ਸੁਨੇਹਾ"
+    },
+    "navigateToTopics": "ਵਿਸ਼ਿਆਂ ਵੱਲ ਜਾ ਰਹੇ ਹਾਂ...",
+    "@navigateToTopics": {
+      "description": "ਵਿਸ਼ਿਆਂ ਦੇ ਪੰਨੇ ਵੱਲ ਜਾਣ ਸਮੇਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਪਾਠ"
+    },
+    "interestsTitle": "ਇੱਕ ਆਖਰੀ ਗੱਲ...\nਤੁਹਾਨੂੰ ਕੀ ਦਿਲਚਸਪੀ ਹੈ?",
+    "@interestsTitle": {
+      "description": "ਦਿਲਚਸਪੀਆਂ ਦੀ ਸਕ੍ਰੀਨ ਉੱਤੇ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਸਿਰਲੇਖ ਪਾਠ"
+    },
+    "interestsDesc": "ਘੱਟੋ ਘੱਟ 3 ਵਿਸ਼ਿਆਂ ਦੀ ਚੋਣ ਕਰੋ ਜੋ ਤੁਹਾਨੂੰ ਦਿਲਚਸਪੀ ਦਿੰਦੇ ਹਨ, ਤਾਂ ਜੋ ਅਸੀਂ ਤੁਹਾਨੂੰ ਸਭ ਤੋਂ ਵਧੀਆ ਸਮਾਗਮਾਂ ਦੀ ਸਿਫਾਰਸ਼ ਕਰ ਸਕੀਏ!",
+    "@interestsDesc": {
+      "description": "ਦਿਲਚਸਪੀਆਂ ਦੀ ਸਕ੍ਰੀਨ ਉੱਤੇ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਵੇਰਵਾ ਪਾਠ"
+    },
+    "updateIntrestErrror": "ਦਿਲਚਸਪੀਆਂ ਨੂੰ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ।",
+    "@updateIntrestErrror": {
+      "description": "ਜਦੋਂ ਦਿਲਚਸਪੀਆਂ ਨੂੰ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਟੋਸਟ ਸੁਨੇਹਾ"
+    },
+    "updateIntrestSuccess": "ਦਿਲਚਸਪੀਆਂ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਹੋ ਗਈਆਂ।",
+    "@updateIntrestSuccess": {
+      "description": "ਜਦੋਂ ਦਿਲਚਸਪੀਆਂ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਹੋਣ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਟੋਸਟ ਸੁਨੇਹਾ"
+    },
+    "selected": "ਚੁਣਿਆ ਗਿਆ",
+    "@selected": {
+      "description": "ਜਦੋਂ ਕਿਸੇ ਚੀਜ਼ ਨੂੰ ਚੁਣਿਆ ਜਾਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਪਾਠ"
+    },
+    "welcomeTitle": "ਹੈਲੋ {firstname}! \nਕੀ ਤੁਸੀਂ ਆਪਣੇ ਸ਼ਹਿਰ ਨੂੰ ਮੁੜ ਖੋਜਣ ਲਈ ਤਿਆਰ ਹੋ?",
+    "@welcomeTitle": {
+      "description": "ਸਵਾਗਤ ਸਕ੍ਰੀਨ ਉੱਤੇ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਸਿਰਲੇਖ ਪਾਠ",
+      "placeholders": {
+        "firstname": {
+          "type": "String",
+          "example": "ਜੌਨ"
+        }
+      }
+    },
+    "home": "ਮੁੱਖ",
+    "@home": {
+      "description": "'ਮੁੱਖ' ਟੈਬ ਲਈ ਪਾਠ"
+    },
+    "radar": "ਰੇਡਾਰ",
+    "@radar": {
+      "description": "'ਰੇਡਾਰ' ਟੈਬ ਲਈ ਪਾਠ"
+    },
+    "yourEvents": "ਤੁਹਾਡੇ ਸਮਾਗਮ",
+    "@yourEvents": {
+      "description": "'ਤੁਹਾਡੇ ਸਮਾਗਮ' ਟੈਬ ਲਈ ਪਾਠ"
+    },
+    "profile": "ਪ੍ਰੋਫਾਈਲ",
+    "@profile": {
+      "description": "'ਪ੍ਰੋਫਾਈਲ' ਟੈਬ ਲਈ ਪਾਠ"
+    },
+    "editProfile": "ਪ੍ਰੋਫਾਈਲ ਸੋਧੋ",
+    "@editProfile": {
+      "description": "'ਪ੍ਰੋਫਾਈਲ ਸੋਧੋ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "preference": "ਪਸੰਦ ਅਤੇ ਦਿਲਚਸਪੀਆਂ",
+    "@preference": {
+      "description": "'ਪਸੰਦ ਅਤੇ ਦਿਲਚਸਪੀਆਂ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "preferredinterests": "ਪਸੰਦੀਦਾ ਦਿਲਚਸਪੀਆਂ",
+    "@preferredinterests": {
+      "description": "'ਪਸੰਦੀਦਾ ਦਿਲਚਸਪੀਆਂ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "notifications": "ਨੋਟੀਫਿਕੇਸ਼ਨ",
+    "@notifications": {
+      "description": "'ਨੋਟੀਫਿਕੇਸ਼ਨ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "language": "ਭਾਸ਼ਾ",
+    "@language": {
+      "description": "'ਭਾਸ਼ਾ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "accountsettings": "ਖਾਤਾ ਸੈਟਿੰਗਜ਼",
+    "@accountsettings": {
+      "description": "'ਖਾਤਾ ਸੈਟਿੰਗਜ਼' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "dataprivacysettings": "ਡੇਟਾ ਅਤੇ ਪ੍ਰਾਈਵੇਸੀ ਸੈਟਿੰਗਜ਼",
+    "@dataprivacysettings": {
+      "description": "'ਡੇਟਾ ਅਤੇ ਪ੍ਰਾਈਵੇਸੀ ਸੈਟਿੰਗਜ਼' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "accountdeletion": "ਖਾਤਾ ਮਿਟਾਉਣ",
+    "@accountdeletion": {
+      "description": "'ਖਾਤਾ ਮਿਟਾਉਣ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "legalpolicies": "ਕਾਨੂੰਨੀ ਅਤੇ ਨੀਤੀਆਂ",
+    "@legalpolicies": {
+      "description": "'ਕਾਨੂੰਨੀ ਅਤੇ ਨੀਤੀਆਂ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "termsofservice": "ਸੇਵਾ ਦੀਆਂ ਸ਼ਰਤਾਂ",
+    "@termsofservice": {
+      "description": "'ਸੇਵਾ ਦੀਆਂ ਸ਼ਰਤਾਂ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "privacypolicy": "ਪ੍ਰਾਈਵੇਸੀ ਨੀਤੀ",
+    "@privacypolicy": {
+      "description": "'ਪ੍ਰਾਈਵੇਸੀ ਨੀਤੀ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "neweventnearyou": "ਤੁਹਾਡੇ ਨੇੜੇ ਨਵੇਂ ਸਮਾਗਮ",
+    "@neweventnearyou": {
+      "description": "'ਤੁਹਾਡੇ ਨੇੜੇ ਨਵੇਂ ਸਮਾਗਮ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "eventsbasedonyourinterests": "ਤੁਹਾਡੀਆਂ ਦਿਲਚਸਪੀਆਂ ਉੱਤੇ ਆਧਾਰਿਤ ਸਮਾਗਮ",
+    "@eventsbasedonyourinterests": {
+      "description": "'ਤੁਹਾਡੀਆਂ ਦਿਲਚਸਪੀਆਂ ਉੱਤੇ ਆਧਾਰਿਤ ਸਮਾਗਮ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "remainderforattendingevents": "ਸਮਾਗਮਾਂ ਵਿੱਚ ਭਾਗ ਲੈਣ ਲਈ ਰਿਮਾਈਂਡਰ",
+    "@remainderforattendingevents": {
+      "description": "'ਸਮਾਗਮਾਂ ਵਿੱਚ ਭਾਗ ਲੈਣ ਲਈ ਰਿਮਾਈਂਡਰ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "exclusiveoffersdiscounts": "ਖਾਸ ਪੇਸ਼ਕਸ਼ਾਂ ਅਤੇ ਛੂਟਾਂ",
+    "@exclusiveoffersdiscounts": {
+      "description": "'ਖਾਸ ਪੇਸ਼ਕਸ਼ਾਂ ਅਤੇ ਛੂਟਾਂ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "appupdatesannouncement": "ਐਪ ਅੱਪਡੇਟਸ ਅਤੇ ਐਲਾਨ",
+    "@appupdatesannouncement": {
+      "description": "'ਐਪ ਅੱਪਡੇਟਸ ਅਤੇ ਐਲਾਨ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "usesystemlang": "ਸਿਸਟਮ ਭਾਸ਼ਾ ਵਰਤੋਂ ਕਰੋ",
+    "@usesystemlang": {
+      "description": "'ਸਿਸਟਮ ਭਾਸ਼ਾ ਵਰਤੋਂ ਕਰੋ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "selectlang": "ਭਾਸ਼ਾ ਚੁਣੋ",
+    "@selectlang": {
+      "description": "'ਭਾਸ਼ਾ ਚੁਣੋ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "english": "ਅੰਗਰੇਜ਼ੀ",
+    "@english": {
+      "description": "'ਅੰਗਰੇਜ਼ੀ' ਭਾਸ਼ਾ ਲਈ ਪਾਠ"
+    },
+    "spanish": "ਸਪੈਨਿਸ਼",
+    "@spanish": {
+      "description": "'ਸਪੈਨਿਸ਼' ਭਾਸ਼ਾ ਲਈ ਪਾਠ"
+    },
+    "savechanges": "ਤਬਦੀਲੀਆਂ ਸੰਭਾਲੋ",
+    "@savechanges": {
+      "description": "'ਤਬਦੀਲੀਆਂ ਸੰਭਾਲੋ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "dataprivacy": "ਡੇਟਾ ਅਤੇ ਪ੍ਰਾਈਵੇਸੀ",
+    "@dataprivacy": {
+      "description": "'ਡੇਟਾ ਅਤੇ ਪ੍ਰਾਈਵੇਸੀ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "shareanonymizeddata": "ਵਿਸ਼ਲੇਸ਼ਣ ਲਈ ਗੁਮਨਾਮ ਡੇਟਾ ਸਾਂਝਾ ਕਰੋ",
+    "@shareanonymizeddata": {
+      "description": "'ਵਿਸ਼ਲੇਸ਼ਣ ਲਈ ਗੁਮਨਾਮ ਡੇਟਾ ਸਾਂਝਾ ਕਰੋ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "blockedaccounts": "ਬਲਾਕ ਕੀਤੇ ਖਾਤੇ",
+    "@blockedaccounts": {
+      "description": "'ਬਲਾਕ ਕੀਤੇ ਖਾਤੇ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "unblock": "ਅਣਬਲਾਕ ਕਰੋ",
+    "@unblock": {
+      "description": "'ਅਣਬਲਾਕ ਕਰੋ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "hiking": "ਹਾਈਕਿੰਗ",
+    "@hiking": {
+      "description": "'ਹਾਈਕਿੰਗ' ਦਿਲਚਸਪੀ ਲਈ ਪਾਠ"
+    },
+    "biking": "ਬਾਈਕਿੰਗ",
+    "@biking": {
+      "description": "'ਬਾਈਕਿੰਗ' ਦਿਲਚਸਪੀ ਲਈ ਪਾਠ"
+    },
+    "dancing": "ਨਾਚਣਾ",
+    "@dancing": {
+      "description": "'ਨਾਚਣਾ' ਦਿਲਚਸਪੀ ਲਈ ਪਾਠ"
+    },
+    "cafe": "ਕੈਫੇ",
+    "@cafe": {
+      "description": "'ਕੈਫੇ' ਦਿਲਚਸਪੀ ਲਈ ਪਾਠ"
+    },
+    "bar": "ਬਾਰ",
+    "@bar": {
+      "description": "'ਬਾਰ' ਦਿਲਚਸਪੀ ਲਈ ਪਾਠ"
+    },
+    "movies": "ਫਿਲਮਾਂ",
+    "@movies": {
+      "description": "'ਫਿਲਮਾਂ' ਦਿਲਚਸਪੀ ਲਈ ਪਾਠ"
+    },
+    "activity": "ਕ੍ਰਿਆਕਲਾਪ",
+    "@activity": {
+      "description": "'ਕ੍ਰਿਆਕਲਾਪ' ਦਿਲਚਸਪੀ ਲਈ ਪਾਠ"
+    },
+    "dining": "ਖਾਣਾ",
+    "@dining": {
+      "description": "'ਖਾਣਾ' ਦਿਲਚਸਪੀ ਲਈ ਪਾਠ"
+    },
+    "florist": "ਫੁਲਵਾੜੀ",
+    "@florist": {
+      "description": "'ਫੁਲਵਾੜੀ' ਦਿਲਚਸਪੀ ਲਈ ਪਾਠ"
+    },
+    "grocery": "ਗਰੋਸਰੀ",
+    "@grocery": {
+      "description": "'ਗਰੋਸਰੀ' ਦਿਲਚਸਪੀ ਲਈ ਪਾਠ"
+    },
+    "hospital": "ਹਸਪਤਾਲ",
+    "@hospital": {
+      "description": "'ਹਸਪਤਾਲ' ਦਿਲਚਸਪੀ ਲਈ ਪਾਠ"
+    },
+    "laundry": "ਲਾਂਡਰੀ",
+    "@laundry": {
+      "description": "'ਲਾਂਡਰੀ' ਦਿਲਚਸਪੀ ਲਈ ਪਾਠ"
+    },
+    "library": "ਲਾਇਬ੍ਰੇਰੀ",
+    "@library": {
+      "description": "'ਲਾਇਬ੍ਰੇਰੀ' ਦਿਲਚਸਪੀ ਲਈ ਪਾਠ"
+    },
+    "mall": "ਮਾਲ",
+    "@mall": {
+      "description": "'ਮਾਲ' ਦਿਲਚਸਪੀ ਲਈ ਪਾਠ"
+    },
+    "profilepicture": "ਪ੍ਰੋਫਾਈਲ ਤਸਵੀਰ",
+    "@profilepicture": {
+      "description": "'ਪ੍ਰੋਫਾਈਲ ਤਸਵੀਰ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "removephoto": "ਫੋਟੋ ਹਟਾਓ",
+    "@removephoto": {
+      "description": "'ਫੋਟੋ ਹਟਾਓ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "changephoto": "ਫੋਟੋ ਬਦਲੋ",
+    "@changephoto": {
+      "description": "'ਫੋਟੋ ਬਦਲੋ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "uploadaphoto": "ਫੋਟੋ ਅੱਪਲੋਡ ਕਰੋ",
+    "@uploadaphoto": {
+      "description": "'ਫੋਟੋ ਅੱਪਲੋਡ ਕਰੋ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "bio": "ਜੀਵਨੀ",
+    "@bio": {
+      "description": "'ਜੀਵਨੀ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "email": "ਈਮੇਲ",
+    "@email": {
+      "description": "'ਈਮੇਲ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "change": "ਬਦਲੋ",
+    "@change": {
+      "description": "'ਬਦਲੋ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "savingchanges": "ਤਬਦੀਲੀਆਂ ਸੰਭਾਲੀ ਜਾ ਰਹੀਆਂ ਹਨ",
+    "@savingchanges": {
+      "description": "'ਤਬਦੀਲੀਆਂ ਸੰਭਾਲੀ ਜਾ ਰਹੀਆਂ ਹਨ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "updateuserphotoerror": "ਉਪਭੋਗਤਾ ਦੀ ਫੋਟੋ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ, ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+    "@updateuserphotoerror": {
+      "description": "ਜਦੋਂ ਉਪਭੋਗਤਾ ਦੀ ਫੋਟੋ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਟੋਸਟ ਸੁਨੇਹਾ"
+    },
+    "deleteuserphotoerror": "ਉਪਭੋਗਤਾ ਦੀ ਫੋਟੋ ਮਿਟਾਉਣ ਵਿੱਚ ਗਲਤੀ ਹੋਈ, ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+    "@deleteuserphotoerror": {
+      "description": "ਜਦੋਂ ਉਪਭੋਗਤਾ ਦੀ ਫੋਟੋ ਮਿਟਾਉਣ ਵਿੱਚ ਗਲਤੀ ਹੋਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਟੋਸਟ ਸੁਨੇਹਾ"
+    },
+    "updateuserphotosuccess": "ਉਪਭੋਗਤਾ ਦੀ ਫੋਟੋ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਹੋ ਗਈ।",
+    "@updateuserphotosuccess": {
+      "description": "ਜਦੋਂ ਉਪਭੋਗਤਾ ਦੀ ਫੋਟੋ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਹੋਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਟੋਸਟ ਸੁਨੇਹਾ"
+    },
+    "updateusererror": "ਉਪਭੋਗਤਾ ਨੂੰ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ, ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+    "@updateusererror": {
+      "description": "ਜਦੋਂ ਉਪਭੋਗਤਾ ਨੂੰ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਟੋਸਟ ਸੁਨੇਹਾ"
+    },
+    "updateusersuccess": "ਉਪਭੋਗਤਾ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਹੋ ਗਿਆ।",
+    "@updateusersuccess": {
+      "description": "ਜਦੋਂ ਉਪਭੋਗਤਾ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਹੋਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਟੋਸਟ ਸੁਨੇਹਾ"
+    },
+    "uploadphoto": "ਫੋਟੋ ਅੱਪਲੋਡ ਕਰੋ",
+    "@uploadphoto": {
+      "description": "'ਫੋਟੋ ਅੱਪਲੋਡ ਕਰੋ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "fromdevice": "ਜੰਤਰ ਤੋਂ",
+    "@fromdevice": {
+      "description": "'ਜੰਤਰ ਤੋਂ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "opencamera": "ਕੈਮਰਾ ਖੋਲ੍ਹੋ",
+    "@opencamera": {
+      "description": "'ਕੈਮਰਾ ਖੋਲ੍ਹੋ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "updateemailaddress": "ਈਮੇਲ ਪਤਾ ਅੱਪਡੇਟ ਕਰੋ",
+    "@updateemailaddress": {
+      "description": "'ਈਮੇਲ ਪਤਾ ਅੱਪਡੇਟ ਕਰੋ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "updateemailaddressdesc": "ਆਪਣਾ ਨਵਾਂ ਈਮੇਲ ਪਤਾ ਦਰਜ ਕਰੋ। ਅਸੀਂ ਤੁਹਾਨੂੰ ਇੱਕ ਵੈਰੀਫਿਕੇਸ਼ਨ ਕੋਡ ਭੇਜਾਂਗੇ।",
+    "@updateemailaddressdesc": {
+      "description": "'ਈਮੇਲ ਪਤਾ ਅੱਪਡੇਟ ਕਰੋ' ਖੇਤਰ ਲਈ ਵੇਰਵਾ"
+    },
+    "updateemaillabelhint": "ਨਵਾਂ ਈਮੇਲ ਪਤਾ ਦਰਜ ਕਰੋ",
+    "@updateemaillabelhint": {
+      "description": "ਨਵੇਂ ਈਮੇਲ ਪਤੇ ਦੀ ਇਨਪੁਟ ਫੀਲਡ ਲਈ ਹਿੰਟ ਪਾਠ"
+    },
+    "confirm": "ਪੁਸ਼ਟੀ ਕਰੋ",
+    "@confirm": {
+      "description": "'ਪੁਸ਼ਟੀ ਕਰੋ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "updateuseremailerror": "ਈਮੇਲ ਪਤਾ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ, ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+    "@updateuseremailerror": {
+      "description": "ਜਦੋਂ ਈਮੇਲ ਪਤਾ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਟੋਸਟ ਸੁਨੇਹਾ"
+    },
+    "verifyemailaddress": "ਆਪਣਾ ਈਮੇਲ ਪਤਾ ਪ੍ਰਮਾਣਿਕਤਾ ਕਰੋ",
+    "@verifyemailaddress": {
+      "description": "'ਆਪਣਾ ਈਮੇਲ ਪਤਾ ਪ੍ਰਮਾਣਿਕਤਾ ਕਰੋ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "verifyemailaddressdesc": "ਦਰਜ ਕਰੋ ਵੈਰੀਫਿਕੇਸ਼ਨ ਕੋਡ ਜੋ ਅਸੀਂ ਤੁਹਾਡੇ ਈਮੇਲ ਤੇ ਭੇਜਿਆ ਹੈ: {email}",
+    "@verifyemailaddressdesc": {
+      "description": "'ਆਪਣਾ ਈਮੇਲ ਪਤਾ ਪ੍ਰਮਾਣਿਕਤਾ ਕਰੋ' ਖੇਤਰ ਲਈ ਵੇਰਵਾ",
+      "placeholders": {
+        "email": {
+          "type": "String",
+          "example": "example@example.com"
+        }
+      }
+    },
+    "updatephonenumber": "ਫੋਨ ਨੰਬਰ ਅੱਪਡੇਟ ਕਰੋ",
+    "@updatephonenumber": {
+      "description": "'ਫੋਨ ਨੰਬਰ ਅੱਪਡੇਟ ਕਰੋ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "updatephonenumberdesc": "ਆਪਣਾ ਨਵਾਂ ਫੋਨ ਨੰਬਰ ਦਰਜ ਕਰੋ। ਅਸੀਂ ਤੁਹਾਨੂੰ ਇੱਕ ਵੈਰੀਫਿਕੇਸ਼ਨ ਕੋਡ ਭੇਜਾਂਗੇ।",
+    "@updatephonenumberdesc": {
+      "description": "'ਫੋਨ ਨੰਬਰ ਅੱਪਡੇਟ ਕਰੋ' ਖੇਤਰ ਲਈ ਵੇਰਵਾ"
+    },
+    "updatephonenumberlabelhint": "ਨਵਾਂ ਫੋਨ ਨੰਬਰ ਦਰਜ ਕਰੋ",
+    "@updatephonenumberlabelhint": {
+      "description": "ਨਵੇਂ ਫੋਨ ਨੰਬਰ ਦੀ ਇਨਪੁਟ ਫੀਲਡ ਲਈ ਹਿੰਟ ਪਾਠ"
+    },
+    "updateuserphoneerror": "ਫੋਨ ਨੰਬਰ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ, ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+    "@updateuserphoneerror": {
+      "description": "ਜਦੋਂ ਫੋਨ ਨੰਬਰ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਟੋਸਟ ਸੁਨੇਹਾ"
+    },
+    "verifyphonenumber": "ਆਪਣਾ ਫੋਨ ਨੰਬਰ ਪ੍ਰਮਾਣਿਕਤਾ ਕਰੋ",
+    "@verifyphonenumber": {
+      "description": "'ਆਪਣਾ ਫੋਨ ਨੰਬਰ ਪ੍ਰਮਾਣਿਕਤਾ ਕਰੋ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "verifyphonenumberdesc": "ਦਰਜ ਕਰੋ ਵੈਰੀਫਿਕੇਸ਼ਨ ਕੋਡ ਜੋ ਅਸੀਂ {phone} ਤੇ ਭੇਜਿਆ ਹੈ",
+    "@verifyphonenumberdesc": {
+      "description": "'ਆਪਣਾ ਫੋਨ ਨੰਬਰ ਪ੍ਰਮਾਣਿਕਤਾ ਕਰੋ' ਖੇਤਰ ਲਈ ਵੇਰਵਾ",
+      "placeholders": {
+        "phone": {
+          "type": "String",
+          "example": "1234567890"
+        }
+      }
+    },
+    "verifyphoneerror": "ਫੋਨ ਨੰਬਰ ਪ੍ਰਮਾਣਿਕਤਾ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ, ਅਵੈਧ ਕੋਡ।",
+    "@verifyphoneerror": {
+      "description": "ਜਦੋਂ ਫੋਨ ਨੰਬਰ ਪ੍ਰਮਾਣਿਕਤਾ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਟੋਸਟ ਸੁਨੇਹਾ"
+    },
+    "updateLanguagePreferenceError": "ਭਾਸ਼ਾ ਪਸੰਦ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ।",
+    "@updateLanguagePreferenceError": {
+      "description": "ਜਦੋਂ ਭਾਸ਼ਾ ਪਸੰਦ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਟੋਸਟ ਸੁਨੇਹਾ"
+    },
+    "updateLanguagePreferenceSuccess": "ਭਾਸ਼ਾ ਪਸੰਦ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਹੋ ਗਈ।",
+    "@updateLanguagePreferenceSuccess": {
+      "description": "ਜਦੋਂ ਭਾਸ਼ਾ ਪਸੰਦ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਹੋਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਟੋਸਟ ਸੁਨੇਹਾ"
+    },
+    "savingYourPreferences": "ਤੁਹਾਡੀਆਂ ਪਸੰਦਾਂ ਸੰਭਾਲੀ ਜਾ ਰਹੀਆਂ ਹਨ",
+    "@savingYourPreferences": {
+      "description": "'ਤੁਹਾਡੀਆਂ ਪਸੰਦਾਂ ਸੰਭਾਲੀ ਜਾ ਰਹੀਆਂ ਹਨ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "pleaseWait": "ਕਿਰਪਾ ਕਰਕੇ ਉਡੀਕ ਕਰੋ...",
+    "@pleaseWait": {
+      "description": "'ਕਿਰਪਾ ਕਰਕੇ ਉਡੀਕ ਕਰੋ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "updateSharePrivateDataError": "ਡੇਟਾ ਪ੍ਰਾਈਵੇਸੀ ਪਸੰਦਾਂ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ",
+    "@updateSharePrivateDataError": {
+      "description": "ਜਦੋਂ ਡੇਟਾ ਪ੍ਰਾਈਵੇਸੀ ਪਸੰਦਾਂ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਟੋਸਟ ਸੁਨੇਹਾ"
+    },
+    "updateSharePrivateDataSuccess": "ਡੇਟਾ ਪ੍ਰਾਈਵੇਸੀ ਪਸੰਦਾਂ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਹੋ ਗਈਆਂ",
+    "@updateSharePrivateDataSuccess": {
+      "description": "ਜਦੋਂ ਡੇਟਾ ਪ੍ਰਾਈਵੇਸੀ ਪਸੰਦਾਂ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਹੋਣ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਟੋਸਟ ਸੁਨੇਹਾ"
+    },
+    "accountDeletionHeader1": "ਅਸੀਂ ਤੁਹਾਨੂੰ ਜਾਂਦਾ ਵੇਖ ਕੇ ਅਫ਼ਸੋਸ ਕਰਦੇ ਹਾਂ! ਆਪਣਾ ਖਾਤਾ ਮਿਟਾਉਣ ਨਾਲ, ਤੁਸੀਂ ਆਪਣੀਆਂ ਸਾਰੀਆਂ ਵਿਅਕਤੀਗਤ ਜਾਣਕਾਰੀਆਂ ਸਾਡੀ ਪ੍ਰਣਾਲੀ ਵਿੱਚੋਂ ਹਮੇਸ਼ਾ ਲਈ ਮਿਟਾ ਦੇਵੋਗੇ, ਜਿਸ ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ:",
+    "@accountDeletionHeader1": {
+      "description": "'ਖਾਤਾ ਮਿਟਾਉਣ ਸਿਰਲੇਖ 1' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "accountDeletionDetails": "• ਤੁਹਾਡੀ ਪ੍ਰੋਫਾਈਲ ਜਾਣਕਾਰੀ\n• ਸਮਾਗਮ ਇਤਿਹਾਸ ਅਤੇ ਆਰਐਸਵੀਪੀਜ਼\n• ਸੰਭਾਲੀਆਂ ਗਈਆਂ ਪਸੰਦਾਂ ਅਤੇ ਸੈਟਿੰਗਜ਼\n• ਕੋਈ ਵੀ ਭੁਗਤਾਨ ਜਾਣਕਾਰੀ (ਜੇਕਰ ਸਟੋਰ ਕੀਤੀ ਹੋਈ ਹੈ)",
+    "@accountDeletionDetails": {
+      "description": "'ਖਾਤਾ ਮਿਟਾਉਣ ਵੇਰਵਾ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "accountDeletionHeader2": "ਇੱਕ ਵਾਰ ਤੁਹਾਡਾ ਖਾਤਾ ਮਿਟਾਇਆ ਜਾਵੇਗਾ:",
+    "@accountDeletionHeader2": {
+      "description": "'ਖਾਤਾ ਮਿਟਾਉਣ ਸਿਰਲੇਖ 2' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "accountDeletionDetails2": "• ਤੁਸੀਂ ਆਪਣੇ ਸਮਾਗਮ ਇਤਿਹਾਸ ਜਾਂ ਸੰਭਾਲੀਆਂ ਗਈਆਂ ਪਸੰਦਾਂ ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਰਹੇਗੀ।\n• ਕੋਈ ਵੀ ਆਉਣ ਵਾਲੇ ਸਮਾਗਮ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਰੱਦ ਕਰ ਦਿੱਤੇ ਜਾਣਗੇ।\n• ਇਹ ਕਾਰਵਾਈ ਅਣਪਛਾਤੀ ਹੈ। ਐਪ ਨੂੰ ਮੁੜ ਵਰਤਣ ਲਈ ਤੁਹਾਨੂੰ ਇੱਕ ਨਵਾਂ ਖਾਤਾ ਬਣਾਉਣਾ ਪਵੇਗਾ।",
+    "@accountDeletionDetails2": {
+      "description": "'ਖਾਤਾ ਮਿਟਾਉਣ ਵੇਰਵਾ 2' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "accountDeletionHeader3": "ਕੀ ਤੁਸੀਂ ਪੱਕਾ ਆਪਣਾ ਖਾਤਾ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?",
+    "@accountDeletionHeader3": {
+      "description": "'ਖਾਤਾ ਮਿਟਾਉਣ ਸਿਰਲੇਖ 3' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "continuebtn": "ਜਾਰੀ ਰੱਖੋ",
+    "@continuebtn": {
+      "description": "'ਜਾਰੀ ਰੱਖੋ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "toconfirmDelete": "ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ, ਕਿਰਪਾ ਕਰਕੇ '{delete}' ਟਾਈਪ ਕਰੋ ਤਾਂ ਜੋ ਤੁਹਾਡਾ ਖਾਤਾ ਹਮੇਸ਼ਾ ਲਈ ਮਿਟਾ ਦਿੱਤਾ ਜਾਵੇ।​",
+    "@toconfirmDelete": {
+      "description": "'ਪੁਸ਼ਟੀ ਮਿਟਾਉਣ' ਬਟਨ ਲਈ ਪਾਠ",
+      "placeholders": {
+        "delete": {
+          "type": "String",
+          "example": "ਮਿਟਾਓ"
+        }
+      }
+    },
+    "deleteAccountError": "ਖਾਤਾ ਮਿਟਾਉਣ ਵਿੱਚ ਗਲਤੀ ਹੋਈ, ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+    "@deleteAccountError": {
+      "description": "ਜਦੋਂ ਖਾਤਾ ਮਿਟਾਉਣ ਵਿੱਚ ਗਲਤੀ ਹੋਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਟੋਸਟ ਸੁਨੇਹਾ"
+    },
+    "deleteMyAccount": "ਮੇਰਾ ਖਾਤਾ ਮਿਟਾਓ",
+    "@deleteMyAccount": {
+      "description": "'ਮੇਰਾ ਖਾਤਾ ਮਿਟਾਓ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "cancel": "ਰੱਦ ਕਰੋ",
+    "@cancel": {
+      "description": "'ਰੱਦ ਕਰੋ' ਬਟਨ ਲਈ ਪਾਠ"
+    },
+    "delete": "ਮਿਟਾਓ",
+    "@delete": {
+      "description": "'ਮਿਟਾਓ' ਬਟਨ ਲਈ ਪਾਠ"
+    }
+  }
+  

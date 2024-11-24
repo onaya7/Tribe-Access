@@ -9,6 +9,7 @@ import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/features/profile/presentation/bloc/profile_bloc.dart';
+import 'package:tribe/l10n/l10n.dart';
 import 'package:tribe/utils/validators.dart';
 
 class VerifyPhoneView extends StatefulWidget {
@@ -40,13 +41,13 @@ class _VerifyPhoneViewState extends State<VerifyPhoneView> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return CustomScaffold(
       appBar: const CustomAppBar(),
       body: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
           if (state.status == ProfileStatus.verifyUserPhoneError) {
-            UiHelpers.showToast(
-                'error', 'Error verifying phone number. Invalid code');
+            UiHelpers.showToast('error', l10n.verifyphoneerror);
           } else if (state.status == ProfileStatus.verifyUserPhoneSuccess) {
             context.read<ProfileBloc>().add(const ProfileEvent.getUser());
             UiHelpers.popPage();
@@ -60,12 +61,12 @@ class _VerifyPhoneViewState extends State<VerifyPhoneView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Verify phone number',
+                  l10n.verifyphonenumber,
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
                 AppSizes.h(4),
                 Text(
-                  'Enter the verification code we sent to ${state.phone}',
+                  l10n.verifyphonenumberdesc(state.phone),
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         color: AppColor.gray9,
                       ),
@@ -82,7 +83,7 @@ class _VerifyPhoneViewState extends State<VerifyPhoneView> {
                           inputFormatters: [
                             LengthLimitingTextInputFormatter(6),
                           ],
-                          labelText: 'Enter 6 digit code ',
+                          labelText: l10n.enter6DigitCode,
                           keyboardType: TextInputType.emailAddress,
                           validator: (value) => Validators.validateField(
                             'Code',
@@ -94,25 +95,19 @@ class _VerifyPhoneViewState extends State<VerifyPhoneView> {
                     ),
                   ),
                 ),
-                CustomButton(
-                  text: 'Confirm',
-                  textColor: _formCompleted
-                      ? (Theme.of(context).brightness == Brightness.light
-                          ? AppColor.white
-                          : AppColor.black)
-                      : (Theme.of(context).brightness == Brightness.light
-                          ? AppColor.black
-                          : AppColor.gray9),
-                  backgroundColor: _formCompleted
-                      ? (Theme.of(context).brightness == Brightness.light
-                          ? AppColor.black
-                          : AppColor.white)
-                      : (Theme.of(context).brightness == Brightness.light
-                          ? AppColor.gray5
-                          : AppColor.gray12),
-                  onPressed: _formCompleted ? () => onPressed() : null,
-                  isLoading:
-                      state.status == ProfileStatus.verifyUserPhoneLoading,
+                SizedBox(
+                  width: double.infinity,
+                  child: CustomButton(
+                    text: l10n.confirm,
+                    textColor: _formCompleted
+                        ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
+                        : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.gray9),
+                    backgroundColor: _formCompleted
+                        ? (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white)
+                        : (Theme.of(context).brightness == Brightness.light ? AppColor.gray5 : AppColor.gray12),
+                    onPressed: _formCompleted ? () => onPressed() : null,
+                    isLoading: state.status == ProfileStatus.verifyUserPhoneLoading,
+                  ),
                 )
               ],
             ),
@@ -124,8 +119,8 @@ class _VerifyPhoneViewState extends State<VerifyPhoneView> {
 
   void checkValidity() {
     setState(() {
-      _formCompleted = _textController.text.isNotEmpty &&
-          Validators.validateField('Code', _textController.text) == null;
+      _formCompleted =
+          _textController.text.isNotEmpty && Validators.validateField('Code', _textController.text) == null;
     });
   }
 

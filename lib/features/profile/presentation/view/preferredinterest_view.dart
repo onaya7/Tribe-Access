@@ -10,7 +10,6 @@ import 'package:tribe/features/auth/data/models/activity.dart';
 import 'package:tribe/features/auth/presentation/widget/selectabletopic.dart';
 import 'package:tribe/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:tribe/l10n/l10n.dart';
-import 'package:tribe/utils/logger.dart';
 
 class PreferredInterestView extends StatefulWidget {
   const PreferredInterestView({super.key});
@@ -20,31 +19,31 @@ class PreferredInterestView extends StatefulWidget {
 }
 
 class _PreferredInterestViewState extends State<PreferredInterestView> {
-  final List<Activity> activities = [
-    Activity(icon: Icons.directions_walk, name: 'Hiking'),
-    Activity(icon: Icons.directions_bike, name: 'Biking'),
-    Activity(icon: Icons.music_note, name: 'Dancing'),
-    Activity(icon: Icons.local_cafe, name: 'Café'),
-    Activity(icon: Icons.local_bar, name: 'Bar'),
-    Activity(icon: Icons.local_movies, name: 'Movies'),
-    Activity(icon: Icons.local_activity, name: 'Activity'),
-    Activity(icon: Icons.local_dining, name: 'Dining'),
-    Activity(icon: Icons.local_florist, name: 'Florist'),
-    Activity(icon: Icons.local_grocery_store, name: 'Grocery'),
-    Activity(icon: Icons.local_hospital, name: 'Hospital'),
-    Activity(icon: Icons.local_laundry_service, name: 'Laundry'),
-    Activity(icon: Icons.local_library, name: 'Library'),
-    Activity(icon: Icons.local_mall, name: 'Mall'),
-  ];
-
-  final List<Activity> selectedActivities = [];
+  late List<Activity> activities;
+  late List<Activity> selectedActivities = [];
 
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final l10n = context.l10n;
     final user = context.read<ProfileBloc>().state.user;
     final selectedInterests = user.interests;
-    logger.d('Selected interests: $selectedInterests');
+    activities = [
+      Activity(icon: Icons.directions_walk, name: l10n.hiking),
+      Activity(icon: Icons.directions_bike, name: l10n.biking),
+      Activity(icon: Icons.music_note, name: l10n.dancing),
+      Activity(icon: Icons.local_cafe, name: l10n.cafe),
+      Activity(icon: Icons.local_bar, name: l10n.bar),
+      Activity(icon: Icons.local_movies, name: l10n.movies),
+      Activity(icon: Icons.local_activity, name: l10n.activity),
+      Activity(icon: Icons.local_dining, name: l10n.dining),
+      Activity(icon: Icons.local_florist, name: l10n.florist),
+      Activity(icon: Icons.local_grocery_store, name: l10n.grocery),
+      Activity(icon: Icons.local_hospital, name: l10n.hospital),
+      Activity(icon: Icons.local_laundry_service, name: l10n.laundry),
+      Activity(icon: Icons.local_library, name: l10n.library),
+      Activity(icon: Icons.local_mall, name: l10n.mall),
+    ];
     for (final activity in activities) {
       if (selectedInterests!.contains(activity.name)) {
         activity.selected = true;
@@ -63,9 +62,9 @@ class _PreferredInterestViewState extends State<PreferredInterestView> {
       body: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
           if (state.status == ProfileStatus.updateUserInterestsError) {
-            UiHelpers.showToast('error', 'Error updating interests');
+            UiHelpers.showToast('error', l10n.updateIntrestErrror);
           } else if (state.status == ProfileStatus.updateUserInterestsSuccess) {
-            UiHelpers.showToast('success', 'Interests updated successfully');
+            UiHelpers.showToast('success', l10n.updateIntrestSuccess);
             context.read<ProfileBloc>().add(const ProfileEvent.getUser());
           }
         },
@@ -86,16 +85,14 @@ class _PreferredInterestViewState extends State<PreferredInterestView> {
                         const Gap(4),
                         Text(
                           l10n.interestsDesc,
-                          style:
-                              Theme.of(context).textTheme.titleMedium?.copyWith(
-                                    color: AppColor.gray9,
-                                  ),
+                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                color: AppColor.gray9,
+                              ),
                         ),
                         Expanded(
                           child: GridView.builder(
                             padding: const EdgeInsets.only(top: 20),
-                            gridDelegate:
-                                const SliverGridDelegateWithFixedCrossAxisCount(
+                            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: 3,
                               crossAxisSpacing: 10,
                               mainAxisSpacing: 10,
@@ -109,8 +106,7 @@ class _PreferredInterestViewState extends State<PreferredInterestView> {
                                   setState(() {
                                     if (activities[index].selected) {
                                       selectedActivities.removeWhere(
-                                        (item) =>
-                                            item.name == activities[index].name,
+                                        (item) => item.name == activities[index].name,
                                       );
                                       activities[index].selected = false;
                                     } else {
@@ -118,9 +114,6 @@ class _PreferredInterestViewState extends State<PreferredInterestView> {
                                       activities[index].selected = true;
                                     }
                                   });
-                                  logger.d(
-                                    'Activity ${activities[index].name} selected',
-                                  );
                                 },
                               );
                             },
@@ -137,28 +130,19 @@ class _PreferredInterestViewState extends State<PreferredInterestView> {
                     top: 12,
                     bottom: 20,
                   ),
-                  child: CustomButton(
-                    text:
-                        '${selectedActivities.length}/${activities.length} ${l10n.selected}',
-                    textColor: selectedActivities.length >= 3
-                        ? (Theme.of(context).brightness == Brightness.light
-                            ? AppColor.white
-                            : AppColor.black)
-                        : (Theme.of(context).brightness == Brightness.light
-                            ? AppColor.black
-                            : AppColor.gray9),
-                    backgroundColor: selectedActivities.length >= 3
-                        ? (Theme.of(context).brightness == Brightness.light
-                            ? AppColor.black
-                            : AppColor.white)
-                        : (Theme.of(context).brightness == Brightness.light
-                            ? AppColor.gray5
-                            : AppColor.gray12),
-                    onPressed: selectedActivities.length >= 3
-                        ? () => _handleButtonPress()
-                        : null,
-                    isLoading: state.status ==
-                        ProfileStatus.updateUserInterestsLoading,
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: CustomButton(
+                      text: '${selectedActivities.length}/${activities.length} ${l10n.selected}',
+                      textColor: selectedActivities.length >= 3
+                          ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
+                          : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.gray9),
+                      backgroundColor: selectedActivities.length >= 3
+                          ? (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white)
+                          : (Theme.of(context).brightness == Brightness.light ? AppColor.gray5 : AppColor.gray12),
+                      onPressed: selectedActivities.length >= 3 ? () => _handleButtonPress() : null,
+                      isLoading: state.status == ProfileStatus.updateUserInterestsLoading,
+                    ),
                   ),
                 ),
               ],
@@ -170,9 +154,7 @@ class _PreferredInterestViewState extends State<PreferredInterestView> {
   }
 
   void _handleButtonPress() {
-    final interests =
-        selectedActivities.map((activity) => activity.name).toList();
-    BlocProvider.of<ProfileBloc>(context)
-        .add(UpdateUserInterestsEvent(interests: interests));
+    final interests = selectedActivities.map((activity) => activity.name).toList();
+    BlocProvider.of<ProfileBloc>(context).add(UpdateUserInterestsEvent(interests: interests));
   }
 }

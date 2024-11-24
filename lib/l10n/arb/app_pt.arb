@@ -1,0 +1,584 @@
+{
+    "@@locale": "pt",
+    "onboardingTitle": "Encontro com Amigos, Redescubra sua Cidade.",
+    "@onboardingTitle": {
+      "description": "Texto do título exibido na tela de iniciação"
+    },
+    "continueWithEmail": "Continuar com Email",
+    "@continueWithEmail": {
+      "description": "Texto do botão para continuar com email"
+    },
+    "continueWithApple": "Continuar com Apple",
+    "@continueWithApple": {
+      "description": "Texto do botão para continuar com Apple"
+    },
+    "continueWithGoogle": "Continuar com Google",
+    "@continueWithGoogle": {
+      "description": "Texto do botão para continuar com Google"
+    },
+    "termsAndPrivacy": "Ao tocar em Continuar, você concorda com nossos Termos e Política de Privacidade",
+    "@termsAndPrivacy": {
+      "description": "Texto exibido para concordar com os termos e a política de privacidade"
+    },
+    "googleAuthError": "Ocorreu um erro durante a autenticação com o Google.",
+    "@googleAuthError": {
+      "description": "Mensagem de erro exibida quando a autenticação do Google falha"
+    },
+    "googleAuthSuccess": "Autenticação do Google foi bem-sucedida.",
+    "@googleAuthSuccess": {
+      "description": "Mensagem exibida quando a autenticação do Google é bem-sucedida"
+    },
+    "enterCode": "Digite o Código",
+    "@enterCode": {
+      "description": "Título para a segunda página do processo de login"
+    },
+    "signInDescription": "Entre ou cadastre-se com seu email.",
+    "@signInDescription": {
+      "description": "Descrição para a primeira página do processo de login"
+    },
+    "enterCodeDescription": "Digite o código de verificação que enviamos para o seu email: {email}",
+    "@enterCodeDescription": {
+      "description": "Descrição para a segunda página do processo de login",
+      "placeholders": {
+        "email": {
+          "type": "String",
+          "example": "exemplo@exemplo.com"
+        }
+      }
+    },
+    "emailAddress": "Endereço de Email",
+    "@emailAddress": {
+      "description": "Etiqueta para o campo de entrada do endereço de email"
+    },
+    "enter6DigitCode": "Digite o código de 6 dígitos",
+    "@enter6DigitCode": {
+      "description": "Etiqueta para o campo de entrada do código de verificação"
+    },
+    "next": "Próximo",
+    "@next": {
+      "description": "Texto para o botão 'Próximo'"
+    },
+    "submit": "Enviar",
+    "@submit": {
+      "description": "Texto para o botão 'Enviar'"
+    },
+    "emailSentSuccess": "Email enviado com sucesso",
+    "@emailSentSuccess": {
+      "description": "Mensagem exibida quando o email é enviado com sucesso"
+    },
+    "welcomeToTribe": "Bem-vindo ao Tribe",
+    "@welcomeToTribe": {
+      "description": "Mensagem exibida quando o usuário faz login com sucesso"
+    },
+    "errorOccurred": "Ocorreu um erro",
+    "@errorOccurred": {
+      "description": "Mensagem de erro genérica"
+    },
+    "fullName": "Nome Completo",
+    "@fullName": {
+      "description": "Etiqueta para o campo de entrada do nome completo"
+    },
+    "fullNameHint": "Qual é o seu nome?",
+    "@fullNameHint": {
+      "description": "Texto de sugestão para o campo de nome completo."
+    },
+    "fullNameDesc": "Um texto amigável aqui",
+    "@fullNameDesc": {
+      "description": "Descrição para o campo de nome completo."
+    },
+    "phoneNumberHint": "Número de Telefone",
+    "@phoneNumberHint": {
+      "description": "Texto de sugestão para o campo de número de telefone."
+    },
+    "phoneNumberDesc": "Digite seu número de telefone",
+    "@phoneNumberDesc": {
+      "description": "Descrição para o campo de número de telefone."
+    },
+    "enterCodePhoneDesc": "Digite o código de verificação que enviamos para o seu telefone: {phone}",
+    "@enterCodePhoneDesc": {
+      "description": "Descrição para o campo do código de verificação por telefone.",
+      "placeholders": {
+        "phone": {
+          "type": "String",
+          "example": "1234567890"
+        }
+      }
+    },
+    "birthday": "Aniversário",
+    "@birthday": {
+      "description": "Etiqueta para o campo de entrada do aniversário."
+    },
+    "birthdayHint": "Quando você comemora seu aniversário?",
+    "@birthdayHint": {
+      "description": "Texto de sugestão para o campo de aniversário."
+    },
+    "birthdayDesc": "Um texto amigável aqui",
+    "@birthdayDesc": {
+      "description": "Descrição para o campo de aniversário."
+    },
+    "about": "Biografia Curta",
+    "@about": {
+      "description": "Etiqueta para o campo de biografia curta."
+    },
+    "aboutHint": "Fale sobre você",
+    "@aboutHint": {
+      "description": "Texto de sugestão para o campo de biografia curta."
+    },
+    "aboutDesc": "Um texto amigável aqui que explica por que precisamos desta informação",
+    "@aboutDesc": {
+      "description": "Descrição para o campo de biografia curta."
+    },
+    "nextButton": "Próximo",
+    "@nextButton": {
+      "description": "Etiqueta para o botão Próximo."
+    },
+    "errorToast": "Ocorreu um erro",
+    "@errorToast": {
+      "description": "Mensagem de toast para um erro."
+    },
+    "successToast": "Operação bem-sucedida",
+    "@successToast": {
+      "description": "Mensagem de toast para uma operação bem-sucedida."
+    },
+    "toastPhoneError": "Erro ao atualizar o número de telefone.",
+    "@toastPhoneError": {
+      "description": "Mensagem de toast quando há um erro ao atualizar o número de telefone."
+    },
+    "toastPhoneSuccess": "Número de telefone atualizado com sucesso.",
+    "@toastPhoneSuccess": {
+      "description": "Mensagem de toast quando o número de telefone é atualizado com sucesso."
+    },
+    "verifyPhoneError": "Erro ao verificar o telefone.",
+    "@verifyPhoneError": {
+      "description": "Mensagem de toast quando há um erro ao verificar o número de telefone."
+    },
+    "verifyPhoneSuccess": "Telefone verificado com sucesso.",
+    "@verifyPhoneSuccess": {
+      "description": "Mensagem de toast quando o número de telefone é verificado com sucesso."
+    },
+    "verifyEmailError": "Erro ao verificar o endereço de email, código inválido.",
+    "@verifyEmailError": {
+      "description": "Mensagem de toast quando há um erro ao verificar o endereço de email."
+    },
+    "registerUserError": "Ocorreu um erro ao registrar o usuário.",
+    "@registerUserError": {
+      "description": "Mensagem de toast quando há um erro ao registrar o usuário."
+    },
+    "saveUserSuccess": "Informações do usuário salvas com sucesso.",
+    "@saveUserSuccess": {
+      "description": "Mensagem de toast quando as informações do usuário são salvas com sucesso."
+    },
+    "navigateToTopics": "Navegando para tópicos...",
+    "@navigateToTopics": {
+      "description": "Texto exibido ao navegar para a página de tópicos."
+    },
+    "interestsTitle": "Uma última coisa...\nO que te interessa?",
+    "@interestsTitle": {
+      "description": "Texto do título exibido na tela de interesses"
+    },
+    "interestsDesc": "Selecione pelo menos 3 tópicos que lhe interessam, para que possamos recomendar os melhores eventos para você!",
+    "@interestsDesc": {
+      "description": "Texto de descrição exibido na tela de interesses"
+    },
+    "updateIntrestErrror": "Erro ao atualizar interesses.",
+    "@updateIntrestErrror": {
+      "description": "Mensagem de toast quando há um erro ao atualizar os interesses."
+    },
+    "updateIntrestSuccess": "Interesses atualizados com sucesso.",
+    "@updateIntrestSuccess": {
+      "description": "Mensagem de toast quando os interesses são atualizados com sucesso."
+    },
+    "selected": "Selecionado",
+    "@selected": {
+      "description": "Texto exibido quando um item é selecionado"
+    },
+    "welcomeTitle": "Olá {firstname}!\nEstá pronto para redescobrir sua cidade?",
+    "@welcomeTitle": {
+      "description": "Texto do título exibido na tela de boas-vindas",
+      "placeholders": {
+        "firstname": {
+          "type": "String",
+          "example": "João"
+        }
+      }
+    },
+    "home": "Início",
+    "@home": {
+      "description": "Texto para a aba 'Início'"
+    },
+    "radar": "Radar",
+    "@radar": {
+      "description": "Texto para a aba 'Radar'"
+    },
+    "yourEvents": "Seus Eventos",
+    "@yourEvents": {
+      "description": "Texto para a aba 'Seus Eventos'"
+    },
+    "profile": "Perfil",
+    "@profile": {
+      "description": "Texto para a aba 'Perfil'"
+    },
+    "editProfile": "Editar Perfil",
+    "@editProfile": {
+      "description": "Texto para o botão 'Editar Perfil'"
+    },
+    "preference": "Preferências & Interesses",
+    "@preference": {
+      "description": "Texto para o botão 'Preferências & Interesses'"
+    },
+    "preferredinterests": "Interesses Preferidos",
+    "@preferredinterests": {
+      "description": "Texto para o botão 'Interesses Preferidos'"
+    },
+    "notifications": "Notificações",
+    "@notifications": {
+      "description": "Texto para o botão 'Notificações'"
+    },
+    "language": "Idioma",
+    "@language": {
+      "description": "Texto para o botão 'Idioma'"
+    },
+    "accountsettings": "Configurações da Conta",
+    "@accountsettings": {
+      "description": "Texto para o botão 'Configurações da Conta'"
+    },
+    "dataprivacysettings": "Configurações de Dados e Privacidade",
+    "@dataprivacysettings": {
+      "description": "Texto para o botão 'Configurações de Dados e Privacidade'"
+    },
+    "accountdeletion": "Exclusão da Conta",
+    "@accountdeletion": {
+      "description": "Texto para o botão 'Exclusão da Conta'"
+    },
+    "legalpolicies": "Legislação & Políticas",
+    "@legalpolicies": {
+      "description": "Texto para o botão 'Legislação & Políticas'"
+    },
+    "termsofservice": "Termos de Serviço",
+    "@termsofservice": {
+      "description": "Texto para o botão 'Termos de Serviço'"
+    },
+    "privacypolicy": "Política de Privacidade",
+    "@privacypolicy": {
+      "description": "Texto para o botão 'Política de Privacidade'"
+    },
+    "neweventnearyou": "Novos eventos perto de você",
+    "@neweventnearyou": {
+      "description": "Texto para o botão 'Novos eventos perto de você'"
+    },
+    "eventsbasedonyourinterests": "Eventos Baseados em Seus Interesses",
+    "@eventsbasedonyourinterests": {
+      "description": "Texto para o botão 'Eventos Baseados em Seus Interesses'"
+    },
+    "remainderforattendingevents": "Lembretes para Participar de Eventos",
+    "@remainderforattendingevents": {
+      "description": "Texto para o botão 'Lembretes para Participar de Eventos'"
+    },
+    "exclusiveoffersdiscounts": "Ofertas Exclusivas & Descontos",
+    "@exclusiveoffersdiscounts": {
+      "description": "Texto para o botão 'Ofertas Exclusivas & Descontos'"
+    },
+    "appupdatesannouncement": "Atualizações do App & Anúncios",
+    "@appupdatesannouncement": {
+      "description": "Texto para o botão 'Atualizações do App & Anúncios'"
+    },
+    "usesystemlang": "Usar Idioma do Sistema",
+    "@usesystemlang": {
+      "description": "Texto para o botão 'Usar Idioma do Sistema'"
+    },
+    "selectlang": "Selecionar Idioma",
+    "@selectlang": {
+      "description": "Texto para o botão 'Selecionar Idioma'"
+    },
+    "english": "Inglês",
+    "@english": {
+      "description": "Texto para o idioma 'Inglês'"
+    },
+    "spanish": "Espanhol",
+    "@spanish": {
+      "description": "Texto para o idioma 'Espanhol'"
+    },
+    "savechanges": "Salvar Alterações",
+    "@savechanges": {
+      "description": "Texto para o botão 'Salvar Alterações'"
+    },
+    "dataprivacy": "Dados & Privacidade",
+    "@dataprivacy": {
+      "description": "Texto para o botão 'Dados & Privacidade'"
+    },
+    "shareanonymizeddata": "Compartilhar Dados Anonimizados para Análise",
+    "@shareanonymizeddata": {
+      "description": "Texto para o botão 'Compartilhar Dados Anonimizados para Análise'"
+    },
+    "blockedaccounts": "Contas Bloqueadas",
+    "@blockedaccounts": {
+      "description": "Texto para o botão 'Contas Bloqueadas'"
+    },
+    "unblock": "Desbloquear",
+    "@unblock": {
+      "description": "Texto para o botão 'Desbloquear'"
+    },
+    "hiking": "Caminhada",
+    "@hiking": {
+      "description": "Texto para o interesse 'Caminhada'"
+    },
+    "biking": "Ciclismo",
+    "@biking": {
+      "description": "Texto para o interesse 'Ciclismo'"
+    },
+    "dancing": "Dança",
+    "@dancing": {
+      "description": "Texto para o interesse 'Dança'"
+    },
+    "cafe": "Café",
+    "@cafe": {
+      "description": "Texto para o interesse 'Café'"
+    },
+    "bar": "Bar",
+    "@bar": {
+      "description": "Texto para o interesse 'Bar'"
+    },
+    "movies": "Filmes",
+    "@movies": {
+      "description": "Texto para o interesse 'Filmes'"
+    },
+    "activity": "Atividade",
+    "@activity": {
+      "description": "Texto para o interesse 'Atividade'"
+    },
+    "dining": "Jantar",
+    "@dining": {
+      "description": "Texto para o interesse 'Jantar'"
+    },
+    "florist": "Floricultura",
+    "@florist": {
+      "description": "Texto para o interesse 'Floricultura'"
+    },
+    "grocery": "Mercearia",
+    "@grocery": {
+      "description": "Texto para o interesse 'Mercearia'"
+    },
+    "hospital": "Hospital",
+    "@hospital": {
+      "description": "Texto para o interesse 'Hospital'"
+    },
+    "laundry": "Lavanderia",
+    "@laundry": {
+      "description": "Texto para o interesse 'Lavanderia'"
+    },
+    "library": "Biblioteca",
+    "@library": {
+      "description": "Texto para o interesse 'Biblioteca'"
+    },
+    "mall": "Shopping",
+    "@mall": {
+      "description": "Texto para o interesse 'Shopping'"
+    },
+    "profilepicture": "Foto de Perfil",
+    "@profilepicture": {
+      "description": "Texto para o botão 'Foto de Perfil'"
+    },
+    "removephoto": "Remover Foto",
+    "@removephoto": {
+      "description": "Texto para o botão 'Remover Foto'"
+    },
+    "changephoto": "Alterar Foto",
+    "@changephoto": {
+      "description": "Texto para o botão 'Alterar Foto'"
+    },
+    "uploadaphoto": "Carregar uma Foto",
+    "@uploadaphoto": {
+      "description": "Texto para o botão 'Carregar uma Foto'"
+    },
+    "bio": "Biografia",
+    "@bio": {
+      "description": "Texto para o botão 'Biografia'"
+    },
+    "email": "Email",
+    "@email": {
+      "description": "Texto para o botão 'Email'"
+    },
+    "change": "Alterar",
+    "@change": {
+      "description": "Texto para o botão 'Alterar'"
+    },
+    "savingchanges": "Salvando Alterações",
+    "@savingchanges": {
+      "description": "Texto para o botão 'Salvando Alterações'"
+    },
+    "updateuserphotoerror": "Erro ao atualizar foto do usuário, tente novamente.",
+    "@updateuserphotoerror": {
+      "description": "Mensagem de toast quando há um erro ao atualizar a foto do usuário."
+    },
+    "deleteuserphotoerror": "Erro ao deletar foto do usuário, tente novamente.",
+    "@deleteuserphotoerror": {
+      "description": "Mensagem de toast quando há um erro ao deletar a foto do usuário."
+    },
+    "updateuserphotosuccess": "Foto do usuário atualizada com sucesso.",
+    "@updateuserphotosuccess": {
+      "description": "Mensagem de toast quando a foto do usuário é atualizada com sucesso."
+    },
+    "updateusererror": "Erro ao atualizar usuário, tente novamente.",
+    "@updateusererror": {
+      "description": "Mensagem de toast quando há um erro ao atualizar o usuário."
+    },
+    "updateusersuccess": "Usuário atualizado com sucesso.",
+    "@updateusersuccess": {
+      "description": "Mensagem de toast quando o usuário é atualizado com sucesso."
+    },
+    "uploadphoto": "Carregar Foto",
+    "@uploadphoto": {
+      "description": "Texto para o botão 'Carregar Foto'"
+    },
+    "fromdevice": "Do Dispositivo",
+    "@fromdevice": {
+      "description": "Texto para o botão 'Do Dispositivo'"
+    },
+    "opencamera": "Abrir Câmera",
+    "@opencamera": {
+      "description": "Texto para o botão 'Abrir Câmera'"
+    },
+    "updateemailaddress": "Atualizar Endereço de Email",
+    "@updateemailaddress": {
+      "description": "Texto para o botão 'Atualizar Endereço de Email'"
+    },
+    "updateemailaddressdesc": "Digite seu novo endereço de email. Enviaremos um código de verificação.",
+    "@updateemailaddressdesc": {
+      "description": "Descrição para o campo 'Atualizar Endereço de Email'."
+    },
+    "updateemaillabelhint": "Digite o novo endereço de email",
+    "@updateemaillabelhint": {
+      "description": "Texto de sugestão para o campo de entrada do novo endereço de email."
+    },
+    "confirm": "Confirmar",
+    "@confirm": {
+      "description": "Texto para o botão 'Confirmar'"
+    },
+    "updateuseremailerror": "Erro ao atualizar o endereço de email, tente novamente.",
+    "@updateuseremailerror": {
+      "description": "Mensagem de toast quando há um erro ao atualizar o endereço de email."
+    },
+    "verifyemailaddress": "Verifique seu endereço de email",
+    "@verifyemailaddress": {
+      "description": "Texto para o botão 'Verificar Endereço de Email'"
+    },
+    "verifyemailaddressdesc": "Digite o código de verificação que enviamos para o seu email: {email}",
+    "@verifyemailaddressdesc": {
+      "description": "Descrição para o campo 'Verificar Endereço de Email'.",
+      "placeholders": {
+        "email": {
+          "type": "String",
+          "example": "exemplo@exemplo.com"
+        }
+      }
+    },
+    "updatephonenumber": "Atualizar número de telefone",
+    "@updatephonenumber": {
+      "description": "Texto para o botão 'Atualizar Número de Telefone'"
+    },
+    "updatephonenumberdesc": "Digite seu novo número de telefone. Enviaremos um código de verificação.",
+    "@updatephonenumberdesc": {
+      "description": "Descrição para o campo 'Atualizar Número de Telefone'."
+    },
+    "updatephonenumberlabelhint": "Digite o novo número de telefone",
+    "@updatephonenumberlabelhint": {
+      "description": "Texto de sugestão para o campo de entrada do novo número de telefone."
+    },
+    "updateuserphoneerror": "Erro ao atualizar o número de telefone, tente novamente.",
+    "@updateuserphoneerror": {
+      "description": "Mensagem de toast quando há um erro ao atualizar o número de telefone."
+    },
+    "verifyphonenumber": "Verifique seu número de telefone",
+    "@verifyphonenumber": {
+      "description": "Texto para o botão 'Verificar Número de Telefone'"
+    },
+    "verifyphonenumberdesc": "Digite o código de verificação que enviamos para {phone}",
+    "@verifyphonenumberdesc": {
+      "description": "Descrição para o campo 'Verificar Número de Telefone'.",
+      "placeholders": {
+        "phone": {
+          "type": "String",
+          "example": "1234567890"
+        }
+      }
+    },
+    "verifyphoneerror": "Erro ao verificar número de telefone, código inválido.",
+    "@verifyphoneerror": {
+      "description": "Mensagem de toast quando há um erro ao verificar o número de telefone."
+    },
+    "updateLanguagePreferenceError": "Erro ao atualizar preferência de idioma.",
+    "@updateLanguagePreferenceError": {
+      "description": "Mensagem de toast quando há um erro ao atualizar a preferência de idioma."
+    },
+    "updateLanguagePreferenceSuccess": "Preferência de idioma atualizada com sucesso.",
+    "@updateLanguagePreferenceSuccess": {
+      "description": "Mensagem de toast quando a preferência de idioma é atualizada com sucesso."
+    },
+    "savingYourPreferences": "Salvando suas preferências",
+    "@savingYourPreferences": {
+      "description": "Texto para o botão 'Salvando suas preferências'"
+    },
+    "pleaseWait": "Por favor, aguarde...",
+    "@pleaseWait": {
+      "description": "Texto para o botão 'Por favor, aguarde'"
+    },
+    "updateSharePrivateDataError": "Erro ao atualizar preferências de privacidade de dados",
+    "@updateSharePrivateDataError": {
+      "description": "Mensagem de toast quando há um erro ao atualizar as preferências de privacidade de dados."
+    },
+    "updateSharePrivateDataSuccess": "Preferências de privacidade de dados atualizadas com sucesso",
+    "@updateSharePrivateDataSuccess": {
+      "description": "Mensagem de toast quando as preferências de privacidade de dados são atualizadas com sucesso."
+    },
+    "accountDeletionHeader1": "Lamentamos vê-lo partir! Ao excluir sua conta, você removerá permanentemente todos os seus dados pessoais do nosso sistema, incluindo:",
+    "@accountDeletionHeader1": {
+      "description": "Texto para o cabeçalho 'Exclusão de Conta 1'"
+    },
+    "accountDeletionDetails": "• Suas informações de perfil\n• Histórico de eventos e RSVPs\n• Preferências e configurações salvas\n• Qualquer informação de pagamento (se armazenada)",
+    "@accountDeletionDetails": {
+      "description": "Texto para os detalhes de 'Exclusão de Conta'"
+    },
+    "accountDeletionHeader2": "Uma vez que sua conta seja excluída:",
+    "@accountDeletionHeader2": {
+      "description": "Texto para o cabeçalho 'Exclusão de Conta 2'"
+    },
+    "accountDeletionDetails2": "• Você não terá mais acesso ao seu histórico de eventos ou preferências salvas.\n• Qualquer registro em eventos futuros será cancelado.\n• Esta ação é irreversível. Você precisará criar uma nova conta para usar o aplicativo novamente.",
+    "@accountDeletionDetails2": {
+      "description": "Texto para os detalhes de 'Exclusão de Conta 2'"
+    },
+    "accountDeletionHeader3": "Você tem certeza de que deseja deletar sua conta?",
+    "@accountDeletionHeader3": {
+      "description": "Texto para o cabeçalho 'Exclusão de Conta 3'"
+    },
+    "continuebtn": "Continuar",
+    "@continuebtn": {
+      "description": "Texto para o botão 'Continuar'"
+    },
+    "toconfirmDelete": "Para confirmar, digite '{delete}' para excluir permanentemente sua conta.",
+    "@toconfirmDelete": {
+      "description": "Texto para confirmar a exclusão da conta",
+      "placeholders": {
+        "delete": {
+          "type": "String",
+          "example": "EXCLUIR"
+        }
+      }
+    },
+    "deleteAccountError": "Erro ao excluir a conta, tente novamente.",
+    "@deleteAccountError": {
+      "description": "Mensagem de toast quando há um erro ao excluir a conta."
+    },
+    "deleteMyAccount": "EXCLUIR MINHA CONTA",
+    "@deleteMyAccount": {
+      "description": "Texto para o botão 'Excluir Minha Conta'"
+    },
+    "cancel": "CANCELAR",
+    "@cancel": {
+      "description": "Texto para o botão 'Cancelar'"
+    },
+    "delete": "Excluir",
+    "@delete": {
+      "description": "Texto para o botão 'Excluir'"
+    }
+  }
+  

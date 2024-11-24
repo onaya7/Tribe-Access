@@ -33,14 +33,34 @@ class _BottomSheetState extends State<BottomSheet> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final l10n = context.l10n;
+    // final l10n = context.l10n;
     details = [
       {
-        'title': l10n.english,
+        'title': 'English',
         'checked': false,
       },
       {
-        'title': l10n.spanish,
+        'title': 'Spanish',
+        'checked': false,
+      },
+      {
+        'title': 'French',
+        'checked': false,
+      },
+      {
+        'title': 'Japanese',
+        'checked': false,
+      },
+      {
+        'title': 'Portuguese',
+        'checked': false,
+      },
+      {
+        'title': 'Punjabi',
+        'checked': false,
+      },
+      {
+        'title': 'Chinese',
         'checked': false,
       },
     ];
@@ -64,7 +84,7 @@ class _BottomSheetState extends State<BottomSheet> {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: details.length,
-            separatorBuilder: (context, index) => AppSizes.h(22),
+            separatorBuilder: (context, index) => AppSizes.h(15),
             itemBuilder: (context, index) {
               return LangCheckboxRow(
                 title: details[index]['title'] as String,
@@ -81,11 +101,14 @@ class _BottomSheetState extends State<BottomSheet> {
             },
           ),
           AppSizes.h(5),
-          CustomButton(
-            text: l10n.savechanges,
-            textColor: AppColor.white,
-            backgroundColor: AppColor.black,
-            onPressed: () => onSaveChanges(),
+          SizedBox(
+            width: double.infinity,
+            child: CustomButton(
+              text: l10n.savechanges,
+              textColor: AppColor.white,
+              backgroundColor: AppColor.black,
+              onPressed: () => onSaveChanges(),
+            ),
           ),
         ],
       ),

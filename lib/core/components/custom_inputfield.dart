@@ -68,8 +68,7 @@ class CustomInputField extends StatelessWidget {
                   width: 20,
                   height: 20,
                   colorFilter: ColorFilter.mode(
-                    Theme.of(context).inputDecorationTheme.labelStyle?.color ??
-                        Colors.black,
+                    Theme.of(context).inputDecorationTheme.labelStyle?.color ?? Colors.black,
                     BlendMode.srcIn,
                   ),
                 ),
@@ -79,9 +78,7 @@ class CustomInputField extends StatelessWidget {
             ? GestureDetector(
                 onTap: onSuffixIconTap,
                 child: Icon(
-                  obscureText
-                      ? Icons.visibility_off_outlined
-                      : Icons.visibility_outlined,
+                  obscureText ? Icons.visibility_off_outlined : Icons.visibility_outlined,
                 ),
               )
             : null,

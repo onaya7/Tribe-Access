@@ -20,17 +20,14 @@ mixin _$ProfileEvent {
   TResult when<TResult extends Object?>({
     required TResult Function() deletePhoto,
     required TResult Function(File photoUrl) updateUserPhoto,
-    required TResult Function(String name, String dateOfBirth, String bio)
-        updateUser,
+    required TResult Function(String name, String dateOfBirth, String bio) updateUser,
     required TResult Function(String email) updateUserEmail,
     required TResult Function(String token) verifyUserEmail,
     required TResult Function(String phone) updateUserPhone,
     required TResult Function(String token) verifyUserPhone,
     required TResult Function(List<String> interests) updateUserInterests,
-    required TResult Function(String preferenceName, bool value)
-        updateNotificationPreference,
-    required TResult Function(String languagePreference)
-        updateLanguagePreference,
+    required TResult Function(String preferenceName, bool value) updateNotificationPreference,
+    required TResult Function(String languagePreference) updateLanguagePreference,
     required TResult Function(bool sharePrivateData) updateSharePrivateData,
     required TResult Function() getUser,
     required TResult Function() deleteUser,
@@ -48,8 +45,7 @@ mixin _$ProfileEvent {
     TResult? Function(String phone)? updateUserPhone,
     TResult? Function(String token)? verifyUserPhone,
     TResult? Function(List<String> interests)? updateUserInterests,
-    TResult? Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult? Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult? Function(String languagePreference)? updateLanguagePreference,
     TResult? Function(bool sharePrivateData)? updateSharePrivateData,
     TResult? Function()? getUser,
@@ -68,8 +64,7 @@ mixin _$ProfileEvent {
     TResult Function(String phone)? updateUserPhone,
     TResult Function(String token)? verifyUserPhone,
     TResult Function(List<String> interests)? updateUserInterests,
-    TResult Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult Function(String languagePreference)? updateLanguagePreference,
     TResult Function(bool sharePrivateData)? updateSharePrivateData,
     TResult Function()? getUser,
@@ -88,14 +83,10 @@ mixin _$ProfileEvent {
     required TResult Function(VerifyUserEmailEvent value) verifyUserEmail,
     required TResult Function(UpdateUserPhoneEvent value) updateUserPhone,
     required TResult Function(VerifyUserPhoneEvent value) verifyUserPhone,
-    required TResult Function(UpdateUserInterestsEvent value)
-        updateUserInterests,
-    required TResult Function(UpdateNotificationPreferenceEvent value)
-        updateNotificationPreference,
-    required TResult Function(UpdateLanguagePreferenceEvent value)
-        updateLanguagePreference,
-    required TResult Function(UpdateSharePrivateDataEvent value)
-        updateSharePrivateData,
+    required TResult Function(UpdateUserInterestsEvent value) updateUserInterests,
+    required TResult Function(UpdateNotificationPreferenceEvent value) updateNotificationPreference,
+    required TResult Function(UpdateLanguagePreferenceEvent value) updateLanguagePreference,
+    required TResult Function(UpdateSharePrivateDataEvent value) updateSharePrivateData,
     required TResult Function(GetUserEvent value) getUser,
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
@@ -112,12 +103,9 @@ mixin _$ProfileEvent {
     TResult? Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult? Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult? Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult? Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult? Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
-    TResult? Function(UpdateSharePrivateDataEvent value)?
-        updateSharePrivateData,
+    TResult? Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult? Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
+    TResult? Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult? Function(GetUserEvent value)? getUser,
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
@@ -134,10 +122,8 @@ mixin _$ProfileEvent {
     TResult Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
+    TResult Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
     TResult Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult Function(GetUserEvent value)? getUser,
     TResult Function(DeleteUserEvent value)? deleteUser,
@@ -150,14 +136,12 @@ mixin _$ProfileEvent {
 
 /// @nodoc
 abstract class $ProfileEventCopyWith<$Res> {
-  factory $ProfileEventCopyWith(
-          ProfileEvent value, $Res Function(ProfileEvent) then) =
+  factory $ProfileEventCopyWith(ProfileEvent value, $Res Function(ProfileEvent) then) =
       _$ProfileEventCopyWithImpl<$Res, ProfileEvent>;
 }
 
 /// @nodoc
-class _$ProfileEventCopyWithImpl<$Res, $Val extends ProfileEvent>
-    implements $ProfileEventCopyWith<$Res> {
+class _$ProfileEventCopyWithImpl<$Res, $Val extends ProfileEvent> implements $ProfileEventCopyWith<$Res> {
   _$ProfileEventCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
@@ -171,17 +155,14 @@ class _$ProfileEventCopyWithImpl<$Res, $Val extends ProfileEvent>
 
 /// @nodoc
 abstract class _$$DeletePhotoEventImplCopyWith<$Res> {
-  factory _$$DeletePhotoEventImplCopyWith(_$DeletePhotoEventImpl value,
-          $Res Function(_$DeletePhotoEventImpl) then) =
+  factory _$$DeletePhotoEventImplCopyWith(_$DeletePhotoEventImpl value, $Res Function(_$DeletePhotoEventImpl) then) =
       __$$DeletePhotoEventImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$DeletePhotoEventImplCopyWithImpl<$Res>
-    extends _$ProfileEventCopyWithImpl<$Res, _$DeletePhotoEventImpl>
+class __$$DeletePhotoEventImplCopyWithImpl<$Res> extends _$ProfileEventCopyWithImpl<$Res, _$DeletePhotoEventImpl>
     implements _$$DeletePhotoEventImplCopyWith<$Res> {
-  __$$DeletePhotoEventImplCopyWithImpl(_$DeletePhotoEventImpl _value,
-      $Res Function(_$DeletePhotoEventImpl) _then)
+  __$$DeletePhotoEventImplCopyWithImpl(_$DeletePhotoEventImpl _value, $Res Function(_$DeletePhotoEventImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of ProfileEvent
@@ -200,8 +181,7 @@ class _$DeletePhotoEventImpl implements DeletePhotoEvent {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$DeletePhotoEventImpl);
+    return identical(this, other) || (other.runtimeType == runtimeType && other is _$DeletePhotoEventImpl);
   }
 
   @override
@@ -212,17 +192,14 @@ class _$DeletePhotoEventImpl implements DeletePhotoEvent {
   TResult when<TResult extends Object?>({
     required TResult Function() deletePhoto,
     required TResult Function(File photoUrl) updateUserPhoto,
-    required TResult Function(String name, String dateOfBirth, String bio)
-        updateUser,
+    required TResult Function(String name, String dateOfBirth, String bio) updateUser,
     required TResult Function(String email) updateUserEmail,
     required TResult Function(String token) verifyUserEmail,
     required TResult Function(String phone) updateUserPhone,
     required TResult Function(String token) verifyUserPhone,
     required TResult Function(List<String> interests) updateUserInterests,
-    required TResult Function(String preferenceName, bool value)
-        updateNotificationPreference,
-    required TResult Function(String languagePreference)
-        updateLanguagePreference,
+    required TResult Function(String preferenceName, bool value) updateNotificationPreference,
+    required TResult Function(String languagePreference) updateLanguagePreference,
     required TResult Function(bool sharePrivateData) updateSharePrivateData,
     required TResult Function() getUser,
     required TResult Function() deleteUser,
@@ -243,8 +220,7 @@ class _$DeletePhotoEventImpl implements DeletePhotoEvent {
     TResult? Function(String phone)? updateUserPhone,
     TResult? Function(String token)? verifyUserPhone,
     TResult? Function(List<String> interests)? updateUserInterests,
-    TResult? Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult? Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult? Function(String languagePreference)? updateLanguagePreference,
     TResult? Function(bool sharePrivateData)? updateSharePrivateData,
     TResult? Function()? getUser,
@@ -266,8 +242,7 @@ class _$DeletePhotoEventImpl implements DeletePhotoEvent {
     TResult Function(String phone)? updateUserPhone,
     TResult Function(String token)? verifyUserPhone,
     TResult Function(List<String> interests)? updateUserInterests,
-    TResult Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult Function(String languagePreference)? updateLanguagePreference,
     TResult Function(bool sharePrivateData)? updateSharePrivateData,
     TResult Function()? getUser,
@@ -292,14 +267,10 @@ class _$DeletePhotoEventImpl implements DeletePhotoEvent {
     required TResult Function(VerifyUserEmailEvent value) verifyUserEmail,
     required TResult Function(UpdateUserPhoneEvent value) updateUserPhone,
     required TResult Function(VerifyUserPhoneEvent value) verifyUserPhone,
-    required TResult Function(UpdateUserInterestsEvent value)
-        updateUserInterests,
-    required TResult Function(UpdateNotificationPreferenceEvent value)
-        updateNotificationPreference,
-    required TResult Function(UpdateLanguagePreferenceEvent value)
-        updateLanguagePreference,
-    required TResult Function(UpdateSharePrivateDataEvent value)
-        updateSharePrivateData,
+    required TResult Function(UpdateUserInterestsEvent value) updateUserInterests,
+    required TResult Function(UpdateNotificationPreferenceEvent value) updateNotificationPreference,
+    required TResult Function(UpdateLanguagePreferenceEvent value) updateLanguagePreference,
+    required TResult Function(UpdateSharePrivateDataEvent value) updateSharePrivateData,
     required TResult Function(GetUserEvent value) getUser,
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
@@ -319,12 +290,9 @@ class _$DeletePhotoEventImpl implements DeletePhotoEvent {
     TResult? Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult? Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult? Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult? Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult? Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
-    TResult? Function(UpdateSharePrivateDataEvent value)?
-        updateSharePrivateData,
+    TResult? Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult? Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
+    TResult? Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult? Function(GetUserEvent value)? getUser,
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
@@ -344,10 +312,8 @@ class _$DeletePhotoEventImpl implements DeletePhotoEvent {
     TResult Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
+    TResult Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
     TResult Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult Function(GetUserEvent value)? getUser,
     TResult Function(DeleteUserEvent value)? deleteUser,
@@ -368,8 +334,8 @@ abstract class DeletePhotoEvent implements ProfileEvent {
 
 /// @nodoc
 abstract class _$$UpdateUserPhotoEventImplCopyWith<$Res> {
-  factory _$$UpdateUserPhotoEventImplCopyWith(_$UpdateUserPhotoEventImpl value,
-          $Res Function(_$UpdateUserPhotoEventImpl) then) =
+  factory _$$UpdateUserPhotoEventImplCopyWith(
+          _$UpdateUserPhotoEventImpl value, $Res Function(_$UpdateUserPhotoEventImpl) then) =
       __$$UpdateUserPhotoEventImplCopyWithImpl<$Res>;
   @useResult
   $Res call({File photoUrl});
@@ -379,8 +345,8 @@ abstract class _$$UpdateUserPhotoEventImplCopyWith<$Res> {
 class __$$UpdateUserPhotoEventImplCopyWithImpl<$Res>
     extends _$ProfileEventCopyWithImpl<$Res, _$UpdateUserPhotoEventImpl>
     implements _$$UpdateUserPhotoEventImplCopyWith<$Res> {
-  __$$UpdateUserPhotoEventImplCopyWithImpl(_$UpdateUserPhotoEventImpl _value,
-      $Res Function(_$UpdateUserPhotoEventImpl) _then)
+  __$$UpdateUserPhotoEventImplCopyWithImpl(
+      _$UpdateUserPhotoEventImpl _value, $Res Function(_$UpdateUserPhotoEventImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of ProfileEvent
@@ -417,8 +383,7 @@ class _$UpdateUserPhotoEventImpl implements UpdateUserPhotoEvent {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$UpdateUserPhotoEventImpl &&
-            (identical(other.photoUrl, photoUrl) ||
-                other.photoUrl == photoUrl));
+            (identical(other.photoUrl, photoUrl) || other.photoUrl == photoUrl));
   }
 
   @override
@@ -429,27 +394,22 @@ class _$UpdateUserPhotoEventImpl implements UpdateUserPhotoEvent {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$UpdateUserPhotoEventImplCopyWith<_$UpdateUserPhotoEventImpl>
-      get copyWith =>
-          __$$UpdateUserPhotoEventImplCopyWithImpl<_$UpdateUserPhotoEventImpl>(
-              this, _$identity);
+  _$$UpdateUserPhotoEventImplCopyWith<_$UpdateUserPhotoEventImpl> get copyWith =>
+      __$$UpdateUserPhotoEventImplCopyWithImpl<_$UpdateUserPhotoEventImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() deletePhoto,
     required TResult Function(File photoUrl) updateUserPhoto,
-    required TResult Function(String name, String dateOfBirth, String bio)
-        updateUser,
+    required TResult Function(String name, String dateOfBirth, String bio) updateUser,
     required TResult Function(String email) updateUserEmail,
     required TResult Function(String token) verifyUserEmail,
     required TResult Function(String phone) updateUserPhone,
     required TResult Function(String token) verifyUserPhone,
     required TResult Function(List<String> interests) updateUserInterests,
-    required TResult Function(String preferenceName, bool value)
-        updateNotificationPreference,
-    required TResult Function(String languagePreference)
-        updateLanguagePreference,
+    required TResult Function(String preferenceName, bool value) updateNotificationPreference,
+    required TResult Function(String languagePreference) updateLanguagePreference,
     required TResult Function(bool sharePrivateData) updateSharePrivateData,
     required TResult Function() getUser,
     required TResult Function() deleteUser,
@@ -470,8 +430,7 @@ class _$UpdateUserPhotoEventImpl implements UpdateUserPhotoEvent {
     TResult? Function(String phone)? updateUserPhone,
     TResult? Function(String token)? verifyUserPhone,
     TResult? Function(List<String> interests)? updateUserInterests,
-    TResult? Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult? Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult? Function(String languagePreference)? updateLanguagePreference,
     TResult? Function(bool sharePrivateData)? updateSharePrivateData,
     TResult? Function()? getUser,
@@ -493,8 +452,7 @@ class _$UpdateUserPhotoEventImpl implements UpdateUserPhotoEvent {
     TResult Function(String phone)? updateUserPhone,
     TResult Function(String token)? verifyUserPhone,
     TResult Function(List<String> interests)? updateUserInterests,
-    TResult Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult Function(String languagePreference)? updateLanguagePreference,
     TResult Function(bool sharePrivateData)? updateSharePrivateData,
     TResult Function()? getUser,
@@ -519,14 +477,10 @@ class _$UpdateUserPhotoEventImpl implements UpdateUserPhotoEvent {
     required TResult Function(VerifyUserEmailEvent value) verifyUserEmail,
     required TResult Function(UpdateUserPhoneEvent value) updateUserPhone,
     required TResult Function(VerifyUserPhoneEvent value) verifyUserPhone,
-    required TResult Function(UpdateUserInterestsEvent value)
-        updateUserInterests,
-    required TResult Function(UpdateNotificationPreferenceEvent value)
-        updateNotificationPreference,
-    required TResult Function(UpdateLanguagePreferenceEvent value)
-        updateLanguagePreference,
-    required TResult Function(UpdateSharePrivateDataEvent value)
-        updateSharePrivateData,
+    required TResult Function(UpdateUserInterestsEvent value) updateUserInterests,
+    required TResult Function(UpdateNotificationPreferenceEvent value) updateNotificationPreference,
+    required TResult Function(UpdateLanguagePreferenceEvent value) updateLanguagePreference,
+    required TResult Function(UpdateSharePrivateDataEvent value) updateSharePrivateData,
     required TResult Function(GetUserEvent value) getUser,
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
@@ -546,12 +500,9 @@ class _$UpdateUserPhotoEventImpl implements UpdateUserPhotoEvent {
     TResult? Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult? Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult? Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult? Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult? Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
-    TResult? Function(UpdateSharePrivateDataEvent value)?
-        updateSharePrivateData,
+    TResult? Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult? Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
+    TResult? Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult? Function(GetUserEvent value)? getUser,
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
@@ -571,10 +522,8 @@ class _$UpdateUserPhotoEventImpl implements UpdateUserPhotoEvent {
     TResult Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
+    TResult Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
     TResult Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult Function(GetUserEvent value)? getUser,
     TResult Function(DeleteUserEvent value)? deleteUser,
@@ -590,33 +539,28 @@ class _$UpdateUserPhotoEventImpl implements UpdateUserPhotoEvent {
 }
 
 abstract class UpdateUserPhotoEvent implements ProfileEvent {
-  const factory UpdateUserPhotoEvent({required final File photoUrl}) =
-      _$UpdateUserPhotoEventImpl;
+  const factory UpdateUserPhotoEvent({required final File photoUrl}) = _$UpdateUserPhotoEventImpl;
 
   File get photoUrl;
 
   /// Create a copy of ProfileEvent
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$UpdateUserPhotoEventImplCopyWith<_$UpdateUserPhotoEventImpl>
-      get copyWith => throw _privateConstructorUsedError;
+  _$$UpdateUserPhotoEventImplCopyWith<_$UpdateUserPhotoEventImpl> get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class _$$UpdateUserEventImplCopyWith<$Res> {
-  factory _$$UpdateUserEventImplCopyWith(_$UpdateUserEventImpl value,
-          $Res Function(_$UpdateUserEventImpl) then) =
+  factory _$$UpdateUserEventImplCopyWith(_$UpdateUserEventImpl value, $Res Function(_$UpdateUserEventImpl) then) =
       __$$UpdateUserEventImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String name, String dateOfBirth, String bio});
 }
 
 /// @nodoc
-class __$$UpdateUserEventImplCopyWithImpl<$Res>
-    extends _$ProfileEventCopyWithImpl<$Res, _$UpdateUserEventImpl>
+class __$$UpdateUserEventImplCopyWithImpl<$Res> extends _$ProfileEventCopyWithImpl<$Res, _$UpdateUserEventImpl>
     implements _$$UpdateUserEventImplCopyWith<$Res> {
-  __$$UpdateUserEventImplCopyWithImpl(
-      _$UpdateUserEventImpl _value, $Res Function(_$UpdateUserEventImpl) _then)
+  __$$UpdateUserEventImplCopyWithImpl(_$UpdateUserEventImpl _value, $Res Function(_$UpdateUserEventImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of ProfileEvent
@@ -648,8 +592,7 @@ class __$$UpdateUserEventImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$UpdateUserEventImpl implements UpdateUserEvent {
-  const _$UpdateUserEventImpl(
-      {required this.name, required this.dateOfBirth, required this.bio});
+  const _$UpdateUserEventImpl({required this.name, required this.dateOfBirth, required this.bio});
 
   @override
   final String name;
@@ -669,8 +612,7 @@ class _$UpdateUserEventImpl implements UpdateUserEvent {
         (other.runtimeType == runtimeType &&
             other is _$UpdateUserEventImpl &&
             (identical(other.name, name) || other.name == name) &&
-            (identical(other.dateOfBirth, dateOfBirth) ||
-                other.dateOfBirth == dateOfBirth) &&
+            (identical(other.dateOfBirth, dateOfBirth) || other.dateOfBirth == dateOfBirth) &&
             (identical(other.bio, bio) || other.bio == bio));
   }
 
@@ -683,25 +625,21 @@ class _$UpdateUserEventImpl implements UpdateUserEvent {
   @override
   @pragma('vm:prefer-inline')
   _$$UpdateUserEventImplCopyWith<_$UpdateUserEventImpl> get copyWith =>
-      __$$UpdateUserEventImplCopyWithImpl<_$UpdateUserEventImpl>(
-          this, _$identity);
+      __$$UpdateUserEventImplCopyWithImpl<_$UpdateUserEventImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() deletePhoto,
     required TResult Function(File photoUrl) updateUserPhoto,
-    required TResult Function(String name, String dateOfBirth, String bio)
-        updateUser,
+    required TResult Function(String name, String dateOfBirth, String bio) updateUser,
     required TResult Function(String email) updateUserEmail,
     required TResult Function(String token) verifyUserEmail,
     required TResult Function(String phone) updateUserPhone,
     required TResult Function(String token) verifyUserPhone,
     required TResult Function(List<String> interests) updateUserInterests,
-    required TResult Function(String preferenceName, bool value)
-        updateNotificationPreference,
-    required TResult Function(String languagePreference)
-        updateLanguagePreference,
+    required TResult Function(String preferenceName, bool value) updateNotificationPreference,
+    required TResult Function(String languagePreference) updateLanguagePreference,
     required TResult Function(bool sharePrivateData) updateSharePrivateData,
     required TResult Function() getUser,
     required TResult Function() deleteUser,
@@ -722,8 +660,7 @@ class _$UpdateUserEventImpl implements UpdateUserEvent {
     TResult? Function(String phone)? updateUserPhone,
     TResult? Function(String token)? verifyUserPhone,
     TResult? Function(List<String> interests)? updateUserInterests,
-    TResult? Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult? Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult? Function(String languagePreference)? updateLanguagePreference,
     TResult? Function(bool sharePrivateData)? updateSharePrivateData,
     TResult? Function()? getUser,
@@ -745,8 +682,7 @@ class _$UpdateUserEventImpl implements UpdateUserEvent {
     TResult Function(String phone)? updateUserPhone,
     TResult Function(String token)? verifyUserPhone,
     TResult Function(List<String> interests)? updateUserInterests,
-    TResult Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult Function(String languagePreference)? updateLanguagePreference,
     TResult Function(bool sharePrivateData)? updateSharePrivateData,
     TResult Function()? getUser,
@@ -771,14 +707,10 @@ class _$UpdateUserEventImpl implements UpdateUserEvent {
     required TResult Function(VerifyUserEmailEvent value) verifyUserEmail,
     required TResult Function(UpdateUserPhoneEvent value) updateUserPhone,
     required TResult Function(VerifyUserPhoneEvent value) verifyUserPhone,
-    required TResult Function(UpdateUserInterestsEvent value)
-        updateUserInterests,
-    required TResult Function(UpdateNotificationPreferenceEvent value)
-        updateNotificationPreference,
-    required TResult Function(UpdateLanguagePreferenceEvent value)
-        updateLanguagePreference,
-    required TResult Function(UpdateSharePrivateDataEvent value)
-        updateSharePrivateData,
+    required TResult Function(UpdateUserInterestsEvent value) updateUserInterests,
+    required TResult Function(UpdateNotificationPreferenceEvent value) updateNotificationPreference,
+    required TResult Function(UpdateLanguagePreferenceEvent value) updateLanguagePreference,
+    required TResult Function(UpdateSharePrivateDataEvent value) updateSharePrivateData,
     required TResult Function(GetUserEvent value) getUser,
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
@@ -798,12 +730,9 @@ class _$UpdateUserEventImpl implements UpdateUserEvent {
     TResult? Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult? Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult? Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult? Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult? Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
-    TResult? Function(UpdateSharePrivateDataEvent value)?
-        updateSharePrivateData,
+    TResult? Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult? Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
+    TResult? Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult? Function(GetUserEvent value)? getUser,
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
@@ -823,10 +752,8 @@ class _$UpdateUserEventImpl implements UpdateUserEvent {
     TResult Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
+    TResult Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
     TResult Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult Function(GetUserEvent value)? getUser,
     TResult Function(DeleteUserEvent value)? deleteUser,
@@ -854,14 +781,13 @@ abstract class UpdateUserEvent implements ProfileEvent {
   /// Create a copy of ProfileEvent
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$UpdateUserEventImplCopyWith<_$UpdateUserEventImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  _$$UpdateUserEventImplCopyWith<_$UpdateUserEventImpl> get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class _$$UpdateUserEmailEventImplCopyWith<$Res> {
-  factory _$$UpdateUserEmailEventImplCopyWith(_$UpdateUserEmailEventImpl value,
-          $Res Function(_$UpdateUserEmailEventImpl) then) =
+  factory _$$UpdateUserEmailEventImplCopyWith(
+          _$UpdateUserEmailEventImpl value, $Res Function(_$UpdateUserEmailEventImpl) then) =
       __$$UpdateUserEmailEventImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String email});
@@ -871,8 +797,8 @@ abstract class _$$UpdateUserEmailEventImplCopyWith<$Res> {
 class __$$UpdateUserEmailEventImplCopyWithImpl<$Res>
     extends _$ProfileEventCopyWithImpl<$Res, _$UpdateUserEmailEventImpl>
     implements _$$UpdateUserEmailEventImplCopyWith<$Res> {
-  __$$UpdateUserEmailEventImplCopyWithImpl(_$UpdateUserEmailEventImpl _value,
-      $Res Function(_$UpdateUserEmailEventImpl) _then)
+  __$$UpdateUserEmailEventImplCopyWithImpl(
+      _$UpdateUserEmailEventImpl _value, $Res Function(_$UpdateUserEmailEventImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of ProfileEvent
@@ -920,27 +846,22 @@ class _$UpdateUserEmailEventImpl implements UpdateUserEmailEvent {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$UpdateUserEmailEventImplCopyWith<_$UpdateUserEmailEventImpl>
-      get copyWith =>
-          __$$UpdateUserEmailEventImplCopyWithImpl<_$UpdateUserEmailEventImpl>(
-              this, _$identity);
+  _$$UpdateUserEmailEventImplCopyWith<_$UpdateUserEmailEventImpl> get copyWith =>
+      __$$UpdateUserEmailEventImplCopyWithImpl<_$UpdateUserEmailEventImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() deletePhoto,
     required TResult Function(File photoUrl) updateUserPhoto,
-    required TResult Function(String name, String dateOfBirth, String bio)
-        updateUser,
+    required TResult Function(String name, String dateOfBirth, String bio) updateUser,
     required TResult Function(String email) updateUserEmail,
     required TResult Function(String token) verifyUserEmail,
     required TResult Function(String phone) updateUserPhone,
     required TResult Function(String token) verifyUserPhone,
     required TResult Function(List<String> interests) updateUserInterests,
-    required TResult Function(String preferenceName, bool value)
-        updateNotificationPreference,
-    required TResult Function(String languagePreference)
-        updateLanguagePreference,
+    required TResult Function(String preferenceName, bool value) updateNotificationPreference,
+    required TResult Function(String languagePreference) updateLanguagePreference,
     required TResult Function(bool sharePrivateData) updateSharePrivateData,
     required TResult Function() getUser,
     required TResult Function() deleteUser,
@@ -961,8 +882,7 @@ class _$UpdateUserEmailEventImpl implements UpdateUserEmailEvent {
     TResult? Function(String phone)? updateUserPhone,
     TResult? Function(String token)? verifyUserPhone,
     TResult? Function(List<String> interests)? updateUserInterests,
-    TResult? Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult? Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult? Function(String languagePreference)? updateLanguagePreference,
     TResult? Function(bool sharePrivateData)? updateSharePrivateData,
     TResult? Function()? getUser,
@@ -984,8 +904,7 @@ class _$UpdateUserEmailEventImpl implements UpdateUserEmailEvent {
     TResult Function(String phone)? updateUserPhone,
     TResult Function(String token)? verifyUserPhone,
     TResult Function(List<String> interests)? updateUserInterests,
-    TResult Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult Function(String languagePreference)? updateLanguagePreference,
     TResult Function(bool sharePrivateData)? updateSharePrivateData,
     TResult Function()? getUser,
@@ -1010,14 +929,10 @@ class _$UpdateUserEmailEventImpl implements UpdateUserEmailEvent {
     required TResult Function(VerifyUserEmailEvent value) verifyUserEmail,
     required TResult Function(UpdateUserPhoneEvent value) updateUserPhone,
     required TResult Function(VerifyUserPhoneEvent value) verifyUserPhone,
-    required TResult Function(UpdateUserInterestsEvent value)
-        updateUserInterests,
-    required TResult Function(UpdateNotificationPreferenceEvent value)
-        updateNotificationPreference,
-    required TResult Function(UpdateLanguagePreferenceEvent value)
-        updateLanguagePreference,
-    required TResult Function(UpdateSharePrivateDataEvent value)
-        updateSharePrivateData,
+    required TResult Function(UpdateUserInterestsEvent value) updateUserInterests,
+    required TResult Function(UpdateNotificationPreferenceEvent value) updateNotificationPreference,
+    required TResult Function(UpdateLanguagePreferenceEvent value) updateLanguagePreference,
+    required TResult Function(UpdateSharePrivateDataEvent value) updateSharePrivateData,
     required TResult Function(GetUserEvent value) getUser,
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
@@ -1037,12 +952,9 @@ class _$UpdateUserEmailEventImpl implements UpdateUserEmailEvent {
     TResult? Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult? Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult? Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult? Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult? Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
-    TResult? Function(UpdateSharePrivateDataEvent value)?
-        updateSharePrivateData,
+    TResult? Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult? Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
+    TResult? Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult? Function(GetUserEvent value)? getUser,
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
@@ -1062,10 +974,8 @@ class _$UpdateUserEmailEventImpl implements UpdateUserEmailEvent {
     TResult Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
+    TResult Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
     TResult Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult Function(GetUserEvent value)? getUser,
     TResult Function(DeleteUserEvent value)? deleteUser,
@@ -1081,22 +991,20 @@ class _$UpdateUserEmailEventImpl implements UpdateUserEmailEvent {
 }
 
 abstract class UpdateUserEmailEvent implements ProfileEvent {
-  const factory UpdateUserEmailEvent({required final String email}) =
-      _$UpdateUserEmailEventImpl;
+  const factory UpdateUserEmailEvent({required final String email}) = _$UpdateUserEmailEventImpl;
 
   String get email;
 
   /// Create a copy of ProfileEvent
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$UpdateUserEmailEventImplCopyWith<_$UpdateUserEmailEventImpl>
-      get copyWith => throw _privateConstructorUsedError;
+  _$$UpdateUserEmailEventImplCopyWith<_$UpdateUserEmailEventImpl> get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class _$$VerifyUserEmailEventImplCopyWith<$Res> {
-  factory _$$VerifyUserEmailEventImplCopyWith(_$VerifyUserEmailEventImpl value,
-          $Res Function(_$VerifyUserEmailEventImpl) then) =
+  factory _$$VerifyUserEmailEventImplCopyWith(
+          _$VerifyUserEmailEventImpl value, $Res Function(_$VerifyUserEmailEventImpl) then) =
       __$$VerifyUserEmailEventImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String token});
@@ -1106,8 +1014,8 @@ abstract class _$$VerifyUserEmailEventImplCopyWith<$Res> {
 class __$$VerifyUserEmailEventImplCopyWithImpl<$Res>
     extends _$ProfileEventCopyWithImpl<$Res, _$VerifyUserEmailEventImpl>
     implements _$$VerifyUserEmailEventImplCopyWith<$Res> {
-  __$$VerifyUserEmailEventImplCopyWithImpl(_$VerifyUserEmailEventImpl _value,
-      $Res Function(_$VerifyUserEmailEventImpl) _then)
+  __$$VerifyUserEmailEventImplCopyWithImpl(
+      _$VerifyUserEmailEventImpl _value, $Res Function(_$VerifyUserEmailEventImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of ProfileEvent
@@ -1155,27 +1063,22 @@ class _$VerifyUserEmailEventImpl implements VerifyUserEmailEvent {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$VerifyUserEmailEventImplCopyWith<_$VerifyUserEmailEventImpl>
-      get copyWith =>
-          __$$VerifyUserEmailEventImplCopyWithImpl<_$VerifyUserEmailEventImpl>(
-              this, _$identity);
+  _$$VerifyUserEmailEventImplCopyWith<_$VerifyUserEmailEventImpl> get copyWith =>
+      __$$VerifyUserEmailEventImplCopyWithImpl<_$VerifyUserEmailEventImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() deletePhoto,
     required TResult Function(File photoUrl) updateUserPhoto,
-    required TResult Function(String name, String dateOfBirth, String bio)
-        updateUser,
+    required TResult Function(String name, String dateOfBirth, String bio) updateUser,
     required TResult Function(String email) updateUserEmail,
     required TResult Function(String token) verifyUserEmail,
     required TResult Function(String phone) updateUserPhone,
     required TResult Function(String token) verifyUserPhone,
     required TResult Function(List<String> interests) updateUserInterests,
-    required TResult Function(String preferenceName, bool value)
-        updateNotificationPreference,
-    required TResult Function(String languagePreference)
-        updateLanguagePreference,
+    required TResult Function(String preferenceName, bool value) updateNotificationPreference,
+    required TResult Function(String languagePreference) updateLanguagePreference,
     required TResult Function(bool sharePrivateData) updateSharePrivateData,
     required TResult Function() getUser,
     required TResult Function() deleteUser,
@@ -1196,8 +1099,7 @@ class _$VerifyUserEmailEventImpl implements VerifyUserEmailEvent {
     TResult? Function(String phone)? updateUserPhone,
     TResult? Function(String token)? verifyUserPhone,
     TResult? Function(List<String> interests)? updateUserInterests,
-    TResult? Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult? Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult? Function(String languagePreference)? updateLanguagePreference,
     TResult? Function(bool sharePrivateData)? updateSharePrivateData,
     TResult? Function()? getUser,
@@ -1219,8 +1121,7 @@ class _$VerifyUserEmailEventImpl implements VerifyUserEmailEvent {
     TResult Function(String phone)? updateUserPhone,
     TResult Function(String token)? verifyUserPhone,
     TResult Function(List<String> interests)? updateUserInterests,
-    TResult Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult Function(String languagePreference)? updateLanguagePreference,
     TResult Function(bool sharePrivateData)? updateSharePrivateData,
     TResult Function()? getUser,
@@ -1245,14 +1146,10 @@ class _$VerifyUserEmailEventImpl implements VerifyUserEmailEvent {
     required TResult Function(VerifyUserEmailEvent value) verifyUserEmail,
     required TResult Function(UpdateUserPhoneEvent value) updateUserPhone,
     required TResult Function(VerifyUserPhoneEvent value) verifyUserPhone,
-    required TResult Function(UpdateUserInterestsEvent value)
-        updateUserInterests,
-    required TResult Function(UpdateNotificationPreferenceEvent value)
-        updateNotificationPreference,
-    required TResult Function(UpdateLanguagePreferenceEvent value)
-        updateLanguagePreference,
-    required TResult Function(UpdateSharePrivateDataEvent value)
-        updateSharePrivateData,
+    required TResult Function(UpdateUserInterestsEvent value) updateUserInterests,
+    required TResult Function(UpdateNotificationPreferenceEvent value) updateNotificationPreference,
+    required TResult Function(UpdateLanguagePreferenceEvent value) updateLanguagePreference,
+    required TResult Function(UpdateSharePrivateDataEvent value) updateSharePrivateData,
     required TResult Function(GetUserEvent value) getUser,
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
@@ -1272,12 +1169,9 @@ class _$VerifyUserEmailEventImpl implements VerifyUserEmailEvent {
     TResult? Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult? Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult? Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult? Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult? Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
-    TResult? Function(UpdateSharePrivateDataEvent value)?
-        updateSharePrivateData,
+    TResult? Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult? Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
+    TResult? Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult? Function(GetUserEvent value)? getUser,
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
@@ -1297,10 +1191,8 @@ class _$VerifyUserEmailEventImpl implements VerifyUserEmailEvent {
     TResult Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
+    TResult Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
     TResult Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult Function(GetUserEvent value)? getUser,
     TResult Function(DeleteUserEvent value)? deleteUser,
@@ -1316,22 +1208,20 @@ class _$VerifyUserEmailEventImpl implements VerifyUserEmailEvent {
 }
 
 abstract class VerifyUserEmailEvent implements ProfileEvent {
-  const factory VerifyUserEmailEvent({required final String token}) =
-      _$VerifyUserEmailEventImpl;
+  const factory VerifyUserEmailEvent({required final String token}) = _$VerifyUserEmailEventImpl;
 
   String get token;
 
   /// Create a copy of ProfileEvent
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$VerifyUserEmailEventImplCopyWith<_$VerifyUserEmailEventImpl>
-      get copyWith => throw _privateConstructorUsedError;
+  _$$VerifyUserEmailEventImplCopyWith<_$VerifyUserEmailEventImpl> get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class _$$UpdateUserPhoneEventImplCopyWith<$Res> {
-  factory _$$UpdateUserPhoneEventImplCopyWith(_$UpdateUserPhoneEventImpl value,
-          $Res Function(_$UpdateUserPhoneEventImpl) then) =
+  factory _$$UpdateUserPhoneEventImplCopyWith(
+          _$UpdateUserPhoneEventImpl value, $Res Function(_$UpdateUserPhoneEventImpl) then) =
       __$$UpdateUserPhoneEventImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String phone});
@@ -1341,8 +1231,8 @@ abstract class _$$UpdateUserPhoneEventImplCopyWith<$Res> {
 class __$$UpdateUserPhoneEventImplCopyWithImpl<$Res>
     extends _$ProfileEventCopyWithImpl<$Res, _$UpdateUserPhoneEventImpl>
     implements _$$UpdateUserPhoneEventImplCopyWith<$Res> {
-  __$$UpdateUserPhoneEventImplCopyWithImpl(_$UpdateUserPhoneEventImpl _value,
-      $Res Function(_$UpdateUserPhoneEventImpl) _then)
+  __$$UpdateUserPhoneEventImplCopyWithImpl(
+      _$UpdateUserPhoneEventImpl _value, $Res Function(_$UpdateUserPhoneEventImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of ProfileEvent
@@ -1390,27 +1280,22 @@ class _$UpdateUserPhoneEventImpl implements UpdateUserPhoneEvent {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$UpdateUserPhoneEventImplCopyWith<_$UpdateUserPhoneEventImpl>
-      get copyWith =>
-          __$$UpdateUserPhoneEventImplCopyWithImpl<_$UpdateUserPhoneEventImpl>(
-              this, _$identity);
+  _$$UpdateUserPhoneEventImplCopyWith<_$UpdateUserPhoneEventImpl> get copyWith =>
+      __$$UpdateUserPhoneEventImplCopyWithImpl<_$UpdateUserPhoneEventImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() deletePhoto,
     required TResult Function(File photoUrl) updateUserPhoto,
-    required TResult Function(String name, String dateOfBirth, String bio)
-        updateUser,
+    required TResult Function(String name, String dateOfBirth, String bio) updateUser,
     required TResult Function(String email) updateUserEmail,
     required TResult Function(String token) verifyUserEmail,
     required TResult Function(String phone) updateUserPhone,
     required TResult Function(String token) verifyUserPhone,
     required TResult Function(List<String> interests) updateUserInterests,
-    required TResult Function(String preferenceName, bool value)
-        updateNotificationPreference,
-    required TResult Function(String languagePreference)
-        updateLanguagePreference,
+    required TResult Function(String preferenceName, bool value) updateNotificationPreference,
+    required TResult Function(String languagePreference) updateLanguagePreference,
     required TResult Function(bool sharePrivateData) updateSharePrivateData,
     required TResult Function() getUser,
     required TResult Function() deleteUser,
@@ -1431,8 +1316,7 @@ class _$UpdateUserPhoneEventImpl implements UpdateUserPhoneEvent {
     TResult? Function(String phone)? updateUserPhone,
     TResult? Function(String token)? verifyUserPhone,
     TResult? Function(List<String> interests)? updateUserInterests,
-    TResult? Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult? Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult? Function(String languagePreference)? updateLanguagePreference,
     TResult? Function(bool sharePrivateData)? updateSharePrivateData,
     TResult? Function()? getUser,
@@ -1454,8 +1338,7 @@ class _$UpdateUserPhoneEventImpl implements UpdateUserPhoneEvent {
     TResult Function(String phone)? updateUserPhone,
     TResult Function(String token)? verifyUserPhone,
     TResult Function(List<String> interests)? updateUserInterests,
-    TResult Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult Function(String languagePreference)? updateLanguagePreference,
     TResult Function(bool sharePrivateData)? updateSharePrivateData,
     TResult Function()? getUser,
@@ -1480,14 +1363,10 @@ class _$UpdateUserPhoneEventImpl implements UpdateUserPhoneEvent {
     required TResult Function(VerifyUserEmailEvent value) verifyUserEmail,
     required TResult Function(UpdateUserPhoneEvent value) updateUserPhone,
     required TResult Function(VerifyUserPhoneEvent value) verifyUserPhone,
-    required TResult Function(UpdateUserInterestsEvent value)
-        updateUserInterests,
-    required TResult Function(UpdateNotificationPreferenceEvent value)
-        updateNotificationPreference,
-    required TResult Function(UpdateLanguagePreferenceEvent value)
-        updateLanguagePreference,
-    required TResult Function(UpdateSharePrivateDataEvent value)
-        updateSharePrivateData,
+    required TResult Function(UpdateUserInterestsEvent value) updateUserInterests,
+    required TResult Function(UpdateNotificationPreferenceEvent value) updateNotificationPreference,
+    required TResult Function(UpdateLanguagePreferenceEvent value) updateLanguagePreference,
+    required TResult Function(UpdateSharePrivateDataEvent value) updateSharePrivateData,
     required TResult Function(GetUserEvent value) getUser,
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
@@ -1507,12 +1386,9 @@ class _$UpdateUserPhoneEventImpl implements UpdateUserPhoneEvent {
     TResult? Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult? Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult? Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult? Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult? Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
-    TResult? Function(UpdateSharePrivateDataEvent value)?
-        updateSharePrivateData,
+    TResult? Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult? Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
+    TResult? Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult? Function(GetUserEvent value)? getUser,
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
@@ -1532,10 +1408,8 @@ class _$UpdateUserPhoneEventImpl implements UpdateUserPhoneEvent {
     TResult Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
+    TResult Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
     TResult Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult Function(GetUserEvent value)? getUser,
     TResult Function(DeleteUserEvent value)? deleteUser,
@@ -1551,22 +1425,20 @@ class _$UpdateUserPhoneEventImpl implements UpdateUserPhoneEvent {
 }
 
 abstract class UpdateUserPhoneEvent implements ProfileEvent {
-  const factory UpdateUserPhoneEvent({required final String phone}) =
-      _$UpdateUserPhoneEventImpl;
+  const factory UpdateUserPhoneEvent({required final String phone}) = _$UpdateUserPhoneEventImpl;
 
   String get phone;
 
   /// Create a copy of ProfileEvent
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$UpdateUserPhoneEventImplCopyWith<_$UpdateUserPhoneEventImpl>
-      get copyWith => throw _privateConstructorUsedError;
+  _$$UpdateUserPhoneEventImplCopyWith<_$UpdateUserPhoneEventImpl> get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class _$$VerifyUserPhoneEventImplCopyWith<$Res> {
-  factory _$$VerifyUserPhoneEventImplCopyWith(_$VerifyUserPhoneEventImpl value,
-          $Res Function(_$VerifyUserPhoneEventImpl) then) =
+  factory _$$VerifyUserPhoneEventImplCopyWith(
+          _$VerifyUserPhoneEventImpl value, $Res Function(_$VerifyUserPhoneEventImpl) then) =
       __$$VerifyUserPhoneEventImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String token});
@@ -1576,8 +1448,8 @@ abstract class _$$VerifyUserPhoneEventImplCopyWith<$Res> {
 class __$$VerifyUserPhoneEventImplCopyWithImpl<$Res>
     extends _$ProfileEventCopyWithImpl<$Res, _$VerifyUserPhoneEventImpl>
     implements _$$VerifyUserPhoneEventImplCopyWith<$Res> {
-  __$$VerifyUserPhoneEventImplCopyWithImpl(_$VerifyUserPhoneEventImpl _value,
-      $Res Function(_$VerifyUserPhoneEventImpl) _then)
+  __$$VerifyUserPhoneEventImplCopyWithImpl(
+      _$VerifyUserPhoneEventImpl _value, $Res Function(_$VerifyUserPhoneEventImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of ProfileEvent
@@ -1625,27 +1497,22 @@ class _$VerifyUserPhoneEventImpl implements VerifyUserPhoneEvent {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$VerifyUserPhoneEventImplCopyWith<_$VerifyUserPhoneEventImpl>
-      get copyWith =>
-          __$$VerifyUserPhoneEventImplCopyWithImpl<_$VerifyUserPhoneEventImpl>(
-              this, _$identity);
+  _$$VerifyUserPhoneEventImplCopyWith<_$VerifyUserPhoneEventImpl> get copyWith =>
+      __$$VerifyUserPhoneEventImplCopyWithImpl<_$VerifyUserPhoneEventImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() deletePhoto,
     required TResult Function(File photoUrl) updateUserPhoto,
-    required TResult Function(String name, String dateOfBirth, String bio)
-        updateUser,
+    required TResult Function(String name, String dateOfBirth, String bio) updateUser,
     required TResult Function(String email) updateUserEmail,
     required TResult Function(String token) verifyUserEmail,
     required TResult Function(String phone) updateUserPhone,
     required TResult Function(String token) verifyUserPhone,
     required TResult Function(List<String> interests) updateUserInterests,
-    required TResult Function(String preferenceName, bool value)
-        updateNotificationPreference,
-    required TResult Function(String languagePreference)
-        updateLanguagePreference,
+    required TResult Function(String preferenceName, bool value) updateNotificationPreference,
+    required TResult Function(String languagePreference) updateLanguagePreference,
     required TResult Function(bool sharePrivateData) updateSharePrivateData,
     required TResult Function() getUser,
     required TResult Function() deleteUser,
@@ -1666,8 +1533,7 @@ class _$VerifyUserPhoneEventImpl implements VerifyUserPhoneEvent {
     TResult? Function(String phone)? updateUserPhone,
     TResult? Function(String token)? verifyUserPhone,
     TResult? Function(List<String> interests)? updateUserInterests,
-    TResult? Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult? Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult? Function(String languagePreference)? updateLanguagePreference,
     TResult? Function(bool sharePrivateData)? updateSharePrivateData,
     TResult? Function()? getUser,
@@ -1689,8 +1555,7 @@ class _$VerifyUserPhoneEventImpl implements VerifyUserPhoneEvent {
     TResult Function(String phone)? updateUserPhone,
     TResult Function(String token)? verifyUserPhone,
     TResult Function(List<String> interests)? updateUserInterests,
-    TResult Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult Function(String languagePreference)? updateLanguagePreference,
     TResult Function(bool sharePrivateData)? updateSharePrivateData,
     TResult Function()? getUser,
@@ -1715,14 +1580,10 @@ class _$VerifyUserPhoneEventImpl implements VerifyUserPhoneEvent {
     required TResult Function(VerifyUserEmailEvent value) verifyUserEmail,
     required TResult Function(UpdateUserPhoneEvent value) updateUserPhone,
     required TResult Function(VerifyUserPhoneEvent value) verifyUserPhone,
-    required TResult Function(UpdateUserInterestsEvent value)
-        updateUserInterests,
-    required TResult Function(UpdateNotificationPreferenceEvent value)
-        updateNotificationPreference,
-    required TResult Function(UpdateLanguagePreferenceEvent value)
-        updateLanguagePreference,
-    required TResult Function(UpdateSharePrivateDataEvent value)
-        updateSharePrivateData,
+    required TResult Function(UpdateUserInterestsEvent value) updateUserInterests,
+    required TResult Function(UpdateNotificationPreferenceEvent value) updateNotificationPreference,
+    required TResult Function(UpdateLanguagePreferenceEvent value) updateLanguagePreference,
+    required TResult Function(UpdateSharePrivateDataEvent value) updateSharePrivateData,
     required TResult Function(GetUserEvent value) getUser,
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
@@ -1742,12 +1603,9 @@ class _$VerifyUserPhoneEventImpl implements VerifyUserPhoneEvent {
     TResult? Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult? Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult? Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult? Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult? Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
-    TResult? Function(UpdateSharePrivateDataEvent value)?
-        updateSharePrivateData,
+    TResult? Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult? Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
+    TResult? Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult? Function(GetUserEvent value)? getUser,
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
@@ -1767,10 +1625,8 @@ class _$VerifyUserPhoneEventImpl implements VerifyUserPhoneEvent {
     TResult Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
+    TResult Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
     TResult Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult Function(GetUserEvent value)? getUser,
     TResult Function(DeleteUserEvent value)? deleteUser,
@@ -1786,23 +1642,20 @@ class _$VerifyUserPhoneEventImpl implements VerifyUserPhoneEvent {
 }
 
 abstract class VerifyUserPhoneEvent implements ProfileEvent {
-  const factory VerifyUserPhoneEvent({required final String token}) =
-      _$VerifyUserPhoneEventImpl;
+  const factory VerifyUserPhoneEvent({required final String token}) = _$VerifyUserPhoneEventImpl;
 
   String get token;
 
   /// Create a copy of ProfileEvent
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$VerifyUserPhoneEventImplCopyWith<_$VerifyUserPhoneEventImpl>
-      get copyWith => throw _privateConstructorUsedError;
+  _$$VerifyUserPhoneEventImplCopyWith<_$VerifyUserPhoneEventImpl> get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class _$$UpdateUserInterestsEventImplCopyWith<$Res> {
   factory _$$UpdateUserInterestsEventImplCopyWith(
-          _$UpdateUserInterestsEventImpl value,
-          $Res Function(_$UpdateUserInterestsEventImpl) then) =
+          _$UpdateUserInterestsEventImpl value, $Res Function(_$UpdateUserInterestsEventImpl) then) =
       __$$UpdateUserInterestsEventImplCopyWithImpl<$Res>;
   @useResult
   $Res call({List<String> interests});
@@ -1813,8 +1666,7 @@ class __$$UpdateUserInterestsEventImplCopyWithImpl<$Res>
     extends _$ProfileEventCopyWithImpl<$Res, _$UpdateUserInterestsEventImpl>
     implements _$$UpdateUserInterestsEventImplCopyWith<$Res> {
   __$$UpdateUserInterestsEventImplCopyWithImpl(
-      _$UpdateUserInterestsEventImpl _value,
-      $Res Function(_$UpdateUserInterestsEventImpl) _then)
+      _$UpdateUserInterestsEventImpl _value, $Res Function(_$UpdateUserInterestsEventImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of ProfileEvent
@@ -1836,8 +1688,7 @@ class __$$UpdateUserInterestsEventImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$UpdateUserInterestsEventImpl implements UpdateUserInterestsEvent {
-  const _$UpdateUserInterestsEventImpl({required final List<String> interests})
-      : _interests = interests;
+  const _$UpdateUserInterestsEventImpl({required final List<String> interests}) : _interests = interests;
 
   final List<String> _interests;
   @override
@@ -1857,39 +1708,33 @@ class _$UpdateUserInterestsEventImpl implements UpdateUserInterestsEvent {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$UpdateUserInterestsEventImpl &&
-            const DeepCollectionEquality()
-                .equals(other._interests, _interests));
+            const DeepCollectionEquality().equals(other._interests, _interests));
   }
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_interests));
+  int get hashCode => Object.hash(runtimeType, const DeepCollectionEquality().hash(_interests));
 
   /// Create a copy of ProfileEvent
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$UpdateUserInterestsEventImplCopyWith<_$UpdateUserInterestsEventImpl>
-      get copyWith => __$$UpdateUserInterestsEventImplCopyWithImpl<
-          _$UpdateUserInterestsEventImpl>(this, _$identity);
+  _$$UpdateUserInterestsEventImplCopyWith<_$UpdateUserInterestsEventImpl> get copyWith =>
+      __$$UpdateUserInterestsEventImplCopyWithImpl<_$UpdateUserInterestsEventImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() deletePhoto,
     required TResult Function(File photoUrl) updateUserPhoto,
-    required TResult Function(String name, String dateOfBirth, String bio)
-        updateUser,
+    required TResult Function(String name, String dateOfBirth, String bio) updateUser,
     required TResult Function(String email) updateUserEmail,
     required TResult Function(String token) verifyUserEmail,
     required TResult Function(String phone) updateUserPhone,
     required TResult Function(String token) verifyUserPhone,
     required TResult Function(List<String> interests) updateUserInterests,
-    required TResult Function(String preferenceName, bool value)
-        updateNotificationPreference,
-    required TResult Function(String languagePreference)
-        updateLanguagePreference,
+    required TResult Function(String preferenceName, bool value) updateNotificationPreference,
+    required TResult Function(String languagePreference) updateLanguagePreference,
     required TResult Function(bool sharePrivateData) updateSharePrivateData,
     required TResult Function() getUser,
     required TResult Function() deleteUser,
@@ -1910,8 +1755,7 @@ class _$UpdateUserInterestsEventImpl implements UpdateUserInterestsEvent {
     TResult? Function(String phone)? updateUserPhone,
     TResult? Function(String token)? verifyUserPhone,
     TResult? Function(List<String> interests)? updateUserInterests,
-    TResult? Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult? Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult? Function(String languagePreference)? updateLanguagePreference,
     TResult? Function(bool sharePrivateData)? updateSharePrivateData,
     TResult? Function()? getUser,
@@ -1933,8 +1777,7 @@ class _$UpdateUserInterestsEventImpl implements UpdateUserInterestsEvent {
     TResult Function(String phone)? updateUserPhone,
     TResult Function(String token)? verifyUserPhone,
     TResult Function(List<String> interests)? updateUserInterests,
-    TResult Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult Function(String languagePreference)? updateLanguagePreference,
     TResult Function(bool sharePrivateData)? updateSharePrivateData,
     TResult Function()? getUser,
@@ -1959,14 +1802,10 @@ class _$UpdateUserInterestsEventImpl implements UpdateUserInterestsEvent {
     required TResult Function(VerifyUserEmailEvent value) verifyUserEmail,
     required TResult Function(UpdateUserPhoneEvent value) updateUserPhone,
     required TResult Function(VerifyUserPhoneEvent value) verifyUserPhone,
-    required TResult Function(UpdateUserInterestsEvent value)
-        updateUserInterests,
-    required TResult Function(UpdateNotificationPreferenceEvent value)
-        updateNotificationPreference,
-    required TResult Function(UpdateLanguagePreferenceEvent value)
-        updateLanguagePreference,
-    required TResult Function(UpdateSharePrivateDataEvent value)
-        updateSharePrivateData,
+    required TResult Function(UpdateUserInterestsEvent value) updateUserInterests,
+    required TResult Function(UpdateNotificationPreferenceEvent value) updateNotificationPreference,
+    required TResult Function(UpdateLanguagePreferenceEvent value) updateLanguagePreference,
+    required TResult Function(UpdateSharePrivateDataEvent value) updateSharePrivateData,
     required TResult Function(GetUserEvent value) getUser,
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
@@ -1986,12 +1825,9 @@ class _$UpdateUserInterestsEventImpl implements UpdateUserInterestsEvent {
     TResult? Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult? Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult? Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult? Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult? Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
-    TResult? Function(UpdateSharePrivateDataEvent value)?
-        updateSharePrivateData,
+    TResult? Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult? Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
+    TResult? Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult? Function(GetUserEvent value)? getUser,
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
@@ -2011,10 +1847,8 @@ class _$UpdateUserInterestsEventImpl implements UpdateUserInterestsEvent {
     TResult Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
+    TResult Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
     TResult Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult Function(GetUserEvent value)? getUser,
     TResult Function(DeleteUserEvent value)? deleteUser,
@@ -2030,23 +1864,21 @@ class _$UpdateUserInterestsEventImpl implements UpdateUserInterestsEvent {
 }
 
 abstract class UpdateUserInterestsEvent implements ProfileEvent {
-  const factory UpdateUserInterestsEvent(
-      {required final List<String> interests}) = _$UpdateUserInterestsEventImpl;
+  const factory UpdateUserInterestsEvent({required final List<String> interests}) = _$UpdateUserInterestsEventImpl;
 
   List<String> get interests;
 
   /// Create a copy of ProfileEvent
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$UpdateUserInterestsEventImplCopyWith<_$UpdateUserInterestsEventImpl>
-      get copyWith => throw _privateConstructorUsedError;
+  _$$UpdateUserInterestsEventImplCopyWith<_$UpdateUserInterestsEventImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class _$$UpdateNotificationPreferenceEventImplCopyWith<$Res> {
   factory _$$UpdateNotificationPreferenceEventImplCopyWith(
-          _$UpdateNotificationPreferenceEventImpl value,
-          $Res Function(_$UpdateNotificationPreferenceEventImpl) then) =
+          _$UpdateNotificationPreferenceEventImpl value, $Res Function(_$UpdateNotificationPreferenceEventImpl) then) =
       __$$UpdateNotificationPreferenceEventImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String preferenceName, bool value});
@@ -2054,12 +1886,10 @@ abstract class _$$UpdateNotificationPreferenceEventImplCopyWith<$Res> {
 
 /// @nodoc
 class __$$UpdateNotificationPreferenceEventImplCopyWithImpl<$Res>
-    extends _$ProfileEventCopyWithImpl<$Res,
-        _$UpdateNotificationPreferenceEventImpl>
+    extends _$ProfileEventCopyWithImpl<$Res, _$UpdateNotificationPreferenceEventImpl>
     implements _$$UpdateNotificationPreferenceEventImplCopyWith<$Res> {
   __$$UpdateNotificationPreferenceEventImplCopyWithImpl(
-      _$UpdateNotificationPreferenceEventImpl _value,
-      $Res Function(_$UpdateNotificationPreferenceEventImpl) _then)
+      _$UpdateNotificationPreferenceEventImpl _value, $Res Function(_$UpdateNotificationPreferenceEventImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of ProfileEvent
@@ -2085,10 +1915,8 @@ class __$$UpdateNotificationPreferenceEventImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$UpdateNotificationPreferenceEventImpl
-    implements UpdateNotificationPreferenceEvent {
-  const _$UpdateNotificationPreferenceEventImpl(
-      {required this.preferenceName, required this.value});
+class _$UpdateNotificationPreferenceEventImpl implements UpdateNotificationPreferenceEvent {
+  const _$UpdateNotificationPreferenceEventImpl({required this.preferenceName, required this.value});
 
   @override
   final String preferenceName;
@@ -2105,8 +1933,7 @@ class _$UpdateNotificationPreferenceEventImpl
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$UpdateNotificationPreferenceEventImpl &&
-            (identical(other.preferenceName, preferenceName) ||
-                other.preferenceName == preferenceName) &&
+            (identical(other.preferenceName, preferenceName) || other.preferenceName == preferenceName) &&
             (identical(other.value, value) || other.value == value));
   }
 
@@ -2118,27 +1945,22 @@ class _$UpdateNotificationPreferenceEventImpl
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$UpdateNotificationPreferenceEventImplCopyWith<
-          _$UpdateNotificationPreferenceEventImpl>
-      get copyWith => __$$UpdateNotificationPreferenceEventImplCopyWithImpl<
-          _$UpdateNotificationPreferenceEventImpl>(this, _$identity);
+  _$$UpdateNotificationPreferenceEventImplCopyWith<_$UpdateNotificationPreferenceEventImpl> get copyWith =>
+      __$$UpdateNotificationPreferenceEventImplCopyWithImpl<_$UpdateNotificationPreferenceEventImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() deletePhoto,
     required TResult Function(File photoUrl) updateUserPhoto,
-    required TResult Function(String name, String dateOfBirth, String bio)
-        updateUser,
+    required TResult Function(String name, String dateOfBirth, String bio) updateUser,
     required TResult Function(String email) updateUserEmail,
     required TResult Function(String token) verifyUserEmail,
     required TResult Function(String phone) updateUserPhone,
     required TResult Function(String token) verifyUserPhone,
     required TResult Function(List<String> interests) updateUserInterests,
-    required TResult Function(String preferenceName, bool value)
-        updateNotificationPreference,
-    required TResult Function(String languagePreference)
-        updateLanguagePreference,
+    required TResult Function(String preferenceName, bool value) updateNotificationPreference,
+    required TResult Function(String languagePreference) updateLanguagePreference,
     required TResult Function(bool sharePrivateData) updateSharePrivateData,
     required TResult Function() getUser,
     required TResult Function() deleteUser,
@@ -2159,8 +1981,7 @@ class _$UpdateNotificationPreferenceEventImpl
     TResult? Function(String phone)? updateUserPhone,
     TResult? Function(String token)? verifyUserPhone,
     TResult? Function(List<String> interests)? updateUserInterests,
-    TResult? Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult? Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult? Function(String languagePreference)? updateLanguagePreference,
     TResult? Function(bool sharePrivateData)? updateSharePrivateData,
     TResult? Function()? getUser,
@@ -2182,8 +2003,7 @@ class _$UpdateNotificationPreferenceEventImpl
     TResult Function(String phone)? updateUserPhone,
     TResult Function(String token)? verifyUserPhone,
     TResult Function(List<String> interests)? updateUserInterests,
-    TResult Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult Function(String languagePreference)? updateLanguagePreference,
     TResult Function(bool sharePrivateData)? updateSharePrivateData,
     TResult Function()? getUser,
@@ -2208,14 +2028,10 @@ class _$UpdateNotificationPreferenceEventImpl
     required TResult Function(VerifyUserEmailEvent value) verifyUserEmail,
     required TResult Function(UpdateUserPhoneEvent value) updateUserPhone,
     required TResult Function(VerifyUserPhoneEvent value) verifyUserPhone,
-    required TResult Function(UpdateUserInterestsEvent value)
-        updateUserInterests,
-    required TResult Function(UpdateNotificationPreferenceEvent value)
-        updateNotificationPreference,
-    required TResult Function(UpdateLanguagePreferenceEvent value)
-        updateLanguagePreference,
-    required TResult Function(UpdateSharePrivateDataEvent value)
-        updateSharePrivateData,
+    required TResult Function(UpdateUserInterestsEvent value) updateUserInterests,
+    required TResult Function(UpdateNotificationPreferenceEvent value) updateNotificationPreference,
+    required TResult Function(UpdateLanguagePreferenceEvent value) updateLanguagePreference,
+    required TResult Function(UpdateSharePrivateDataEvent value) updateSharePrivateData,
     required TResult Function(GetUserEvent value) getUser,
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
@@ -2235,12 +2051,9 @@ class _$UpdateNotificationPreferenceEventImpl
     TResult? Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult? Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult? Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult? Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult? Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
-    TResult? Function(UpdateSharePrivateDataEvent value)?
-        updateSharePrivateData,
+    TResult? Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult? Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
+    TResult? Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult? Function(GetUserEvent value)? getUser,
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
@@ -2260,10 +2073,8 @@ class _$UpdateNotificationPreferenceEventImpl
     TResult Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
+    TResult Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
     TResult Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult Function(GetUserEvent value)? getUser,
     TResult Function(DeleteUserEvent value)? deleteUser,
@@ -2279,9 +2090,8 @@ class _$UpdateNotificationPreferenceEventImpl
 }
 
 abstract class UpdateNotificationPreferenceEvent implements ProfileEvent {
-  const factory UpdateNotificationPreferenceEvent(
-      {required final String preferenceName,
-      required final bool value}) = _$UpdateNotificationPreferenceEventImpl;
+  const factory UpdateNotificationPreferenceEvent({required final String preferenceName, required final bool value}) =
+      _$UpdateNotificationPreferenceEventImpl;
 
   String get preferenceName;
   bool get value;
@@ -2289,16 +2099,14 @@ abstract class UpdateNotificationPreferenceEvent implements ProfileEvent {
   /// Create a copy of ProfileEvent
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$UpdateNotificationPreferenceEventImplCopyWith<
-          _$UpdateNotificationPreferenceEventImpl>
-      get copyWith => throw _privateConstructorUsedError;
+  _$$UpdateNotificationPreferenceEventImplCopyWith<_$UpdateNotificationPreferenceEventImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class _$$UpdateLanguagePreferenceEventImplCopyWith<$Res> {
   factory _$$UpdateLanguagePreferenceEventImplCopyWith(
-          _$UpdateLanguagePreferenceEventImpl value,
-          $Res Function(_$UpdateLanguagePreferenceEventImpl) then) =
+          _$UpdateLanguagePreferenceEventImpl value, $Res Function(_$UpdateLanguagePreferenceEventImpl) then) =
       __$$UpdateLanguagePreferenceEventImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String languagePreference});
@@ -2306,12 +2114,10 @@ abstract class _$$UpdateLanguagePreferenceEventImplCopyWith<$Res> {
 
 /// @nodoc
 class __$$UpdateLanguagePreferenceEventImplCopyWithImpl<$Res>
-    extends _$ProfileEventCopyWithImpl<$Res,
-        _$UpdateLanguagePreferenceEventImpl>
+    extends _$ProfileEventCopyWithImpl<$Res, _$UpdateLanguagePreferenceEventImpl>
     implements _$$UpdateLanguagePreferenceEventImplCopyWith<$Res> {
   __$$UpdateLanguagePreferenceEventImplCopyWithImpl(
-      _$UpdateLanguagePreferenceEventImpl _value,
-      $Res Function(_$UpdateLanguagePreferenceEventImpl) _then)
+      _$UpdateLanguagePreferenceEventImpl _value, $Res Function(_$UpdateLanguagePreferenceEventImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of ProfileEvent
@@ -2332,8 +2138,7 @@ class __$$UpdateLanguagePreferenceEventImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$UpdateLanguagePreferenceEventImpl
-    implements UpdateLanguagePreferenceEvent {
+class _$UpdateLanguagePreferenceEventImpl implements UpdateLanguagePreferenceEvent {
   const _$UpdateLanguagePreferenceEventImpl({required this.languagePreference});
 
   @override
@@ -2361,27 +2166,22 @@ class _$UpdateLanguagePreferenceEventImpl
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$UpdateLanguagePreferenceEventImplCopyWith<
-          _$UpdateLanguagePreferenceEventImpl>
-      get copyWith => __$$UpdateLanguagePreferenceEventImplCopyWithImpl<
-          _$UpdateLanguagePreferenceEventImpl>(this, _$identity);
+  _$$UpdateLanguagePreferenceEventImplCopyWith<_$UpdateLanguagePreferenceEventImpl> get copyWith =>
+      __$$UpdateLanguagePreferenceEventImplCopyWithImpl<_$UpdateLanguagePreferenceEventImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() deletePhoto,
     required TResult Function(File photoUrl) updateUserPhoto,
-    required TResult Function(String name, String dateOfBirth, String bio)
-        updateUser,
+    required TResult Function(String name, String dateOfBirth, String bio) updateUser,
     required TResult Function(String email) updateUserEmail,
     required TResult Function(String token) verifyUserEmail,
     required TResult Function(String phone) updateUserPhone,
     required TResult Function(String token) verifyUserPhone,
     required TResult Function(List<String> interests) updateUserInterests,
-    required TResult Function(String preferenceName, bool value)
-        updateNotificationPreference,
-    required TResult Function(String languagePreference)
-        updateLanguagePreference,
+    required TResult Function(String preferenceName, bool value) updateNotificationPreference,
+    required TResult Function(String languagePreference) updateLanguagePreference,
     required TResult Function(bool sharePrivateData) updateSharePrivateData,
     required TResult Function() getUser,
     required TResult Function() deleteUser,
@@ -2402,8 +2202,7 @@ class _$UpdateLanguagePreferenceEventImpl
     TResult? Function(String phone)? updateUserPhone,
     TResult? Function(String token)? verifyUserPhone,
     TResult? Function(List<String> interests)? updateUserInterests,
-    TResult? Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult? Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult? Function(String languagePreference)? updateLanguagePreference,
     TResult? Function(bool sharePrivateData)? updateSharePrivateData,
     TResult? Function()? getUser,
@@ -2425,8 +2224,7 @@ class _$UpdateLanguagePreferenceEventImpl
     TResult Function(String phone)? updateUserPhone,
     TResult Function(String token)? verifyUserPhone,
     TResult Function(List<String> interests)? updateUserInterests,
-    TResult Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult Function(String languagePreference)? updateLanguagePreference,
     TResult Function(bool sharePrivateData)? updateSharePrivateData,
     TResult Function()? getUser,
@@ -2451,14 +2249,10 @@ class _$UpdateLanguagePreferenceEventImpl
     required TResult Function(VerifyUserEmailEvent value) verifyUserEmail,
     required TResult Function(UpdateUserPhoneEvent value) updateUserPhone,
     required TResult Function(VerifyUserPhoneEvent value) verifyUserPhone,
-    required TResult Function(UpdateUserInterestsEvent value)
-        updateUserInterests,
-    required TResult Function(UpdateNotificationPreferenceEvent value)
-        updateNotificationPreference,
-    required TResult Function(UpdateLanguagePreferenceEvent value)
-        updateLanguagePreference,
-    required TResult Function(UpdateSharePrivateDataEvent value)
-        updateSharePrivateData,
+    required TResult Function(UpdateUserInterestsEvent value) updateUserInterests,
+    required TResult Function(UpdateNotificationPreferenceEvent value) updateNotificationPreference,
+    required TResult Function(UpdateLanguagePreferenceEvent value) updateLanguagePreference,
+    required TResult Function(UpdateSharePrivateDataEvent value) updateSharePrivateData,
     required TResult Function(GetUserEvent value) getUser,
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
@@ -2478,12 +2272,9 @@ class _$UpdateLanguagePreferenceEventImpl
     TResult? Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult? Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult? Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult? Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult? Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
-    TResult? Function(UpdateSharePrivateDataEvent value)?
-        updateSharePrivateData,
+    TResult? Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult? Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
+    TResult? Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult? Function(GetUserEvent value)? getUser,
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
@@ -2503,10 +2294,8 @@ class _$UpdateLanguagePreferenceEventImpl
     TResult Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
+    TResult Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
     TResult Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult Function(GetUserEvent value)? getUser,
     TResult Function(DeleteUserEvent value)? deleteUser,
@@ -2522,8 +2311,7 @@ class _$UpdateLanguagePreferenceEventImpl
 }
 
 abstract class UpdateLanguagePreferenceEvent implements ProfileEvent {
-  const factory UpdateLanguagePreferenceEvent(
-          {required final String languagePreference}) =
+  const factory UpdateLanguagePreferenceEvent({required final String languagePreference}) =
       _$UpdateLanguagePreferenceEventImpl;
 
   String get languagePreference;
@@ -2531,16 +2319,14 @@ abstract class UpdateLanguagePreferenceEvent implements ProfileEvent {
   /// Create a copy of ProfileEvent
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$UpdateLanguagePreferenceEventImplCopyWith<
-          _$UpdateLanguagePreferenceEventImpl>
-      get copyWith => throw _privateConstructorUsedError;
+  _$$UpdateLanguagePreferenceEventImplCopyWith<_$UpdateLanguagePreferenceEventImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class _$$UpdateSharePrivateDataEventImplCopyWith<$Res> {
   factory _$$UpdateSharePrivateDataEventImplCopyWith(
-          _$UpdateSharePrivateDataEventImpl value,
-          $Res Function(_$UpdateSharePrivateDataEventImpl) then) =
+          _$UpdateSharePrivateDataEventImpl value, $Res Function(_$UpdateSharePrivateDataEventImpl) then) =
       __$$UpdateSharePrivateDataEventImplCopyWithImpl<$Res>;
   @useResult
   $Res call({bool sharePrivateData});
@@ -2551,8 +2337,7 @@ class __$$UpdateSharePrivateDataEventImplCopyWithImpl<$Res>
     extends _$ProfileEventCopyWithImpl<$Res, _$UpdateSharePrivateDataEventImpl>
     implements _$$UpdateSharePrivateDataEventImplCopyWith<$Res> {
   __$$UpdateSharePrivateDataEventImplCopyWithImpl(
-      _$UpdateSharePrivateDataEventImpl _value,
-      $Res Function(_$UpdateSharePrivateDataEventImpl) _then)
+      _$UpdateSharePrivateDataEventImpl _value, $Res Function(_$UpdateSharePrivateDataEventImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of ProfileEvent
@@ -2589,8 +2374,7 @@ class _$UpdateSharePrivateDataEventImpl implements UpdateSharePrivateDataEvent {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$UpdateSharePrivateDataEventImpl &&
-            (identical(other.sharePrivateData, sharePrivateData) ||
-                other.sharePrivateData == sharePrivateData));
+            (identical(other.sharePrivateData, sharePrivateData) || other.sharePrivateData == sharePrivateData));
   }
 
   @override
@@ -2601,26 +2385,22 @@ class _$UpdateSharePrivateDataEventImpl implements UpdateSharePrivateDataEvent {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$UpdateSharePrivateDataEventImplCopyWith<_$UpdateSharePrivateDataEventImpl>
-      get copyWith => __$$UpdateSharePrivateDataEventImplCopyWithImpl<
-          _$UpdateSharePrivateDataEventImpl>(this, _$identity);
+  _$$UpdateSharePrivateDataEventImplCopyWith<_$UpdateSharePrivateDataEventImpl> get copyWith =>
+      __$$UpdateSharePrivateDataEventImplCopyWithImpl<_$UpdateSharePrivateDataEventImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() deletePhoto,
     required TResult Function(File photoUrl) updateUserPhoto,
-    required TResult Function(String name, String dateOfBirth, String bio)
-        updateUser,
+    required TResult Function(String name, String dateOfBirth, String bio) updateUser,
     required TResult Function(String email) updateUserEmail,
     required TResult Function(String token) verifyUserEmail,
     required TResult Function(String phone) updateUserPhone,
     required TResult Function(String token) verifyUserPhone,
     required TResult Function(List<String> interests) updateUserInterests,
-    required TResult Function(String preferenceName, bool value)
-        updateNotificationPreference,
-    required TResult Function(String languagePreference)
-        updateLanguagePreference,
+    required TResult Function(String preferenceName, bool value) updateNotificationPreference,
+    required TResult Function(String languagePreference) updateLanguagePreference,
     required TResult Function(bool sharePrivateData) updateSharePrivateData,
     required TResult Function() getUser,
     required TResult Function() deleteUser,
@@ -2641,8 +2421,7 @@ class _$UpdateSharePrivateDataEventImpl implements UpdateSharePrivateDataEvent {
     TResult? Function(String phone)? updateUserPhone,
     TResult? Function(String token)? verifyUserPhone,
     TResult? Function(List<String> interests)? updateUserInterests,
-    TResult? Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult? Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult? Function(String languagePreference)? updateLanguagePreference,
     TResult? Function(bool sharePrivateData)? updateSharePrivateData,
     TResult? Function()? getUser,
@@ -2664,8 +2443,7 @@ class _$UpdateSharePrivateDataEventImpl implements UpdateSharePrivateDataEvent {
     TResult Function(String phone)? updateUserPhone,
     TResult Function(String token)? verifyUserPhone,
     TResult Function(List<String> interests)? updateUserInterests,
-    TResult Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult Function(String languagePreference)? updateLanguagePreference,
     TResult Function(bool sharePrivateData)? updateSharePrivateData,
     TResult Function()? getUser,
@@ -2690,14 +2468,10 @@ class _$UpdateSharePrivateDataEventImpl implements UpdateSharePrivateDataEvent {
     required TResult Function(VerifyUserEmailEvent value) verifyUserEmail,
     required TResult Function(UpdateUserPhoneEvent value) updateUserPhone,
     required TResult Function(VerifyUserPhoneEvent value) verifyUserPhone,
-    required TResult Function(UpdateUserInterestsEvent value)
-        updateUserInterests,
-    required TResult Function(UpdateNotificationPreferenceEvent value)
-        updateNotificationPreference,
-    required TResult Function(UpdateLanguagePreferenceEvent value)
-        updateLanguagePreference,
-    required TResult Function(UpdateSharePrivateDataEvent value)
-        updateSharePrivateData,
+    required TResult Function(UpdateUserInterestsEvent value) updateUserInterests,
+    required TResult Function(UpdateNotificationPreferenceEvent value) updateNotificationPreference,
+    required TResult Function(UpdateLanguagePreferenceEvent value) updateLanguagePreference,
+    required TResult Function(UpdateSharePrivateDataEvent value) updateSharePrivateData,
     required TResult Function(GetUserEvent value) getUser,
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
@@ -2717,12 +2491,9 @@ class _$UpdateSharePrivateDataEventImpl implements UpdateSharePrivateDataEvent {
     TResult? Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult? Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult? Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult? Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult? Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
-    TResult? Function(UpdateSharePrivateDataEvent value)?
-        updateSharePrivateData,
+    TResult? Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult? Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
+    TResult? Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult? Function(GetUserEvent value)? getUser,
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
@@ -2742,10 +2513,8 @@ class _$UpdateSharePrivateDataEventImpl implements UpdateSharePrivateDataEvent {
     TResult Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
+    TResult Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
     TResult Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult Function(GetUserEvent value)? getUser,
     TResult Function(DeleteUserEvent value)? deleteUser,
@@ -2761,32 +2530,27 @@ class _$UpdateSharePrivateDataEventImpl implements UpdateSharePrivateDataEvent {
 }
 
 abstract class UpdateSharePrivateDataEvent implements ProfileEvent {
-  const factory UpdateSharePrivateDataEvent(
-          {required final bool sharePrivateData}) =
-      _$UpdateSharePrivateDataEventImpl;
+  const factory UpdateSharePrivateDataEvent({required final bool sharePrivateData}) = _$UpdateSharePrivateDataEventImpl;
 
   bool get sharePrivateData;
 
   /// Create a copy of ProfileEvent
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$UpdateSharePrivateDataEventImplCopyWith<_$UpdateSharePrivateDataEventImpl>
-      get copyWith => throw _privateConstructorUsedError;
+  _$$UpdateSharePrivateDataEventImplCopyWith<_$UpdateSharePrivateDataEventImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class _$$GetUserEventImplCopyWith<$Res> {
-  factory _$$GetUserEventImplCopyWith(
-          _$GetUserEventImpl value, $Res Function(_$GetUserEventImpl) then) =
+  factory _$$GetUserEventImplCopyWith(_$GetUserEventImpl value, $Res Function(_$GetUserEventImpl) then) =
       __$$GetUserEventImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$GetUserEventImplCopyWithImpl<$Res>
-    extends _$ProfileEventCopyWithImpl<$Res, _$GetUserEventImpl>
+class __$$GetUserEventImplCopyWithImpl<$Res> extends _$ProfileEventCopyWithImpl<$Res, _$GetUserEventImpl>
     implements _$$GetUserEventImplCopyWith<$Res> {
-  __$$GetUserEventImplCopyWithImpl(
-      _$GetUserEventImpl _value, $Res Function(_$GetUserEventImpl) _then)
+  __$$GetUserEventImplCopyWithImpl(_$GetUserEventImpl _value, $Res Function(_$GetUserEventImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of ProfileEvent
@@ -2805,8 +2569,7 @@ class _$GetUserEventImpl implements GetUserEvent {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$GetUserEventImpl);
+    return identical(this, other) || (other.runtimeType == runtimeType && other is _$GetUserEventImpl);
   }
 
   @override
@@ -2817,17 +2580,14 @@ class _$GetUserEventImpl implements GetUserEvent {
   TResult when<TResult extends Object?>({
     required TResult Function() deletePhoto,
     required TResult Function(File photoUrl) updateUserPhoto,
-    required TResult Function(String name, String dateOfBirth, String bio)
-        updateUser,
+    required TResult Function(String name, String dateOfBirth, String bio) updateUser,
     required TResult Function(String email) updateUserEmail,
     required TResult Function(String token) verifyUserEmail,
     required TResult Function(String phone) updateUserPhone,
     required TResult Function(String token) verifyUserPhone,
     required TResult Function(List<String> interests) updateUserInterests,
-    required TResult Function(String preferenceName, bool value)
-        updateNotificationPreference,
-    required TResult Function(String languagePreference)
-        updateLanguagePreference,
+    required TResult Function(String preferenceName, bool value) updateNotificationPreference,
+    required TResult Function(String languagePreference) updateLanguagePreference,
     required TResult Function(bool sharePrivateData) updateSharePrivateData,
     required TResult Function() getUser,
     required TResult Function() deleteUser,
@@ -2848,8 +2608,7 @@ class _$GetUserEventImpl implements GetUserEvent {
     TResult? Function(String phone)? updateUserPhone,
     TResult? Function(String token)? verifyUserPhone,
     TResult? Function(List<String> interests)? updateUserInterests,
-    TResult? Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult? Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult? Function(String languagePreference)? updateLanguagePreference,
     TResult? Function(bool sharePrivateData)? updateSharePrivateData,
     TResult? Function()? getUser,
@@ -2871,8 +2630,7 @@ class _$GetUserEventImpl implements GetUserEvent {
     TResult Function(String phone)? updateUserPhone,
     TResult Function(String token)? verifyUserPhone,
     TResult Function(List<String> interests)? updateUserInterests,
-    TResult Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult Function(String languagePreference)? updateLanguagePreference,
     TResult Function(bool sharePrivateData)? updateSharePrivateData,
     TResult Function()? getUser,
@@ -2897,14 +2655,10 @@ class _$GetUserEventImpl implements GetUserEvent {
     required TResult Function(VerifyUserEmailEvent value) verifyUserEmail,
     required TResult Function(UpdateUserPhoneEvent value) updateUserPhone,
     required TResult Function(VerifyUserPhoneEvent value) verifyUserPhone,
-    required TResult Function(UpdateUserInterestsEvent value)
-        updateUserInterests,
-    required TResult Function(UpdateNotificationPreferenceEvent value)
-        updateNotificationPreference,
-    required TResult Function(UpdateLanguagePreferenceEvent value)
-        updateLanguagePreference,
-    required TResult Function(UpdateSharePrivateDataEvent value)
-        updateSharePrivateData,
+    required TResult Function(UpdateUserInterestsEvent value) updateUserInterests,
+    required TResult Function(UpdateNotificationPreferenceEvent value) updateNotificationPreference,
+    required TResult Function(UpdateLanguagePreferenceEvent value) updateLanguagePreference,
+    required TResult Function(UpdateSharePrivateDataEvent value) updateSharePrivateData,
     required TResult Function(GetUserEvent value) getUser,
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
@@ -2924,12 +2678,9 @@ class _$GetUserEventImpl implements GetUserEvent {
     TResult? Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult? Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult? Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult? Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult? Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
-    TResult? Function(UpdateSharePrivateDataEvent value)?
-        updateSharePrivateData,
+    TResult? Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult? Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
+    TResult? Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult? Function(GetUserEvent value)? getUser,
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
@@ -2949,10 +2700,8 @@ class _$GetUserEventImpl implements GetUserEvent {
     TResult Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
+    TResult Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
     TResult Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult Function(GetUserEvent value)? getUser,
     TResult Function(DeleteUserEvent value)? deleteUser,
@@ -2973,17 +2722,14 @@ abstract class GetUserEvent implements ProfileEvent {
 
 /// @nodoc
 abstract class _$$DeleteUserEventImplCopyWith<$Res> {
-  factory _$$DeleteUserEventImplCopyWith(_$DeleteUserEventImpl value,
-          $Res Function(_$DeleteUserEventImpl) then) =
+  factory _$$DeleteUserEventImplCopyWith(_$DeleteUserEventImpl value, $Res Function(_$DeleteUserEventImpl) then) =
       __$$DeleteUserEventImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$DeleteUserEventImplCopyWithImpl<$Res>
-    extends _$ProfileEventCopyWithImpl<$Res, _$DeleteUserEventImpl>
+class __$$DeleteUserEventImplCopyWithImpl<$Res> extends _$ProfileEventCopyWithImpl<$Res, _$DeleteUserEventImpl>
     implements _$$DeleteUserEventImplCopyWith<$Res> {
-  __$$DeleteUserEventImplCopyWithImpl(
-      _$DeleteUserEventImpl _value, $Res Function(_$DeleteUserEventImpl) _then)
+  __$$DeleteUserEventImplCopyWithImpl(_$DeleteUserEventImpl _value, $Res Function(_$DeleteUserEventImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of ProfileEvent
@@ -3002,8 +2748,7 @@ class _$DeleteUserEventImpl implements DeleteUserEvent {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$DeleteUserEventImpl);
+    return identical(this, other) || (other.runtimeType == runtimeType && other is _$DeleteUserEventImpl);
   }
 
   @override
@@ -3014,17 +2759,14 @@ class _$DeleteUserEventImpl implements DeleteUserEvent {
   TResult when<TResult extends Object?>({
     required TResult Function() deletePhoto,
     required TResult Function(File photoUrl) updateUserPhoto,
-    required TResult Function(String name, String dateOfBirth, String bio)
-        updateUser,
+    required TResult Function(String name, String dateOfBirth, String bio) updateUser,
     required TResult Function(String email) updateUserEmail,
     required TResult Function(String token) verifyUserEmail,
     required TResult Function(String phone) updateUserPhone,
     required TResult Function(String token) verifyUserPhone,
     required TResult Function(List<String> interests) updateUserInterests,
-    required TResult Function(String preferenceName, bool value)
-        updateNotificationPreference,
-    required TResult Function(String languagePreference)
-        updateLanguagePreference,
+    required TResult Function(String preferenceName, bool value) updateNotificationPreference,
+    required TResult Function(String languagePreference) updateLanguagePreference,
     required TResult Function(bool sharePrivateData) updateSharePrivateData,
     required TResult Function() getUser,
     required TResult Function() deleteUser,
@@ -3045,8 +2787,7 @@ class _$DeleteUserEventImpl implements DeleteUserEvent {
     TResult? Function(String phone)? updateUserPhone,
     TResult? Function(String token)? verifyUserPhone,
     TResult? Function(List<String> interests)? updateUserInterests,
-    TResult? Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult? Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult? Function(String languagePreference)? updateLanguagePreference,
     TResult? Function(bool sharePrivateData)? updateSharePrivateData,
     TResult? Function()? getUser,
@@ -3068,8 +2809,7 @@ class _$DeleteUserEventImpl implements DeleteUserEvent {
     TResult Function(String phone)? updateUserPhone,
     TResult Function(String token)? verifyUserPhone,
     TResult Function(List<String> interests)? updateUserInterests,
-    TResult Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult Function(String languagePreference)? updateLanguagePreference,
     TResult Function(bool sharePrivateData)? updateSharePrivateData,
     TResult Function()? getUser,
@@ -3094,14 +2834,10 @@ class _$DeleteUserEventImpl implements DeleteUserEvent {
     required TResult Function(VerifyUserEmailEvent value) verifyUserEmail,
     required TResult Function(UpdateUserPhoneEvent value) updateUserPhone,
     required TResult Function(VerifyUserPhoneEvent value) verifyUserPhone,
-    required TResult Function(UpdateUserInterestsEvent value)
-        updateUserInterests,
-    required TResult Function(UpdateNotificationPreferenceEvent value)
-        updateNotificationPreference,
-    required TResult Function(UpdateLanguagePreferenceEvent value)
-        updateLanguagePreference,
-    required TResult Function(UpdateSharePrivateDataEvent value)
-        updateSharePrivateData,
+    required TResult Function(UpdateUserInterestsEvent value) updateUserInterests,
+    required TResult Function(UpdateNotificationPreferenceEvent value) updateNotificationPreference,
+    required TResult Function(UpdateLanguagePreferenceEvent value) updateLanguagePreference,
+    required TResult Function(UpdateSharePrivateDataEvent value) updateSharePrivateData,
     required TResult Function(GetUserEvent value) getUser,
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
@@ -3121,12 +2857,9 @@ class _$DeleteUserEventImpl implements DeleteUserEvent {
     TResult? Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult? Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult? Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult? Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult? Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
-    TResult? Function(UpdateSharePrivateDataEvent value)?
-        updateSharePrivateData,
+    TResult? Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult? Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
+    TResult? Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult? Function(GetUserEvent value)? getUser,
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
@@ -3146,10 +2879,8 @@ class _$DeleteUserEventImpl implements DeleteUserEvent {
     TResult Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
+    TResult Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
     TResult Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult Function(GetUserEvent value)? getUser,
     TResult Function(DeleteUserEvent value)? deleteUser,
@@ -3170,17 +2901,14 @@ abstract class DeleteUserEvent implements ProfileEvent {
 
 /// @nodoc
 abstract class _$$SaveUserEventImplCopyWith<$Res> {
-  factory _$$SaveUserEventImplCopyWith(
-          _$SaveUserEventImpl value, $Res Function(_$SaveUserEventImpl) then) =
+  factory _$$SaveUserEventImplCopyWith(_$SaveUserEventImpl value, $Res Function(_$SaveUserEventImpl) then) =
       __$$SaveUserEventImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$SaveUserEventImplCopyWithImpl<$Res>
-    extends _$ProfileEventCopyWithImpl<$Res, _$SaveUserEventImpl>
+class __$$SaveUserEventImplCopyWithImpl<$Res> extends _$ProfileEventCopyWithImpl<$Res, _$SaveUserEventImpl>
     implements _$$SaveUserEventImplCopyWith<$Res> {
-  __$$SaveUserEventImplCopyWithImpl(
-      _$SaveUserEventImpl _value, $Res Function(_$SaveUserEventImpl) _then)
+  __$$SaveUserEventImplCopyWithImpl(_$SaveUserEventImpl _value, $Res Function(_$SaveUserEventImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of ProfileEvent
@@ -3199,8 +2927,7 @@ class _$SaveUserEventImpl implements SaveUserEvent {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$SaveUserEventImpl);
+    return identical(this, other) || (other.runtimeType == runtimeType && other is _$SaveUserEventImpl);
   }
 
   @override
@@ -3211,17 +2938,14 @@ class _$SaveUserEventImpl implements SaveUserEvent {
   TResult when<TResult extends Object?>({
     required TResult Function() deletePhoto,
     required TResult Function(File photoUrl) updateUserPhoto,
-    required TResult Function(String name, String dateOfBirth, String bio)
-        updateUser,
+    required TResult Function(String name, String dateOfBirth, String bio) updateUser,
     required TResult Function(String email) updateUserEmail,
     required TResult Function(String token) verifyUserEmail,
     required TResult Function(String phone) updateUserPhone,
     required TResult Function(String token) verifyUserPhone,
     required TResult Function(List<String> interests) updateUserInterests,
-    required TResult Function(String preferenceName, bool value)
-        updateNotificationPreference,
-    required TResult Function(String languagePreference)
-        updateLanguagePreference,
+    required TResult Function(String preferenceName, bool value) updateNotificationPreference,
+    required TResult Function(String languagePreference) updateLanguagePreference,
     required TResult Function(bool sharePrivateData) updateSharePrivateData,
     required TResult Function() getUser,
     required TResult Function() deleteUser,
@@ -3242,8 +2966,7 @@ class _$SaveUserEventImpl implements SaveUserEvent {
     TResult? Function(String phone)? updateUserPhone,
     TResult? Function(String token)? verifyUserPhone,
     TResult? Function(List<String> interests)? updateUserInterests,
-    TResult? Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult? Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult? Function(String languagePreference)? updateLanguagePreference,
     TResult? Function(bool sharePrivateData)? updateSharePrivateData,
     TResult? Function()? getUser,
@@ -3265,8 +2988,7 @@ class _$SaveUserEventImpl implements SaveUserEvent {
     TResult Function(String phone)? updateUserPhone,
     TResult Function(String token)? verifyUserPhone,
     TResult Function(List<String> interests)? updateUserInterests,
-    TResult Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult Function(String languagePreference)? updateLanguagePreference,
     TResult Function(bool sharePrivateData)? updateSharePrivateData,
     TResult Function()? getUser,
@@ -3291,14 +3013,10 @@ class _$SaveUserEventImpl implements SaveUserEvent {
     required TResult Function(VerifyUserEmailEvent value) verifyUserEmail,
     required TResult Function(UpdateUserPhoneEvent value) updateUserPhone,
     required TResult Function(VerifyUserPhoneEvent value) verifyUserPhone,
-    required TResult Function(UpdateUserInterestsEvent value)
-        updateUserInterests,
-    required TResult Function(UpdateNotificationPreferenceEvent value)
-        updateNotificationPreference,
-    required TResult Function(UpdateLanguagePreferenceEvent value)
-        updateLanguagePreference,
-    required TResult Function(UpdateSharePrivateDataEvent value)
-        updateSharePrivateData,
+    required TResult Function(UpdateUserInterestsEvent value) updateUserInterests,
+    required TResult Function(UpdateNotificationPreferenceEvent value) updateNotificationPreference,
+    required TResult Function(UpdateLanguagePreferenceEvent value) updateLanguagePreference,
+    required TResult Function(UpdateSharePrivateDataEvent value) updateSharePrivateData,
     required TResult Function(GetUserEvent value) getUser,
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
@@ -3318,12 +3036,9 @@ class _$SaveUserEventImpl implements SaveUserEvent {
     TResult? Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult? Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult? Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult? Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult? Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
-    TResult? Function(UpdateSharePrivateDataEvent value)?
-        updateSharePrivateData,
+    TResult? Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult? Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
+    TResult? Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult? Function(GetUserEvent value)? getUser,
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
@@ -3343,10 +3058,8 @@ class _$SaveUserEventImpl implements SaveUserEvent {
     TResult Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
+    TResult Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
     TResult Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult Function(GetUserEvent value)? getUser,
     TResult Function(DeleteUserEvent value)? deleteUser,
@@ -3367,19 +3080,18 @@ abstract class SaveUserEvent implements ProfileEvent {
 
 /// @nodoc
 abstract class _$$SaveEmailPhoneEventImplCopyWith<$Res> {
-  factory _$$SaveEmailPhoneEventImplCopyWith(_$SaveEmailPhoneEventImpl value,
-          $Res Function(_$SaveEmailPhoneEventImpl) then) =
+  factory _$$SaveEmailPhoneEventImplCopyWith(
+          _$SaveEmailPhoneEventImpl value, $Res Function(_$SaveEmailPhoneEventImpl) then) =
       __$$SaveEmailPhoneEventImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String? email, String? phone});
 }
 
 /// @nodoc
-class __$$SaveEmailPhoneEventImplCopyWithImpl<$Res>
-    extends _$ProfileEventCopyWithImpl<$Res, _$SaveEmailPhoneEventImpl>
+class __$$SaveEmailPhoneEventImplCopyWithImpl<$Res> extends _$ProfileEventCopyWithImpl<$Res, _$SaveEmailPhoneEventImpl>
     implements _$$SaveEmailPhoneEventImplCopyWith<$Res> {
-  __$$SaveEmailPhoneEventImplCopyWithImpl(_$SaveEmailPhoneEventImpl _value,
-      $Res Function(_$SaveEmailPhoneEventImpl) _then)
+  __$$SaveEmailPhoneEventImplCopyWithImpl(
+      _$SaveEmailPhoneEventImpl _value, $Res Function(_$SaveEmailPhoneEventImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of ProfileEvent
@@ -3436,25 +3148,21 @@ class _$SaveEmailPhoneEventImpl implements SaveEmailPhoneEvent {
   @override
   @pragma('vm:prefer-inline')
   _$$SaveEmailPhoneEventImplCopyWith<_$SaveEmailPhoneEventImpl> get copyWith =>
-      __$$SaveEmailPhoneEventImplCopyWithImpl<_$SaveEmailPhoneEventImpl>(
-          this, _$identity);
+      __$$SaveEmailPhoneEventImplCopyWithImpl<_$SaveEmailPhoneEventImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() deletePhoto,
     required TResult Function(File photoUrl) updateUserPhoto,
-    required TResult Function(String name, String dateOfBirth, String bio)
-        updateUser,
+    required TResult Function(String name, String dateOfBirth, String bio) updateUser,
     required TResult Function(String email) updateUserEmail,
     required TResult Function(String token) verifyUserEmail,
     required TResult Function(String phone) updateUserPhone,
     required TResult Function(String token) verifyUserPhone,
     required TResult Function(List<String> interests) updateUserInterests,
-    required TResult Function(String preferenceName, bool value)
-        updateNotificationPreference,
-    required TResult Function(String languagePreference)
-        updateLanguagePreference,
+    required TResult Function(String preferenceName, bool value) updateNotificationPreference,
+    required TResult Function(String languagePreference) updateLanguagePreference,
     required TResult Function(bool sharePrivateData) updateSharePrivateData,
     required TResult Function() getUser,
     required TResult Function() deleteUser,
@@ -3475,8 +3183,7 @@ class _$SaveEmailPhoneEventImpl implements SaveEmailPhoneEvent {
     TResult? Function(String phone)? updateUserPhone,
     TResult? Function(String token)? verifyUserPhone,
     TResult? Function(List<String> interests)? updateUserInterests,
-    TResult? Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult? Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult? Function(String languagePreference)? updateLanguagePreference,
     TResult? Function(bool sharePrivateData)? updateSharePrivateData,
     TResult? Function()? getUser,
@@ -3498,8 +3205,7 @@ class _$SaveEmailPhoneEventImpl implements SaveEmailPhoneEvent {
     TResult Function(String phone)? updateUserPhone,
     TResult Function(String token)? verifyUserPhone,
     TResult Function(List<String> interests)? updateUserInterests,
-    TResult Function(String preferenceName, bool value)?
-        updateNotificationPreference,
+    TResult Function(String preferenceName, bool value)? updateNotificationPreference,
     TResult Function(String languagePreference)? updateLanguagePreference,
     TResult Function(bool sharePrivateData)? updateSharePrivateData,
     TResult Function()? getUser,
@@ -3524,14 +3230,10 @@ class _$SaveEmailPhoneEventImpl implements SaveEmailPhoneEvent {
     required TResult Function(VerifyUserEmailEvent value) verifyUserEmail,
     required TResult Function(UpdateUserPhoneEvent value) updateUserPhone,
     required TResult Function(VerifyUserPhoneEvent value) verifyUserPhone,
-    required TResult Function(UpdateUserInterestsEvent value)
-        updateUserInterests,
-    required TResult Function(UpdateNotificationPreferenceEvent value)
-        updateNotificationPreference,
-    required TResult Function(UpdateLanguagePreferenceEvent value)
-        updateLanguagePreference,
-    required TResult Function(UpdateSharePrivateDataEvent value)
-        updateSharePrivateData,
+    required TResult Function(UpdateUserInterestsEvent value) updateUserInterests,
+    required TResult Function(UpdateNotificationPreferenceEvent value) updateNotificationPreference,
+    required TResult Function(UpdateLanguagePreferenceEvent value) updateLanguagePreference,
+    required TResult Function(UpdateSharePrivateDataEvent value) updateSharePrivateData,
     required TResult Function(GetUserEvent value) getUser,
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
@@ -3551,12 +3253,9 @@ class _$SaveEmailPhoneEventImpl implements SaveEmailPhoneEvent {
     TResult? Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult? Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult? Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult? Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult? Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
-    TResult? Function(UpdateSharePrivateDataEvent value)?
-        updateSharePrivateData,
+    TResult? Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult? Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
+    TResult? Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult? Function(GetUserEvent value)? getUser,
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
@@ -3576,10 +3275,8 @@ class _$SaveEmailPhoneEventImpl implements SaveEmailPhoneEvent {
     TResult Function(UpdateUserPhoneEvent value)? updateUserPhone,
     TResult Function(VerifyUserPhoneEvent value)? verifyUserPhone,
     TResult Function(UpdateUserInterestsEvent value)? updateUserInterests,
-    TResult Function(UpdateNotificationPreferenceEvent value)?
-        updateNotificationPreference,
-    TResult Function(UpdateLanguagePreferenceEvent value)?
-        updateLanguagePreference,
+    TResult Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
     TResult Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
     TResult Function(GetUserEvent value)? getUser,
     TResult Function(DeleteUserEvent value)? deleteUser,
@@ -3595,8 +3292,7 @@ class _$SaveEmailPhoneEventImpl implements SaveEmailPhoneEvent {
 }
 
 abstract class SaveEmailPhoneEvent implements ProfileEvent {
-  const factory SaveEmailPhoneEvent(
-      {final String? email, final String? phone}) = _$SaveEmailPhoneEventImpl;
+  const factory SaveEmailPhoneEvent({final String? email, final String? phone}) = _$SaveEmailPhoneEventImpl;
 
   String? get email;
   String? get phone;
@@ -3604,8 +3300,7 @@ abstract class SaveEmailPhoneEvent implements ProfileEvent {
   /// Create a copy of ProfileEvent
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$SaveEmailPhoneEventImplCopyWith<_$SaveEmailPhoneEventImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  _$$SaveEmailPhoneEventImplCopyWith<_$SaveEmailPhoneEventImpl> get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
@@ -3619,29 +3314,21 @@ mixin _$ProfileState {
   /// Create a copy of ProfileState
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $ProfileStateCopyWith<ProfileState> get copyWith =>
-      throw _privateConstructorUsedError;
+  $ProfileStateCopyWith<ProfileState> get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $ProfileStateCopyWith<$Res> {
-  factory $ProfileStateCopyWith(
-          ProfileState value, $Res Function(ProfileState) then) =
+  factory $ProfileStateCopyWith(ProfileState value, $Res Function(ProfileState) then) =
       _$ProfileStateCopyWithImpl<$Res, ProfileState>;
   @useResult
-  $Res call(
-      {ProfileStatus status,
-      String errorMessage,
-      UserModel user,
-      String email,
-      String phone});
+  $Res call({ProfileStatus status, String errorMessage, UserModel user, String email, String phone});
 
   $UserModelCopyWith<$Res> get user;
 }
 
 /// @nodoc
-class _$ProfileStateCopyWithImpl<$Res, $Val extends ProfileState>
-    implements $ProfileStateCopyWith<$Res> {
+class _$ProfileStateCopyWithImpl<$Res, $Val extends ProfileState> implements $ProfileStateCopyWith<$Res> {
   _$ProfileStateCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
@@ -3696,30 +3383,21 @@ class _$ProfileStateCopyWithImpl<$Res, $Val extends ProfileState>
 }
 
 /// @nodoc
-abstract class _$$ProfileStateImplCopyWith<$Res>
-    implements $ProfileStateCopyWith<$Res> {
-  factory _$$ProfileStateImplCopyWith(
-          _$ProfileStateImpl value, $Res Function(_$ProfileStateImpl) then) =
+abstract class _$$ProfileStateImplCopyWith<$Res> implements $ProfileStateCopyWith<$Res> {
+  factory _$$ProfileStateImplCopyWith(_$ProfileStateImpl value, $Res Function(_$ProfileStateImpl) then) =
       __$$ProfileStateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {ProfileStatus status,
-      String errorMessage,
-      UserModel user,
-      String email,
-      String phone});
+  $Res call({ProfileStatus status, String errorMessage, UserModel user, String email, String phone});
 
   @override
   $UserModelCopyWith<$Res> get user;
 }
 
 /// @nodoc
-class __$$ProfileStateImplCopyWithImpl<$Res>
-    extends _$ProfileStateCopyWithImpl<$Res, _$ProfileStateImpl>
+class __$$ProfileStateImplCopyWithImpl<$Res> extends _$ProfileStateCopyWithImpl<$Res, _$ProfileStateImpl>
     implements _$$ProfileStateImplCopyWith<$Res> {
-  __$$ProfileStateImplCopyWithImpl(
-      _$ProfileStateImpl _value, $Res Function(_$ProfileStateImpl) _then)
+  __$$ProfileStateImplCopyWithImpl(_$ProfileStateImpl _value, $Res Function(_$ProfileStateImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of ProfileState
@@ -3795,16 +3473,14 @@ class _$ProfileStateImpl implements _ProfileState {
         (other.runtimeType == runtimeType &&
             other is _$ProfileStateImpl &&
             (identical(other.status, status) || other.status == status) &&
-            (identical(other.errorMessage, errorMessage) ||
-                other.errorMessage == errorMessage) &&
+            (identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage) &&
             (identical(other.user, user) || other.user == user) &&
             (identical(other.email, email) || other.email == email) &&
             (identical(other.phone, phone) || other.phone == phone));
   }
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, status, errorMessage, user, email, phone);
+  int get hashCode => Object.hash(runtimeType, status, errorMessage, user, email, phone);
 
   /// Create a copy of ProfileState
   /// with the given fields replaced by the non-null parameter values.
@@ -3838,6 +3514,5 @@ abstract class _ProfileState implements ProfileState {
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$ProfileStateImplCopyWith<_$ProfileStateImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  _$$ProfileStateImplCopyWith<_$ProfileStateImpl> get copyWith => throw _privateConstructorUsedError;
 }

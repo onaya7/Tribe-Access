@@ -180,6 +180,14 @@
   "@interestsDesc": {
     "description": "Description text shown on the interests screen"
   },
+  "updateIntrestErrror": "Error updating interests.",
+  "@updateIntrestErrror": {
+    "description": "Toast message when there is an error updating the interests."
+  },
+  "updateIntrestSuccess": "Interests updated successfully.",
+  "@updateIntrestSuccess": {
+    "description": "Toast message when the interests are updated successfully."
+  },
   "selected": "Selected",
   "@selected": {
     "description": "Text shown when an item is selected"
@@ -309,5 +317,267 @@
   "unblock": "Unblock",
   "@unblock": {
     "description": "Text for the 'Unblock' button"
+  },
+  "hiking": "Hiking",
+  "@hiking": {
+    "description": "Text for the 'Hiking' interest"
+  },
+  "biking": "Biking",
+  "@biking": {
+    "description": "Text for the 'Biking' interest"
+  },
+  "dancing": "Dancing",
+  "@dancing": {
+    "description": "Text for the 'Dancing' interest"
+  },
+  "cafe": "Cafe",
+  "@cafe": {
+    "description": "Text for the 'Cafe' interest"
+  },
+  "bar": "Bar",
+  "@bar": {
+    "description": "Text for the 'Bar' interest"
+  },
+  "movies": "Movies",
+  "@movies": {
+    "description": "Text for the 'Movies' interest"
+  },
+  "activity": "Activity",
+  "@activity": {
+    "description": "Text for the 'Activity' interest"
+  },
+  "dining": "Dining",
+  "@dining": {
+    "description": "Text for the 'Dining' interest"
+  },
+  "florist": "Florist",
+  "@florist": {
+    "description": "Text for the 'Florist' interest"
+  },
+  "grocery": "Grocery",
+  "@grocery": {
+    "description": "Text for the 'Grocery' interest"
+  },
+  "hospital": "Hospital",
+  "@hospital": {
+    "description": "Text for the 'Hospital' interest"
+  },
+  "laundry": "Laundry",
+  "@laundry": {
+    "description": "Text for the 'Laundry' interest"
+  },
+  "library": "Library",
+  "@library": {
+    "description": "Text for the 'Library' interest"
+  },
+  "mall": "Mall",
+  "@mall": {
+    "description": "Text for the 'Mall' interest"
+  },
+  "profilepicture": "Profile Picture",
+  "@profilepicture": {
+    "description": "Text for the 'Profile Picture' button"
+  },
+  "removephoto": "Remove Photo",
+  "@removephoto": {
+    "description": "Text for the 'Remove Photo' button"
+  },
+  "changephoto": "Change Photo",
+  "@changephoto": {
+    "description": "Text for the 'Change Photo' button"
+  },
+  "uploadaphoto": "Upload a Photo",
+  "@uploadaphoto": {
+    "description": "Text for the 'Upload a Photo' button"
+  },
+  "bio": "Bio",
+  "@bio": {
+    "description": "Text for the 'Bio' button"
+  },
+  "email": "Email",
+  "@email": {
+    "description": "Text for the 'Email' button"
+  },
+  "change": "Change",
+  "@change": {
+    "description": "Text for the 'Change' button"
+  },
+  "savingchanges": "Saving Changes",
+  "@savingchanges": {
+    "description": "Text for the 'Saving Changes' button"
+  },
+  "updateuserphotoerror": "Error updating user photo, please try again.",
+  "@updateuserphotoerror": {
+    "description": "Toast message when there is an error updating the user photo."
+  },
+  "deleteuserphotoerror": "Error deleting user photo, please try again.",
+  "@deleteuserphotoerror": {
+    "description": "Toast message when there is an error deleting the user photo."
+  },
+  "updateuserphotosuccess": "User photo updated successfully.",
+  "@updateuserphotosuccess": {
+    "description": "Toast message when the user photo is updated successfully."
+  },
+  "updateusererror": "Error updating user, please try again.",
+  "@updateusererror": {
+    "description": "Toast message when there is an error updating the user."
+  },
+  "updateusersuccess": "User updated successfully.",
+  "@updateusersuccess": {
+    "description": "Toast message when the user is updated successfully."
+  },
+  "uploadphoto": "Upload Photo",
+  "@uploadphoto": {
+    "description": "Text for the 'Upload Photo' button"
+  },
+  "fromdevice": "From Device",
+  "@fromdevice": {
+    "description": "Text for the 'From Device' button"
+  },
+  "opencamera": "Open Camera",
+  "@opencamera": {
+    "description": "Text for the 'Open Camera' button"
+  },
+  "updateemailaddress": "Update Email Address",
+  "@updateemailaddress": {
+    "description": "Text for the 'Update Email Address' button"
+  },
+  "updateemailaddressdesc": "Enter your new email address. We’ll send you a verification code.",
+  "@updateemailaddressdesc": {
+    "description": "Description for the 'Update Email Address' field."
+  },
+  "updateemaillabelhint": "Enter new email address",
+  "@updateemaillabelhint": {
+    "description": "Hint text for the new email address input field."
+  },
+  "confirm": "Confirm",
+  "@confirm": {
+    "description": "Text for the 'Confirm' button"
+  },
+  "updateuseremailerror": "Error updating email address, please try again.",
+  "@updateuseremailerror": {
+    "description": "Toast message when there is an error updating the email address."
+  },
+  "verifyemailaddress": "Verify your email address",
+  "@verifyemailaddress": {
+    "description": "Text for the 'Verify Email Address' button"
+  },
+  "verifyemailaddressdesc": "Enter the verification code we sent to your email: {email}",
+  "@verifyemailaddressdesc": {
+    "description": "Description for the 'Verify Email Address' field.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "example@example.com"
+      }
+    }
+  },
+  "updatephonenumber": "Update phone number",
+  "@updatephonenumber": {
+    "description": "Text for the 'Update Phone Number' button"
+  },
+  "updatephonenumberdesc": "Enter your new phone number. We’ll send you a verification code.",
+  "@updatephonenumberdesc": {
+    "description": "Description for the 'Update Phone Number' field."
+  },
+  "updatephonenumberlabelhint": "Enter new phone number",
+  "@updatephonenumberlabelhint": {
+    "description": "Hint text for the new phone number input field."
+  },
+  "updateuserphoneerror": "Error updating phone number, please try again.",
+  "@updateuserphoneerror": {
+    "description": "Toast message when there is an error updating the phone number."
+  },
+  "verifyphonenumber": "Verify your phone number",
+  "@verifyphonenumber": {
+    "description": "Text for the 'Verify Phone Number' button"
+  },
+  "verifyphonenumberdesc": "Enter the verification code we sent to {phone}",
+  "@verifyphonenumberdesc": {
+    "description": "Description for the 'Verify Phone Number' field.",
+    "placeholders": {
+      "phone": {
+        "type": "String",
+        "example": "1234567890"
+      }
+    }
+  },
+  "verifyphoneerror": "Error verifying phone number, Invalid code.",
+  "@verifyphoneerror": {
+    "description": "Toast message when there is an error verifying the phone number."
+  },
+  "updateLanguagePreferenceError": "Error updating language preference.",
+  "@updateLanguagePreferenceError": {
+    "description": "Toast message when there is an error updating the language preference."
+  },
+  "updateLanguagePreferenceSuccess": "Language preference updated successfully.",
+  "@updateLanguagePreferenceSuccess": {
+    "description": "Toast message when the language preference is updated successfully."
+  },
+  "savingYourPreferences": "Saving your preferences",
+  "@savingYourPreferences": {
+    "description": "Text for the 'Saving your preferences' button"
+  },
+  "pleaseWait": "Please wait ...",
+  "@pleaseWait": {
+    "description": "Text for the 'Please wait' button"
+  },
+  "updateSharePrivateDataError": "Error updating data privacy preferences",
+  "@updateSharePrivateDataError": {
+    "description": "Toast message when there is an error updating the share private data preference."
+  },
+  "updateSharePrivateDataSuccess": "Data privacy preferences updated successfully",
+  "@updateSharePrivateDataSuccess": {
+    "description": "Toast message when the share private data preference is updated successfully."
+  },
+  "accountDeletionHeader1": "We’re sorry to see you go! By deleting your account, you will permanently remove all of your personal data from our system, including:",
+  "@accountDeletionHeader1": {
+    "description": "Text for the 'Account Deletion Header 1' button"
+  },
+  "accountDeletionDetails": "• Your profile information\n• Event history and RSVPs\n• Saved preferences and settings\n• Any payment information (if stored)",
+  "@accountDeletionDetails": {
+    "description": "Text for the 'Account Deletion Details' button"
+  },
+  "accountDeletionHeader2": "Once your account is deleted:",
+  "@accountDeletionHeader2": {
+    "description": "Text for the 'Account Deletion Header 2' button"
+  },
+  "accountDeletionDetails2": "• You will no longer have access to your event history or saved preferences.\n• Any upcoming event registrations will be canceled.\n• This action is irreversible. You will need to create a new account to use the app again.",
+  "@accountDeletionDetails2": {
+    "description": "Text for the 'Account Deletion Details 2' button"
+  },
+  "accountDeletionHeader3": "Are you sure you want to delete your account?",
+  "@accountDeletionHeader3": {
+    "description": "Text for the 'Account Deletion Header 3' button"
+  },
+  "continuebtn": "Continue",
+  "@continuebtn": {
+    "description": "Text for the 'Continue' button"
+  },
+  "toconfirmDelete": "To confirm, please type '{delete}' to permanently delete your account.​",
+  "@toconfirmDelete": {
+    "description": "Text for the 'To confirm delete' button",
+    "placeholders": {
+      "delete": {
+        "type": "String",
+        "example": "DELETE"
+      }
+    }
+  },
+  "deleteAccountError": "Error deleting account, please try again.",
+  "@deleteAccountError": {
+    "description": "Toast message when there is an error deleting the account."
+  },
+  "deleteMyAccount": "DELETE MY ACCOUNT",
+  "@deleteMyAccount": {
+    "description": "Text for the 'Delete My Account' button"
+  },
+  "cancel": "CANCEL",
+  "@cancel": {
+    "description": "Text for the 'Cancel' button"
+  },
+  "delete": "Delete",
+  "@delete": {
+    "description": "Text for the 'Delete' button"
   }
 }

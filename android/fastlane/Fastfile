@@ -1,0 +1,54 @@
+# # This file contains the fastlane.tools configuration
+# # You can find the documentation at https://docs.fastlane.tools
+# #
+# # For a list of all available actions, check out
+# #
+# #     https://docs.fastlane.tools/actions
+# #
+# # For a list of all available plugins, check out
+# #
+# #     https://docs.fastlane.tools/plugins/available-plugins
+# #
+
+# Uncomment the line if you want fastlane to automatically update itself
+# update_fastlane
+
+
+default_platform(:android)
+
+app = ENV["APP_ID"]
+groups = ENV["GROUPS"]
+release_notes_file = ENV["RELEASE_NOTES_FILE"]
+apk_path = ENV["APK_PATH"]
+firebase_cli_token = ENV["FIREBASE_CLI_TOKEN"]
+
+platform :android do
+  desc "Submit a new Beta Build to Firebase App Distribution"
+  lane :beta do
+    # Retrieve the latest release
+    latest_release = firebase_app_distribution_get_latest_release(app:app) rescue {}
+    build_number = (latest_release[:buildVersion].to_i rescue 0) + 1
+
+    # Clean and build the APK
+    sh "flutter clean"
+    sh "flutter build apk --flavor production --target lib/main_production.dart --build-number=#{build_number}"
+
+    # Generate changelog
+    # changelog = changelog_from_git_commits(
+    #   between: ["HEAD"],
+    #   pretty: "- %s"
+    # ) rescue "No changes in this release"
+
+    # Distribute the APK to Firebase App Distribution
+    firebase_app_distribution(
+      app: app,
+      firebase_cli_token:  firebase_cli_token,
+      groups: groups,
+      release_notes_file: release_notes_file,
+      apk_path: apk_path,
+    )
+  end
+end
+
+
+

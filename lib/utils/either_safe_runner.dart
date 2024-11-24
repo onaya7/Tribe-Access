@@ -25,8 +25,7 @@ class EitherSafeRunner {
               Failure.serverError('Service Unavailable'),
             );
           }
-          if (response.statusCode == 401 &&
-              data['message'] == 'Token has expired') {
+          if (response.statusCode == 401 && data['message'] == 'Token has expired') {
             return const Left(
               Failure.serverError('Session Expired, Please Login'),
             );

@@ -69,13 +69,13 @@ class _LanguageViewState extends State<LanguageView> {
 
   Future<void> savesysLanguagePreferenceLocally() async {
     final user = await localDataStorage.getUserDetails();
-    await localDataStorage.setUserDetails(
-        value: user.copyWith(useSystemlanguage: details[0].isChecked));
+    await localDataStorage.setUserDetails(value: user.copyWith(useSystemlanguage: details[0].isChecked));
+    // ignore: use_build_context_synchronously
+    context.read<ProfileBloc>().add(const ProfileEvent.getUser());
   }
 
   Future<void> saveLanguagePreference() async {
     final languagePreference = convertLangtoIso(selectedLanguage);
-
     context.read<ProfileBloc>().add(
           ProfileEvent.updateLanguagePreference(
             languagePreference: languagePreference,
@@ -91,20 +91,18 @@ class _LanguageViewState extends State<LanguageView> {
       body: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
           if (state.status == ProfileStatus.updateLanguagePreferenceError) {
-            UiHelpers.showToast('error', 'Error updating language preferences');
-          } else if (state.status ==
-              ProfileStatus.updateLanguagePreferenceSuccess) {
-            UiHelpers.showToast(
-                'success', 'Language preferences updated successfully');
+            UiHelpers.showToast('error', l10n.updateLanguagePreferenceError);
+          } else if (state.status == ProfileStatus.updateLanguagePreferenceSuccess) {
+            UiHelpers.showToast('success', l10n.updateLanguagePreferenceSuccess);
             context.read<ProfileBloc>().add(const ProfileEvent.getUser());
           }
         },
         builder: (context, state) {
           if (state.status == ProfileStatus.updateLanguagePreferenceLoading ||
               state.status == ProfileStatus.getUserLoading) {
-            return const CustomLoading(
-              title: 'Saving your preferences',
-              subtitile: 'Please wait...',
+            return CustomLoading(
+              title: l10n.savingYourPreferences,
+              subtitile: l10n.pleaseWait,
             );
           }
           return SingleChildScrollView(
@@ -115,10 +113,7 @@ class _LanguageViewState extends State<LanguageView> {
                 children: [
                   Text(
                     l10n.language,
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w600),
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
                   ),
                   AppSizes.h(20),
                   ListView.builder(
@@ -132,7 +127,6 @@ class _LanguageViewState extends State<LanguageView> {
                         onChanged: (bool? value) async {
                           setState(() {
                             details[index].isChecked = value ?? false;
-                            selectedLanguage = l10n.english;
                           });
                           await savesysLanguagePreferenceLocally();
                         },
@@ -142,9 +136,7 @@ class _LanguageViewState extends State<LanguageView> {
                   AppSizes.h(10),
                   AnimatedSwitcher(
                     duration: const Duration(milliseconds: 300),
-                    child: details[0].isChecked
-                        ? const SizedBox()
-                        : _buildLanguageDropdown(),
+                    child: details[0].isChecked ? const SizedBox() : _buildLanguageDropdown(),
                   ),
                 ],
               ),
@@ -162,10 +154,7 @@ class _LanguageViewState extends State<LanguageView> {
       children: [
         Text(
           l10n.selectlang,
-          style: Theme.of(context)
-              .textTheme
-              .titleSmall
-              ?.copyWith(fontWeight: FontWeight.w600),
+          style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
         ),
         AppSizes.h(10),
         CustomRipple(
@@ -206,7 +195,14 @@ String convertIsoToLang(String selectedLanguage) {
       return 'Spanish';
     case 'fr':
       return 'French';
-    // Add more cases as needed
+    case 'ja':
+      return 'Japanese';
+    case 'pt':
+      return 'Portuguese';
+    case 'pa':
+      return 'Punjabi';
+    case 'zh':
+      return 'Chinese';
     default:
       return 'English';
   }
@@ -220,7 +216,14 @@ String convertLangtoIso(String selectedLanguage) {
       return 'es';
     case 'French':
       return 'fr';
-    // Add more cases as needed
+    case 'Japanese':
+      return 'ja';
+    case 'Portuguese':
+      return 'pt';
+    case 'Punjabi':
+      return 'pa';
+    case 'Chinese':
+      return 'zh';
     default:
       return 'en';
   }

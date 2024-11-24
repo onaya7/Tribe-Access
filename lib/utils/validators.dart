@@ -34,8 +34,7 @@ class Validators {
     if (value == null || value.isEmpty) {
       return 'Email address is required';
     }
-    if (!RegExp(r'^[\w-]+(\.[\w-]+)*@([\w-]+\.)+[a-zA-Z]{2,7}$')
-        .hasMatch(value)) {
+    if (!RegExp(r'^[\w-]+(\.[\w-]+)*@([\w-]+\.)+[a-zA-Z]{2,7}$').hasMatch(value)) {
       return 'Enter a valid email address';
     }
     return null;

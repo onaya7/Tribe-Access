@@ -1,4 +1,4 @@
-name: tribe
+name: tribe 🚀
 
 concurrency:
   group: $-$
@@ -11,6 +11,7 @@ on:
       - development
       - staging
       - production
+      
   pull_request:
     branches:
       - master
@@ -25,14 +26,50 @@ jobs:
     uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/semantic_pull_request.yml@v1
 
   build:
-    uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/flutter_package.yml@v1
-    with:
-      flutter_channel: stable
-      flutter_version: '3.22.3'
-      analyze_directories: "lib"
-      format_directories: "lib/core/components"
-      min_coverage: 0.5
-    
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository 🛎️
+        uses: actions/checkout@v2
+
+      - name: Set up Flutter 🛠️
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.22.3'
+
+      - name: Check Dart version 🐦
+        run: dart --version
+
+      - name: Create environment files 📄
+        run: |
+          echo "APP_NAME='Tribe'" > .dev.env
+          echo "BASE_URL='https://dev.example.com'" >> .dev.env
+          echo "TRIBE_DB='tribeDb'" >> .dev.env
+
+          echo "APP_NAME='Tribe'" > .stg.env
+          echo "BASE_URL='https://stg.example.com'" >> .stg.env
+          echo "TRIBE_DB='tribeDb'" >> .stg.env
+
+          echo "APP_NAME='Tribe'" > .prd.env
+          echo "BASE_URL='https://prd.example.com'" >> .prd.env
+          echo "TRIBE_DB='tribeDb'" >> .prd.env
+
+      - name: Install dependencies 📦
+        run: flutter pub get
+
+      - name: Check formatting 📝
+        run: dart format --line-length=120 --set-exit-if-changed lib/features
+
+      - name: Analyze code 🔍
+        run: flutter analyze lib
+
+      - name: Run tests ✅
+        run: flutter test --coverage
+
+      - name: Upload coverage to Codecov 📊
+        uses: VeryGoodOpenSource/very_good_coverage@v3
+        with:
+          path: coverage/lcov.info
+          min_coverage: 0.5
 
   spell-check:
     uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/spell_check.yml@v1

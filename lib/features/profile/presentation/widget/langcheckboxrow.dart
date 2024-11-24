@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tribe/core/components/custom_ripple.dart';
 import 'package:tribe/core/constants/app_color.dart';
-import 'package:tribe/core/constants/app_size.dart';
-import 'package:tribe/features/profile/presentation/widget/langcheckbox.dart';
 
 class LangCheckboxRow extends StatelessWidget {
   const LangCheckboxRow({
@@ -22,16 +20,17 @@ class LangCheckboxRow extends StatelessWidget {
       onTap: () {
         onChanged(!isChecked);
       },
+      color: isChecked ? AppColor.gray7 : AppColor.white,
       borderRadius: 5,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
         child: Row(
           children: [
-            LangCheckbox(
-              value: isChecked,
-              onChanged: onChanged,
-            ),
-            AppSizes.w(10),
+            // LangCheckbox(
+            //   value: isChecked,
+            //   onChanged: onChanged,
+            // ),
+            // AppSizes.w(10),
             Text(
               title,
               style: const TextStyle(

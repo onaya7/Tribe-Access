@@ -65,9 +65,7 @@ class CustomCircularAvatar extends StatelessWidget {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: Theme.of(context).brightness == Brightness.dark
-                          ? Colors.white
-                          : AppColor.black,
+                      color: Theme.of(context).brightness == Brightness.dark ? Colors.white : AppColor.black,
                       width: 1.5,
                     ),
                   ),
@@ -76,9 +74,7 @@ class CustomCircularAvatar extends StatelessWidget {
                     backgroundColor: backgroundColor,
                     child: Icon(
                       Icons.insert_photo_outlined,
-                      color: Theme.of(context).brightness == Brightness.dark
-                          ? Colors.white
-                          : AppColor.black,
+                      color: Theme.of(context).brightness == Brightness.dark ? Colors.white : AppColor.black,
                       size: iconSize,
                     ),
                   ),
@@ -89,9 +85,7 @@ class CustomCircularAvatar extends StatelessWidget {
               radius: radius,
               backgroundColor: backgroundColor,
               child: SpinKitFadingCircle(
-                color: Theme.of(context).brightness == Brightness.dark
-                    ? Colors.white
-                    : AppColor.black,
+                color: Theme.of(context).brightness == Brightness.dark ? Colors.white : AppColor.black,
                 size: iconSize,
               ),
             ),
