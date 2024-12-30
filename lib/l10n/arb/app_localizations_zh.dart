@@ -129,7 +129,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get navigateToTopics => '正在导航到话题...';
 
   @override
-  String get interestsTitle => '最后一件事…\n您感兴趣的是什么？';
+  String get interestsTitle => '最后一��事…\n您感兴趣的是什么？';
 
   @override
   String get interestsDesc => '请选择至少3个您感兴趣的话题，这样我们才能为您推荐最佳活动！';
@@ -332,7 +332,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get updateemailaddressdesc => '输入您的新电子邮件地址。我们会向您发送验证代码。';
 
   @override
-  String get updateemaillabelhint => '输入新的电子邮件地址';
+  String get updateemaillabelhint => '输入���的电子邮件地址';
 
   @override
   String get confirm => '确认';
@@ -413,7 +413,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get deleteAccountError => '删除账户时出错，请再试一次。';
+  String get deleteAccountError => '删除账户���出错，请再试一次。';
 
   @override
   String get deleteMyAccount => '删除我的账户';
@@ -423,4 +423,49 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get delete => '删除';
+
+  @override
+  String get logout => '登出';
+
+  @override
+  String get internetError => '网络连接错误';
+
+  @override
+  String get explore => '探索';
+
+  @override
+  String get happeningnow => '正在发生';
+
+  @override
+  String get djs => 'DJ';
+
+  @override
+  String get concerts => '音乐会';
+
+  @override
+  String get getEventError => '获取事件失败';
+
+  @override
+  String get all => '全部';
+
+  @override
+  String get attending => '参加';
+
+  @override
+  String get saved => '已保存';
+
+  @override
+  String get noEvent => '您目前没有活动';
+
+  @override
+  String get noEventDesc => '稍后查看新活动';
+
+  @override
+  String get noEventArround => '您周围没有活动';
+
+  @override
+  String get noEventRightNow => '现在没有活动';
+
+  @override
+  String get search => '搜索';
 }

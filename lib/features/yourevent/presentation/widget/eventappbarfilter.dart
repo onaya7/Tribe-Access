@@ -3,6 +3,7 @@ import 'package:flutter_vibrate/flutter_vibrate.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
+import 'package:tribe/l10n/l10n.dart';
 
 class EventAppBarFilter extends StatefulWidget {
   const EventAppBarFilter({
@@ -20,8 +21,8 @@ class EventAppBarFilter extends StatefulWidget {
 class _EventAppBarFilterState extends State<EventAppBarFilter> {
   @override
   Widget build(BuildContext context) {
-    final filters = <String>['All', 'Attending', 'Saved'];
-
+    final l10n = context.l10n;
+    final filters = <String>[l10n.all, l10n.attending, l10n.saved];
     return Expanded(
       child: SizedBox(
         height: 38,
@@ -38,7 +39,7 @@ class _EventAppBarFilterState extends State<EventAppBarFilter> {
                   widget.onChange(index);
                 },
                 child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 300),
+                  duration: const Duration(milliseconds: 200),
                   curve: Curves.easeInOut,
                   decoration: BoxDecoration(
                     color: isSelected ? AppColor.black : AppColor.borderColor,

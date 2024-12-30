@@ -32,13 +32,17 @@ class _OnBoardingViewState extends State<OnBoardingView> {
       body: BlocConsumer<AuthBloc, AuthState>(
         listener: (context, state) {
           if (state.status == AuthStatus.googleAuthError) {
-            UiHelpers.showToast('error', l10n.googleAuthError);
+            if (state.errorMessage.startsWith('Please')) {
+              UiHelpers.showToast(context, 'error', l10n.internetError);
+            } else {
+              UiHelpers.showToast(context, 'error', l10n.googleAuthError);
+            }
           } else if (state.status == AuthStatus.googleAuthSuccess) {
             if (state.authModel?.user?.phoneVerified != true) {
-              UiHelpers.navigateToPage(RoutesManager.signUpRoute);
+              UiHelpers.navigateToPage(context, RoutesPath.signUpRoute);
             } else {
               context.read<ProfileBloc>().add(const ProfileEvent.saveUser());
-              UiHelpers.navigateToPageAndRemoveUntil(RoutesManager.dashboardRoute);
+              UiHelpers.navigateToPageAndRemoveUntil(context, RoutesPath.dashboardRoute);
             }
           }
         },
@@ -105,7 +109,7 @@ class _OnBoardingViewState extends State<OnBoardingView> {
                         leadingIconPath: Assets.icons.mail.path,
                         textColor: AppColor.gray12,
                         backgroundColor: AppColor.gray5,
-                        onPressed: () => UiHelpers.navigateToPage(RoutesManager.signInRoute),
+                        onPressed: () => UiHelpers.navigateToPage(context, RoutesPath.signInRoute),
                       ).animate().fadeIn(
                             delay: 300.ms,
                             duration: 1000.ms,

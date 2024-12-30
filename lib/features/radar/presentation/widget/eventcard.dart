@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:tribe/core/components/custom_circularavatar.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
+import 'package:tribe/features/radar/presentation/widget/radarimagewrapper.dart';
 import 'package:tribe/gen/assets.gen.dart';
 
 class EventCard extends StatelessWidget {
@@ -36,18 +38,7 @@ class EventCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          ClipRRect(
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(10),
-              bottomLeft: Radius.circular(10),
-            ),
-            child: Image.asset(
-              imgUrl,
-              width: 112,
-              height: 153,
-              fit: BoxFit.cover,
-            ),
-          ),
+          RadarImageWrapper(imageUrl: imgUrl, width: 112, height: 153),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -77,14 +68,10 @@ class EventCard extends StatelessWidget {
                       AppSizes.h(8),
                       Row(
                         children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(10),
-                            child: Image.asset(
-                              Assets.images.img2.path,
-                              width: 25,
-                              height: 25,
-                              fit: BoxFit.cover,
-                            ),
+                          CustomCircularAvatar(
+                            imageUrl: hostImgUrl,
+                            radius: 12.5,
+                            iconSize: 10,
                           ),
                           AppSizes.w(8),
                           Text(

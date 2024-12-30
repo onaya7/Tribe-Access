@@ -67,6 +67,7 @@ class AuthRepositoryImpl implements AuthRepository {
           sharePrivateData: result.userPreference?.sharePrivateData,
           useSystemlanguage: user.useSystemlanguage,
         );
+        await localDataStorage.setIsLoggedIn(value: true);
         await localDataStorage.setUserDetails(value: userModel);
         await localDataStorage.setAccessToken(value: result.authToken ?? '');
         return result;
@@ -126,20 +127,10 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<Either<Failure, AuthModel>> googleAuth({
-    required String email,
-    required String googleId,
-    required String name,
-    required String picture,
-  }) {
+  Future<Either<Failure, AuthModel>> googleAuth() {
     return EitherSafeRunner()<AuthModel>(
       safeCallback: () async {
-        final result = await datasource.googleAuth(
-          email: email,
-          googleId: googleId,
-          name: name,
-          picture: picture,
-        );
+        final result = await datasource.googleAuth();
         final user = await localDataStorage.getUserDetails();
         final userModel = UserModel(
           id: result.user?.id,
@@ -165,8 +156,22 @@ class AuthRepositoryImpl implements AuthRepository {
           sharePrivateData: result.userPreference?.sharePrivateData,
           useSystemlanguage: user.useSystemlanguage,
         );
+        await localDataStorage.setIsLoggedIn(value: true);
         await localDataStorage.setUserDetails(value: userModel);
         await localDataStorage.setAccessToken(value: result.authToken ?? '');
+        return result;
+      },
+    );
+  }
+
+  @override
+  Future<Either<Failure, bool>> logout() {
+    return EitherSafeRunner()<bool>(
+      safeCallback: () async {
+        final result = await datasource.logout();
+        await localDataStorage.setIsLoggedIn(value: false);
+        await localDataStorage.setUserDetails(value: const UserModel());
+        await localDataStorage.setAccessToken(value: '');
         return result;
       },
     );

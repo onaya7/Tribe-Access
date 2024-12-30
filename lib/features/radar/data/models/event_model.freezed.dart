@@ -188,6 +188,8 @@ mixin _$Events {
   String? get hostImgUrl => throw _privateConstructorUsedError;
   String? get hostName => throw _privateConstructorUsedError;
   DateTime? get eventTime => throw _privateConstructorUsedError;
+  double? get latitude => throw _privateConstructorUsedError;
+  double? get longitude => throw _privateConstructorUsedError;
 
   /// Serializes this Events to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -209,7 +211,9 @@ abstract class $EventsCopyWith<$Res> {
       String? venue,
       String? hostImgUrl,
       String? hostName,
-      DateTime? eventTime});
+      DateTime? eventTime,
+      double? latitude,
+      double? longitude});
 }
 
 /// @nodoc
@@ -233,6 +237,8 @@ class _$EventsCopyWithImpl<$Res, $Val extends Events> implements $EventsCopyWith
     Object? hostImgUrl = freezed,
     Object? hostName = freezed,
     Object? eventTime = freezed,
+    Object? latitude = freezed,
+    Object? longitude = freezed,
   }) {
     return _then(_value.copyWith(
       imgUrl: freezed == imgUrl
@@ -263,6 +269,14 @@ class _$EventsCopyWithImpl<$Res, $Val extends Events> implements $EventsCopyWith
           ? _value.eventTime
           : eventTime // ignore: cast_nullable_to_non_nullable
               as DateTime?,
+      latitude: freezed == latitude
+          ? _value.latitude
+          : latitude // ignore: cast_nullable_to_non_nullable
+              as double?,
+      longitude: freezed == longitude
+          ? _value.longitude
+          : longitude // ignore: cast_nullable_to_non_nullable
+              as double?,
     ) as $Val);
   }
 }
@@ -280,7 +294,9 @@ abstract class _$$EventsImplCopyWith<$Res> implements $EventsCopyWith<$Res> {
       String? venue,
       String? hostImgUrl,
       String? hostName,
-      DateTime? eventTime});
+      DateTime? eventTime,
+      double? latitude,
+      double? longitude});
 }
 
 /// @nodoc
@@ -300,6 +316,8 @@ class __$$EventsImplCopyWithImpl<$Res> extends _$EventsCopyWithImpl<$Res, _$Even
     Object? hostImgUrl = freezed,
     Object? hostName = freezed,
     Object? eventTime = freezed,
+    Object? latitude = freezed,
+    Object? longitude = freezed,
   }) {
     return _then(_$EventsImpl(
       imgUrl: freezed == imgUrl
@@ -330,6 +348,14 @@ class __$$EventsImplCopyWithImpl<$Res> extends _$EventsCopyWithImpl<$Res, _$Even
           ? _value.eventTime
           : eventTime // ignore: cast_nullable_to_non_nullable
               as DateTime?,
+      latitude: freezed == latitude
+          ? _value.latitude
+          : latitude // ignore: cast_nullable_to_non_nullable
+              as double?,
+      longitude: freezed == longitude
+          ? _value.longitude
+          : longitude // ignore: cast_nullable_to_non_nullable
+              as double?,
     ));
   }
 }
@@ -337,7 +363,16 @@ class __$$EventsImplCopyWithImpl<$Res> extends _$EventsCopyWithImpl<$Res, _$Even
 /// @nodoc
 @JsonSerializable()
 class _$EventsImpl implements _Events {
-  const _$EventsImpl({this.imgUrl, this.title, this.event, this.venue, this.hostImgUrl, this.hostName, this.eventTime});
+  const _$EventsImpl(
+      {this.imgUrl,
+      this.title,
+      this.event,
+      this.venue,
+      this.hostImgUrl,
+      this.hostName,
+      this.eventTime,
+      this.latitude,
+      this.longitude});
 
   factory _$EventsImpl.fromJson(Map<String, dynamic> json) => _$$EventsImplFromJson(json);
 
@@ -355,10 +390,14 @@ class _$EventsImpl implements _Events {
   final String? hostName;
   @override
   final DateTime? eventTime;
+  @override
+  final double? latitude;
+  @override
+  final double? longitude;
 
   @override
   String toString() {
-    return 'Events(imgUrl: $imgUrl, title: $title, event: $event, venue: $venue, hostImgUrl: $hostImgUrl, hostName: $hostName, eventTime: $eventTime)';
+    return 'Events(imgUrl: $imgUrl, title: $title, event: $event, venue: $venue, hostImgUrl: $hostImgUrl, hostName: $hostName, eventTime: $eventTime, latitude: $latitude, longitude: $longitude)';
   }
 
   @override
@@ -372,12 +411,15 @@ class _$EventsImpl implements _Events {
             (identical(other.venue, venue) || other.venue == venue) &&
             (identical(other.hostImgUrl, hostImgUrl) || other.hostImgUrl == hostImgUrl) &&
             (identical(other.hostName, hostName) || other.hostName == hostName) &&
-            (identical(other.eventTime, eventTime) || other.eventTime == eventTime));
+            (identical(other.eventTime, eventTime) || other.eventTime == eventTime) &&
+            (identical(other.latitude, latitude) || other.latitude == latitude) &&
+            (identical(other.longitude, longitude) || other.longitude == longitude));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, imgUrl, title, event, venue, hostImgUrl, hostName, eventTime);
+  int get hashCode =>
+      Object.hash(runtimeType, imgUrl, title, event, venue, hostImgUrl, hostName, eventTime, latitude, longitude);
 
   /// Create a copy of Events
   /// with the given fields replaced by the non-null parameter values.
@@ -402,7 +444,9 @@ abstract class _Events implements Events {
       final String? venue,
       final String? hostImgUrl,
       final String? hostName,
-      final DateTime? eventTime}) = _$EventsImpl;
+      final DateTime? eventTime,
+      final double? latitude,
+      final double? longitude}) = _$EventsImpl;
 
   factory _Events.fromJson(Map<String, dynamic> json) = _$EventsImpl.fromJson;
 
@@ -420,6 +464,10 @@ abstract class _Events implements Events {
   String? get hostName;
   @override
   DateTime? get eventTime;
+  @override
+  double? get latitude;
+  @override
+  double? get longitude;
 
   /// Create a copy of Events
   /// with the given fields replaced by the non-null parameter values.

@@ -26,10 +26,7 @@ abstract class AuthRepository {
     required List<String> interests,
   });
 
-  Future<Either<Failure, AuthModel>> googleAuth({
-    required String email,
-    required String googleId,
-    required String name,
-    required String picture,
-  });
+  Future<Either<Failure, AuthModel>> googleAuth();
+
+  Future<Either<Failure, bool>> logout();
 }

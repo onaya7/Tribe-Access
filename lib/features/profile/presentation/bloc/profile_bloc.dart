@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:ui';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -21,6 +22,7 @@ import 'package:tribe/features/profile/domain/usecases/updateuserphoto_usecase.d
 import 'package:tribe/features/profile/domain/usecases/updateuserprofile_usecase.dart';
 import 'package:tribe/features/profile/domain/usecases/verifyuseremail_usecase.dart';
 import 'package:tribe/features/profile/domain/usecases/verifyuserphone_usecase.dart';
+import 'package:tribe/utils/logger.dart';
 
 part 'profile_bloc.freezed.dart';
 part 'profile_event.dart';
@@ -59,6 +61,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     on<DeleteUserEvent>(deleteUser);
     on<SaveUserEvent>(saveUser);
     on<SaveEmailPhoneEvent>(saveEmailPhone);
+    on<SetLocaleEvent>(setLocale);
   }
 
   final DeletePhotoUsecase deletePhotoUsecase;
@@ -365,6 +368,21 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       status: ProfileStatus.saveEmailPhone,
       email: event.email ?? '',
       phone: event.phone ?? '',
+    ));
+  }
+
+  // This method is called when the SetLocaleEvent is dispatched
+  FutureOr<void> setLocale(SetLocaleEvent event, Emitter<ProfileState> emit) {
+    Locale? locale;
+    if (state.user.useSystemlanguage == false) {
+      logger.d('Language: ${state.user.languagePreference}');
+      locale = Locale(state.user.languagePreference!);
+    } else {
+      locale = null;
+    }
+    emit(state.copyWith(
+      status: ProfileStatus.setLocaleSuccess,
+      locale: locale,
     ));
   }
 }

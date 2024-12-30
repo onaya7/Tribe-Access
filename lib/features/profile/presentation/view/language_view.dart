@@ -91,9 +91,13 @@ class _LanguageViewState extends State<LanguageView> {
       body: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
           if (state.status == ProfileStatus.updateLanguagePreferenceError) {
-            UiHelpers.showToast('error', l10n.updateLanguagePreferenceError);
+            if (state.errorMessage.startsWith('Please')) {
+              UiHelpers.showToast(context, 'error', l10n.internetError);
+            } else {
+              UiHelpers.showToast(context, 'error', l10n.updateLanguagePreferenceError);
+            }
           } else if (state.status == ProfileStatus.updateLanguagePreferenceSuccess) {
-            UiHelpers.showToast('success', l10n.updateLanguagePreferenceSuccess);
+            UiHelpers.showToast(context, 'success', l10n.updateLanguagePreferenceSuccess);
             context.read<ProfileBloc>().add(const ProfileEvent.getUser());
           }
         },

@@ -1,138 +1,150 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:tribe/core/components/custom_animatedlist.dart';
+import 'package:tribe/core/components/custom_emptystate.dart';
+import 'package:tribe/core/components/custom_refreshindicator.dart';
+import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
+import 'package:tribe/core/helpers/ui_helpers.dart';
+import 'package:tribe/features/home/presentation/bloc/home_bloc.dart';
+import 'package:tribe/features/home/presentation/widget/eventshimmer.dart';
 import 'package:tribe/features/home/presentation/widget/homeeventcard.dart';
-import 'package:tribe/gen/assets.gen.dart';
+import 'package:tribe/l10n/l10n.dart';
+import 'package:tribe/utils/logger.dart';
 
 class Explore extends StatefulWidget {
   const Explore({
-    required this.setHeaderVisibility,
     super.key,
   });
-
-  final void Function({required bool isVisible}) setHeaderVisibility;
 
   @override
   State<Explore> createState() => _ExploreState();
 }
 
 class _ExploreState extends State<Explore> {
-  late ScrollController _scrollController;
+  late int _limit;
+  late bool _isLoadingMore;
+  late bool _hasMorePages;
 
   @override
   void initState() {
     super.initState();
-    _scrollController = ScrollController();
-    _scrollController.addListener(_scrollListener);
-  }
-
-  void _scrollListener() {
-    final isScrolled = _scrollController.position.pixels > 50;
-    widget.setHeaderVisibility(isVisible: !isScrolled);
+    _isLoadingMore = false;
+    _hasMorePages = true;
+    _limit = 10;
   }
 
   @override
   void dispose() {
-    _scrollController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return ListView.separated(
-      controller: _scrollController,
-      itemCount: eventsList.length,
-      separatorBuilder: (context, index) => AppSizes.h(16),
-      itemBuilder: (context, index) {
-        final event = eventsList[index];
-        return HomeEventCard(
-          imageUrls: event.imageUrls,
-          hostName: event.hostName,
-          address: event.address,
-          date: event.date,
-          eventName: event.eventName,
-          eventDescription: event.eventDescription,
-          onAttend: () {},
-          onMoreInfo: () {},
-          onShare: () {},
+    logger.d('Explore build');
+    final l10n = context.l10n;
+    return BlocConsumer<HomeBloc, HomeState>(
+      listener: (context, state) {
+        if (state.status == HomeStatus.getEventWithLimitError) {
+          if (state.errorMessage.startsWith('Please')) {
+            UiHelpers.showToast(context, 'error', l10n.internetError);
+          } else {
+            UiHelpers.showToast(context, 'error', l10n.getEventError);
+          }
+          setState(() {
+            _isLoadingMore = false;
+          });
+        } else if (state.status == HomeStatus.getEventWithLimitSuccess) {
+          setState(() {
+            _isLoadingMore = false;
+            _hasMorePages =
+                state.exploreEventModel?.metadata?.totalPages != state.exploreEventModel?.metadata?.currentPage;
+          });
+        }
+      },
+      builder: (context, state) {
+        if (state.status == HomeStatus.getEventWithLimitLoading && !_isLoadingMore) {
+          return const EventShimmer();
+        } else if (state.exploreEventModel?.events?.isEmpty ?? true) {
+          return CustomEmptyState(
+            title: l10n.noEventRightNow,
+          );
+        }
+        return CustomRefreshIndicator(
+          onRefresh: () async {
+            _limit = 10;
+            _hasMorePages = true;
+            context.read<HomeBloc>().add(GetEventWithLimitEvent(page: '1', limit: _limit.toString()));
+            await context
+                .read<HomeBloc>()
+                .stream
+                .firstWhere((state) => state.status == HomeStatus.getEventWithLimitSuccess);
+          },
+          child: NotificationListener<ScrollNotification>(
+            onNotification: (notification) {
+              _scrollListener(notification);
+              return false;
+            },
+            child: ListView.separated(
+              padding: EdgeInsets.zero,
+              physics: const ClampingScrollPhysics(),
+              itemCount: (state.exploreEventModel?.events?.length ?? 0) + (_isLoadingMore ? 1 : 0),
+              separatorBuilder: (context, index) => AppSizes.h(16),
+              itemBuilder: (context, index) {
+                if (index == state.exploreEventModel?.events?.length) {
+                  return const Center(
+                    child: SizedBox(
+                      width: 70,
+                      height: 60,
+                      child: Padding(
+                        padding: EdgeInsets.all(10),
+                        child: SpinKitThreeBounce(
+                          color: AppColor.white,
+                          size: 20,
+                        ),
+                      ),
+                    ),
+                  );
+                }
+                final event = state.exploreEventModel?.events?[index];
+
+                return CustomAnimatedListItem(
+                  position: index,
+                  child: HomeEventCard(
+                    imageUrls: event?.imageUrls ?? [],
+                    hostImage: event?.hostImage ?? '',
+                    hostName: event?.hostname ?? '',
+                    address: event?.location?.placeName ?? '',
+                    date: event?.date?.start ?? DateTime.now(),
+                    eventName: event?.title ?? '',
+                    eventDescription: event?.description ?? '',
+                    onAttend: () {},
+                    onMoreInfo: () {},
+                    onShare: () => UiHelpers.onShareWithResult(context, uri: 'https://flutter.dev/'),
+                  ),
+                );
+              },
+            ),
+          ),
         );
       },
     );
   }
-}
 
-final eventsList = [
-  EventModel(
-    hostName: 'Host Name',
-    address: 'Address',
-    date: DateTime.now(),
-    eventName: 'Event Name',
-    eventDescription: 'Event Description',
-    imageUrls: [
-      Assets.images.onboarding1.path,
-    ],
-  ),
-  EventModel(
-    hostName: 'Host Name',
-    address: 'Address',
-    date: DateTime.now(),
-    eventName: 'Event Name',
-    eventDescription: 'Event Description',
-    imageUrls: [
-      Assets.images.img4.path,
-      Assets.images.img1.path,
-      Assets.images.img7.path,
-    ],
-  ),
-  EventModel(
-    hostName: 'Host Name',
-    address: 'Address',
-    date: DateTime.now(),
-    eventName: 'Event Name',
-    eventDescription: 'Event Description',
-    imageUrls: [
-      Assets.images.img4.path,
-      Assets.images.img1.path,
-      Assets.images.img7.path,
-    ],
-  ),
-  EventModel(
-    hostName: 'Host Name',
-    address: 'Address',
-    date: DateTime.now(),
-    eventName: 'Event Name',
-    eventDescription: 'Event Description',
-    imageUrls: [
-      Assets.images.img4.path,
-      Assets.images.img1.path,
-      Assets.images.img7.path,
-    ],
-  ),
-  EventModel(
-    hostName: 'Host Name',
-    address: 'Address',
-    date: DateTime.now(),
-    eventName: 'Event Name',
-    eventDescription: 'Event Description',
-    imageUrls: [
-      Assets.images.img1.path,
-      Assets.images.img7.path,
-    ],
-  ),
-];
+  void _scrollListener(ScrollNotification notification) {
+    if (notification.metrics.pixels >= notification.metrics.maxScrollExtent) {
+      _loadMoreEvents();
+    }
+  }
 
-class EventModel {
-  EventModel({
-    required this.hostName,
-    required this.address,
-    required this.date,
-    required this.eventName,
-    required this.eventDescription,
-    required this.imageUrls,
-  });
-  final String hostName;
-  final String address;
-  final DateTime date;
-  final String eventName;
-  final String eventDescription;
-  final List<String> imageUrls;
+  void _loadMoreEvents() {
+    if (!_isLoadingMore && _hasMorePages) {
+      setState(() {
+        _isLoadingMore = true;
+        _limit += 10;
+      });
+      context.read<HomeBloc>().add(GetEventWithLimitEvent(page: '1', limit: _limit.toString()));
+    }
+  }
 }

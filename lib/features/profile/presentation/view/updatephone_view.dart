@@ -48,12 +48,16 @@ class _UpdatePhoneViewState extends State<UpdatePhoneView> {
       body: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
           if (state.status == ProfileStatus.updateUserPhoneError) {
-            UiHelpers.showToast('error', l10n.updateuserphoneerror);
+            if (state.errorMessage.startsWith('Please')) {
+              UiHelpers.showToast(context, 'error', l10n.internetError);
+            } else {
+              UiHelpers.showToast(context, 'error', l10n.updateuserphoneerror);
+            }
           } else if (state.status == ProfileStatus.updateUserPhoneSuccess) {
             context.read<ProfileBloc>().add(ProfileEvent.saveEmailPhone(
                   phone: _textController.text,
                 ));
-            UiHelpers.navigateToPage(RoutesManager.verifyPhoneRoute);
+            UiHelpers.navigateToPage(context, RoutesPath.verifyPhoneRoute);
           }
         },
         builder: (context, state) {

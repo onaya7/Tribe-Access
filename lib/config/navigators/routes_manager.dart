@@ -1,10 +1,9 @@
-class RoutesManager {
-  RoutesManager._();
+class RoutesPath {
+  RoutesPath._();
 
   // Auth ----------------------------------------------------------------------
   // Splash
   static const String splashRoute = '/splashView';
-
   // Onboarding
   static const String onboardingRoute = '/onboardingView';
 

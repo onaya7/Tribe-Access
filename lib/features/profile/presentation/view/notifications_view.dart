@@ -73,9 +73,13 @@ class _NotificationsViewState extends State<NotificationsView> {
       body: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
           if (state.status == ProfileStatus.updateNotificationPreferenceError) {
-            UiHelpers.showToast('error', 'Error updating notification preferences');
+            if (state.errorMessage.startsWith('Please')) {
+              UiHelpers.showToast(context, 'error', l10n.internetError);
+            } else {
+              UiHelpers.showToast(context, 'error', 'Error updating notification preferences');
+            }
           } else if (state.status == ProfileStatus.updateNotificationPreferenceSuccess) {
-            UiHelpers.showToast('success', 'Notification preferences updated successfully');
+            UiHelpers.showToast(context, 'success', 'Notification preferences updated successfully');
             context.read<ProfileBloc>().add(const ProfileEvent.getUser());
           }
         },

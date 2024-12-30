@@ -1,0 +1,26 @@
+part of 'home_bloc.dart';
+
+@freezed
+class HomeEvent with _$HomeEvent {
+  const factory HomeEvent.getEventWithLimit({
+    required String page,
+    required String limit,
+  }) = GetEventWithLimitEvent;
+
+  const factory HomeEvent.getEventWithDates({
+    required DateTime startDate,
+    required DateTime endDate,
+  }) = GetEventWithDatesEvent;
+
+  const factory HomeEvent.getEventWithTag({
+    required String tag,
+  }) = GetEventWithTagEvent;
+
+  const factory HomeEvent.getEventWithSearch({
+    required String search,
+  }) = GetEventWithSearchEvent;
+
+  const factory HomeEvent.getEventById({
+    required String id,
+  }) = GetEventByIdEvent;
+}

@@ -1,0 +1,93 @@
+import 'package:dartz/dartz.dart';
+import 'package:injectable/injectable.dart';
+import 'package:tribe/core/error/failure.dart';
+import 'package:tribe/core/local_data/local_data_storage.dart';
+import 'package:tribe/features/home/data/datasources/home_remote_datasource.dart';
+import 'package:tribe/features/home/data/models/event_model.dart';
+import 'package:tribe/features/home/domain/repositories/home_repository.dart';
+import 'package:tribe/utils/either_safe_runner.dart';
+
+@LazySingleton(as: HomeRepository)
+class HomeRepositoryImpl implements HomeRepository {
+  const HomeRepositoryImpl({
+    required this.datasource,
+    required this.localDataStorage,
+  });
+  final HomeRemoteDatasource datasource;
+
+  final LocalDataStorage localDataStorage;
+
+  @override
+  Future<Either<Failure, EventModel>> getEventWithLimit({
+    required String page,
+    required String limit,
+  }) {
+    return EitherSafeRunner()<EventModel>(
+      safeCallback: () async {
+        final result = await datasource.getEventWithLimit(
+          page: page,
+          limit: limit,
+        );
+        return result;
+      },
+    );
+  }
+
+  @override
+  Future<Either<Failure, EventModel>> getEventWithDates({
+    required DateTime startDate,
+    required DateTime endDate,
+  }) {
+    return EitherSafeRunner()<EventModel>(
+      safeCallback: () async {
+        final result = await datasource.getEventWithDates(
+          startDate: startDate,
+          endDate: endDate,
+        );
+        return result;
+      },
+    );
+  }
+
+  @override
+  Future<Either<Failure, EventModel>> getEventWithTag({
+    required String tag,
+  }) {
+    return EitherSafeRunner()<EventModel>(
+      safeCallback: () async {
+        final result = await datasource.getEventWithTag(
+          tag: tag,
+        );
+        return result;
+      },
+    );
+  }
+
+  @override
+  Future<Either<Failure, EventModel>> getEventWithSearch({
+    required String search,
+  }) {
+    return EitherSafeRunner()<EventModel>(
+      safeCallback: () async {
+        final result = await datasource.getEventWithSearch(
+          search: search,
+        );
+        return result;
+      },
+    );
+  }
+
+  @override
+  Future<Either<Failure, Event>> getEventById({
+    required String id,
+  }) {
+    return EitherSafeRunner()<Event>(
+      safeCallback: () async {
+        final result = await datasource.getEventById(
+          id: id,
+        );
+        return result;
+      },
+    );
+  }
+}

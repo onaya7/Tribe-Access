@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:flutter_vibrate/flutter_vibrate.dart';
+import 'package:tribe/core/components/custom_ripple.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/gen/assets.gen.dart';
@@ -22,18 +23,62 @@ class CustomNavigationBar extends StatefulWidget {
 class CustomNavigationBarState extends State<CustomNavigationBar> {
   @override
   Widget build(BuildContext context) {
+    return _oldNavBar(context);
+  }
+
+  Widget newNavBar(BuildContext context) {
     return Container(
-      height: 70,
+      margin: const EdgeInsets.only(top: 10),
+      child: NavigationBar(
+        height: 56,
+        backgroundColor: AppColor.black,
+        selectedIndex: widget.selectedIndex,
+        onDestinationSelected: (index) {
+          UiHelpers.hapticFeedback(FeedbackType.medium);
+          widget.onChange(index);
+        },
+        indicatorColor: Colors.transparent,
+        destinations: [
+          NavigationDestination(
+            icon: Assets.icons.iconHome.svg(),
+            selectedIcon: Assets.icons.iconHome2.svg(),
+            label: context.l10n.home,
+          ),
+          NavigationDestination(
+            icon: Assets.icons.iconMap.svg(),
+            selectedIcon: Assets.icons.iconMap2.svg(),
+            label: context.l10n.radar,
+          ),
+          NavigationDestination(
+            icon: Assets.icons.iconEvents.svg(),
+            selectedIcon: Assets.icons.iconEvents2.svg(),
+            label: context.l10n.yourEvents,
+          ),
+          NavigationDestination(
+            icon: Assets.icons.iconProfile.svg(),
+            selectedIcon: Assets.icons.iconProfile2.svg(),
+            label: context.l10n.profile,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _oldNavBar(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.only(bottom: 10),
+      margin: const EdgeInsets.only(top: 10),
+      height: 58,
       decoration: BoxDecoration(
         color: Theme.of(context).brightness == Brightness.dark ? AppColor.black : AppColor.white,
         boxShadow: [
           BoxShadow(
             color: Theme.of(context).brightness == Brightness.dark
-                ? AppColor.white1.withOpacity(0.1)
+                ? AppColor.black.withOpacity(0.1)
                 : AppColor.black.withOpacity(0.1),
             spreadRadius: 1,
             blurRadius: Theme.of(context).brightness == Brightness.dark ? 5 : 10,
-            offset: const Offset(0, 3),
+            offset: const Offset(0, -5),
           )
         ],
       ),
@@ -46,35 +91,52 @@ class CustomNavigationBarState extends State<CustomNavigationBar> {
 
   Widget _buildNavItem(int index) {
     final isSelected = index == widget.selectedIndex;
-    return GestureDetector(
-      onTap: () {
-        UiHelpers.hapticFeedback(FeedbackType.light);
-        widget.onChange(index);
-      },
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-        child: AnimatedOpacity(
-          opacity: isSelected ? 1.0 : 0.5,
-          duration: const Duration(milliseconds: 300),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SvgPicture.asset(
-                isSelected ? getselectedIconForIndex(index) : getIconForIndex(index),
-                colorFilter: ColorFilter.mode(
-                  isSelected
-                      ? Theme.of(context).brightness == Brightness.dark
-                          ? AppColor.white
-                          : AppColor.black
-                      : Theme.of(context).brightness == Brightness.dark
-                          ? AppColor.gray9
-                          : AppColor.gray9,
-                  BlendMode.srcIn,
-                ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        CustomRipple(
+          borderRadius: 100,
+          color: Colors.transparent,
+          onTap: () {
+            UiHelpers.hapticFeedback(FeedbackType.medium);
+            widget.onChange(index);
+          },
+          child: AnimatedContainer(
+            height: 30,
+            width: 50,
+            alignment: Alignment.center,
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeInOut,
+            child: AnimatedOpacity(
+              opacity: isSelected ? 1.0 : 0.5,
+              duration: const Duration(milliseconds: 200),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SvgPicture.asset(
+                    isSelected ? getselectedIconForIndex(index) : getIconForIndex(index),
+                    colorFilter: ColorFilter.mode(
+                      isSelected
+                          ? Theme.of(context).brightness == Brightness.dark
+                              ? AppColor.white
+                              : AppColor.black
+                          : Theme.of(context).brightness == Brightness.dark
+                              ? AppColor.gray9
+                              : AppColor.gray9,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                ],
               ),
-              if (isSelected)
-                Text(
+            ),
+          ),
+        ),
+        AnimatedContainer(
+          width: 70,
+          duration: const Duration(milliseconds: 200),
+          alignment: Alignment.center,
+          child: isSelected
+              ? Text(
                   getLabelForIndex(index),
                   style: TextStyle(
                     color: isSelected
@@ -84,16 +146,14 @@ class CustomNavigationBarState extends State<CustomNavigationBar> {
                         : Theme.of(context).brightness == Brightness.dark
                             ? AppColor.black
                             : AppColor.white,
+                    overflow: TextOverflow.ellipsis,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
                 )
-              else
-                const SizedBox.shrink(),
-            ],
-          ),
+              : const SizedBox.shrink(),
         ),
-      ),
+      ],
     );
   }
 

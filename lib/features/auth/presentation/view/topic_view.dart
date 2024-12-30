@@ -56,9 +56,13 @@ class _TopicViewState extends State<TopicView> {
       body: BlocConsumer<AuthBloc, AuthState>(
         listener: (context, state) {
           if (state.status == AuthStatus.updateUserError) {
-            UiHelpers.showToast('error', l10n.updateIntrestErrror);
+            if (state.errorMessage.startsWith('Please')) {
+              UiHelpers.showToast(context, 'error', l10n.internetError);
+            } else {
+              UiHelpers.showToast(context, 'error', l10n.updateIntrestErrror);
+            }
           } else if (state.status == AuthStatus.updateUserSuccess) {
-            UiHelpers.navigateToPage(RoutesManager.welcomeRoute);
+            UiHelpers.navigateToPage(context, RoutesPath.welcomeRoute);
           }
         },
         builder: (context, state) {

@@ -579,5 +579,65 @@
   "delete": "Delete",
   "@delete": {
     "description": "Text for the 'Delete' button"
+  },
+  "logout": "Logout",
+  "@logout": {
+    "description": "Text for the 'Logout' button"
+  },
+  "internetError": "No internet connection. Please check your connection and try again.",
+  "@internetError": {
+    "description": "Error message shown when there is no internet connection"
+  },
+  "explore": "Explore",
+  "@explore": {
+    "description": "Text for the 'Explore' button"
+  },
+  "happeningnow": "Happening Now",
+  "@happeningnow": {
+    "description": "Text for the 'Happening Now' button"
+  },
+  "djs": "DJs",
+  "@djs": {
+    "description": "Text for the 'DJs' button"
+  },
+  "concerts": "Concerts",
+  "@concerts": {
+    "description": "Text for the 'Concerts' button"
+  },
+  "getEventError": "Failed to get events",
+  "@getEventError": {
+    "description": "Error message shown when there is an error getting events"
+  },
+  "all": "All",
+  "@all": {
+    "description": "Text for the 'All' button"
+  },
+  "attending": "Attending",
+  "@attending": {
+    "description": "Text for the 'Attending' button"
+  },
+  "saved": "Saved",
+  "@saved": {
+    "description": "Text for the 'Saved' button"
+  },
+  "noEvent" :"You Currently Have No Events",
+  "@noEvent": {
+    "description": "Error message shown when there are no events"
+  },
+  "noEventDesc": "Check back later for new events",
+  "@noEventDesc": {
+    "description": "Description for the no events message"
+  },
+  "noEventArround": "No events around you",
+  "@noEventArround": {
+    "description": "Error message shown when there are no events around you"
+  },
+  "noEventRightNow": "No events right now",
+  "@noEventRightNow": {
+    "description": "Error message shown when there are no events right now"
+  },
+  "search": "Search",
+  "@search": {
+    "description": "Text for the 'Search' button"
   }
 }

@@ -6,12 +6,14 @@ class Profiletile extends StatelessWidget {
   const Profiletile({
     required this.leadingIcon,
     required this.title,
+    this.removeSuffix = false,
     this.onTap,
     super.key,
   });
   final IconData leadingIcon;
   final String title;
   final void Function()? onTap;
+  final bool? removeSuffix;
 
   @override
   Widget build(BuildContext context) {
@@ -37,10 +39,11 @@ class Profiletile extends StatelessWidget {
               ],
             ),
             const Spacer(),
-            const Icon(
-              Icons.arrow_forward_ios,
-              size: 12,
-            ),
+            if (removeSuffix == false)
+              const Icon(
+                Icons.arrow_forward_ios,
+                size: 16,
+              ),
           ],
         ),
       ),

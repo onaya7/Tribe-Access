@@ -11,6 +11,7 @@ abstract class ApiClient {
   Future<HttpResponse<dynamic>> postRequest({
     @Path() required String path,
     @Body() required dynamic body,
+    @Header('Accept-Language') required String language,
     @Header('Authorization') String? token,
     @Header('Accept') String accept = 'Application/json',
   });
@@ -27,6 +28,7 @@ abstract class ApiClient {
   Future<HttpResponse<dynamic>> putRequest({
     @Path() required String path,
     @Body() required dynamic body,
+    @Header('Accept-Language') required String language,
     @Header('Authorization') String? token,
     @Header('Accept') String accept = 'Application/json',
   });

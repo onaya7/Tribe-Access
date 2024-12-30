@@ -423,4 +423,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get delete => 'Delete';
+
+  @override
+  String get logout => 'Logout';
+
+  @override
+  String get internetError => 'No internet connection. Please check your connection and try again.';
+
+  @override
+  String get explore => 'Explore';
+
+  @override
+  String get happeningnow => 'Happening Now';
+
+  @override
+  String get djs => 'DJs';
+
+  @override
+  String get concerts => 'Concerts';
+
+  @override
+  String get getEventError => 'Failed to get events';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get attending => 'Attending';
+
+  @override
+  String get saved => 'Saved';
+
+  @override
+  String get noEvent => 'You Currently Have No Events';
+
+  @override
+  String get noEventDesc => 'Check back later for new events';
+
+  @override
+  String get noEventArround => 'No events around you';
+
+  @override
+  String get noEventRightNow => 'No events right now';
+
+  @override
+  String get search => 'Search';
 }

@@ -1,0 +1,15 @@
+import 'package:dartz/dartz.dart';
+import 'package:tribe/core/error/failure.dart';
+import 'package:tribe/features/home/data/models/event_model.dart';
+
+abstract class RadarRepository {
+  Future<Either<Failure, EventModel>> getEventWithCoordinate({
+    required String longitude,
+    required String latitude,
+    required String radius,
+  });
+
+  Future<Either<Failure, Event>> getEventById({
+    required String id,
+  });
+}

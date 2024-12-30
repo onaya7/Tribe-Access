@@ -121,6 +121,8 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
   }) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
+        final locale = await localDataStorage.getUserDetails();
+
         logger.d(await localDataStorage.getAccessToken());
         final userToken = await localDataStorage.getAccessToken();
         final mimeType = UiHelpers.checkTheMimeType(photoUrl);
@@ -134,6 +136,7 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
           'picture': photo,
         });
         final result = await client.putRequest(
+          language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
           path: AppUrl.updateUserPhoto,
           body: body,
@@ -151,6 +154,7 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
   }) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
+        final locale = await localDataStorage.getUserDetails();
         final userToken = await localDataStorage.getAccessToken();
         final body = {
           'name': name,
@@ -158,6 +162,7 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
           'dateOfBirth': dateOfBirth,
         };
         final result = await client.putRequest(
+          language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
           path: AppUrl.updateUser,
           body: body,
@@ -173,11 +178,13 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
   }) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
+        final locale = await localDataStorage.getUserDetails();
         final userToken = await localDataStorage.getAccessToken();
         final body = {
           'email': email,
         };
         final result = await client.putRequest(
+          language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
           path: AppUrl.updateUserEmail,
           body: body,
@@ -193,11 +200,13 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
   }) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
+        final locale = await localDataStorage.getUserDetails();
         final userToken = await localDataStorage.getAccessToken();
         final body = {
           'token': token,
         };
         final result = await client.postRequest(
+          language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
           path: AppUrl.verifyEmail,
           body: body,
@@ -213,11 +222,13 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
   }) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
+        final locale = await localDataStorage.getUserDetails();
         final userToken = await localDataStorage.getAccessToken();
         final body = {
           'phone ': phone,
         };
         final result = await client.postRequest(
+          language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
           path: AppUrl.updateUserPhone,
           body: body,
@@ -233,12 +244,13 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
   }) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
+        final locale = await localDataStorage.getUserDetails();
         final userToken = await localDataStorage.getAccessToken();
-
         final body = {
           'token': token,
         };
         final result = await client.postRequest(
+          language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
           path: AppUrl.verifyPhone,
           body: body,
@@ -254,11 +266,13 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
   }) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
+        final locale = await localDataStorage.getUserDetails();
         final userToken = await localDataStorage.getAccessToken();
         final body = {
           'interests': interests,
         };
         final result = await client.putRequest(
+          language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
           path: AppUrl.updateUser,
           body: body,
@@ -275,9 +289,11 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
   }) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
+        final locale = await localDataStorage.getUserDetails();
         final userToken = await localDataStorage.getAccessToken();
         final body = {'preferenceName': preferenceName, 'value': value};
         final result = await client.putRequest(
+          language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
           path: AppUrl.updateUserNotificationPreference,
           body: body,
@@ -293,12 +309,13 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
   }) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
+        final locale = await localDataStorage.getUserDetails();
         final userToken = await localDataStorage.getAccessToken();
-
         final body = {
           'languagePreference': languagePreference,
         };
         final result = await client.putRequest(
+          language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
           path: AppUrl.updateUserPreference,
           body: body,
@@ -314,11 +331,13 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
   }) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
+        final locale = await localDataStorage.getUserDetails();
         final userToken = await localDataStorage.getAccessToken();
         final body = {
           'sharePrivateData': sharePrivateData,
         };
         final result = await client.putRequest(
+          language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
           path: AppUrl.updateUserPreference,
           body: body,

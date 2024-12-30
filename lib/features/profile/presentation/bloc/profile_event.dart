@@ -57,4 +57,6 @@ class ProfileEvent with _$ProfileEvent {
     String? email,
     String? phone,
   }) = SaveEmailPhoneEvent;
+
+  const factory ProfileEvent.setLocale() = SetLocaleEvent;
 }

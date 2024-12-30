@@ -25,6 +25,7 @@ class _ApiClient implements ApiClient {
   Future<HttpResponse<dynamic>> postRequest({
     required String path,
     required dynamic body,
+    required String language,
     String? token,
     String accept = 'Application/json',
   }) async {
@@ -32,6 +33,7 @@ class _ApiClient implements ApiClient {
     final queryParameters = <String, dynamic>{};
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{
+      r'Accept-Language': language,
       r'Authorization': token,
       r'Accept': accept,
     };
@@ -102,6 +104,7 @@ class _ApiClient implements ApiClient {
   Future<HttpResponse<dynamic>> putRequest({
     required String path,
     required dynamic body,
+    required String language,
     String? token,
     String accept = 'Application/json',
   }) async {
@@ -109,6 +112,7 @@ class _ApiClient implements ApiClient {
     final queryParameters = <String, dynamic>{};
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{
+      r'Accept-Language': language,
       r'Authorization': token,
       r'Accept': accept,
     };
@@ -216,7 +220,8 @@ class _ApiClient implements ApiClient {
 
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
-        !(requestOptions.responseType == ResponseType.bytes || requestOptions.responseType == ResponseType.stream)) {
+        !(requestOptions.responseType == ResponseType.bytes ||
+            requestOptions.responseType == ResponseType.stream)) {
       if (T == String) {
         requestOptions.responseType = ResponseType.plain;
       } else {

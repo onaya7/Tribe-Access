@@ -172,7 +172,7 @@
     "@navigateToTopics": {
         "description": "导航到话题页面时显示的文本。"
     },
-    "interestsTitle": "最后一件事…\n您感兴趣的是什么？",
+    "interestsTitle": "最后一��事…\n您感兴趣的是什么？",
     "@interestsTitle": {
         "description": "兴趣屏幕上显示的标题文本"
     },
@@ -446,7 +446,7 @@
     "@updateemailaddressdesc": {
         "description": "'更新电子邮件地址'字段的描述。"
     },
-    "updateemaillabelhint": "输入新的电子邮件地址",
+    "updateemaillabelhint": "输入���的电子邮件地址",
     "@updateemaillabelhint": {
         "description": "新电子邮件地址输入字段的提示文本。"
     },
@@ -564,9 +564,9 @@
             }
         }
     },
-    "deleteAccountError": "删除账户时出错，请再试一次。",
+    "deleteAccountError": "删除账户���出错，请再试一次。",
     "@deleteAccountError": {
-        "description": "删除账户时出错的Toast消息。"
+        "description": "删除账户时出���的Toast消息。"
     },
     "deleteMyAccount": "删除我的账户",
     "@deleteMyAccount": {
@@ -579,5 +579,65 @@
     "delete": "删除",
     "@delete": {
         "description": "'删除'按钮的文本"
+    },
+    "logout": "登出",
+    "@logout": {
+        "description": "'登出'按钮的文本"
+    },
+    "internetError": "网络连接错误",
+    "@internetError": {
+        "description": "网络连接错误时的Toast消息。"
+    },
+    "explore": "探索",
+    "@explore": {
+      "description": "“探索”按钮的文本"
+    },
+    "happeningnow": "正在发生",
+    "@happeningnow": {
+      "description": "“正在发生”按钮的文本"
+    },
+    "djs": "DJ",
+    "@djs": {
+      "description": "“DJ”按钮的文本"
+    },
+    "concerts": "音乐会",
+    "@concerts": {
+      "description": "“音乐会”按钮的文本"
+    },
+    "getEventError": "获取事件失败",
+    "@getEventError": {
+      "description": "获取事件时出现错误时显示的错误消息"
+    },
+    "all": "全部",
+    "@all": {
+        "description": "“全部”按钮的文本"
+    },
+    "attending": "参加",
+    "@attending": {
+        "description": "“参加”按钮的文本"
+    },
+    "saved": "已保存",
+    "@saved": {
+        "description": "“已保存”按钮的文本"
+    },
+    "noEvent": "您目前没有活动",
+    "@noEvent": {
+        "description": "当没有活动时显示的错误消息"
+    },
+    "noEventDesc": "稍后查看新活动",
+    "@noEventDesc": {
+        "description": "无活动消息的描述"
+    },
+    "noEventArround": "您周围没有活动",
+    "@noEventArround": {
+        "description": "当您周围没有活动时显示的错误消息"
+    },
+    "noEventRightNow": "现在没有活动",
+    "@noEventRightNow": {
+        "description": "当现在没有活动时显示的错误消息"
+    },
+    "search": "搜索",
+    "@search": {
+        "description": "“搜索”按钮的文本"
     }
 }

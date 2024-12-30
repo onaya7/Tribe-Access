@@ -70,12 +70,14 @@ mixin _$TribeException {
 
 /// @nodoc
 abstract class $TribeExceptionCopyWith<$Res> {
-  factory $TribeExceptionCopyWith(TribeException value, $Res Function(TribeException) then) =
+  factory $TribeExceptionCopyWith(
+          TribeException value, $Res Function(TribeException) then) =
       _$TribeExceptionCopyWithImpl<$Res, TribeException>;
 }
 
 /// @nodoc
-class _$TribeExceptionCopyWithImpl<$Res, $Val extends TribeException> implements $TribeExceptionCopyWith<$Res> {
+class _$TribeExceptionCopyWithImpl<$Res, $Val extends TribeException>
+    implements $TribeExceptionCopyWith<$Res> {
   _$TribeExceptionCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
@@ -90,7 +92,8 @@ class _$TribeExceptionCopyWithImpl<$Res, $Val extends TribeException> implements
 /// @nodoc
 abstract class _$$$TribeExceptionServerImplCopyWith<$Res> {
   factory _$$$TribeExceptionServerImplCopyWith(
-          _$$TribeExceptionServerImpl value, $Res Function(_$$TribeExceptionServerImpl) then) =
+          _$$TribeExceptionServerImpl value,
+          $Res Function(_$$TribeExceptionServerImpl) then) =
       __$$$TribeExceptionServerImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String message});
@@ -100,8 +103,8 @@ abstract class _$$$TribeExceptionServerImplCopyWith<$Res> {
 class __$$$TribeExceptionServerImplCopyWithImpl<$Res>
     extends _$TribeExceptionCopyWithImpl<$Res, _$$TribeExceptionServerImpl>
     implements _$$$TribeExceptionServerImplCopyWith<$Res> {
-  __$$$TribeExceptionServerImplCopyWithImpl(
-      _$$TribeExceptionServerImpl _value, $Res Function(_$$TribeExceptionServerImpl) _then)
+  __$$$TribeExceptionServerImplCopyWithImpl(_$$TribeExceptionServerImpl _value,
+      $Res Function(_$$TribeExceptionServerImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of TribeException
@@ -149,8 +152,9 @@ class _$$TribeExceptionServerImpl implements _$TribeExceptionServer {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$$TribeExceptionServerImplCopyWith<_$$TribeExceptionServerImpl> get copyWith =>
-      __$$$TribeExceptionServerImplCopyWithImpl<_$$TribeExceptionServerImpl>(this, _$identity);
+  _$$$TribeExceptionServerImplCopyWith<_$$TribeExceptionServerImpl>
+      get copyWith => __$$$TribeExceptionServerImplCopyWithImpl<
+          _$$TribeExceptionServerImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -228,20 +232,23 @@ class _$$TribeExceptionServerImpl implements _$TribeExceptionServer {
 }
 
 abstract class _$TribeExceptionServer implements TribeException {
-  const factory _$TribeExceptionServer(final String message) = _$$TribeExceptionServerImpl;
+  const factory _$TribeExceptionServer(final String message) =
+      _$$TribeExceptionServerImpl;
 
   String get message;
 
   /// Create a copy of TribeException
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$$TribeExceptionServerImplCopyWith<_$$TribeExceptionServerImpl> get copyWith => throw _privateConstructorUsedError;
+  _$$$TribeExceptionServerImplCopyWith<_$$TribeExceptionServerImpl>
+      get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class _$$$TribeExceptionNoInternetImplCopyWith<$Res> {
   factory _$$$TribeExceptionNoInternetImplCopyWith(
-          _$$TribeExceptionNoInternetImpl value, $Res Function(_$$TribeExceptionNoInternetImpl) then) =
+          _$$TribeExceptionNoInternetImpl value,
+          $Res Function(_$$TribeExceptionNoInternetImpl) then) =
       __$$$TribeExceptionNoInternetImplCopyWithImpl<$Res>;
 }
 
@@ -250,7 +257,8 @@ class __$$$TribeExceptionNoInternetImplCopyWithImpl<$Res>
     extends _$TribeExceptionCopyWithImpl<$Res, _$$TribeExceptionNoInternetImpl>
     implements _$$$TribeExceptionNoInternetImplCopyWith<$Res> {
   __$$$TribeExceptionNoInternetImplCopyWithImpl(
-      _$$TribeExceptionNoInternetImpl _value, $Res Function(_$$TribeExceptionNoInternetImpl) _then)
+      _$$TribeExceptionNoInternetImpl _value,
+      $Res Function(_$$TribeExceptionNoInternetImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of TribeException
@@ -269,7 +277,9 @@ class _$$TribeExceptionNoInternetImpl implements _$TribeExceptionNoInternet {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType && other is _$$TribeExceptionNoInternetImpl);
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$$TribeExceptionNoInternetImpl);
   }
 
   @override
@@ -356,17 +366,19 @@ abstract class _$TribeExceptionNoInternet implements TribeException {
 
 /// @nodoc
 abstract class _$$$TribeExceptionAppImplCopyWith<$Res> {
-  factory _$$$TribeExceptionAppImplCopyWith(
-          _$$TribeExceptionAppImpl value, $Res Function(_$$TribeExceptionAppImpl) then) =
+  factory _$$$TribeExceptionAppImplCopyWith(_$$TribeExceptionAppImpl value,
+          $Res Function(_$$TribeExceptionAppImpl) then) =
       __$$$TribeExceptionAppImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String? message});
 }
 
 /// @nodoc
-class __$$$TribeExceptionAppImplCopyWithImpl<$Res> extends _$TribeExceptionCopyWithImpl<$Res, _$$TribeExceptionAppImpl>
+class __$$$TribeExceptionAppImplCopyWithImpl<$Res>
+    extends _$TribeExceptionCopyWithImpl<$Res, _$$TribeExceptionAppImpl>
     implements _$$$TribeExceptionAppImplCopyWith<$Res> {
-  __$$$TribeExceptionAppImplCopyWithImpl(_$$TribeExceptionAppImpl _value, $Res Function(_$$TribeExceptionAppImpl) _then)
+  __$$$TribeExceptionAppImplCopyWithImpl(_$$TribeExceptionAppImpl _value,
+      $Res Function(_$$TribeExceptionAppImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of TribeException
@@ -415,7 +427,8 @@ class _$$TribeExceptionAppImpl implements _$TribeExceptionApp {
   @override
   @pragma('vm:prefer-inline')
   _$$$TribeExceptionAppImplCopyWith<_$$TribeExceptionAppImpl> get copyWith =>
-      __$$$TribeExceptionAppImplCopyWithImpl<_$$TribeExceptionAppImpl>(this, _$identity);
+      __$$$TribeExceptionAppImplCopyWithImpl<_$$TribeExceptionAppImpl>(
+          this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -493,20 +506,23 @@ class _$$TribeExceptionAppImpl implements _$TribeExceptionApp {
 }
 
 abstract class _$TribeExceptionApp implements TribeException {
-  const factory _$TribeExceptionApp(final String? message) = _$$TribeExceptionAppImpl;
+  const factory _$TribeExceptionApp(final String? message) =
+      _$$TribeExceptionAppImpl;
 
   String? get message;
 
   /// Create a copy of TribeException
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$$TribeExceptionAppImplCopyWith<_$$TribeExceptionAppImpl> get copyWith => throw _privateConstructorUsedError;
+  _$$$TribeExceptionAppImplCopyWith<_$$TribeExceptionAppImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class _$$$TribeExceptionUnknownImplCopyWith<$Res> {
   factory _$$$TribeExceptionUnknownImplCopyWith(
-          _$$TribeExceptionUnknownImpl value, $Res Function(_$$TribeExceptionUnknownImpl) then) =
+          _$$TribeExceptionUnknownImpl value,
+          $Res Function(_$$TribeExceptionUnknownImpl) then) =
       __$$$TribeExceptionUnknownImplCopyWithImpl<$Res>;
 }
 
@@ -515,7 +531,8 @@ class __$$$TribeExceptionUnknownImplCopyWithImpl<$Res>
     extends _$TribeExceptionCopyWithImpl<$Res, _$$TribeExceptionUnknownImpl>
     implements _$$$TribeExceptionUnknownImplCopyWith<$Res> {
   __$$$TribeExceptionUnknownImplCopyWithImpl(
-      _$$TribeExceptionUnknownImpl _value, $Res Function(_$$TribeExceptionUnknownImpl) _then)
+      _$$TribeExceptionUnknownImpl _value,
+      $Res Function(_$$TribeExceptionUnknownImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of TribeException
@@ -534,7 +551,9 @@ class _$$TribeExceptionUnknownImpl implements _$TribeExceptionUnknown {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType && other is _$$TribeExceptionUnknownImpl);
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$$TribeExceptionUnknownImpl);
   }
 
   @override

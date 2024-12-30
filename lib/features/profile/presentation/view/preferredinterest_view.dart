@@ -56,15 +56,17 @@ class _PreferredInterestViewState extends State<PreferredInterestView> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return CustomScaffold(
-      appBar: CustomAppBar(
-        onPressed: () => Navigator.of(context).pop(),
-      ),
+      appBar: const CustomAppBar(),
       body: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
           if (state.status == ProfileStatus.updateUserInterestsError) {
-            UiHelpers.showToast('error', l10n.updateIntrestErrror);
+            if (state.errorMessage.startsWith('Please')) {
+              UiHelpers.showToast(context, 'error', l10n.internetError);
+            } else {
+              UiHelpers.showToast(context, 'error', l10n.updateIntrestErrror);
+            }
           } else if (state.status == ProfileStatus.updateUserInterestsSuccess) {
-            UiHelpers.showToast('success', l10n.updateIntrestSuccess);
+            UiHelpers.showToast(context, 'success', l10n.updateIntrestSuccess);
             context.read<ProfileBloc>().add(const ProfileEvent.getUser());
           }
         },

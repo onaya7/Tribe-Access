@@ -34,8 +34,15 @@ class WelcomeView extends StatelessWidget {
       listener: (context, state) {
         if (state.status == ProfileStatus.getUserSuccess) {
           UiHelpers.navigateToPageAndRemoveUntil(
-            RoutesManager.dashboardRoute,
+            context,
+            RoutesPath.dashboardRoute,
           );
+        } else if (state.status == ProfileStatus.getUserError) {
+          if (state.errorMessage.startsWith('Please')) {
+            UiHelpers.showToast(context, 'error', l10n.internetError);
+          } else {
+            UiHelpers.showToast(context, 'error', l10n.errorOccurred);
+          }
         }
       },
       builder: (context, state) {

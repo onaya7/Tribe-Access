@@ -21,15 +21,18 @@ enum AuthStatus {
   googleAuthLoading,
   googleAuthSuccess,
   googleAuthError,
+  logoutLoading,
+  logoutSuccess,
+  logoutError,
 }
 
 @freezed
 class AuthState with _$AuthState {
   const factory AuthState({
+    @Default(AuthStatus.initial) AuthStatus status,
     @Default('') String name,
     @Default('') String dateOfBirth,
     @Default('') String bio,
-    @Default(AuthStatus.initial) AuthStatus status,
     @Default('') String errorMessage,
     AuthModel? authModel,
     UserModel? userModel,

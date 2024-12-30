@@ -43,6 +43,7 @@ enum ProfileStatus {
   deleteUserError,
   saveUser,
   saveEmailPhone,
+  setLocaleSuccess,
 }
 
 @freezed
@@ -53,5 +54,6 @@ class ProfileState with _$ProfileState {
     @Default(UserModel()) UserModel user,
     @Default('') String email,
     @Default('') String phone,
+    Locale? locale,
   }) = _ProfileState;
 }

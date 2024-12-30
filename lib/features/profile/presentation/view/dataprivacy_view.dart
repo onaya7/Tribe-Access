@@ -56,9 +56,13 @@ class _DataPrivacyViewState extends State<DataPrivacyView> {
       body: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
           if (state.status == ProfileStatus.updateSharePrivateDataError) {
-            UiHelpers.showToast('error', l10n.updateSharePrivateDataError);
+            if (state.errorMessage.startsWith('Please')) {
+              UiHelpers.showToast(context, 'error', l10n.internetError);
+            } else {
+              UiHelpers.showToast(context, 'error', l10n.updateSharePrivateDataError);
+            }
           } else if (state.status == ProfileStatus.updateSharePrivateDataSuccess) {
-            UiHelpers.showToast('success', l10n.updateSharePrivateDataSuccess);
+            UiHelpers.showToast(context, 'success', l10n.updateSharePrivateDataSuccess);
             context.read<ProfileBloc>().add(const ProfileEvent.getUser());
           }
         },

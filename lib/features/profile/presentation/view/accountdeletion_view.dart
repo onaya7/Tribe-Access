@@ -60,7 +60,7 @@ class AccountDeletionView extends StatelessWidget {
                   backgroundColor:
                       (Theme.of(context).brightness == Brightness.light ? AppColor.white : Colors.transparent),
                   borderColor: (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.grey100),
-                  onPressed: () => onPressed(),
+                  onPressed: () => UiHelpers.navigateToPage(context, RoutesPath.confirmDeletionRoute),
                 ),
               )
             ],
@@ -68,9 +68,5 @@ class AccountDeletionView extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  void onPressed() {
-    UiHelpers.navigateToPage(RoutesManager.confirmDeletionRoute);
   }
 }

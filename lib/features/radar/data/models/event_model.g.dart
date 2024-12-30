@@ -24,6 +24,8 @@ _$EventsImpl _$$EventsImplFromJson(Map<String, dynamic> json) => _$EventsImpl(
       hostImgUrl: json['hostImgUrl'] as String?,
       hostName: json['hostName'] as String?,
       eventTime: json['eventTime'] == null ? null : DateTime.parse(json['eventTime'] as String),
+      latitude: (json['latitude'] as num?)?.toDouble(),
+      longitude: (json['longitude'] as num?)?.toDouble(),
     );
 
 Map<String, dynamic> _$$EventsImplToJson(_$EventsImpl instance) => <String, dynamic>{
@@ -34,4 +36,6 @@ Map<String, dynamic> _$$EventsImplToJson(_$EventsImpl instance) => <String, dyna
       'hostImgUrl': instance.hostImgUrl,
       'hostName': instance.hostName,
       'eventTime': instance.eventTime?.toIso8601String(),
+      'latitude': instance.latitude,
+      'longitude': instance.longitude,
     };

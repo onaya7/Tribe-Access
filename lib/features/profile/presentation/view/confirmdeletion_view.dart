@@ -49,9 +49,13 @@ class _ConfirmDeletionViewState extends State<ConfirmDeletionView> {
       body: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
           if (state.status == ProfileStatus.deleteUserError) {
-            UiHelpers.showToast('error', l10n.deleteAccountError);
+            if (state.errorMessage.startsWith('Please')) {
+              UiHelpers.showToast(context, 'error', l10n.internetError);
+            } else {
+              UiHelpers.showToast(context, 'error', l10n.deleteAccountError);
+            }
           } else if (state.status == ProfileStatus.deleteUserSuccess) {
-            UiHelpers.navigateToPageAndRemoveUntil(RoutesManager.onboardingRoute);
+            UiHelpers.navigateToPageAndRemoveUntil(context, RoutesPath.onboardingRoute);
           }
         },
         builder: (context, state) {

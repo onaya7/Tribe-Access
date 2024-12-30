@@ -23,6 +23,8 @@ class Events with _$Events {
     String? hostImgUrl,
     String? hostName,
     DateTime? eventTime,
+    double? latitude,
+    double? longitude,
   }) = _Events;
 
   factory Events.fromJson(Map<String, dynamic> json) => _$EventsFromJson(json);

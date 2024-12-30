@@ -47,11 +47,15 @@ class _VerifyPhoneViewState extends State<VerifyPhoneView> {
       body: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
           if (state.status == ProfileStatus.verifyUserPhoneError) {
-            UiHelpers.showToast('error', l10n.verifyphoneerror);
+            if (state.errorMessage.startsWith('Please')) {
+              UiHelpers.showToast(context, 'error', l10n.internetError);
+            } else {
+              UiHelpers.showToast(context, 'error', l10n.verifyphoneerror);
+            }
           } else if (state.status == ProfileStatus.verifyUserPhoneSuccess) {
             context.read<ProfileBloc>().add(const ProfileEvent.getUser());
-            UiHelpers.popPage();
-            UiHelpers.popPage();
+            UiHelpers.popPage(context);
+            UiHelpers.popPage(context);
           }
         },
         builder: (context, state) {

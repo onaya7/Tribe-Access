@@ -90,22 +90,31 @@ class _SignInViewState extends State<SignInView> {
       body: BlocConsumer<AuthBloc, AuthState>(
         listener: (context, state) {
           if (state.status == AuthStatus.registerError) {
-            UiHelpers.showToast('error', l10n.registerUserError);
+            if (state.errorMessage.startsWith('Please')) {
+              UiHelpers.showToast(context, 'error', l10n.internetError);
+            } else {
+              UiHelpers.showToast(context, 'error', l10n.registerUserError);
+            }
           } else if (state.status == AuthStatus.registerSuccess) {
-            UiHelpers.showToast('success', l10n.emailSentSuccess);
+            UiHelpers.showToast(context, 'success', l10n.emailSentSuccess);
             _pageController.nextPage(
               duration: const Duration(milliseconds: 300),
               curve: Curves.easeInOut,
             );
           } else if (state.status == AuthStatus.verifyEmailError) {
-            UiHelpers.showToast('error', l10n.verifyEmailError);
+            if (state.errorMessage.startsWith('Please')) {
+              UiHelpers.showToast(context, 'error', l10n.internetError);
+            } else {
+              UiHelpers.showToast(context, 'error', l10n.verifyEmailError);
+            }
           } else if (state.status == AuthStatus.verifyEmailSuccess) {
             if (state.authModel?.user?.phoneVerified != true) {
-              UiHelpers.navigateToPage(RoutesManager.signUpRoute);
+              UiHelpers.navigateToPage(context, RoutesPath.signUpRoute);
             } else {
               context.read<ProfileBloc>().add(const ProfileEvent.saveUser());
               UiHelpers.navigateToPageAndRemoveUntil(
-                RoutesManager.dashboardRoute,
+                context,
+                RoutesPath.dashboardRoute,
               );
             }
           }

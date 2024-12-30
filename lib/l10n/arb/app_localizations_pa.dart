@@ -61,7 +61,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get fullName => 'ਪੂਰਾ ਨਾਮ';
 
   @override
-  String get fullNameHint => 'ਤੁਹਾਡਾ ਨਾਮ ਕੀ ਹੈ?';
+  String get fullNameHint => 'ਤੁਹਾਡ�� ਨਾਮ ਕੀ ਹੈ?';
 
   @override
   String get fullNameDesc => 'ਇੱਥੇ ਇੱਕ ਦੋਸਤਾਨਾ ਪਾਠ ਹੈ';
@@ -338,7 +338,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get confirm => 'ਪੁਸ਼ਟੀ ਕਰੋ';
 
   @override
-  String get updateuseremailerror => 'ਈਮੇਲ ਪਤਾ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ, ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
+  String get updateuseremailerror => 'ਈਮੇਲ ਪਤਾ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ, ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ��';
 
   @override
   String get verifyemailaddress => 'ਆਪਣਾ ਈਮੇਲ ਪਤਾ ਪ੍ਰਮਾਣਿਕਤਾ ਕਰੋ';
@@ -369,7 +369,7 @@ class AppLocalizationsPa extends AppLocalizations {
   }
 
   @override
-  String get verifyphoneerror => 'ਫੋਨ ਨੰਬਰ ਪ੍ਰਮਾਣਿਕਤਾ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ, ਅਵੈਧ ਕੋਡ।';
+  String get verifyphoneerror => 'ਫੋਨ ਨੰਬਰ ਪ੍ਰ��ਾਣਿਕਤਾ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ, ਅਵੈਧ ਕੋਡ।';
 
   @override
   String get updateLanguagePreferenceError => 'ਭਾਸ਼ਾ ਪਸੰਦ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ।';
@@ -423,4 +423,49 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get delete => 'ਮਿਟਾਓ';
+
+  @override
+  String get logout => 'ਲੌਗ ਆਉਟ';
+
+  @override
+  String get internetError => 'ਕੁਝ ਗਲਤੀ ਹੋ ਗਈ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਚੈੱਕ ਕਰੋ ਅਤੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
+
+  @override
+  String get explore => 'ਖੋਜੋ';
+
+  @override
+  String get happeningnow => 'ਹੁਣ ਹੋ ਰਿਹਾ ਹੈ';
+
+  @override
+  String get djs => 'ਡੀਜੇ';
+
+  @override
+  String get concerts => 'ਕੰਸਰਟ';
+
+  @override
+  String get getEventError => 'ਇਵੈਂਟ ਪ੍ਰਾਪਤ ਕਰਨ ਵਿੱਚ ਅਸਫਲ';
+
+  @override
+  String get all => 'ਸਾਰੇ';
+
+  @override
+  String get attending => 'ਹਾਜ਼ਰ ਹੋਣਾ';
+
+  @override
+  String get saved => 'ਸੰਭਾਲਿਆ';
+
+  @override
+  String get noEvent => 'ਤੁਹਾਡੇ ਕੋਲ ਇਸ ਵੇਲੇ ਕੋਈ ਸਮਾਗਮ ਨਹੀਂ ਹਨ';
+
+  @override
+  String get noEventDesc => 'ਨਵੇਂ ਸਮਾਗਮਾਂ ਲਈ ਬਾਅਦ ਵਿੱਚ ਚੈੱਕ ਕਰੋ';
+
+  @override
+  String get noEventArround => 'ਤੁਹਾਡੇ ਆਲੇ-ਦੁਆਲੇ ਕੋਈ ਸਮਾਗਮ ਨਹੀਂ ਹਨ';
+
+  @override
+  String get noEventRightNow => 'ਹੁਣ ਕੋਈ ਸਮਾਗਮ ਨਹੀਂ ਹਨ';
+
+  @override
+  String get search => 'ਖੋਜ';
 }

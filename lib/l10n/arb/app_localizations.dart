@@ -918,6 +918,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get delete;
+
+  /// Text for the 'Logout' button
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get logout;
+
+  /// Error message shown when there is no internet connection
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Please check your connection and try again.'**
+  String get internetError;
+
+  /// Text for the 'Explore' button
+  ///
+  /// In en, this message translates to:
+  /// **'Explore'**
+  String get explore;
+
+  /// Text for the 'Happening Now' button
+  ///
+  /// In en, this message translates to:
+  /// **'Happening Now'**
+  String get happeningnow;
+
+  /// Text for the 'DJs' button
+  ///
+  /// In en, this message translates to:
+  /// **'DJs'**
+  String get djs;
+
+  /// Text for the 'Concerts' button
+  ///
+  /// In en, this message translates to:
+  /// **'Concerts'**
+  String get concerts;
+
+  /// Error message shown when there is an error getting events
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to get events'**
+  String get getEventError;
+
+  /// Text for the 'All' button
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all;
+
+  /// Text for the 'Attending' button
+  ///
+  /// In en, this message translates to:
+  /// **'Attending'**
+  String get attending;
+
+  /// Text for the 'Saved' button
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get saved;
+
+  /// Error message shown when there are no events
+  ///
+  /// In en, this message translates to:
+  /// **'You Currently Have No Events'**
+  String get noEvent;
+
+  /// Description for the no events message
+  ///
+  /// In en, this message translates to:
+  /// **'Check back later for new events'**
+  String get noEventDesc;
+
+  /// Error message shown when there are no events around you
+  ///
+  /// In en, this message translates to:
+  /// **'No events around you'**
+  String get noEventArround;
+
+  /// Error message shown when there are no events right now
+  ///
+  /// In en, this message translates to:
+  /// **'No events right now'**
+  String get noEventRightNow;
+
+  /// Text for the 'Search' button
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -109,17 +109,29 @@ class _EditProfileViewState extends State<EditProfileView> {
       body: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
           if (state.status == ProfileStatus.updateUserPhotoError) {
-            UiHelpers.showToast('error', l10n.updateuserphotoerror);
+            if (state.errorMessage.startsWith('Please')) {
+              UiHelpers.showToast(context, 'error', l10n.internetError);
+            } else {
+              UiHelpers.showToast(context, 'error', l10n.updateuserphotoerror);
+            }
           } else if (state.status == ProfileStatus.updateUserPhotoSuccess) {
             context.read<ProfileBloc>().add(const ProfileEvent.getUser());
           } else if (state.status == ProfileStatus.deletePhotoError) {
-            UiHelpers.showToast('error', l10n.deleteuserphotoerror);
+            if (state.errorMessage.startsWith('Please')) {
+              UiHelpers.showToast(context, 'error', l10n.internetError);
+            } else {
+              UiHelpers.showToast(context, 'error', l10n.deleteuserphotoerror);
+            }
           } else if (state.status == ProfileStatus.deletePhotoSuccess) {
             context.read<ProfileBloc>().add(const ProfileEvent.getUser());
           } else if (state.status == ProfileStatus.updateUserError) {
-            UiHelpers.showToast('error', l10n.updateusererror);
+            if (state.errorMessage.startsWith('Please')) {
+              UiHelpers.showToast(context, 'error', l10n.internetError);
+            } else {
+              UiHelpers.showToast(context, 'error', l10n.updateusererror);
+            }
           } else if (state.status == ProfileStatus.updateUserSuccess) {
-            UiHelpers.showToast('success', l10n.updateusersuccess);
+            UiHelpers.showToast(context, 'success', l10n.updateusersuccess);
             context.read<ProfileBloc>().add(const ProfileEvent.getUser());
           }
         },
@@ -262,7 +274,7 @@ class _EditProfileViewState extends State<EditProfileView> {
                           CustomInputFieldLabel(
                             label: l10n.email,
                             content: l10n.change,
-                            onTap: () => UiHelpers.navigateToPage(RoutesManager.updateEmailRoute),
+                            onTap: () => UiHelpers.navigateToPage(context, RoutesPath.updateEmailRoute),
                           ),
                           AppSizes.h(10),
                           CustomInputField(
@@ -278,7 +290,8 @@ class _EditProfileViewState extends State<EditProfileView> {
                             label: l10n.phoneNumberHint,
                             content: l10n.change,
                             onTap: () => UiHelpers.navigateToPage(
-                              RoutesManager.updatePhoneRoute,
+                              context,
+                              RoutesPath.updatePhoneRoute,
                             ),
                           ),
                           AppSizes.h(10),

@@ -345,7 +345,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String verifyemailaddressdesc(String email) {
-    return 'メールに送信された確認コードを入力してください: $email';
+    return 'メールに送信された確���コードを入力してください: $email';
   }
 
   @override
@@ -423,4 +423,49 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get delete => '削除';
+
+  @override
+  String get logout => 'ログアウト';
+
+  @override
+  String get internetError => 'インターネット接続エラー';
+
+  @override
+  String get explore => '探検する';
+
+  @override
+  String get happeningnow => '今起こっている';
+
+  @override
+  String get djs => 'DJ';
+
+  @override
+  String get concerts => 'コンサート';
+
+  @override
+  String get getEventError => 'イベントの取得に失敗しました';
+
+  @override
+  String get all => 'すべて';
+
+  @override
+  String get attending => '参加中';
+
+  @override
+  String get saved => '保存済み';
+
+  @override
+  String get noEvent => '現在イベントはありません';
+
+  @override
+  String get noEventDesc => '新しいイベントを後で確認してください';
+
+  @override
+  String get noEventArround => '周りにイベント��ありません';
+
+  @override
+  String get noEventRightNow => '現在イベントはありません';
+
+  @override
+  String get search => '検索';
 }

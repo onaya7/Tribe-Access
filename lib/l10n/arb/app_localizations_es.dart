@@ -423,4 +423,49 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get delete => 'Eliminar';
+
+  @override
+  String get logout => 'Cerrar Sesión';
+
+  @override
+  String get internetError => 'Error de conexión a Internet';
+
+  @override
+  String get explore => 'Explorar';
+
+  @override
+  String get happeningnow => 'Ocurriendo ahora';
+
+  @override
+  String get djs => 'DJs';
+
+  @override
+  String get concerts => 'Conciertos';
+
+  @override
+  String get getEventError => 'Error al obtener eventos';
+
+  @override
+  String get all => 'Todos';
+
+  @override
+  String get attending => 'Asistiendo';
+
+  @override
+  String get saved => 'Guardado';
+
+  @override
+  String get noEvent => 'Actualmente no tienes eventos';
+
+  @override
+  String get noEventDesc => 'Vuelve más tarde para nuevos eventos';
+
+  @override
+  String get noEventArround => 'No hay eventos a tu alrededor';
+
+  @override
+  String get noEventRightNow => 'No hay eventos en este momento';
+
+  @override
+  String get search => 'Buscar';
 }

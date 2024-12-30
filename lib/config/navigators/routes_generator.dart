@@ -1,9 +1,7 @@
-import 'dart:io';
-
-import 'package:flutter/material.dart';
-import 'package:page_transition/page_transition.dart';
+import 'package:go_router/go_router.dart';
 import 'package:tribe/config/navigators/routes_manager.dart';
-import 'package:tribe/config/navigators/undefined_route.dart';
+import 'package:tribe/config/navigators/routes_names.dart';
+import 'package:tribe/core/constants/keys.dart';
 import 'package:tribe/features/auth/presentation/view/onboarding_view.dart';
 import 'package:tribe/features/auth/presentation/view/sigin_view.dart';
 import 'package:tribe/features/auth/presentation/view/signup_view.dart';
@@ -25,156 +23,107 @@ import 'package:tribe/features/profile/presentation/view/verifyphone_view.dart';
 
 class RoutesGenerator {
   RoutesGenerator._();
-  static Route<dynamic> onGenerateRoute(RouteSettings settings) {
-    switch (settings.name) {
-      //Auth--------------------------------------------------------------------
-      case RoutesManager.splashRoute:
-        return PageTransition(
-          isIos: Platform.isIOS,
-          type: PageTransitionType.rightToLeft,
-          duration: const Duration(milliseconds: 300),
-          child: const SplashView(),
-        );
 
-      case RoutesManager.onboardingRoute:
-        return PageTransition(
-          isIos: Platform.isIOS,
-          type: PageTransitionType.rightToLeft,
-          duration: const Duration(milliseconds: 300),
-          child: const OnBoardingView(),
-        );
-      case RoutesManager.signInRoute:
-        return PageTransition(
-          isIos: Platform.isIOS,
-          type: PageTransitionType.rightToLeft,
-          duration: const Duration(milliseconds: 300),
-          child: const SignInView(),
-        );
+  // GoRouter configuration
+  static GoRouter router = GoRouter(
+    navigatorKey: Keys.navigatorKey,
+    initialLocation: RoutesPath.splashRoute,
+    routes: [
+      // Auth Routes
+      GoRoute(
+        path: RoutesPath.splashRoute,
+        name: RoutesNames.splashRoute,
+        builder: (context, state) => const SplashView(),
+      ),
+      GoRoute(
+        path: RoutesPath.onboardingRoute,
+        name: RoutesNames.onboardingRoute,
+        builder: (context, state) => const OnBoardingView(),
+      ),
+      GoRoute(
+        path: RoutesPath.signInRoute,
+        name: RoutesNames.signInRoute,
+        builder: (context, state) => const SignInView(),
+      ),
+      GoRoute(
+        path: RoutesPath.signUpRoute,
+        name: RoutesNames.signUpRoute,
+        builder: (context, state) => const SignUpView(),
+      ),
+      GoRoute(
+        path: RoutesPath.topicRoute,
+        name: RoutesNames.topicRoute,
+        builder: (context, state) => const TopicView(),
+      ),
+      GoRoute(
+        path: RoutesPath.welcomeRoute,
+        name: RoutesNames.welcomeRoute,
+        builder: (context, state) => const WelcomeView(),
+      ),
 
-      case RoutesManager.signUpRoute:
-        return PageTransition(
-          isIos: Platform.isIOS,
-          type: PageTransitionType.rightToLeft,
-          duration: const Duration(milliseconds: 300),
-          child: const SignUpView(),
-        );
-      case RoutesManager.topicRoute:
-        return PageTransition(
-          isIos: Platform.isIOS,
-          type: PageTransitionType.rightToLeft,
-          duration: const Duration(milliseconds: 300),
-          child: const TopicView(),
-        );
+      // Dashboard Routes
+      GoRoute(
+        path: RoutesPath.dashboardRoute,
+        name: RoutesNames.dashboardRoute,
+        builder: (context, state) => const DashboardView(),
+      ),
 
-      case RoutesManager.welcomeRoute:
-        return PageTransition(
-          isIos: Platform.isIOS,
-          type: PageTransitionType.rightToLeft,
-          duration: const Duration(milliseconds: 300),
-          child: const WelcomeView(),
-        );
-
-      //Dashboard --------------------------------------------------------------
-      case RoutesManager.dashboardRoute:
-        return PageTransition(
-          isIos: Platform.isIOS,
-          type: PageTransitionType.rightToLeft,
-          duration: const Duration(milliseconds: 300),
-          child: const DashboardView(),
-        );
-
-      //Profile ----------------------------------------------------------------
-      case RoutesManager.editProfileRoute:
-        return PageTransition(
-          isIos: Platform.isIOS,
-          type: PageTransitionType.rightToLeft,
-          duration: const Duration(milliseconds: 300),
-          child: const EditProfileView(),
-        );
-
-      case RoutesManager.updateEmailRoute:
-        return PageTransition(
-          isIos: Platform.isIOS,
-          type: PageTransitionType.rightToLeft,
-          duration: const Duration(milliseconds: 300),
-          child: const UpdateEmailView(),
-        );
-
-      case RoutesManager.verifyEmailRoute:
-        return PageTransition(
-          isIos: Platform.isIOS,
-          type: PageTransitionType.rightToLeft,
-          duration: const Duration(milliseconds: 300),
-          child: const VerifyEmailView(),
-        );
-
-      case RoutesManager.updatePhoneRoute:
-        return PageTransition(
-          isIos: Platform.isIOS,
-          type: PageTransitionType.rightToLeft,
-          duration: const Duration(milliseconds: 300),
-          child: const UpdatePhoneView(),
-        );
-
-      case RoutesManager.verifyPhoneRoute:
-        return PageTransition(
-          isIos: Platform.isIOS,
-          type: PageTransitionType.rightToLeft,
-          duration: const Duration(milliseconds: 300),
-          child: const VerifyPhoneView(),
-        );
-
-      case RoutesManager.preferredInterestsRoute:
-        return PageTransition(
-          isIos: Platform.isIOS,
-          type: PageTransitionType.rightToLeft,
-          duration: const Duration(milliseconds: 300),
-          child: const PreferredInterestView(),
-        );
-
-      case RoutesManager.notificationsRoute:
-        return PageTransition(
-          isIos: Platform.isIOS,
-          type: PageTransitionType.rightToLeft,
-          duration: const Duration(milliseconds: 300),
-          child: const NotificationsView(),
-        );
-
-      case RoutesManager.languageRoute:
-        return PageTransition(
-          isIos: Platform.isIOS,
-          type: PageTransitionType.rightToLeft,
-          duration: const Duration(milliseconds: 300),
-          child: const LanguageView(),
-        );
-
-      case RoutesManager.dataPrivacyRoute:
-        return PageTransition(
-          isIos: Platform.isIOS,
-          type: PageTransitionType.rightToLeft,
-          duration: const Duration(milliseconds: 300),
-          child: const DataPrivacyView(),
-        );
-
-      case RoutesManager.accountDeletionRoute:
-        return PageTransition(
-          isIos: Platform.isIOS,
-          type: PageTransitionType.rightToLeft,
-          duration: const Duration(milliseconds: 300),
-          child: const AccountDeletionView(),
-        );
-
-      case RoutesManager.confirmDeletionRoute:
-        return PageTransition(
-          isIos: Platform.isIOS,
-          type: PageTransitionType.rightToLeft,
-          duration: const Duration(milliseconds: 300),
-          child: const ConfirmDeletionView(),
-        );
-
-      //Default
-      default:
-        return MaterialPageRoute(builder: (context) => const UndefinedRoute());
-    }
-  }
+      // Profile Routes
+      GoRoute(
+        path: RoutesPath.editProfileRoute,
+        name: RoutesNames.editProfileRoute,
+        builder: (context, state) => const EditProfileView(),
+      ),
+      GoRoute(
+        path: RoutesPath.updateEmailRoute,
+        name: RoutesNames.updateEmailRoute,
+        builder: (context, state) => const UpdateEmailView(),
+      ),
+      GoRoute(
+        path: RoutesPath.verifyEmailRoute,
+        name: RoutesNames.verifyEmailRoute,
+        builder: (context, state) => const VerifyEmailView(),
+      ),
+      GoRoute(
+        path: RoutesPath.updatePhoneRoute,
+        name: RoutesNames.updatePhoneRoute,
+        builder: (context, state) => const UpdatePhoneView(),
+      ),
+      GoRoute(
+        path: RoutesPath.verifyPhoneRoute,
+        name: RoutesNames.verifyPhoneRoute,
+        builder: (context, state) => const VerifyPhoneView(),
+      ),
+      GoRoute(
+        path: RoutesPath.preferredInterestsRoute,
+        name: RoutesNames.preferredInterestsRoute,
+        builder: (context, state) => const PreferredInterestView(),
+      ),
+      GoRoute(
+        path: RoutesPath.notificationsRoute,
+        name: RoutesNames.notificationsRoute,
+        builder: (context, state) => const NotificationsView(),
+      ),
+      GoRoute(
+        path: RoutesPath.languageRoute,
+        name: RoutesNames.languageRoute,
+        builder: (context, state) => const LanguageView(),
+      ),
+      GoRoute(
+        path: RoutesPath.dataPrivacyRoute,
+        name: RoutesNames.dataPrivacyRoute,
+        builder: (context, state) => const DataPrivacyView(),
+      ),
+      GoRoute(
+        path: RoutesPath.accountDeletionRoute,
+        name: RoutesNames.accountDeletionRoute,
+        builder: (context, state) => const AccountDeletionView(),
+      ),
+      GoRoute(
+        path: RoutesPath.confirmDeletionRoute,
+        name: RoutesNames.confirmDeletionRoute,
+        builder: (context, state) => const ConfirmDeletionView(),
+      ),
+    ],
+  );
 }

@@ -1,0 +1,126 @@
+import 'dart:async';
+
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:injectable/injectable.dart';
+import 'package:tribe/core/error/failure.dart';
+import 'package:tribe/features/home/data/models/event_model.dart';
+import 'package:tribe/features/home/domain/usecases/geteventbyid_usecase.dart';
+import 'package:tribe/features/home/domain/usecases/geteventwithdates_usecase.dart';
+import 'package:tribe/features/home/domain/usecases/geteventwithlimit_usecase.dart';
+import 'package:tribe/features/home/domain/usecases/geteventwithsearch_usecase.dart';
+import 'package:tribe/features/home/domain/usecases/geteventwithtag_usecase.dart';
+
+part 'home_bloc.freezed.dart';
+part 'home_event.dart';
+part 'home_state.dart';
+
+@lazySingleton
+class HomeBloc extends Bloc<HomeEvent, HomeState> {
+  HomeBloc({
+    required this.getEventWithLimitUsecase,
+    required this.getEventWithDatesUsecase,
+    required this.getEventWithTagUsecase,
+    required this.getEventWithSearchUsecase,
+    required this.getEventByIdUsecase,
+  }) : super(const HomeState()) {
+    on<GetEventWithLimitEvent>(getEventWithLimit);
+    on<GetEventWithDatesEvent>(getEventWithDates);
+    on<GetEventWithTagEvent>(getEventWithTag);
+    on<GetEventWithSearchEvent>(getEventWithSearch);
+    on<GetEventByIdEvent>(getEventById);
+  }
+
+  final GetEventWithLimitUsecase getEventWithLimitUsecase;
+  final GetEventWithDatesUsecase getEventWithDatesUsecase;
+  final GetEventWithTagUsecase getEventWithTagUsecase;
+  final GetEventWithSearchUsecase getEventWithSearchUsecase;
+  final GetEventByIdUsecase getEventByIdUsecase;
+
+  // This method is called when the GetEventWithLimitEvent is dispatched
+  FutureOr<void> getEventWithLimit(GetEventWithLimitEvent event, Emitter<HomeState> emit) async {
+    emit(state.copyWith(status: HomeStatus.getEventWithLimitLoading));
+    final result = await getEventWithLimitUsecase(
+      GetEventWithLimitParams(
+        page: event.page,
+        limit: event.limit,
+      ),
+    );
+    result.fold(
+      (failure) => emit(state.copyWith(
+        status: HomeStatus.getEventWithLimitError,
+        errorMessage: ConvertFailureToString()(failure),
+      )),
+      (exploreEventModel) =>
+          emit(state.copyWith(status: HomeStatus.getEventWithLimitSuccess, exploreEventModel: exploreEventModel)),
+    );
+  }
+
+  // This method is called when the GetEventWithDatesEvent is dispatched
+  FutureOr<void> getEventWithDates(GetEventWithDatesEvent event, Emitter<HomeState> emit) async {
+    emit(state.copyWith(status: HomeStatus.getEventWithDatesLoading));
+    final result = await getEventWithDatesUsecase(
+      GetEventWithDatesParams(
+        startDate: event.startDate,
+        endDate: event.endDate,
+      ),
+    );
+    result.fold(
+      (failure) => emit(state.copyWith(
+        status: HomeStatus.getEventWithDatesError,
+        errorMessage: ConvertFailureToString()(failure),
+      )),
+      (happenNowEventModel) =>
+          emit(state.copyWith(status: HomeStatus.getEventWithDatesSuccess, happenNowEventModel: happenNowEventModel)),
+    );
+  }
+
+  FutureOr<void> getEventWithTag(GetEventWithTagEvent event, Emitter<HomeState> emit) async {
+    emit(state.copyWith(status: HomeStatus.getEventWithTagLoading));
+    final result = await getEventWithTagUsecase(
+      GetEventWithTagParams(
+        tag: event.tag,
+      ),
+    );
+    result.fold(
+      (failure) => emit(state.copyWith(
+        status: HomeStatus.getEventWithTagError,
+        errorMessage: ConvertFailureToString()(failure),
+      )),
+      (tagsEventModel) =>
+          emit(state.copyWith(status: HomeStatus.getEventWithTagSuccess, tagsEventModel: tagsEventModel)),
+    );
+  }
+
+  FutureOr<void> getEventWithSearch(GetEventWithSearchEvent event, Emitter<HomeState> emit) async {
+    emit(state.copyWith(status: HomeStatus.getEventWithSearchLoading));
+    final result = await getEventWithSearchUsecase(
+      GetEventWithSearchParams(
+        search: event.search,
+      ),
+    );
+    result.fold(
+      (failure) => emit(state.copyWith(
+        status: HomeStatus.getEventWithSearchError,
+        errorMessage: ConvertFailureToString()(failure),
+      )),
+      (searchModel) => emit(state.copyWith(status: HomeStatus.getEventWithSearchSuccess, searchModel: searchModel)),
+    );
+  }
+
+  FutureOr<void> getEventById(GetEventByIdEvent event, Emitter<HomeState> emit) async {
+    emit(state.copyWith(status: HomeStatus.getEventByIdLoading));
+    final result = await getEventByIdUsecase(
+      GetEventByIdParams(
+        id: event.id,
+      ),
+    );
+    result.fold(
+      (failure) => emit(state.copyWith(
+        status: HomeStatus.getEventByIdError,
+        errorMessage: ConvertFailureToString()(failure),
+      )),
+      (event) => emit(state.copyWith(status: HomeStatus.getEventByIdSuccess, event: event)),
+    );
+  }
+}

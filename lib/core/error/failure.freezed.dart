@@ -70,11 +70,13 @@ mixin _$Failure {
 
 /// @nodoc
 abstract class $FailureCopyWith<$Res> {
-  factory $FailureCopyWith(Failure value, $Res Function(Failure) then) = _$FailureCopyWithImpl<$Res, Failure>;
+  factory $FailureCopyWith(Failure value, $Res Function(Failure) then) =
+      _$FailureCopyWithImpl<$Res, Failure>;
 }
 
 /// @nodoc
-class _$FailureCopyWithImpl<$Res, $Val extends Failure> implements $FailureCopyWith<$Res> {
+class _$FailureCopyWithImpl<$Res, $Val extends Failure>
+    implements $FailureCopyWith<$Res> {
   _$FailureCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
@@ -88,16 +90,19 @@ class _$FailureCopyWithImpl<$Res, $Val extends Failure> implements $FailureCopyW
 
 /// @nodoc
 abstract class _$$$ServerFailureImplCopyWith<$Res> {
-  factory _$$$ServerFailureImplCopyWith(_$$ServerFailureImpl value, $Res Function(_$$ServerFailureImpl) then) =
+  factory _$$$ServerFailureImplCopyWith(_$$ServerFailureImpl value,
+          $Res Function(_$$ServerFailureImpl) then) =
       __$$$ServerFailureImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String message});
 }
 
 /// @nodoc
-class __$$$ServerFailureImplCopyWithImpl<$Res> extends _$FailureCopyWithImpl<$Res, _$$ServerFailureImpl>
+class __$$$ServerFailureImplCopyWithImpl<$Res>
+    extends _$FailureCopyWithImpl<$Res, _$$ServerFailureImpl>
     implements _$$$ServerFailureImplCopyWith<$Res> {
-  __$$$ServerFailureImplCopyWithImpl(_$$ServerFailureImpl _value, $Res Function(_$$ServerFailureImpl) _then)
+  __$$$ServerFailureImplCopyWithImpl(
+      _$$ServerFailureImpl _value, $Res Function(_$$ServerFailureImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of Failure
@@ -146,7 +151,8 @@ class _$$ServerFailureImpl implements _$ServerFailure {
   @override
   @pragma('vm:prefer-inline')
   _$$$ServerFailureImplCopyWith<_$$ServerFailureImpl> get copyWith =>
-      __$$$ServerFailureImplCopyWithImpl<_$$ServerFailureImpl>(this, _$identity);
+      __$$$ServerFailureImplCopyWithImpl<_$$ServerFailureImpl>(
+          this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -231,20 +237,23 @@ abstract class _$ServerFailure implements Failure {
   /// Create a copy of Failure
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$$ServerFailureImplCopyWith<_$$ServerFailureImpl> get copyWith => throw _privateConstructorUsedError;
+  _$$$ServerFailureImplCopyWith<_$$ServerFailureImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class _$$$NoInternetFailureImplCopyWith<$Res> {
-  factory _$$$NoInternetFailureImplCopyWith(
-          _$$NoInternetFailureImpl value, $Res Function(_$$NoInternetFailureImpl) then) =
+  factory _$$$NoInternetFailureImplCopyWith(_$$NoInternetFailureImpl value,
+          $Res Function(_$$NoInternetFailureImpl) then) =
       __$$$NoInternetFailureImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$$NoInternetFailureImplCopyWithImpl<$Res> extends _$FailureCopyWithImpl<$Res, _$$NoInternetFailureImpl>
+class __$$$NoInternetFailureImplCopyWithImpl<$Res>
+    extends _$FailureCopyWithImpl<$Res, _$$NoInternetFailureImpl>
     implements _$$$NoInternetFailureImplCopyWith<$Res> {
-  __$$$NoInternetFailureImplCopyWithImpl(_$$NoInternetFailureImpl _value, $Res Function(_$$NoInternetFailureImpl) _then)
+  __$$$NoInternetFailureImplCopyWithImpl(_$$NoInternetFailureImpl _value,
+      $Res Function(_$$NoInternetFailureImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of Failure
@@ -263,7 +272,8 @@ class _$$NoInternetFailureImpl implements _$NoInternetFailure {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType && other is _$$NoInternetFailureImpl);
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$$NoInternetFailureImpl);
   }
 
   @override
@@ -350,14 +360,17 @@ abstract class _$NoInternetFailure implements Failure {
 
 /// @nodoc
 abstract class _$$$UnknownFailureImplCopyWith<$Res> {
-  factory _$$$UnknownFailureImplCopyWith(_$$UnknownFailureImpl value, $Res Function(_$$UnknownFailureImpl) then) =
+  factory _$$$UnknownFailureImplCopyWith(_$$UnknownFailureImpl value,
+          $Res Function(_$$UnknownFailureImpl) then) =
       __$$$UnknownFailureImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$$UnknownFailureImplCopyWithImpl<$Res> extends _$FailureCopyWithImpl<$Res, _$$UnknownFailureImpl>
+class __$$$UnknownFailureImplCopyWithImpl<$Res>
+    extends _$FailureCopyWithImpl<$Res, _$$UnknownFailureImpl>
     implements _$$$UnknownFailureImplCopyWith<$Res> {
-  __$$$UnknownFailureImplCopyWithImpl(_$$UnknownFailureImpl _value, $Res Function(_$$UnknownFailureImpl) _then)
+  __$$$UnknownFailureImplCopyWithImpl(
+      _$$UnknownFailureImpl _value, $Res Function(_$$UnknownFailureImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of Failure
@@ -376,7 +389,8 @@ class _$$UnknownFailureImpl implements _$UnknownFailure {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType && other is _$$UnknownFailureImpl);
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$$UnknownFailureImpl);
   }
 
   @override
@@ -463,16 +477,19 @@ abstract class _$UnknownFailure implements Failure {
 
 /// @nodoc
 abstract class _$$$AppFailureImplCopyWith<$Res> {
-  factory _$$$AppFailureImplCopyWith(_$$AppFailureImpl value, $Res Function(_$$AppFailureImpl) then) =
+  factory _$$$AppFailureImplCopyWith(
+          _$$AppFailureImpl value, $Res Function(_$$AppFailureImpl) then) =
       __$$$AppFailureImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String? message});
 }
 
 /// @nodoc
-class __$$$AppFailureImplCopyWithImpl<$Res> extends _$FailureCopyWithImpl<$Res, _$$AppFailureImpl>
+class __$$$AppFailureImplCopyWithImpl<$Res>
+    extends _$FailureCopyWithImpl<$Res, _$$AppFailureImpl>
     implements _$$$AppFailureImplCopyWith<$Res> {
-  __$$$AppFailureImplCopyWithImpl(_$$AppFailureImpl _value, $Res Function(_$$AppFailureImpl) _then)
+  __$$$AppFailureImplCopyWithImpl(
+      _$$AppFailureImpl _value, $Res Function(_$$AppFailureImpl) _then)
       : super(_value, _then);
 
   /// Create a copy of Failure
@@ -606,5 +623,6 @@ abstract class _$AppFailure implements Failure {
   /// Create a copy of Failure
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$$AppFailureImplCopyWith<_$$AppFailureImpl> get copyWith => throw _privateConstructorUsedError;
+  _$$$AppFailureImplCopyWith<_$$AppFailureImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }

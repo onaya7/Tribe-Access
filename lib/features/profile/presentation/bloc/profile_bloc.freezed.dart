@@ -33,6 +33,7 @@ mixin _$ProfileEvent {
     required TResult Function() deleteUser,
     required TResult Function() saveUser,
     required TResult Function(String? email, String? phone) saveEmailPhone,
+    required TResult Function() setLocale,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -52,6 +53,7 @@ mixin _$ProfileEvent {
     TResult? Function()? deleteUser,
     TResult? Function()? saveUser,
     TResult? Function(String? email, String? phone)? saveEmailPhone,
+    TResult? Function()? setLocale,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -71,6 +73,7 @@ mixin _$ProfileEvent {
     TResult Function()? deleteUser,
     TResult Function()? saveUser,
     TResult Function(String? email, String? phone)? saveEmailPhone,
+    TResult Function()? setLocale,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -91,6 +94,7 @@ mixin _$ProfileEvent {
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
     required TResult Function(SaveEmailPhoneEvent value) saveEmailPhone,
+    required TResult Function(SetLocaleEvent value) setLocale,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -110,6 +114,7 @@ mixin _$ProfileEvent {
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
     TResult? Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult? Function(SetLocaleEvent value)? setLocale,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -129,6 +134,7 @@ mixin _$ProfileEvent {
     TResult Function(DeleteUserEvent value)? deleteUser,
     TResult Function(SaveUserEvent value)? saveUser,
     TResult Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult Function(SetLocaleEvent value)? setLocale,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -205,6 +211,7 @@ class _$DeletePhotoEventImpl implements DeletePhotoEvent {
     required TResult Function() deleteUser,
     required TResult Function() saveUser,
     required TResult Function(String? email, String? phone) saveEmailPhone,
+    required TResult Function() setLocale,
   }) {
     return deletePhoto();
   }
@@ -227,6 +234,7 @@ class _$DeletePhotoEventImpl implements DeletePhotoEvent {
     TResult? Function()? deleteUser,
     TResult? Function()? saveUser,
     TResult? Function(String? email, String? phone)? saveEmailPhone,
+    TResult? Function()? setLocale,
   }) {
     return deletePhoto?.call();
   }
@@ -249,6 +257,7 @@ class _$DeletePhotoEventImpl implements DeletePhotoEvent {
     TResult Function()? deleteUser,
     TResult Function()? saveUser,
     TResult Function(String? email, String? phone)? saveEmailPhone,
+    TResult Function()? setLocale,
     required TResult orElse(),
   }) {
     if (deletePhoto != null) {
@@ -275,6 +284,7 @@ class _$DeletePhotoEventImpl implements DeletePhotoEvent {
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
     required TResult Function(SaveEmailPhoneEvent value) saveEmailPhone,
+    required TResult Function(SetLocaleEvent value) setLocale,
   }) {
     return deletePhoto(this);
   }
@@ -297,6 +307,7 @@ class _$DeletePhotoEventImpl implements DeletePhotoEvent {
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
     TResult? Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult? Function(SetLocaleEvent value)? setLocale,
   }) {
     return deletePhoto?.call(this);
   }
@@ -319,6 +330,7 @@ class _$DeletePhotoEventImpl implements DeletePhotoEvent {
     TResult Function(DeleteUserEvent value)? deleteUser,
     TResult Function(SaveUserEvent value)? saveUser,
     TResult Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult Function(SetLocaleEvent value)? setLocale,
     required TResult orElse(),
   }) {
     if (deletePhoto != null) {
@@ -415,6 +427,7 @@ class _$UpdateUserPhotoEventImpl implements UpdateUserPhotoEvent {
     required TResult Function() deleteUser,
     required TResult Function() saveUser,
     required TResult Function(String? email, String? phone) saveEmailPhone,
+    required TResult Function() setLocale,
   }) {
     return updateUserPhoto(photoUrl);
   }
@@ -437,6 +450,7 @@ class _$UpdateUserPhotoEventImpl implements UpdateUserPhotoEvent {
     TResult? Function()? deleteUser,
     TResult? Function()? saveUser,
     TResult? Function(String? email, String? phone)? saveEmailPhone,
+    TResult? Function()? setLocale,
   }) {
     return updateUserPhoto?.call(photoUrl);
   }
@@ -459,6 +473,7 @@ class _$UpdateUserPhotoEventImpl implements UpdateUserPhotoEvent {
     TResult Function()? deleteUser,
     TResult Function()? saveUser,
     TResult Function(String? email, String? phone)? saveEmailPhone,
+    TResult Function()? setLocale,
     required TResult orElse(),
   }) {
     if (updateUserPhoto != null) {
@@ -485,6 +500,7 @@ class _$UpdateUserPhotoEventImpl implements UpdateUserPhotoEvent {
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
     required TResult Function(SaveEmailPhoneEvent value) saveEmailPhone,
+    required TResult Function(SetLocaleEvent value) setLocale,
   }) {
     return updateUserPhoto(this);
   }
@@ -507,6 +523,7 @@ class _$UpdateUserPhotoEventImpl implements UpdateUserPhotoEvent {
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
     TResult? Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult? Function(SetLocaleEvent value)? setLocale,
   }) {
     return updateUserPhoto?.call(this);
   }
@@ -529,6 +546,7 @@ class _$UpdateUserPhotoEventImpl implements UpdateUserPhotoEvent {
     TResult Function(DeleteUserEvent value)? deleteUser,
     TResult Function(SaveUserEvent value)? saveUser,
     TResult Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult Function(SetLocaleEvent value)? setLocale,
     required TResult orElse(),
   }) {
     if (updateUserPhoto != null) {
@@ -645,6 +663,7 @@ class _$UpdateUserEventImpl implements UpdateUserEvent {
     required TResult Function() deleteUser,
     required TResult Function() saveUser,
     required TResult Function(String? email, String? phone) saveEmailPhone,
+    required TResult Function() setLocale,
   }) {
     return updateUser(name, dateOfBirth, bio);
   }
@@ -667,6 +686,7 @@ class _$UpdateUserEventImpl implements UpdateUserEvent {
     TResult? Function()? deleteUser,
     TResult? Function()? saveUser,
     TResult? Function(String? email, String? phone)? saveEmailPhone,
+    TResult? Function()? setLocale,
   }) {
     return updateUser?.call(name, dateOfBirth, bio);
   }
@@ -689,6 +709,7 @@ class _$UpdateUserEventImpl implements UpdateUserEvent {
     TResult Function()? deleteUser,
     TResult Function()? saveUser,
     TResult Function(String? email, String? phone)? saveEmailPhone,
+    TResult Function()? setLocale,
     required TResult orElse(),
   }) {
     if (updateUser != null) {
@@ -715,6 +736,7 @@ class _$UpdateUserEventImpl implements UpdateUserEvent {
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
     required TResult Function(SaveEmailPhoneEvent value) saveEmailPhone,
+    required TResult Function(SetLocaleEvent value) setLocale,
   }) {
     return updateUser(this);
   }
@@ -737,6 +759,7 @@ class _$UpdateUserEventImpl implements UpdateUserEvent {
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
     TResult? Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult? Function(SetLocaleEvent value)? setLocale,
   }) {
     return updateUser?.call(this);
   }
@@ -759,6 +782,7 @@ class _$UpdateUserEventImpl implements UpdateUserEvent {
     TResult Function(DeleteUserEvent value)? deleteUser,
     TResult Function(SaveUserEvent value)? saveUser,
     TResult Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult Function(SetLocaleEvent value)? setLocale,
     required TResult orElse(),
   }) {
     if (updateUser != null) {
@@ -867,6 +891,7 @@ class _$UpdateUserEmailEventImpl implements UpdateUserEmailEvent {
     required TResult Function() deleteUser,
     required TResult Function() saveUser,
     required TResult Function(String? email, String? phone) saveEmailPhone,
+    required TResult Function() setLocale,
   }) {
     return updateUserEmail(email);
   }
@@ -889,6 +914,7 @@ class _$UpdateUserEmailEventImpl implements UpdateUserEmailEvent {
     TResult? Function()? deleteUser,
     TResult? Function()? saveUser,
     TResult? Function(String? email, String? phone)? saveEmailPhone,
+    TResult? Function()? setLocale,
   }) {
     return updateUserEmail?.call(email);
   }
@@ -911,6 +937,7 @@ class _$UpdateUserEmailEventImpl implements UpdateUserEmailEvent {
     TResult Function()? deleteUser,
     TResult Function()? saveUser,
     TResult Function(String? email, String? phone)? saveEmailPhone,
+    TResult Function()? setLocale,
     required TResult orElse(),
   }) {
     if (updateUserEmail != null) {
@@ -937,6 +964,7 @@ class _$UpdateUserEmailEventImpl implements UpdateUserEmailEvent {
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
     required TResult Function(SaveEmailPhoneEvent value) saveEmailPhone,
+    required TResult Function(SetLocaleEvent value) setLocale,
   }) {
     return updateUserEmail(this);
   }
@@ -959,6 +987,7 @@ class _$UpdateUserEmailEventImpl implements UpdateUserEmailEvent {
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
     TResult? Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult? Function(SetLocaleEvent value)? setLocale,
   }) {
     return updateUserEmail?.call(this);
   }
@@ -981,6 +1010,7 @@ class _$UpdateUserEmailEventImpl implements UpdateUserEmailEvent {
     TResult Function(DeleteUserEvent value)? deleteUser,
     TResult Function(SaveUserEvent value)? saveUser,
     TResult Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult Function(SetLocaleEvent value)? setLocale,
     required TResult orElse(),
   }) {
     if (updateUserEmail != null) {
@@ -1084,6 +1114,7 @@ class _$VerifyUserEmailEventImpl implements VerifyUserEmailEvent {
     required TResult Function() deleteUser,
     required TResult Function() saveUser,
     required TResult Function(String? email, String? phone) saveEmailPhone,
+    required TResult Function() setLocale,
   }) {
     return verifyUserEmail(token);
   }
@@ -1106,6 +1137,7 @@ class _$VerifyUserEmailEventImpl implements VerifyUserEmailEvent {
     TResult? Function()? deleteUser,
     TResult? Function()? saveUser,
     TResult? Function(String? email, String? phone)? saveEmailPhone,
+    TResult? Function()? setLocale,
   }) {
     return verifyUserEmail?.call(token);
   }
@@ -1128,6 +1160,7 @@ class _$VerifyUserEmailEventImpl implements VerifyUserEmailEvent {
     TResult Function()? deleteUser,
     TResult Function()? saveUser,
     TResult Function(String? email, String? phone)? saveEmailPhone,
+    TResult Function()? setLocale,
     required TResult orElse(),
   }) {
     if (verifyUserEmail != null) {
@@ -1154,6 +1187,7 @@ class _$VerifyUserEmailEventImpl implements VerifyUserEmailEvent {
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
     required TResult Function(SaveEmailPhoneEvent value) saveEmailPhone,
+    required TResult Function(SetLocaleEvent value) setLocale,
   }) {
     return verifyUserEmail(this);
   }
@@ -1176,6 +1210,7 @@ class _$VerifyUserEmailEventImpl implements VerifyUserEmailEvent {
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
     TResult? Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult? Function(SetLocaleEvent value)? setLocale,
   }) {
     return verifyUserEmail?.call(this);
   }
@@ -1198,6 +1233,7 @@ class _$VerifyUserEmailEventImpl implements VerifyUserEmailEvent {
     TResult Function(DeleteUserEvent value)? deleteUser,
     TResult Function(SaveUserEvent value)? saveUser,
     TResult Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult Function(SetLocaleEvent value)? setLocale,
     required TResult orElse(),
   }) {
     if (verifyUserEmail != null) {
@@ -1301,6 +1337,7 @@ class _$UpdateUserPhoneEventImpl implements UpdateUserPhoneEvent {
     required TResult Function() deleteUser,
     required TResult Function() saveUser,
     required TResult Function(String? email, String? phone) saveEmailPhone,
+    required TResult Function() setLocale,
   }) {
     return updateUserPhone(phone);
   }
@@ -1323,6 +1360,7 @@ class _$UpdateUserPhoneEventImpl implements UpdateUserPhoneEvent {
     TResult? Function()? deleteUser,
     TResult? Function()? saveUser,
     TResult? Function(String? email, String? phone)? saveEmailPhone,
+    TResult? Function()? setLocale,
   }) {
     return updateUserPhone?.call(phone);
   }
@@ -1345,6 +1383,7 @@ class _$UpdateUserPhoneEventImpl implements UpdateUserPhoneEvent {
     TResult Function()? deleteUser,
     TResult Function()? saveUser,
     TResult Function(String? email, String? phone)? saveEmailPhone,
+    TResult Function()? setLocale,
     required TResult orElse(),
   }) {
     if (updateUserPhone != null) {
@@ -1371,6 +1410,7 @@ class _$UpdateUserPhoneEventImpl implements UpdateUserPhoneEvent {
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
     required TResult Function(SaveEmailPhoneEvent value) saveEmailPhone,
+    required TResult Function(SetLocaleEvent value) setLocale,
   }) {
     return updateUserPhone(this);
   }
@@ -1393,6 +1433,7 @@ class _$UpdateUserPhoneEventImpl implements UpdateUserPhoneEvent {
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
     TResult? Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult? Function(SetLocaleEvent value)? setLocale,
   }) {
     return updateUserPhone?.call(this);
   }
@@ -1415,6 +1456,7 @@ class _$UpdateUserPhoneEventImpl implements UpdateUserPhoneEvent {
     TResult Function(DeleteUserEvent value)? deleteUser,
     TResult Function(SaveUserEvent value)? saveUser,
     TResult Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult Function(SetLocaleEvent value)? setLocale,
     required TResult orElse(),
   }) {
     if (updateUserPhone != null) {
@@ -1518,6 +1560,7 @@ class _$VerifyUserPhoneEventImpl implements VerifyUserPhoneEvent {
     required TResult Function() deleteUser,
     required TResult Function() saveUser,
     required TResult Function(String? email, String? phone) saveEmailPhone,
+    required TResult Function() setLocale,
   }) {
     return verifyUserPhone(token);
   }
@@ -1540,6 +1583,7 @@ class _$VerifyUserPhoneEventImpl implements VerifyUserPhoneEvent {
     TResult? Function()? deleteUser,
     TResult? Function()? saveUser,
     TResult? Function(String? email, String? phone)? saveEmailPhone,
+    TResult? Function()? setLocale,
   }) {
     return verifyUserPhone?.call(token);
   }
@@ -1562,6 +1606,7 @@ class _$VerifyUserPhoneEventImpl implements VerifyUserPhoneEvent {
     TResult Function()? deleteUser,
     TResult Function()? saveUser,
     TResult Function(String? email, String? phone)? saveEmailPhone,
+    TResult Function()? setLocale,
     required TResult orElse(),
   }) {
     if (verifyUserPhone != null) {
@@ -1588,6 +1633,7 @@ class _$VerifyUserPhoneEventImpl implements VerifyUserPhoneEvent {
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
     required TResult Function(SaveEmailPhoneEvent value) saveEmailPhone,
+    required TResult Function(SetLocaleEvent value) setLocale,
   }) {
     return verifyUserPhone(this);
   }
@@ -1610,6 +1656,7 @@ class _$VerifyUserPhoneEventImpl implements VerifyUserPhoneEvent {
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
     TResult? Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult? Function(SetLocaleEvent value)? setLocale,
   }) {
     return verifyUserPhone?.call(this);
   }
@@ -1632,6 +1679,7 @@ class _$VerifyUserPhoneEventImpl implements VerifyUserPhoneEvent {
     TResult Function(DeleteUserEvent value)? deleteUser,
     TResult Function(SaveUserEvent value)? saveUser,
     TResult Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult Function(SetLocaleEvent value)? setLocale,
     required TResult orElse(),
   }) {
     if (verifyUserPhone != null) {
@@ -1740,6 +1788,7 @@ class _$UpdateUserInterestsEventImpl implements UpdateUserInterestsEvent {
     required TResult Function() deleteUser,
     required TResult Function() saveUser,
     required TResult Function(String? email, String? phone) saveEmailPhone,
+    required TResult Function() setLocale,
   }) {
     return updateUserInterests(interests);
   }
@@ -1762,6 +1811,7 @@ class _$UpdateUserInterestsEventImpl implements UpdateUserInterestsEvent {
     TResult? Function()? deleteUser,
     TResult? Function()? saveUser,
     TResult? Function(String? email, String? phone)? saveEmailPhone,
+    TResult? Function()? setLocale,
   }) {
     return updateUserInterests?.call(interests);
   }
@@ -1784,6 +1834,7 @@ class _$UpdateUserInterestsEventImpl implements UpdateUserInterestsEvent {
     TResult Function()? deleteUser,
     TResult Function()? saveUser,
     TResult Function(String? email, String? phone)? saveEmailPhone,
+    TResult Function()? setLocale,
     required TResult orElse(),
   }) {
     if (updateUserInterests != null) {
@@ -1810,6 +1861,7 @@ class _$UpdateUserInterestsEventImpl implements UpdateUserInterestsEvent {
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
     required TResult Function(SaveEmailPhoneEvent value) saveEmailPhone,
+    required TResult Function(SetLocaleEvent value) setLocale,
   }) {
     return updateUserInterests(this);
   }
@@ -1832,6 +1884,7 @@ class _$UpdateUserInterestsEventImpl implements UpdateUserInterestsEvent {
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
     TResult? Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult? Function(SetLocaleEvent value)? setLocale,
   }) {
     return updateUserInterests?.call(this);
   }
@@ -1854,6 +1907,7 @@ class _$UpdateUserInterestsEventImpl implements UpdateUserInterestsEvent {
     TResult Function(DeleteUserEvent value)? deleteUser,
     TResult Function(SaveUserEvent value)? saveUser,
     TResult Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult Function(SetLocaleEvent value)? setLocale,
     required TResult orElse(),
   }) {
     if (updateUserInterests != null) {
@@ -1966,6 +2020,7 @@ class _$UpdateNotificationPreferenceEventImpl implements UpdateNotificationPrefe
     required TResult Function() deleteUser,
     required TResult Function() saveUser,
     required TResult Function(String? email, String? phone) saveEmailPhone,
+    required TResult Function() setLocale,
   }) {
     return updateNotificationPreference(preferenceName, value);
   }
@@ -1988,6 +2043,7 @@ class _$UpdateNotificationPreferenceEventImpl implements UpdateNotificationPrefe
     TResult? Function()? deleteUser,
     TResult? Function()? saveUser,
     TResult? Function(String? email, String? phone)? saveEmailPhone,
+    TResult? Function()? setLocale,
   }) {
     return updateNotificationPreference?.call(preferenceName, value);
   }
@@ -2010,6 +2066,7 @@ class _$UpdateNotificationPreferenceEventImpl implements UpdateNotificationPrefe
     TResult Function()? deleteUser,
     TResult Function()? saveUser,
     TResult Function(String? email, String? phone)? saveEmailPhone,
+    TResult Function()? setLocale,
     required TResult orElse(),
   }) {
     if (updateNotificationPreference != null) {
@@ -2036,6 +2093,7 @@ class _$UpdateNotificationPreferenceEventImpl implements UpdateNotificationPrefe
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
     required TResult Function(SaveEmailPhoneEvent value) saveEmailPhone,
+    required TResult Function(SetLocaleEvent value) setLocale,
   }) {
     return updateNotificationPreference(this);
   }
@@ -2058,6 +2116,7 @@ class _$UpdateNotificationPreferenceEventImpl implements UpdateNotificationPrefe
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
     TResult? Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult? Function(SetLocaleEvent value)? setLocale,
   }) {
     return updateNotificationPreference?.call(this);
   }
@@ -2080,6 +2139,7 @@ class _$UpdateNotificationPreferenceEventImpl implements UpdateNotificationPrefe
     TResult Function(DeleteUserEvent value)? deleteUser,
     TResult Function(SaveUserEvent value)? saveUser,
     TResult Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult Function(SetLocaleEvent value)? setLocale,
     required TResult orElse(),
   }) {
     if (updateNotificationPreference != null) {
@@ -2187,6 +2247,7 @@ class _$UpdateLanguagePreferenceEventImpl implements UpdateLanguagePreferenceEve
     required TResult Function() deleteUser,
     required TResult Function() saveUser,
     required TResult Function(String? email, String? phone) saveEmailPhone,
+    required TResult Function() setLocale,
   }) {
     return updateLanguagePreference(languagePreference);
   }
@@ -2209,6 +2270,7 @@ class _$UpdateLanguagePreferenceEventImpl implements UpdateLanguagePreferenceEve
     TResult? Function()? deleteUser,
     TResult? Function()? saveUser,
     TResult? Function(String? email, String? phone)? saveEmailPhone,
+    TResult? Function()? setLocale,
   }) {
     return updateLanguagePreference?.call(languagePreference);
   }
@@ -2231,6 +2293,7 @@ class _$UpdateLanguagePreferenceEventImpl implements UpdateLanguagePreferenceEve
     TResult Function()? deleteUser,
     TResult Function()? saveUser,
     TResult Function(String? email, String? phone)? saveEmailPhone,
+    TResult Function()? setLocale,
     required TResult orElse(),
   }) {
     if (updateLanguagePreference != null) {
@@ -2257,6 +2320,7 @@ class _$UpdateLanguagePreferenceEventImpl implements UpdateLanguagePreferenceEve
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
     required TResult Function(SaveEmailPhoneEvent value) saveEmailPhone,
+    required TResult Function(SetLocaleEvent value) setLocale,
   }) {
     return updateLanguagePreference(this);
   }
@@ -2279,6 +2343,7 @@ class _$UpdateLanguagePreferenceEventImpl implements UpdateLanguagePreferenceEve
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
     TResult? Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult? Function(SetLocaleEvent value)? setLocale,
   }) {
     return updateLanguagePreference?.call(this);
   }
@@ -2301,6 +2366,7 @@ class _$UpdateLanguagePreferenceEventImpl implements UpdateLanguagePreferenceEve
     TResult Function(DeleteUserEvent value)? deleteUser,
     TResult Function(SaveUserEvent value)? saveUser,
     TResult Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult Function(SetLocaleEvent value)? setLocale,
     required TResult orElse(),
   }) {
     if (updateLanguagePreference != null) {
@@ -2406,6 +2472,7 @@ class _$UpdateSharePrivateDataEventImpl implements UpdateSharePrivateDataEvent {
     required TResult Function() deleteUser,
     required TResult Function() saveUser,
     required TResult Function(String? email, String? phone) saveEmailPhone,
+    required TResult Function() setLocale,
   }) {
     return updateSharePrivateData(sharePrivateData);
   }
@@ -2428,6 +2495,7 @@ class _$UpdateSharePrivateDataEventImpl implements UpdateSharePrivateDataEvent {
     TResult? Function()? deleteUser,
     TResult? Function()? saveUser,
     TResult? Function(String? email, String? phone)? saveEmailPhone,
+    TResult? Function()? setLocale,
   }) {
     return updateSharePrivateData?.call(sharePrivateData);
   }
@@ -2450,6 +2518,7 @@ class _$UpdateSharePrivateDataEventImpl implements UpdateSharePrivateDataEvent {
     TResult Function()? deleteUser,
     TResult Function()? saveUser,
     TResult Function(String? email, String? phone)? saveEmailPhone,
+    TResult Function()? setLocale,
     required TResult orElse(),
   }) {
     if (updateSharePrivateData != null) {
@@ -2476,6 +2545,7 @@ class _$UpdateSharePrivateDataEventImpl implements UpdateSharePrivateDataEvent {
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
     required TResult Function(SaveEmailPhoneEvent value) saveEmailPhone,
+    required TResult Function(SetLocaleEvent value) setLocale,
   }) {
     return updateSharePrivateData(this);
   }
@@ -2498,6 +2568,7 @@ class _$UpdateSharePrivateDataEventImpl implements UpdateSharePrivateDataEvent {
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
     TResult? Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult? Function(SetLocaleEvent value)? setLocale,
   }) {
     return updateSharePrivateData?.call(this);
   }
@@ -2520,6 +2591,7 @@ class _$UpdateSharePrivateDataEventImpl implements UpdateSharePrivateDataEvent {
     TResult Function(DeleteUserEvent value)? deleteUser,
     TResult Function(SaveUserEvent value)? saveUser,
     TResult Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult Function(SetLocaleEvent value)? setLocale,
     required TResult orElse(),
   }) {
     if (updateSharePrivateData != null) {
@@ -2593,6 +2665,7 @@ class _$GetUserEventImpl implements GetUserEvent {
     required TResult Function() deleteUser,
     required TResult Function() saveUser,
     required TResult Function(String? email, String? phone) saveEmailPhone,
+    required TResult Function() setLocale,
   }) {
     return getUser();
   }
@@ -2615,6 +2688,7 @@ class _$GetUserEventImpl implements GetUserEvent {
     TResult? Function()? deleteUser,
     TResult? Function()? saveUser,
     TResult? Function(String? email, String? phone)? saveEmailPhone,
+    TResult? Function()? setLocale,
   }) {
     return getUser?.call();
   }
@@ -2637,6 +2711,7 @@ class _$GetUserEventImpl implements GetUserEvent {
     TResult Function()? deleteUser,
     TResult Function()? saveUser,
     TResult Function(String? email, String? phone)? saveEmailPhone,
+    TResult Function()? setLocale,
     required TResult orElse(),
   }) {
     if (getUser != null) {
@@ -2663,6 +2738,7 @@ class _$GetUserEventImpl implements GetUserEvent {
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
     required TResult Function(SaveEmailPhoneEvent value) saveEmailPhone,
+    required TResult Function(SetLocaleEvent value) setLocale,
   }) {
     return getUser(this);
   }
@@ -2685,6 +2761,7 @@ class _$GetUserEventImpl implements GetUserEvent {
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
     TResult? Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult? Function(SetLocaleEvent value)? setLocale,
   }) {
     return getUser?.call(this);
   }
@@ -2707,6 +2784,7 @@ class _$GetUserEventImpl implements GetUserEvent {
     TResult Function(DeleteUserEvent value)? deleteUser,
     TResult Function(SaveUserEvent value)? saveUser,
     TResult Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult Function(SetLocaleEvent value)? setLocale,
     required TResult orElse(),
   }) {
     if (getUser != null) {
@@ -2772,6 +2850,7 @@ class _$DeleteUserEventImpl implements DeleteUserEvent {
     required TResult Function() deleteUser,
     required TResult Function() saveUser,
     required TResult Function(String? email, String? phone) saveEmailPhone,
+    required TResult Function() setLocale,
   }) {
     return deleteUser();
   }
@@ -2794,6 +2873,7 @@ class _$DeleteUserEventImpl implements DeleteUserEvent {
     TResult? Function()? deleteUser,
     TResult? Function()? saveUser,
     TResult? Function(String? email, String? phone)? saveEmailPhone,
+    TResult? Function()? setLocale,
   }) {
     return deleteUser?.call();
   }
@@ -2816,6 +2896,7 @@ class _$DeleteUserEventImpl implements DeleteUserEvent {
     TResult Function()? deleteUser,
     TResult Function()? saveUser,
     TResult Function(String? email, String? phone)? saveEmailPhone,
+    TResult Function()? setLocale,
     required TResult orElse(),
   }) {
     if (deleteUser != null) {
@@ -2842,6 +2923,7 @@ class _$DeleteUserEventImpl implements DeleteUserEvent {
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
     required TResult Function(SaveEmailPhoneEvent value) saveEmailPhone,
+    required TResult Function(SetLocaleEvent value) setLocale,
   }) {
     return deleteUser(this);
   }
@@ -2864,6 +2946,7 @@ class _$DeleteUserEventImpl implements DeleteUserEvent {
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
     TResult? Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult? Function(SetLocaleEvent value)? setLocale,
   }) {
     return deleteUser?.call(this);
   }
@@ -2886,6 +2969,7 @@ class _$DeleteUserEventImpl implements DeleteUserEvent {
     TResult Function(DeleteUserEvent value)? deleteUser,
     TResult Function(SaveUserEvent value)? saveUser,
     TResult Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult Function(SetLocaleEvent value)? setLocale,
     required TResult orElse(),
   }) {
     if (deleteUser != null) {
@@ -2951,6 +3035,7 @@ class _$SaveUserEventImpl implements SaveUserEvent {
     required TResult Function() deleteUser,
     required TResult Function() saveUser,
     required TResult Function(String? email, String? phone) saveEmailPhone,
+    required TResult Function() setLocale,
   }) {
     return saveUser();
   }
@@ -2973,6 +3058,7 @@ class _$SaveUserEventImpl implements SaveUserEvent {
     TResult? Function()? deleteUser,
     TResult? Function()? saveUser,
     TResult? Function(String? email, String? phone)? saveEmailPhone,
+    TResult? Function()? setLocale,
   }) {
     return saveUser?.call();
   }
@@ -2995,6 +3081,7 @@ class _$SaveUserEventImpl implements SaveUserEvent {
     TResult Function()? deleteUser,
     TResult Function()? saveUser,
     TResult Function(String? email, String? phone)? saveEmailPhone,
+    TResult Function()? setLocale,
     required TResult orElse(),
   }) {
     if (saveUser != null) {
@@ -3021,6 +3108,7 @@ class _$SaveUserEventImpl implements SaveUserEvent {
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
     required TResult Function(SaveEmailPhoneEvent value) saveEmailPhone,
+    required TResult Function(SetLocaleEvent value) setLocale,
   }) {
     return saveUser(this);
   }
@@ -3043,6 +3131,7 @@ class _$SaveUserEventImpl implements SaveUserEvent {
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
     TResult? Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult? Function(SetLocaleEvent value)? setLocale,
   }) {
     return saveUser?.call(this);
   }
@@ -3065,6 +3154,7 @@ class _$SaveUserEventImpl implements SaveUserEvent {
     TResult Function(DeleteUserEvent value)? deleteUser,
     TResult Function(SaveUserEvent value)? saveUser,
     TResult Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult Function(SetLocaleEvent value)? setLocale,
     required TResult orElse(),
   }) {
     if (saveUser != null) {
@@ -3168,6 +3258,7 @@ class _$SaveEmailPhoneEventImpl implements SaveEmailPhoneEvent {
     required TResult Function() deleteUser,
     required TResult Function() saveUser,
     required TResult Function(String? email, String? phone) saveEmailPhone,
+    required TResult Function() setLocale,
   }) {
     return saveEmailPhone(email, phone);
   }
@@ -3190,6 +3281,7 @@ class _$SaveEmailPhoneEventImpl implements SaveEmailPhoneEvent {
     TResult? Function()? deleteUser,
     TResult? Function()? saveUser,
     TResult? Function(String? email, String? phone)? saveEmailPhone,
+    TResult? Function()? setLocale,
   }) {
     return saveEmailPhone?.call(email, phone);
   }
@@ -3212,6 +3304,7 @@ class _$SaveEmailPhoneEventImpl implements SaveEmailPhoneEvent {
     TResult Function()? deleteUser,
     TResult Function()? saveUser,
     TResult Function(String? email, String? phone)? saveEmailPhone,
+    TResult Function()? setLocale,
     required TResult orElse(),
   }) {
     if (saveEmailPhone != null) {
@@ -3238,6 +3331,7 @@ class _$SaveEmailPhoneEventImpl implements SaveEmailPhoneEvent {
     required TResult Function(DeleteUserEvent value) deleteUser,
     required TResult Function(SaveUserEvent value) saveUser,
     required TResult Function(SaveEmailPhoneEvent value) saveEmailPhone,
+    required TResult Function(SetLocaleEvent value) setLocale,
   }) {
     return saveEmailPhone(this);
   }
@@ -3260,6 +3354,7 @@ class _$SaveEmailPhoneEventImpl implements SaveEmailPhoneEvent {
     TResult? Function(DeleteUserEvent value)? deleteUser,
     TResult? Function(SaveUserEvent value)? saveUser,
     TResult? Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult? Function(SetLocaleEvent value)? setLocale,
   }) {
     return saveEmailPhone?.call(this);
   }
@@ -3282,6 +3377,7 @@ class _$SaveEmailPhoneEventImpl implements SaveEmailPhoneEvent {
     TResult Function(DeleteUserEvent value)? deleteUser,
     TResult Function(SaveUserEvent value)? saveUser,
     TResult Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult Function(SetLocaleEvent value)? setLocale,
     required TResult orElse(),
   }) {
     if (saveEmailPhone != null) {
@@ -3304,12 +3400,198 @@ abstract class SaveEmailPhoneEvent implements ProfileEvent {
 }
 
 /// @nodoc
+abstract class _$$SetLocaleEventImplCopyWith<$Res> {
+  factory _$$SetLocaleEventImplCopyWith(_$SetLocaleEventImpl value, $Res Function(_$SetLocaleEventImpl) then) =
+      __$$SetLocaleEventImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$SetLocaleEventImplCopyWithImpl<$Res> extends _$ProfileEventCopyWithImpl<$Res, _$SetLocaleEventImpl>
+    implements _$$SetLocaleEventImplCopyWith<$Res> {
+  __$$SetLocaleEventImplCopyWithImpl(_$SetLocaleEventImpl _value, $Res Function(_$SetLocaleEventImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of ProfileEvent
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$SetLocaleEventImpl implements SetLocaleEvent {
+  const _$SetLocaleEventImpl();
+
+  @override
+  String toString() {
+    return 'ProfileEvent.setLocale()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType && other is _$SetLocaleEventImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() deletePhoto,
+    required TResult Function(File photoUrl) updateUserPhoto,
+    required TResult Function(String name, String dateOfBirth, String bio) updateUser,
+    required TResult Function(String email) updateUserEmail,
+    required TResult Function(String token) verifyUserEmail,
+    required TResult Function(String phone) updateUserPhone,
+    required TResult Function(String token) verifyUserPhone,
+    required TResult Function(List<String> interests) updateUserInterests,
+    required TResult Function(String preferenceName, bool value) updateNotificationPreference,
+    required TResult Function(String languagePreference) updateLanguagePreference,
+    required TResult Function(bool sharePrivateData) updateSharePrivateData,
+    required TResult Function() getUser,
+    required TResult Function() deleteUser,
+    required TResult Function() saveUser,
+    required TResult Function(String? email, String? phone) saveEmailPhone,
+    required TResult Function() setLocale,
+  }) {
+    return setLocale();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? deletePhoto,
+    TResult? Function(File photoUrl)? updateUserPhoto,
+    TResult? Function(String name, String dateOfBirth, String bio)? updateUser,
+    TResult? Function(String email)? updateUserEmail,
+    TResult? Function(String token)? verifyUserEmail,
+    TResult? Function(String phone)? updateUserPhone,
+    TResult? Function(String token)? verifyUserPhone,
+    TResult? Function(List<String> interests)? updateUserInterests,
+    TResult? Function(String preferenceName, bool value)? updateNotificationPreference,
+    TResult? Function(String languagePreference)? updateLanguagePreference,
+    TResult? Function(bool sharePrivateData)? updateSharePrivateData,
+    TResult? Function()? getUser,
+    TResult? Function()? deleteUser,
+    TResult? Function()? saveUser,
+    TResult? Function(String? email, String? phone)? saveEmailPhone,
+    TResult? Function()? setLocale,
+  }) {
+    return setLocale?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? deletePhoto,
+    TResult Function(File photoUrl)? updateUserPhoto,
+    TResult Function(String name, String dateOfBirth, String bio)? updateUser,
+    TResult Function(String email)? updateUserEmail,
+    TResult Function(String token)? verifyUserEmail,
+    TResult Function(String phone)? updateUserPhone,
+    TResult Function(String token)? verifyUserPhone,
+    TResult Function(List<String> interests)? updateUserInterests,
+    TResult Function(String preferenceName, bool value)? updateNotificationPreference,
+    TResult Function(String languagePreference)? updateLanguagePreference,
+    TResult Function(bool sharePrivateData)? updateSharePrivateData,
+    TResult Function()? getUser,
+    TResult Function()? deleteUser,
+    TResult Function()? saveUser,
+    TResult Function(String? email, String? phone)? saveEmailPhone,
+    TResult Function()? setLocale,
+    required TResult orElse(),
+  }) {
+    if (setLocale != null) {
+      return setLocale();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(DeletePhotoEvent value) deletePhoto,
+    required TResult Function(UpdateUserPhotoEvent value) updateUserPhoto,
+    required TResult Function(UpdateUserEvent value) updateUser,
+    required TResult Function(UpdateUserEmailEvent value) updateUserEmail,
+    required TResult Function(VerifyUserEmailEvent value) verifyUserEmail,
+    required TResult Function(UpdateUserPhoneEvent value) updateUserPhone,
+    required TResult Function(VerifyUserPhoneEvent value) verifyUserPhone,
+    required TResult Function(UpdateUserInterestsEvent value) updateUserInterests,
+    required TResult Function(UpdateNotificationPreferenceEvent value) updateNotificationPreference,
+    required TResult Function(UpdateLanguagePreferenceEvent value) updateLanguagePreference,
+    required TResult Function(UpdateSharePrivateDataEvent value) updateSharePrivateData,
+    required TResult Function(GetUserEvent value) getUser,
+    required TResult Function(DeleteUserEvent value) deleteUser,
+    required TResult Function(SaveUserEvent value) saveUser,
+    required TResult Function(SaveEmailPhoneEvent value) saveEmailPhone,
+    required TResult Function(SetLocaleEvent value) setLocale,
+  }) {
+    return setLocale(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(DeletePhotoEvent value)? deletePhoto,
+    TResult? Function(UpdateUserPhotoEvent value)? updateUserPhoto,
+    TResult? Function(UpdateUserEvent value)? updateUser,
+    TResult? Function(UpdateUserEmailEvent value)? updateUserEmail,
+    TResult? Function(VerifyUserEmailEvent value)? verifyUserEmail,
+    TResult? Function(UpdateUserPhoneEvent value)? updateUserPhone,
+    TResult? Function(VerifyUserPhoneEvent value)? verifyUserPhone,
+    TResult? Function(UpdateUserInterestsEvent value)? updateUserInterests,
+    TResult? Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult? Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
+    TResult? Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
+    TResult? Function(GetUserEvent value)? getUser,
+    TResult? Function(DeleteUserEvent value)? deleteUser,
+    TResult? Function(SaveUserEvent value)? saveUser,
+    TResult? Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult? Function(SetLocaleEvent value)? setLocale,
+  }) {
+    return setLocale?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(DeletePhotoEvent value)? deletePhoto,
+    TResult Function(UpdateUserPhotoEvent value)? updateUserPhoto,
+    TResult Function(UpdateUserEvent value)? updateUser,
+    TResult Function(UpdateUserEmailEvent value)? updateUserEmail,
+    TResult Function(VerifyUserEmailEvent value)? verifyUserEmail,
+    TResult Function(UpdateUserPhoneEvent value)? updateUserPhone,
+    TResult Function(VerifyUserPhoneEvent value)? verifyUserPhone,
+    TResult Function(UpdateUserInterestsEvent value)? updateUserInterests,
+    TResult Function(UpdateNotificationPreferenceEvent value)? updateNotificationPreference,
+    TResult Function(UpdateLanguagePreferenceEvent value)? updateLanguagePreference,
+    TResult Function(UpdateSharePrivateDataEvent value)? updateSharePrivateData,
+    TResult Function(GetUserEvent value)? getUser,
+    TResult Function(DeleteUserEvent value)? deleteUser,
+    TResult Function(SaveUserEvent value)? saveUser,
+    TResult Function(SaveEmailPhoneEvent value)? saveEmailPhone,
+    TResult Function(SetLocaleEvent value)? setLocale,
+    required TResult orElse(),
+  }) {
+    if (setLocale != null) {
+      return setLocale(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class SetLocaleEvent implements ProfileEvent {
+  const factory SetLocaleEvent() = _$SetLocaleEventImpl;
+}
+
+/// @nodoc
 mixin _$ProfileState {
   ProfileStatus get status => throw _privateConstructorUsedError;
   String get errorMessage => throw _privateConstructorUsedError;
   UserModel get user => throw _privateConstructorUsedError;
   String get email => throw _privateConstructorUsedError;
   String get phone => throw _privateConstructorUsedError;
+  Locale? get locale => throw _privateConstructorUsedError;
 
   /// Create a copy of ProfileState
   /// with the given fields replaced by the non-null parameter values.
@@ -3322,7 +3604,7 @@ abstract class $ProfileStateCopyWith<$Res> {
   factory $ProfileStateCopyWith(ProfileState value, $Res Function(ProfileState) then) =
       _$ProfileStateCopyWithImpl<$Res, ProfileState>;
   @useResult
-  $Res call({ProfileStatus status, String errorMessage, UserModel user, String email, String phone});
+  $Res call({ProfileStatus status, String errorMessage, UserModel user, String email, String phone, Locale? locale});
 
   $UserModelCopyWith<$Res> get user;
 }
@@ -3346,6 +3628,7 @@ class _$ProfileStateCopyWithImpl<$Res, $Val extends ProfileState> implements $Pr
     Object? user = null,
     Object? email = null,
     Object? phone = null,
+    Object? locale = freezed,
   }) {
     return _then(_value.copyWith(
       status: null == status
@@ -3368,6 +3651,10 @@ class _$ProfileStateCopyWithImpl<$Res, $Val extends ProfileState> implements $Pr
           ? _value.phone
           : phone // ignore: cast_nullable_to_non_nullable
               as String,
+      locale: freezed == locale
+          ? _value.locale
+          : locale // ignore: cast_nullable_to_non_nullable
+              as Locale?,
     ) as $Val);
   }
 
@@ -3388,7 +3675,7 @@ abstract class _$$ProfileStateImplCopyWith<$Res> implements $ProfileStateCopyWit
       __$$ProfileStateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({ProfileStatus status, String errorMessage, UserModel user, String email, String phone});
+  $Res call({ProfileStatus status, String errorMessage, UserModel user, String email, String phone, Locale? locale});
 
   @override
   $UserModelCopyWith<$Res> get user;
@@ -3410,6 +3697,7 @@ class __$$ProfileStateImplCopyWithImpl<$Res> extends _$ProfileStateCopyWithImpl<
     Object? user = null,
     Object? email = null,
     Object? phone = null,
+    Object? locale = freezed,
   }) {
     return _then(_$ProfileStateImpl(
       status: null == status
@@ -3432,6 +3720,10 @@ class __$$ProfileStateImplCopyWithImpl<$Res> extends _$ProfileStateCopyWithImpl<
           ? _value.phone
           : phone // ignore: cast_nullable_to_non_nullable
               as String,
+      locale: freezed == locale
+          ? _value.locale
+          : locale // ignore: cast_nullable_to_non_nullable
+              as Locale?,
     ));
   }
 }
@@ -3444,7 +3736,8 @@ class _$ProfileStateImpl implements _ProfileState {
       this.errorMessage = '',
       this.user = const UserModel(),
       this.email = '',
-      this.phone = ''});
+      this.phone = '',
+      this.locale});
 
   @override
   @JsonKey()
@@ -3461,10 +3754,12 @@ class _$ProfileStateImpl implements _ProfileState {
   @override
   @JsonKey()
   final String phone;
+  @override
+  final Locale? locale;
 
   @override
   String toString() {
-    return 'ProfileState(status: $status, errorMessage: $errorMessage, user: $user, email: $email, phone: $phone)';
+    return 'ProfileState(status: $status, errorMessage: $errorMessage, user: $user, email: $email, phone: $phone, locale: $locale)';
   }
 
   @override
@@ -3476,11 +3771,12 @@ class _$ProfileStateImpl implements _ProfileState {
             (identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage) &&
             (identical(other.user, user) || other.user == user) &&
             (identical(other.email, email) || other.email == email) &&
-            (identical(other.phone, phone) || other.phone == phone));
+            (identical(other.phone, phone) || other.phone == phone) &&
+            (identical(other.locale, locale) || other.locale == locale));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, status, errorMessage, user, email, phone);
+  int get hashCode => Object.hash(runtimeType, status, errorMessage, user, email, phone, locale);
 
   /// Create a copy of ProfileState
   /// with the given fields replaced by the non-null parameter values.
@@ -3497,7 +3793,8 @@ abstract class _ProfileState implements ProfileState {
       final String errorMessage,
       final UserModel user,
       final String email,
-      final String phone}) = _$ProfileStateImpl;
+      final String phone,
+      final Locale? locale}) = _$ProfileStateImpl;
 
   @override
   ProfileStatus get status;
@@ -3509,6 +3806,8 @@ abstract class _ProfileState implements ProfileState {
   String get email;
   @override
   String get phone;
+  @override
+  Locale? get locale;
 
   /// Create a copy of ProfileState
   /// with the given fields replaced by the non-null parameter values.

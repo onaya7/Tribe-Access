@@ -2,18 +2,18 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:google_sign_in/google_sign_in.dart';
 import 'package:injectable/injectable.dart';
 import 'package:tribe/core/error/failure.dart';
+import 'package:tribe/core/usecase/usecase.dart';
 import 'package:tribe/features/auth/data/models/auth_model.dart';
 import 'package:tribe/features/auth/data/models/user_model.dart';
 import 'package:tribe/features/auth/domain/usecases/googleauth_usecase.dart';
+import 'package:tribe/features/auth/domain/usecases/logout_usecase.dart';
 import 'package:tribe/features/auth/domain/usecases/register_usecase.dart';
 import 'package:tribe/features/auth/domain/usecases/updateuser_usecase.dart';
 import 'package:tribe/features/auth/domain/usecases/updateuserphone_usecase.dart';
 import 'package:tribe/features/auth/domain/usecases/verifyemail_usecase.dart';
 import 'package:tribe/features/auth/domain/usecases/verifyphone_usecase.dart';
-import 'package:tribe/utils/logger.dart';
 
 part 'auth_bloc.freezed.dart';
 part 'auth_event.dart';
@@ -28,7 +28,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     required this.verifyphoneUsecase,
     required this.updateUserUsecase,
     required this.googleAuthUsecase,
-    required this.googleSignIn,
+    required this.logoutUsecase,
   }) : super(const AuthState()) {
     on<RegisterEvent>(registerEvent);
     on<VerifyEmailEvent>(verifyEmailEvent);
@@ -37,6 +37,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<UpdateUserEvent>(updateUserEvent);
     on<SaveUserEvent>(saveUserEvent);
     on<GoogleAuthEvent>(googleAuthEvent);
+    on<LogoutEvent>(logoutEvent);
   }
   final RegisterUsecase registerUsecase;
   final VerifyemailUsecase verifyemailUsecase;
@@ -44,7 +45,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final VerifyphoneUsecase verifyphoneUsecase;
   final UpdateUserUsecase updateUserUsecase;
   final GoogleAuthUsecase googleAuthUsecase;
-  final GoogleSignIn googleSignIn;
+  final LogoutUsecase logoutUsecase;
 
   // This method is called when the RegisterEvent is dispatched
   FutureOr<void> registerEvent(
@@ -195,48 +196,42 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   FutureOr<void> googleAuthEvent(GoogleAuthEvent event, Emitter<AuthState> emit) async {
     emit(state.copyWith(status: AuthStatus.googleAuthLoading));
 
-    try {
-      final user = await googleSignIn.signIn();
-      if (user == null) {
-        throw Exception('Google sign-in aborted');
-      }
+    final result = await googleAuthUsecase(NoParams());
 
-      final googleAuth = await user.authentication;
-      logger.i(googleAuth.idToken);
+    result.fold(
+      (failure) {
+        emit(
+          state.copyWith(
+            status: AuthStatus.googleAuthError,
+            errorMessage: ConvertFailureToString()(failure),
+          ),
+        );
+      },
+      (authModel) {
+        emit(state.copyWith(
+          status: AuthStatus.googleAuthSuccess,
+          authModel: authModel,
+        ));
+      },
+    );
+  }
 
-      final result = await googleAuthUsecase(
-        GoogleAuthParams(
-          email: user.email,
-          googleId: user.id,
-          name: user.displayName ?? '',
-          picture: user.photoUrl ?? '',
-        ),
-      );
-
-      result.fold(
-        (failure) {
-          emit(
-            state.copyWith(
-              status: AuthStatus.googleAuthError,
-              errorMessage: ConvertFailureToString()(failure),
-            ),
-          );
-        },
-        (authModel) {
-          emit(state.copyWith(
-            status: AuthStatus.googleAuthSuccess,
-            authModel: authModel,
-          ));
-        },
-      );
-    } catch (e) {
-      logger.e(e);
-      emit(
-        state.copyWith(
-          status: AuthStatus.googleAuthError,
-          errorMessage: 'Google Auth Error',
-        ),
-      );
-    }
+  // This method is called when the LogoutEvent is dispatched
+  FutureOr<void> logoutEvent(LogoutEvent event, Emitter<AuthState> emit) async {
+    emit(state.copyWith(status: AuthStatus.logoutLoading));
+    final result = await logoutUsecase(NoParams());
+    result.fold(
+      (failure) {
+        emit(
+          state.copyWith(
+            status: AuthStatus.logoutError,
+            errorMessage: ConvertFailureToString()(failure),
+          ),
+        );
+      },
+      (success) {
+        emit(state.copyWith(status: AuthStatus.logoutSuccess));
+      },
+    );
   }
 }

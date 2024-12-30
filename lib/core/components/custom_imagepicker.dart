@@ -51,7 +51,7 @@ class CustomImagePicker {
                           ),
                     ),
                     IconButton(
-                      onPressed: () => UiHelpers.popPage(),
+                      onPressed: () => UiHelpers.popPage(context),
                       icon: const Icon(Icons.cancel),
                     )
                   ],

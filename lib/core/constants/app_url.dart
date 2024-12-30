@@ -13,6 +13,15 @@ class AppUrl {
   static String verifyPhone = '/api/v1/user/verify-phone';
   static String updateUser = '/api/v1/user/update-user';
   static String googleAuth = '/api/v1/user/google-auth';
+  static String logout = '/api/v1/user/logout';
+
+  // Home Endpoints ------------------------------------------------------------
+  static String allEvents = '/api/v1/events/all-events';
+  static String getEvent = '/api/v1/events/get-event';
+  static String searchEvent = '/api/v1/events/search';
+
+  // YourEvent Endpoints ------------------------------------------------------------
+  static String getUserEvents = '/api/v1/events/get-user-events';
 
   // Profile Endpoints ------------------------------------------------------------
   static String deletePhoto = '/api/v1/user/delete-user-picture';

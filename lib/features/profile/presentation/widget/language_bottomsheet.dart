@@ -81,10 +81,11 @@ class _BottomSheetState extends State<BottomSheet> {
       child: Column(
         children: [
           ListView.separated(
+            padding: EdgeInsets.zero,
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: details.length,
-            separatorBuilder: (context, index) => AppSizes.h(15),
+            separatorBuilder: (context, index) => AppSizes.h(10),
             itemBuilder: (context, index) {
               return LangCheckboxRow(
                 title: details[index]['title'] as String,
@@ -100,7 +101,7 @@ class _BottomSheetState extends State<BottomSheet> {
               );
             },
           ),
-          AppSizes.h(5),
+          AppSizes.h(20),
           SizedBox(
             width: double.infinity,
             child: CustomButton(

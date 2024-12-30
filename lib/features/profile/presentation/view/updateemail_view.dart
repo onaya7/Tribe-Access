@@ -48,12 +48,16 @@ class _UpdateEmailViewState extends State<UpdateEmailView> {
       body: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
           if (state.status == ProfileStatus.updateUserEmailError) {
-            UiHelpers.showToast('error', l10n.updateuseremailerror);
+            if (state.errorMessage.startsWith('Please')) {
+              UiHelpers.showToast(context, 'error', l10n.internetError);
+            } else {
+              UiHelpers.showToast(context, 'error', l10n.updateuseremailerror);
+            }
           } else if (state.status == ProfileStatus.updateUserEmailSuccess) {
             context.read<ProfileBloc>().add(ProfileEvent.saveEmailPhone(
                   email: _textController.text,
                 ));
-            UiHelpers.navigateToPage(RoutesManager.verifyEmailRoute);
+            UiHelpers.navigateToPage(context, RoutesPath.verifyEmailRoute);
           }
         },
         builder: (context, state) {

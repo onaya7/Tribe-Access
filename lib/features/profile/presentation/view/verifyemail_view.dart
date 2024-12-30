@@ -47,11 +47,15 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
       body: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
           if (state.status == ProfileStatus.verifyUserEmailError) {
-            UiHelpers.showToast('error', l10n.verifyEmailError);
+            if (state.errorMessage.startsWith('Please')) {
+              UiHelpers.showToast(context, 'error', l10n.internetError);
+            } else {
+              UiHelpers.showToast(context, 'error', l10n.verifyEmailError);
+            }
           } else if (state.status == ProfileStatus.verifyUserEmailSuccess) {
             context.read<ProfileBloc>().add(const ProfileEvent.getUser());
-            UiHelpers.popPage();
-            UiHelpers.popPage();
+            UiHelpers.popPage(context);
+            UiHelpers.popPage(context);
           }
         },
         builder: (context, state) {

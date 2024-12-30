@@ -212,7 +212,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get usesystemlang => 'Utiliser la Langue du Système';
 
   @override
-  String get selectlang => 'Sélectionner la Langue';
+  String get selectlang => 'S��lectionner la Langue';
 
   @override
   String get english => 'Anglais';
@@ -423,4 +423,49 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get delete => 'Supprimer';
+
+  @override
+  String get logout => 'Déconnexion';
+
+  @override
+  String get internetError => 'Vérifiez votre connexion Internet.';
+
+  @override
+  String get explore => 'Explorer';
+
+  @override
+  String get happeningnow => 'En ce moment';
+
+  @override
+  String get djs => 'DJs';
+
+  @override
+  String get concerts => 'Concerts';
+
+  @override
+  String get getEventError => 'Échec de l\'obtention des événements';
+
+  @override
+  String get all => 'Tous';
+
+  @override
+  String get attending => 'Participant';
+
+  @override
+  String get saved => 'Enregistré';
+
+  @override
+  String get noEvent => 'Vous n\'avez actuellement aucun événement';
+
+  @override
+  String get noEventDesc => 'Revenez plus tard pour de nouveaux événements';
+
+  @override
+  String get noEventArround => 'Aucun événement autour de vous';
+
+  @override
+  String get noEventRightNow => 'Aucun événement pour le moment';
+
+  @override
+  String get search => 'Recherche';
 }

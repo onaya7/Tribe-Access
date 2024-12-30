@@ -472,7 +472,7 @@
       }
     }
   },
-"updatephonenumber": "Actualizar número de teléfono",
+  "updatephonenumber": "Actualizar número de teléfono",
   "@updatephonenumber": {
     "description": "Texto para el botón 'Actualizar número de teléfono'"
   },
@@ -492,7 +492,7 @@
   "@verifyphonenumber": {
     "description": "Texto para el botón 'Verificar número de teléfono'"
   },
- "verifyphonenumberdesc": "Ingrese el código de verificación que enviamos a {phone}",
+  "verifyphonenumberdesc": "Ingrese el código de verificación que enviamos a {phone}",
   "@verifyphonenumberdesc": {
     "description": "Descripción para el campo 'Verificar número de teléfono'.",
     "placeholders": {
@@ -579,5 +579,65 @@
   "delete": "Eliminar",
   "@delete": {
     "description": "Texto para el botón 'Eliminar'"
+  },
+  "logout": "Cerrar Sesión",
+  "@logout": {
+    "description": "Texto para el botón 'Cerrar Sesión'"
+  },
+  "internetError": "Error de conexión a Internet",
+  "@internetError": {
+    "description": "Mensaje de error mostrado cuando no hay conexión a Internet"
+  },
+  "explore": "Explorar",
+  "@explore": {
+    "description": "Texto para la pestaña 'Explorar'"
+  },
+  "happeningnow": "Ocurriendo ahora",
+  "@happeningnow": {
+    "description": "Texto para la pestaña 'Ocurriendo ahora'"
+  },
+  "djs": "DJs",
+  "@djs": {
+    "description": "Texto para la pestaña 'DJs'"
+  },
+  "concerts": "Conciertos",
+  "@concerts": {
+    "description": "Texto para la pestaña 'Conciertos'"
+  },
+  "getEventError": "Error al obtener eventos",
+  "@getEventError": {
+    "description": "Mensaje de error mostrado cuando hay un error al obtener eventos"
+  },
+  "all": "Todos",
+  "@all": {
+    "description": "Texto para el botón 'Todos'"
+  },
+  "attending": "Asistiendo",
+  "@attending": {
+    "description": "Texto para el botón 'Asistiendo'"
+  },
+  "saved": "Guardado",
+  "@saved": {
+    "description": "Texto para el botón 'Guardado'"
+  },
+  "noEvent": "Actualmente no tienes eventos",
+  "@noEvent": {
+    "description": "Mensaje de error mostrado cuando no hay eventos"
+  },
+  "noEventDesc": "Vuelve más tarde para nuevos eventos",
+  "@noEventDesc": {
+    "description": "Descripción para el mensaje sin eventos"
+  },
+  "noEventArround": "No hay eventos a tu alrededor",
+  "@noEventArround": {
+    "description": "Mensaje de error mostrado cuando no hay eventos a tu alrededor"
+  },
+  "noEventRightNow": "No hay eventos en este momento",
+  "@noEventRightNow": {
+    "description": "Mensaje de error mostrado cuando no hay eventos en este momento"
+  },
+  "search": "Buscar",
+  "@search": {
+    "description": "Texto para el botón 'Buscar'"
   }
 }

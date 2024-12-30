@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:dio_smart_retry/dio_smart_retry.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:injectable/injectable.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:tribe/core/constants/app_url.dart';
@@ -35,12 +36,9 @@ abstract class AuthRemoteDatasource {
     required List<String> interests,
   });
 
-  Future<AuthModel> googleAuth({
-    required String email,
-    required String googleId,
-    required String name,
-    required String picture,
-  });
+  Future<AuthModel> googleAuth();
+
+  Future<bool> logout();
 }
 
 final PrettyDioLogger _prettyDioLogger = PrettyDioLogger(
@@ -64,6 +62,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
     required this.networkInfo,
     required this.localDataStorage,
     required this.dio,
+    required this.googleSignIn,
   }) : super() {
     dio.interceptors.add(_prettyDioLogger);
     dio.interceptors.add(_retryInterceptor);
@@ -78,6 +77,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
   final Dio dio;
   late final ApiClient client;
   late final InternetSafeRunner internetSafeRunner;
+  final GoogleSignIn googleSignIn;
 
   @override
   Future<bool> register({
@@ -85,7 +85,9 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
   }) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
+        final locale = await localDataStorage.getUserDetails();
         final result = await client.postRequest(
+          language: locale.languagePreference ?? 'en',
           path: AppUrl.register,
           body: {
             'email': email,
@@ -102,7 +104,10 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
   }) {
     return internetSafeRunner<AuthModel>(
       safeCallback: () async {
+        final locale = await localDataStorage.getUserDetails();
+
         final result = await client.postRequest(
+          language: locale.languagePreference ?? 'en',
           path: AppUrl.verifyEmail,
           body: {
             'token': token,
@@ -120,9 +125,11 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
   }) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
+        final locale = await localDataStorage.getUserDetails();
         final userToken = await localDataStorage.getAccessToken();
         logger.d('userToken: $userToken');
         final result = await client.putRequest(
+          language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
           path: AppUrl.updateUserPhone,
           body: {
@@ -140,9 +147,11 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
   }) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
+        final locale = await localDataStorage.getUserDetails();
         final userToken = await localDataStorage.getAccessToken();
         logger.d('userToken: $userToken');
         final result = await client.postRequest(
+          language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
           path: AppUrl.verifyPhone,
           body: {
@@ -163,9 +172,11 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
   }) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
+        final locale = await localDataStorage.getUserDetails();
         final userToken = await localDataStorage.getAccessToken();
         logger.d('userToken: $userToken');
         final result = await client.putRequest(
+          language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
           path: AppUrl.updateUser,
           body: {
@@ -181,25 +192,34 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
   }
 
   @override
-  Future<AuthModel> googleAuth({
-    required String email,
-    required String googleId,
-    required String name,
-    required String picture,
-  }) {
+  Future<AuthModel> googleAuth() {
     return internetSafeRunner<AuthModel>(
       safeCallback: () async {
+        final locale = await localDataStorage.getUserDetails();
+        final user = await googleSignIn.signIn();
         final result = await client.postRequest(
+          language: locale.languagePreference ?? 'en',
           path: AppUrl.googleAuth,
           body: {
-            'email': email,
-            'googleId': googleId,
-            'name': name,
-            'picture': picture,
+            'email': user?.email ?? '',
+            'googleId': user?.id ?? '',
+            'name': user?.displayName ?? '',
+            'picture': user?.photoUrl ?? '',
           },
         );
         final data = result.response.data['data'] as Map<String, dynamic>;
         return AuthModel.fromJson(data);
+      },
+    );
+  }
+
+  @override
+  Future<bool> logout() {
+    return internetSafeRunner<bool>(
+      safeCallback: () async {
+        final userToken = await localDataStorage.getAccessToken();
+        final result = await client.getRequest(token: 'Bearer $userToken', path: AppUrl.logout, query: {});
+        return result.response.statusCode == HttpStatus.ok;
       },
     );
   }

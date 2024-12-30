@@ -128,21 +128,29 @@ class _SignUpViewState extends State<SignUpView> {
       body: BlocConsumer<AuthBloc, AuthState>(
         listener: (context, state) {
           if (state.status == AuthStatus.updateUserPhoneError) {
-            UiHelpers.showToast('error', l10n.toastPhoneError);
+            if (state.errorMessage.startsWith('Please')) {
+              UiHelpers.showToast(context, 'error', l10n.internetError);
+            } else {
+              UiHelpers.showToast(context, 'error', l10n.toastPhoneError);
+            }
           } else if (state.status == AuthStatus.updateUserPhoneSuccess) {
             _pageController.nextPage(
               duration: const Duration(milliseconds: 200),
               curve: Curves.easeInOut,
             );
           } else if (state.status == AuthStatus.verifyPhoneError) {
-            UiHelpers.showToast('error', l10n.verifyPhoneError);
+            if (state.errorMessage.startsWith('Please')) {
+              UiHelpers.showToast(context, 'error', l10n.internetError);
+            } else {
+              UiHelpers.showToast(context, 'error', l10n.verifyPhoneError);
+            }
           } else if (state.status == AuthStatus.verifyPhoneSuccess) {
             _pageController.nextPage(
               duration: const Duration(milliseconds: 200),
               curve: Curves.easeInOut,
             );
           } else if (state.status == AuthStatus.saveUserSuccess) {
-            UiHelpers.navigateToPage(RoutesManager.topicRoute);
+            UiHelpers.navigateToPage(context, RoutesPath.topicRoute);
           }
         },
         builder: (context, state) {

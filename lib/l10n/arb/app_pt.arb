@@ -579,6 +579,65 @@
     "delete": "Excluir",
     "@delete": {
       "description": "Texto para o botão 'Excluir'"
+    },
+    "logout": "Sair",
+    "@logout": {
+      "description": "Texto para o botão 'Sair'"
+    },
+    "internetError": "Erro de conexão com a internet",
+    "@internetError": {
+      "description": "Mensagem de erro exibida quando há um erro de conexão com a internet"
+    },
+    "explore": "Explorar",
+    "@explore": {
+      "description": "Texto para o botão 'Explorar'"
+    },
+    "happeningnow": "Acontecendo Agora",
+    "@happeningnow": {
+      "description": "Texto para o botão 'Acontecendo Agora'"
+    },
+    "djs": "DJs",
+    "@djs": {
+      "description": "Texto para o botão 'DJs'"
+    },
+    "concerts": "Concertos",
+    "@concerts": {
+      "description": "Texto para o botão 'Concertos'"
+    },
+    "getEventError": "Falha ao obter eventos",
+    "@getEventError": {
+      "description": "Mensagem de erro mostrada quando há um erro ao obter eventos"
+    },
+    "all": "Todos",
+    "@all": {
+      "description": "Texto para o botão 'Todos'"
+    },
+    "attending": "Participando",
+    "@attending": {
+      "description": "Texto para o botão 'Participando'"
+    },
+    "saved": "Salvo",
+    "@saved": {
+      "description": "Texto para o botão 'Salvo'"
+    },
+    "noEvent": "Você não tem eventos no momento",
+    "@noEvent": {
+      "description": "Mensagem de erro exibida quando não há eventos"
+    },
+    "noEventDesc": "Volte mais tarde para novos eventos",
+    "@noEventDesc": {
+      "description": "Descrição para a mensagem de nenhum evento"
+    },
+    "noEventArround": "Não há eventos ao seu redor",
+    "@noEventArround": {
+      "description": "Mensagem de erro exibida quando não há eventos ao seu redor"
+    },
+    "noEventRightNow": "Não há eventos agora",
+    "@noEventRightNow": {
+      "description": "Mensagem de erro exibida quando não há eventos agora"
+    },
+    "search": "Pesquisar",
+    "@search": {
+      "description": "Texto para o botão 'Pesquisar'"
     }
   }
-  
