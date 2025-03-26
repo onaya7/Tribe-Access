@@ -84,7 +84,8 @@ class HomeEventCardState extends State<HomeEventCard> {
   }
 
   Widget _buildImageCard() {
-    final imageUrls = widget.imageUrls.isEmpty ? [Assets.images.img1.path] : widget.imageUrls;
+    final imageUrls =
+        widget.imageUrls.isEmpty ? ['https://static.thenounproject.com/png/2932881-200.png'] : widget.imageUrls;
     return Container(
       height: 484,
       width: double.infinity,

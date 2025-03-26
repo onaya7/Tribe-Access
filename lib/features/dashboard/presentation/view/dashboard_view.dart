@@ -1,14 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tribe/app/data/models/pushnotification_model.dart';
+import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/components/custom_navigationbar.dart';
 import 'package:tribe/core/components/custom_scaffold.dart';
 import 'package:tribe/core/constants/enums.dart';
+import 'package:tribe/core/helpers/ui_helpers.dart';
+import 'package:tribe/core/injections/injection.dart';
+import 'package:tribe/core/services/firebase/firebasemessaging_service.dart';
 import 'package:tribe/features/home/presentation/bloc/home_bloc.dart';
 import 'package:tribe/features/home/presentation/view/home.dart';
 import 'package:tribe/features/profile/presentation/view/profile.dart';
 import 'package:tribe/features/radar/presentation/view/radar.dart';
 import 'package:tribe/features/yourevent/presentation/bloc/yourevent_bloc.dart';
 import 'package:tribe/features/yourevent/presentation/view/yourevent.dart';
+import 'package:tribe/utils/logger.dart';
 
 class DashboardView extends StatefulWidget {
   const DashboardView({super.key});
@@ -25,11 +31,15 @@ class _DashboardViewState extends State<DashboardView> {
     _currentTab = DashboardTab.home;
     super.initState();
     initialize();
+    // _handleDeepLinking();
+    _handleNotification();
+    // _navigateBasedOnState();
   }
 
   void initialize() {
     context.read<HomeBloc>().add(const GetEventWithLimitEvent(page: '1', limit: '10'));
     context.read<YoureventBloc>().add(const GetUserEvent(status: 'all'));
+    context.read<HomeBloc>().add(const GetNotificationsEvent());
   }
 
   void _goToTab(DashboardTab tabItem) {
@@ -76,5 +86,47 @@ class _DashboardViewState extends State<DashboardView> {
         ),
       ),
     );
+  }
+
+  void _handleNotification() {
+    _handleInitialMessage();
+    _handleOnMessageOpenedApp();
+  }
+
+  Future<void> _handleInitialMessage() async {
+    final firebaseMessagingService = sl<FirebaseMessagingService>();
+    final initialMessage = await firebaseMessagingService.initialMessage();
+    if (initialMessage != null) {
+      logger.i('initialMessage: $initialMessage');
+      // UiHelpers.navigateToPage(context, RoutesName.eventDetailsRoute,
+      //     pathParameters: {'eventId': '67781b720eeab181686b1ca8'});
+    } else {
+      logger.i('initialMessage: null');
+      // UiHelpers.navigateToPage(context, RoutesName.eventDetailsRoute,
+      //     pathParameters: {'eventId': '67781b720eeab181686b1ca8'});
+    }
+  }
+
+  Future<void> _handleOnMessageOpenedApp() async {
+    final firebaseMessagingService = sl<FirebaseMessagingService>();
+    firebaseMessagingService.onMessageOpenedApp((onMessageOpenedApp) {
+      if (onMessageOpenedApp.notification != null) {
+        final data = PushNotificationModel.fromJson(onMessageOpenedApp.data);
+        logger.i(data.toJson());
+        if (data.screen == 'event-details') {
+          UiHelpers.navigateToPage(
+            context,
+            RoutesName.eventDetailsRoute,
+            pathParameters: {'eventId': data.eventId ?? ''},
+          );
+        } else {
+          logger.i('No screen found');
+        }
+      } else {
+        logger.i('onMessageOpenedApp: null');
+        // UiHelpers.navigateToPage(context, RoutesName.eventDetailsRoute,
+        //     pathParameters: {'eventId': '67781b720eeab181686b1ca8'});
+      }
+    });
   }
 }

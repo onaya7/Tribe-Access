@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tribe/config/navigators/routes_manager.dart';
+import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/components/custom_appbar.dart';
 import 'package:tribe/core/components/custom_button.dart';
 import 'package:tribe/core/components/custom_inputfield.dart';
@@ -55,7 +55,7 @@ class _ConfirmDeletionViewState extends State<ConfirmDeletionView> {
               UiHelpers.showToast(context, 'error', l10n.deleteAccountError);
             }
           } else if (state.status == ProfileStatus.deleteUserSuccess) {
-            UiHelpers.navigateToPageAndRemoveUntil(context, RoutesPath.onboardingRoute);
+            UiHelpers.navigateToPageAndRemoveUntil(context, RoutesName.onboardingRoute);
           }
         },
         builder: (context, state) {

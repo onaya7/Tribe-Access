@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:tribe/config/navigators/routes_manager.dart';
+import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/components/custom_appbar.dart';
 import 'package:tribe/core/components/custom_button.dart';
 import 'package:tribe/core/components/custom_inputfield.dart';
@@ -109,7 +110,7 @@ class _SignInViewState extends State<SignInView> {
             }
           } else if (state.status == AuthStatus.verifyEmailSuccess) {
             if (state.authModel?.user?.phoneVerified != true) {
-              UiHelpers.navigateToPage(context, RoutesPath.signUpRoute);
+              UiHelpers.navigateToPage(context, RoutesName.signUpRoute);
             } else {
               context.read<ProfileBloc>().add(const ProfileEvent.saveUser());
               UiHelpers.navigateToPageAndRemoveUntil(

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:tribe/config/navigators/navigators.dart';
+import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/components/custom_appbar.dart';
 import 'package:tribe/core/components/custom_button.dart';
 import 'package:tribe/core/components/custom_scaffold.dart';
@@ -60,7 +60,7 @@ class AccountDeletionView extends StatelessWidget {
                   backgroundColor:
                       (Theme.of(context).brightness == Brightness.light ? AppColor.white : Colors.transparent),
                   borderColor: (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.grey100),
-                  onPressed: () => UiHelpers.navigateToPage(context, RoutesPath.confirmDeletionRoute),
+                  onPressed: () => UiHelpers.navigateToPage(context, RoutesName.confirmDeletionRoute),
                 ),
               )
             ],

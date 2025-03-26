@@ -1,1 +1,1 @@
-fix: events and live map Api implementation update #2
+feat: notifications and search ui and Api implementation update #1

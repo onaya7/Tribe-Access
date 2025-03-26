@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
-import 'package:tribe/config/navigators/routes_manager.dart';
+import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/components/custom_appbar.dart';
 import 'package:tribe/core/components/custom_button.dart';
 import 'package:tribe/core/components/custom_scaffold.dart';
@@ -62,7 +62,7 @@ class _TopicViewState extends State<TopicView> {
               UiHelpers.showToast(context, 'error', l10n.updateIntrestErrror);
             }
           } else if (state.status == AuthStatus.updateUserSuccess) {
-            UiHelpers.navigateToPage(context, RoutesPath.welcomeRoute);
+            UiHelpers.navigateToPage(context, RoutesName.welcomeRoute);
           }
         },
         builder: (context, state) {

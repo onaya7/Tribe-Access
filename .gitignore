@@ -118,3 +118,4 @@ app.*.map.json
 .stg.env
 .prd.env
 
+.qodo

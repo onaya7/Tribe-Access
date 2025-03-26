@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/components/custom_pagetransformer.dart';
 import 'package:tribe/core/components/custom_scaffold.dart';
 import 'package:tribe/core/components/customblurbg.dart';
-import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
+import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/features/home/presentation/bloc/home_bloc.dart';
 import 'package:tribe/features/home/presentation/widget/concerts.dart';
 import 'package:tribe/features/home/presentation/widget/djs.dart';
@@ -13,6 +14,7 @@ import 'package:tribe/features/home/presentation/widget/explore.dart';
 import 'package:tribe/features/home/presentation/widget/happennow.dart';
 import 'package:tribe/features/home/presentation/widget/homeappbarfilter.dart';
 import 'package:tribe/features/home/presentation/widget/notificationicon.dart';
+import 'package:tribe/features/home/presentation/widget/searchinputfield.dart';
 import 'package:tribe/gen/assets.gen.dart';
 import 'package:tribe/l10n/l10n.dart';
 
@@ -83,7 +85,14 @@ class _HomeState extends State<Home> {
                       padding: const EdgeInsets.only(left: 10, right: 0, bottom: 10),
                       child: Row(
                         children: [
-                          const NotificationIcon(hasNotification: true),
+                          BlocBuilder<HomeBloc, HomeState>(
+                            builder: (context, state) {
+                              final notifications = state.notifications ?? [];
+                              return NotificationIcon(
+                                hasNotification: notifications.isNotEmpty,
+                              );
+                            },
+                          ),
                           AppSizes.w(8),
                           HomeAppBarFilter(
                             selectedIndex: _selectedIndex,
@@ -124,31 +133,16 @@ class _HomeState extends State<Home> {
           );
         },
         child: _showFab
-            ? Container(
+            ? Padding(
                 key: ValueKey<bool>(_showFab),
-                color: Colors.transparent,
                 padding: const EdgeInsets.all(20),
-                child: Container(
-                  width: AppSizes.screenWidth(context),
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                  decoration: BoxDecoration(
-                    color: Colors.black,
-                    borderRadius: BorderRadius.circular(50),
-                    border: Border.all(color: AppColor.gray10.withOpacity(0.5), width: 1),
-                  ),
-                  child: Row(
-                    children: [
-                      Assets.icons.search.svg(),
-                      AppSizes.w(8),
-                      Text(
-                        l10n.search,
-                        style: TextStyle(
-                          color: AppColor.gray1,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ],
+                child: GestureDetector(
+                  onTap: () => UiHelpers.navigateToPage(context, RoutesName.searchRoute),
+                  child: SearchInputField(
+                    prefixIconPath: Assets.icons.search.path,
+                    hintText: l10n.search,
+                    enabled: false,
+                    fillColor: Colors.black,
                   ),
                 ),
               )

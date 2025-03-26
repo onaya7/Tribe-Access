@@ -9,6 +9,8 @@ import 'package:tribe/core/constants/app_url.dart';
 import 'package:tribe/core/local_data/local_data_storage.dart';
 import 'package:tribe/core/network_info/api_client.dart';
 import 'package:tribe/core/network_info/network_info.dart';
+import 'package:tribe/core/services/firebase/firebasemessaging_service.dart';
+import 'package:tribe/core/services/location/location_service.dart';
 import 'package:tribe/features/auth/data/models/auth_model.dart';
 import 'package:tribe/utils/internet_safe_runner.dart';
 import 'package:tribe/utils/logger.dart';
@@ -63,6 +65,8 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
     required this.localDataStorage,
     required this.dio,
     required this.googleSignIn,
+    required this.firebaseMessagingService,
+    required this.locationService,
   }) : super() {
     dio.interceptors.add(_prettyDioLogger);
     dio.interceptors.add(_retryInterceptor);
@@ -78,6 +82,8 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
   late final ApiClient client;
   late final InternetSafeRunner internetSafeRunner;
   final GoogleSignIn googleSignIn;
+  final FirebaseMessagingService firebaseMessagingService;
+  final LocationService locationService;
 
   @override
   Future<bool> register({
@@ -104,13 +110,21 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
   }) {
     return internetSafeRunner<AuthModel>(
       safeCallback: () async {
+        final fcmToken = await firebaseMessagingService.getToken();
+        final position = await locationService.determineUserPosition();
+        final latitude = position?.latitude ?? 0;
+        final longitude = position?.longitude ?? 0;
         final locale = await localDataStorage.getUserDetails();
-
         final result = await client.postRequest(
           language: locale.languagePreference ?? 'en',
           path: AppUrl.verifyEmail,
           body: {
             'token': token,
+            'fcmToken': fcmToken,
+            'location': {
+              'type': 'Point',
+              'coordinates': [latitude, longitude]
+            }
           },
         );
         final data = result.response.data['data'] as Map<String, dynamic>;
@@ -195,6 +209,10 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
   Future<AuthModel> googleAuth() {
     return internetSafeRunner<AuthModel>(
       safeCallback: () async {
+        final fcmToken = await firebaseMessagingService.getToken();
+        final position = await locationService.determineUserPosition();
+        final latitude = position?.latitude ?? 0;
+        final longitude = position?.longitude ?? 0;
         final locale = await localDataStorage.getUserDetails();
         final user = await googleSignIn.signIn();
         final result = await client.postRequest(
@@ -205,6 +223,11 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
             'googleId': user?.id ?? '',
             'name': user?.displayName ?? '',
             'picture': user?.photoUrl ?? '',
+            'fcmToken': fcmToken,
+            'location': {
+              'type': 'Point',
+              'coordinates': [latitude, longitude]
+            }
           },
         );
         final data = result.response.data['data'] as Map<String, dynamic>;

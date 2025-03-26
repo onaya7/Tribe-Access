@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:tribe/config/navigators/navigators.dart';
+import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/components/custom_appbar.dart';
 import 'package:tribe/core/components/custom_button.dart';
 import 'package:tribe/core/components/custom_circularavatar.dart';
@@ -274,7 +275,7 @@ class _EditProfileViewState extends State<EditProfileView> {
                           CustomInputFieldLabel(
                             label: l10n.email,
                             content: l10n.change,
-                            onTap: () => UiHelpers.navigateToPage(context, RoutesPath.updateEmailRoute),
+                            onTap: () => UiHelpers.navigateToPage(context, RoutesName.updateEmailRoute),
                           ),
                           AppSizes.h(10),
                           CustomInputField(

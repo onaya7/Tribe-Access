@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
-import 'package:tribe/config/navigators/routes_manager.dart';
+import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/components/custom_button.dart';
 import 'package:tribe/core/components/custom_scaffold.dart';
 import 'package:tribe/core/constants/app_color.dart';
@@ -39,10 +39,10 @@ class _OnBoardingViewState extends State<OnBoardingView> {
             }
           } else if (state.status == AuthStatus.googleAuthSuccess) {
             if (state.authModel?.user?.phoneVerified != true) {
-              UiHelpers.navigateToPage(context, RoutesPath.signUpRoute);
+              UiHelpers.navigateToPage(context, RoutesName.signUpRoute);
             } else {
               context.read<ProfileBloc>().add(const ProfileEvent.saveUser());
-              UiHelpers.navigateToPageAndRemoveUntil(context, RoutesPath.dashboardRoute);
+              UiHelpers.navigateToPageAndRemoveUntil(context, RoutesName.dashboardRoute);
             }
           }
         },
@@ -109,7 +109,7 @@ class _OnBoardingViewState extends State<OnBoardingView> {
                         leadingIconPath: Assets.icons.mail.path,
                         textColor: AppColor.gray12,
                         backgroundColor: AppColor.gray5,
-                        onPressed: () => UiHelpers.navigateToPage(context, RoutesPath.signInRoute),
+                        onPressed: () => UiHelpers.navigateToPage(context, RoutesName.signInRoute),
                       ).animate().fadeIn(
                             delay: 300.ms,
                             duration: 1000.ms,

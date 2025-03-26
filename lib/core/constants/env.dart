@@ -5,4 +5,5 @@ class Env {
   static String appName = dotenv.env['APP_NAME']!;
   static String apiBaseUrl = dotenv.env['BASE_URL']!;
   static String tribeDb = dotenv.env['TRIBE_DB']!;
+  static String googleApiKey = dotenv.env['GOOGLE_API_KEY']!;
 }

@@ -44,11 +44,25 @@ class $AssetsIconsGen {
   /// File path: assets/icons/bookmark.svg
   SvgGenImage get bookmark => const SvgGenImage('assets/icons/bookmark.svg');
 
+  /// File path: assets/icons/bookmark2.svg
+  SvgGenImage get bookmark2 => const SvgGenImage('assets/icons/bookmark2.svg');
+
   /// File path: assets/icons/calendar.svg
   SvgGenImage get calendar => const SvgGenImage('assets/icons/calendar.svg');
 
+  /// File path: assets/icons/check-circle.svg
+  SvgGenImage get checkCircle =>
+      const SvgGenImage('assets/icons/check-circle.svg');
+
+  /// File path: assets/icons/check-circled.svg
+  SvgGenImage get checkCircled =>
+      const SvgGenImage('assets/icons/check-circled.svg');
+
   /// File path: assets/icons/clock.svg
   SvgGenImage get clock => const SvgGenImage('assets/icons/clock.svg');
+
+  /// File path: assets/icons/flag.svg
+  SvgGenImage get flag => const SvgGenImage('assets/icons/flag.svg');
 
   /// File path: assets/icons/google.svg
   SvgGenImage get google => const SvgGenImage('assets/icons/google.svg');
@@ -84,8 +98,14 @@ class $AssetsIconsGen {
   /// File path: assets/icons/mail.svg
   SvgGenImage get mail => const SvgGenImage('assets/icons/mail.svg');
 
+  /// File path: assets/icons/minus.svg
+  SvgGenImage get minus => const SvgGenImage('assets/icons/minus.svg');
+
   /// File path: assets/icons/phone.svg
   SvgGenImage get phone => const SvgGenImage('assets/icons/phone.svg');
+
+  /// File path: assets/icons/plus.svg
+  SvgGenImage get plus => const SvgGenImage('assets/icons/plus.svg');
 
   /// File path: assets/icons/search.svg
   SvgGenImage get search => const SvgGenImage('assets/icons/search.svg');
@@ -99,8 +119,12 @@ class $AssetsIconsGen {
         appLogo,
         arrowBack,
         bookmark,
+        bookmark2,
         calendar,
+        checkCircle,
+        checkCircled,
         clock,
+        flag,
         google,
         iconEvents,
         iconEvents2,
@@ -111,7 +135,9 @@ class $AssetsIconsGen {
         iconProfile,
         iconProfile2,
         mail,
+        minus,
         phone,
+        plus,
         search,
         share2
       ];

@@ -65,26 +65,27 @@ class CustomNavigationBarState extends State<CustomNavigationBar> {
   }
 
   Widget _oldNavBar(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.only(bottom: 10),
-      margin: const EdgeInsets.only(top: 10),
-      height: 58,
-      decoration: BoxDecoration(
-        color: Theme.of(context).brightness == Brightness.dark ? AppColor.black : AppColor.white,
-        boxShadow: [
-          BoxShadow(
-            color: Theme.of(context).brightness == Brightness.dark
-                ? AppColor.black.withOpacity(0.1)
-                : AppColor.black.withOpacity(0.1),
-            spreadRadius: 1,
-            blurRadius: Theme.of(context).brightness == Brightness.dark ? 5 : 10,
-            offset: const Offset(0, -5),
-          )
-        ],
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: List.generate(4, _buildNavItem),
+    return SafeArea(
+      child: Container(
+        margin: const EdgeInsets.only(top: 10),
+        height: 58,
+        decoration: BoxDecoration(
+          color: Theme.of(context).brightness == Brightness.dark ? AppColor.black : AppColor.white,
+          boxShadow: [
+            BoxShadow(
+              color: Theme.of(context).brightness == Brightness.dark
+                  ? AppColor.black.withOpacity(0.1)
+                  : AppColor.black.withOpacity(0.1),
+              spreadRadius: 1,
+              blurRadius: Theme.of(context).brightness == Brightness.dark ? 5 : 10,
+              offset: const Offset(0, -5),
+            )
+          ],
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: List.generate(4, _buildNavItem),
+        ),
       ),
     );
   }

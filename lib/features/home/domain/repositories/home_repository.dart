@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:tribe/core/error/failure.dart';
 import 'package:tribe/features/home/data/models/event_model.dart';
+import 'package:tribe/features/home/data/models/notification_model.dart';
 
 abstract class HomeRepository {
   Future<Either<Failure, EventModel>> getEventWithLimit({
@@ -19,9 +20,13 @@ abstract class HomeRepository {
 
   Future<Either<Failure, EventModel>> getEventWithSearch({
     required String search,
+    required String page,
+    required String limit,
   });
 
   Future<Either<Failure, Event>> getEventById({
     required String id,
   });
+
+  Future<Either<Failure, List<NotificationModel>>> getNotifications();
 }

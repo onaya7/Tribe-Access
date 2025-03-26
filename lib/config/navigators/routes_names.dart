@@ -1,6 +1,5 @@
-class RoutesNames {
-  RoutesNames._();
-
+class RoutesName {
+  RoutesName._();
   // Auth ----------------------------------------------------------------------
   // Splash
   static const String splashRoute = 'splashView';
@@ -16,9 +15,21 @@ class RoutesNames {
 
   //Welcome
   static const String welcomeRoute = 'welcomeView';
-  
+
   // Dashboard -----------------------------------------------------------------
   static const String dashboardRoute = 'dashboardView';
+
+  // Home
+  static const String homeRoute = 'homeView';
+  static const String hnotificationsRoute = 'hnotificationsView';
+  static const String searchRoute = 'searchView';
+
+  // Your Events
+  static const String yourEventsRoute = 'yourEventsView';
+  static const String eventDetailsRoute = 'eventDetailsView';
+  static const String orderSummaryRoute = 'orderSummaryView';
+  static const String orderCompletedRoute = 'orderCompletedView';
+  static const String orderFailureRoute = 'orderFailureView';
 
   // Profile
   static const String editProfileRoute = 'editProfileView';

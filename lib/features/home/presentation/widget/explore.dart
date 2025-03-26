@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/components/custom_animatedlist.dart';
 import 'package:tribe/core/components/custom_emptystate.dart';
+import 'package:tribe/core/components/custom_errorstate.dart';
+import 'package:tribe/core/components/custom_interneterror.dart';
 import 'package:tribe/core/components/custom_refreshindicator.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
@@ -45,13 +48,12 @@ class _ExploreState extends State<Explore> {
     logger.d('Explore build');
     final l10n = context.l10n;
     return BlocConsumer<HomeBloc, HomeState>(
+      buildWhen: (previous, current) =>
+          current.status == HomeStatus.getEventWithLimitSuccess ||
+          current.status == HomeStatus.getEventWithLimitError ||
+          current.status == HomeStatus.getEventWithLimitLoading,
       listener: (context, state) {
         if (state.status == HomeStatus.getEventWithLimitError) {
-          if (state.errorMessage.startsWith('Please')) {
-            UiHelpers.showToast(context, 'error', l10n.internetError);
-          } else {
-            UiHelpers.showToast(context, 'error', l10n.getEventError);
-          }
           setState(() {
             _isLoadingMore = false;
           });
@@ -67,9 +69,21 @@ class _ExploreState extends State<Explore> {
         if (state.status == HomeStatus.getEventWithLimitLoading && !_isLoadingMore) {
           return const EventShimmer();
         } else if (state.exploreEventModel?.events?.isEmpty ?? true) {
-          return CustomEmptyState(
-            title: l10n.noEventRightNow,
-          );
+          return CustomEmptyState(title: l10n.noEventRightNow);
+        } else if (state.status == HomeStatus.getEventWithLimitError) {
+          if (state.errorMessage.startsWith('Please')) {
+            return CustomInternetError(
+              title: l10n.internetError,
+              useBtn: true,
+              onPressed: () => _retry(),
+            );
+          } else {
+            return CustomErrorState(
+              title: l10n.getEventError,
+              useBtn: true,
+              onPressed: () => _retry(),
+            );
+          }
         }
         return CustomRefreshIndicator(
           onRefresh: () async {
@@ -108,7 +122,6 @@ class _ExploreState extends State<Explore> {
                   );
                 }
                 final event = state.exploreEventModel?.events?[index];
-
                 return CustomAnimatedListItem(
                   position: index,
                   child: HomeEventCard(
@@ -120,7 +133,8 @@ class _ExploreState extends State<Explore> {
                     eventName: event?.title ?? '',
                     eventDescription: event?.description ?? '',
                     onAttend: () {},
-                    onMoreInfo: () {},
+                    onMoreInfo: () => UiHelpers.navigateToPage(context, RoutesName.eventDetailsRoute,
+                        pathParameters: {'eventId': event?.id ?? ''}),
                     onShare: () => UiHelpers.onShareWithResult(context, uri: 'https://flutter.dev/'),
                   ),
                 );
@@ -146,5 +160,9 @@ class _ExploreState extends State<Explore> {
       });
       context.read<HomeBloc>().add(GetEventWithLimitEvent(page: '1', limit: _limit.toString()));
     }
+  }
+
+  void _retry() {
+    context.read<HomeBloc>().add(GetEventWithLimitEvent(page: '1', limit: _limit.toString()));
   }
 }

@@ -17,6 +17,9 @@ enum HomeStatus {
   getEventByIdLoading,
   getEventByIdSuccess,
   getEventByIdError,
+  getNotificationsLoading,
+  getNotificationsSuccess,
+  getNotificationsError,
 }
 
 @freezed
@@ -29,5 +32,6 @@ class HomeState with _$HomeState {
     EventModel? tagsEventModel,
     EventModel? searchModel,
     Event? event,
+    List<NotificationModel>? notifications,
   }) = _HomeState;
 }

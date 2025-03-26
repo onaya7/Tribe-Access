@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:intl/intl.dart';
-import 'package:tribe/config/navigators/routes_manager.dart';
+import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/components/custom_appbar.dart';
 import 'package:tribe/core/components/custom_button.dart';
 import 'package:tribe/core/components/custom_inputfield.dart';
@@ -150,7 +150,7 @@ class _SignUpViewState extends State<SignUpView> {
               curve: Curves.easeInOut,
             );
           } else if (state.status == AuthStatus.saveUserSuccess) {
-            UiHelpers.navigateToPage(context, RoutesPath.topicRoute);
+            UiHelpers.navigateToPage(context, RoutesName.topicRoute);
           }
         },
         builder: (context, state) {

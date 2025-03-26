@@ -6,13 +6,25 @@ import 'package:tribe/core/constants/app_url.dart';
 import 'package:tribe/core/local_data/local_data_storage.dart';
 import 'package:tribe/core/network_info/api_client.dart';
 import 'package:tribe/core/network_info/network_info.dart';
-import 'package:tribe/features/home/data/models/event_model.dart';
+import 'package:tribe/features/yourevent/data/models/userevent_model.dart';
 import 'package:tribe/utils/internet_safe_runner.dart';
+import 'package:tribe/utils/logger.dart';
 
 // ignore: one_member_abstracts
 abstract class YourEventRemoteDatasource {
-  Future<List<Event>> getUserEvent({
+  Future<List<UserEventModel>> getUserEvent({
     required String status,
+  });
+  Future<UserEventModel> getEventDetails({
+    required String eventId,
+  });
+
+  Future<bool> saveEvent({
+    required String eventId,
+  });
+
+  Future<bool> unsaveEvent({
+    required String eventId,
   });
 }
 
@@ -53,10 +65,10 @@ class YourEventRemoteDatasourceImpl implements YourEventRemoteDatasource {
   late final InternetSafeRunner internetSafeRunner;
 
   @override
-  Future<List<Event>> getUserEvent({
+  Future<List<UserEventModel>> getUserEvent({
     required String status,
   }) {
-    return internetSafeRunner<List<Event>>(
+    return internetSafeRunner<List<UserEventModel>>(
       safeCallback: () async {
         final userToken = await localDataStorage.getAccessToken();
         final result = await client.getRequest(
@@ -67,7 +79,62 @@ class YourEventRemoteDatasourceImpl implements YourEventRemoteDatasource {
           },
         );
         final data = result.response.data['data'] as List;
-        return data.map((e) => Event.fromJson(e as Map<String, dynamic>)).toList();
+        return data.map((e) => UserEventModel.fromJson(e as Map<String, dynamic>)).toList();
+      },
+    );
+  }
+
+  @override
+  Future<UserEventModel> getEventDetails({
+    required String eventId,
+  }) {
+    return internetSafeRunner<UserEventModel>(
+      safeCallback: () async {
+        final userToken = await localDataStorage.getAccessToken();
+
+        logger.i(userToken);
+        final result =
+            await client.getRequest(token: 'Bearer $userToken', path: '${AppUrl.getEventDetails}/$eventId', query: {});
+        final data = result.response.data['data'] as Map<String, dynamic>;
+        return UserEventModel.fromJson(data);
+      },
+    );
+  }
+
+  @override
+  Future<bool> saveEvent({
+    required String eventId,
+  }) {
+    return internetSafeRunner<bool>(
+      safeCallback: () async {
+        final locale = await localDataStorage.getUserDetails();
+        final userToken = await localDataStorage.getAccessToken();
+        final result = await client.postRequest(
+          language: locale.languagePreference ?? 'en',
+          token: 'Bearer $userToken',
+          path: AppUrl.saveEvent,
+          body: {
+            'eventId': eventId,
+          },
+        );
+        return result.response.statusCode == 200;
+      },
+    );
+  }
+
+  @override
+  Future<bool> unsaveEvent({
+    required String eventId,
+  }) {
+    return internetSafeRunner<bool>(
+      safeCallback: () async {
+        final userToken = await localDataStorage.getAccessToken();
+        final result = await client.deleteRequest(
+          token: 'Bearer $userToken',
+          path: '${AppUrl.unsaveEvent}/$eventId',
+          query: {},
+        );
+        return result.response.statusCode == 200;
       },
     );
   }

@@ -10,8 +10,11 @@ import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:timeago/timeago.dart' as timeago;
 import 'package:toastification/toastification.dart';
 import 'package:tribe/core/constants/app_color.dart';
+import 'package:tribe/core/constants/env.dart';
+import 'package:tribe/features/home/data/models/event_model.dart';
 import 'package:tribe/utils/logger.dart';
 import 'package:uuid/uuid.dart';
 
@@ -149,11 +152,22 @@ class UiHelpers {
 
   //Navigator helper functions -------------------------------------------------
   // Navigate to a page
-  static dynamic navigateToPage(BuildContext context, String routeName, {Object? arguments}) {
+  static dynamic navigateToPage(
+    BuildContext context,
+    String routeName, {
+    Map<String, String>? pathParameters,
+    Map<String, String>? queryParameters,
+    Object? extra,
+  }) {
     logger.i(
       ':::::::::::::::::::::::::::Navigating to $routeName::::::::::::::::::::',
     );
-    context.push(routeName, extra: arguments);
+    context.pushNamed(
+      routeName,
+      pathParameters: pathParameters ?? {},
+      queryParameters: queryParameters ?? {},
+      extra: extra,
+    );
   }
 
   // Pop the current page
@@ -165,24 +179,38 @@ class UiHelpers {
   static dynamic navigateToPageAndReplace(
     BuildContext context,
     String routeName, {
-    Object? arguments,
+    Map<String, String>? pathParameters,
+    Map<String, String>? queryParameters,
+    Object? extra,
   }) {
     logger.i(
       ':::::::::::::::::::::::::::Navigating to $routeName and replacing current page::::::::::::::::::::',
     );
-    context.pushReplacement(routeName, extra: arguments);
+    context.pushReplacementNamed(
+      routeName,
+      pathParameters: pathParameters ?? {},
+      queryParameters: queryParameters ?? {},
+      extra: extra,
+    );
   }
 
   // Navigate to a page and remove all previous routes until the specified route
   static dynamic navigateToPageAndRemoveUntil(
     BuildContext context,
     String routeName, {
-    Object? arguments,
+    Map<String, String>? pathParameters,
+    Map<String, String>? queryParameters,
+    Object? extra,
   }) {
     logger.i(
       ':::::::::::::::::::::::::::Navigating to $routeName and removing all until::::::::::::::::::::',
     );
-    context.go(routeName, extra: arguments);
+    context.goNamed(
+      routeName,
+      pathParameters: pathParameters ?? {},
+      queryParameters: queryParameters ?? {},
+      extra: extra,
+    );
   }
 
 //isDarkMode -------------------------------------------------------------------
@@ -313,12 +341,6 @@ class UiHelpers {
     }
   }
 
-  // should show badge
-  // static bool shouldShowBadge(DateTime eventTime) {
-  //   final now = DateTime.now();
-  //   final difference = eventTime.difference(now).inMinutes;
-  //   return difference <= 90;
-  // }
   static bool shouldShowBadge(DateTime? startTime, DateTime? endTime) {
     final now = DateTime.now();
     final difference = startTime?.difference(now).inMinutes ?? 0;
@@ -348,8 +370,8 @@ class UiHelpers {
       );
     } else if (uri != null && uri.isNotEmpty) {
       shareResult = await Share.shareUri(
-        Uri.parse(uri),
-      );
+          // Uri.parse(uri),
+          Uri.parse('https://www.tribeapp.ca/'));
     } else {
       shareResult = await Share.share(
         text ?? 'Hello World',
@@ -444,5 +466,61 @@ class UiHelpers {
         }
       },
     );
+  }
+
+  static String mapSnapshotUrl(double lat, double long) {
+    final mapSnapshotUrl = 'https://maps.googleapis.com/maps/api/staticmap'
+        '?center=$lat,$long'
+        '&zoom=14'
+        '&size=400x400'
+        '&maptype=roadmap'
+        '&style=element:geometry|color:0x1d2c4d'
+        '&style=element:labels.text.fill|color:0x8ec3b9'
+        '&style=element:labels.text.stroke|color:0x1a3646'
+        '&style=feature:administrative.country|element:geometry.stroke|color:0x4b6878'
+        '&style=feature:administrative.land_parcel|element:labels.text.fill|color:0x64779e'
+        '&style=feature:administrative.province|element:geometry.stroke|color:0x4b6878'
+        '&style=feature:landscape.man_made|element:geometry.stroke|color:0x334e87'
+        '&style=feature:landscape.natural|element:geometry|color:0x023e58'
+        '&style=feature:poi|element:geometry|color:0x283d6a'
+        '&style=feature:poi|element:labels.text.fill|color:0x6f9ba5'
+        '&style=feature:poi|element:labels.text.stroke|color:0x1d2c4d'
+        '&style=feature:poi.park|element:geometry.fill|color:0x023e58'
+        '&style=feature:poi.park|element:labels.text.fill|color:0x3C7680'
+        '&style=feature:road|element:geometry|color:0x304a7d'
+        '&style=feature:road|element:labels.text.fill|color:0x98a5be'
+        '&style=feature:road|element:labels.text.stroke|color:0x1d2c4d'
+        '&style=feature:road.highway|element:geometry|color:0x2c6675'
+        '&style=feature:road.highway|element:geometry.stroke|color:0x255763'
+        '&style=feature:road.highway|element:labels.text.fill|color:0xb0d5ce'
+        '&style=feature:road.highway|element:labels.text.stroke|color:0x023e58'
+        '&style=feature:transit|element:labels.text.fill|color:0x98a5be'
+        '&style=feature:transit|element:labels.text.stroke|color:0x1d2c4d'
+        '&style=feature:transit.line|element:geometry.fill|color:0x283d6a'
+        '&style=feature:transit.station|element:geometry|color:0x3a4762'
+        '&style=feature:water|element:geometry|color:0x0e1626'
+        '&style=feature:water|element:labels.text.fill|color:0x4e6d70'
+        '&markers=color:red%7Clabel:C%7C$lat,$long'
+        '&key=${Env.googleApiKey}';
+    return mapSnapshotUrl;
+  }
+
+  // This method is used to group events by date
+  static Map<String, List<Event>> groupEventsByDate(List<Event> events) {
+    final groupedEvents = <String, List<Event>>{};
+    for (final event in events) {
+      final date = UiHelpers.formatDate(event.date?.start ?? DateTime.now());
+      if (groupedEvents.containsKey(date)) {
+        groupedEvents[date]!.add(event);
+      } else {
+        groupedEvents[date] = [event];
+      }
+    }
+    return groupedEvents;
+  }
+
+  static String getTimeAgo(DateTime date, {String locale = 'en'}) {
+    final time = timeago.format(date, locale: locale);
+    return time;
   }
 }

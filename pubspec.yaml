@@ -15,12 +15,15 @@ dependencies:
   dio_http_cache_fix: ^0.5.1
   dio_smart_retry: ^6.0.0
   equatable: ^2.0.5
+  firebase_analytics: ^11.3.6
   firebase_core: ^3.6.0
+  firebase_messaging: ^15.1.6
   flutter:
     sdk: flutter
   flutter_animate: ^4.5.0
   flutter_bloc: ^8.1.6
   flutter_dotenv: ^5.1.0
+  flutter_local_notifications: ^18.0.1
   flutter_localizations:
     sdk: flutter
   flutter_native_splash: ^2.4.1
@@ -55,6 +58,8 @@ dependencies:
   scroll_loop_auto_scroll: ^0.0.5
   share_plus: ^10.1.2
   shimmer: ^3.0.0
+  timeago: ^3.7.0
+  timezone: ^0.10.0
   toastification: ^2.3.0
   uuid: ^4.5.0
 
@@ -72,6 +77,7 @@ dev_dependencies:
   very_good_analysis: ^6.0.0
 
 dependency_overrides:
+
   get_it: ^7.7.0
   meta: ^1.14.0
 

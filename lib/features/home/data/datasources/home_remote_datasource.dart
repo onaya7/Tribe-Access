@@ -1,13 +1,13 @@
 import 'package:dio/dio.dart';
 import 'package:dio_smart_retry/dio_smart_retry.dart';
 import 'package:injectable/injectable.dart';
-import 'package:intl/intl.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:tribe/core/constants/app_url.dart';
 import 'package:tribe/core/local_data/local_data_storage.dart';
 import 'package:tribe/core/network_info/api_client.dart';
 import 'package:tribe/core/network_info/network_info.dart';
 import 'package:tribe/features/home/data/models/event_model.dart';
+import 'package:tribe/features/home/data/models/notification_model.dart';
 import 'package:tribe/utils/internet_safe_runner.dart';
 
 abstract class HomeRemoteDatasource {
@@ -27,11 +27,15 @@ abstract class HomeRemoteDatasource {
 
   Future<EventModel> getEventWithSearch({
     required String search,
+    required String page,
+    required String limit,
   });
 
   Future<Event> getEventById({
     required String id,
   });
+
+  Future<List<NotificationModel>> getNotifications();
 }
 
 final PrettyDioLogger _prettyDioLogger = PrettyDioLogger(
@@ -97,14 +101,17 @@ class HomeRemoteDatasourceImpl implements HomeRemoteDatasource {
   }) {
     return internetSafeRunner<EventModel>(
       safeCallback: () async {
-        final formatter = DateFormat('yyyy-MM-dd');
-        final formattedStartDate = formatter.format(startDate);
-        final formattedEndDate = formatter.format(endDate);
+        //  final dynamic s = startDate;
+        // final dynamic e = endDate;
+        // logger.d('startDate: $s, endDate: $e');
+        // final formatter = DateFormat('yyyy-MM-dd');
+        // final formattedStartDate = formatter.format(startDate);
+        // final formattedEndDate = formatter.format(endDate);
         final result = await client.getRequest(
           path: AppUrl.allEvents,
           query: {
-            'startDate': formattedStartDate,
-            'endDate': formattedEndDate,
+            'startDate': startDate,
+            'endDate': endDate,
           },
         );
         final data = result.response.data['data'] as Map<String, dynamic>;
@@ -134,13 +141,17 @@ class HomeRemoteDatasourceImpl implements HomeRemoteDatasource {
   @override
   Future<EventModel> getEventWithSearch({
     required String search,
+    required String page,
+    required String limit,
   }) {
     return internetSafeRunner<EventModel>(
       safeCallback: () async {
         final result = await client.getRequest(
           path: AppUrl.searchEvent,
           query: {
-            'search': search,
+            'query': search,
+            'page': page,
+            'limit': limit,
           },
         );
         final data = result.response.data['data'] as Map<String, dynamic>;
@@ -163,6 +174,18 @@ class HomeRemoteDatasourceImpl implements HomeRemoteDatasource {
         );
         final data = result.response.data['data'] as Map<String, dynamic>;
         return Event.fromJson(data);
+      },
+    );
+  }
+
+  @override
+  Future<List<NotificationModel>> getNotifications() {
+    return internetSafeRunner<List<NotificationModel>>(
+      safeCallback: () async {
+        final userToken = await localDataStorage.getAccessToken();
+        final result = await client.getRequest(token: 'Bearer $userToken', path: AppUrl.getNotifications, query: {});
+        final data = result.response.data['data']['notifications'] as List<dynamic>;
+        return data.map((json) => NotificationModel.fromJson(json as Map<String, dynamic>)).toList();
       },
     );
   }

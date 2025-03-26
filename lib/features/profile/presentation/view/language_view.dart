@@ -110,7 +110,7 @@ class _LanguageViewState extends State<LanguageView> {
             );
           }
           return SingleChildScrollView(
-            child: Container(
+            child: Padding(
               padding: const EdgeInsets.fromLTRB(15, 20, 15, 20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

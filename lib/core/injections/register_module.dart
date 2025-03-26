@@ -14,7 +14,13 @@ abstract class RegisterModule {
   DioCacheManager get dioCacheManager => DioCacheManager(
         CacheConfig(),
       );
-  Dio get dio => Dio();
+  Dio get dio => Dio(
+        BaseOptions(
+          connectTimeout: const Duration(seconds: 15),
+          receiveTimeout: const Duration(seconds: 30),
+        ),
+      );
+
   Flutternativedata get flutternativedata => Flutternativedata();
   GoogleSignIn get googleSignIn => GoogleSignIn();
 }

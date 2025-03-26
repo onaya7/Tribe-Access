@@ -2,12 +2,14 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:tribe/core/error/failure.dart';
+import 'package:tribe/core/usecase/usecase.dart';
 import 'package:tribe/features/home/data/models/event_model.dart';
 import 'package:tribe/features/home/domain/usecases/geteventbyid_usecase.dart';
 import 'package:tribe/features/home/domain/usecases/geteventwithdates_usecase.dart';
 import 'package:tribe/features/home/domain/usecases/geteventwithlimit_usecase.dart';
 import 'package:tribe/features/home/domain/usecases/geteventwithsearch_usecase.dart';
 import 'package:tribe/features/home/domain/usecases/geteventwithtag_usecase.dart';
+import 'package:tribe/features/home/domain/usecases/getnotifications_usecase.dart';
 import 'package:tribe/features/home/presentation/bloc/home_bloc.dart';
 
 // Mock classes
@@ -21,6 +23,8 @@ class MockGetEventWithSearchUsecase extends Mock implements GetEventWithSearchUs
 
 class MockGetEventByIdUsecase extends Mock implements GetEventByIdUsecase {}
 
+class MockGetNotificationsUsecase extends Mock implements GetNotificationsUsecase {}
+
 void main() {
   late HomeBloc homeBloc;
   late MockGetEventWithLimitUsecase mockGetEventWithLimitUsecase;
@@ -28,6 +32,7 @@ void main() {
   late MockGetEventWithTagUsecase mockGetEventWithTagUsecase;
   late MockGetEventWithSearchUsecase mockGetEventWithSearchUsecase;
   late MockGetEventByIdUsecase mockGetEventByIdUsecase;
+  late MockGetNotificationsUsecase mockGetNotificationsUsecase;
 
   setUp(() {
     mockGetEventWithLimitUsecase = MockGetEventWithLimitUsecase();
@@ -35,6 +40,7 @@ void main() {
     mockGetEventWithTagUsecase = MockGetEventWithTagUsecase();
     mockGetEventWithSearchUsecase = MockGetEventWithSearchUsecase();
     mockGetEventByIdUsecase = MockGetEventByIdUsecase();
+    mockGetNotificationsUsecase = MockGetNotificationsUsecase();
 
     homeBloc = HomeBloc(
       getEventWithLimitUsecase: mockGetEventWithLimitUsecase,
@@ -42,6 +48,7 @@ void main() {
       getEventWithTagUsecase: mockGetEventWithTagUsecase,
       getEventWithSearchUsecase: mockGetEventWithSearchUsecase,
       getEventByIdUsecase: mockGetEventByIdUsecase,
+      getNotificationsUsecase: mockGetNotificationsUsecase,
     );
   });
 
@@ -149,10 +156,11 @@ void main() {
     });
 
     test('emit [getEventWithSearchLoading, getEventWithSearchSuccess] when GetEventWithSearchEvent is added', () async {
-      when(() => mockGetEventWithSearchUsecase(const GetEventWithSearchParams(search: 'Concert')))
+      when(() =>
+              mockGetEventWithSearchUsecase(const GetEventWithSearchParams(search: 'Concert', page: '1', limit: '10')))
           .thenAnswer((_) async => const Right(EventModel()));
 
-      homeBloc.add(const GetEventWithSearchEvent(search: 'Concert'));
+      homeBloc.add(const GetEventWithSearchEvent(search: 'Concert', page: '1', limit: '10'));
 
       await expectLater(
         homeBloc.stream,
@@ -164,10 +172,11 @@ void main() {
     });
 
     test('emit [getEventWithSearchError] when GetEventWithSearchEvent fails', () async {
-      when(() => mockGetEventWithSearchUsecase(const GetEventWithSearchParams(search: 'Concert')))
+      when(() =>
+              mockGetEventWithSearchUsecase(const GetEventWithSearchParams(search: 'Concert', page: '1', limit: '10')))
           .thenAnswer((_) async => const Left(Failure.serverError('Server Failure')));
 
-      homeBloc.add(const GetEventWithSearchEvent(search: 'Concert'));
+      homeBloc.add(const GetEventWithSearchEvent(search: 'Concert', page: '1', limit: '10'));
 
       await expectLater(
         homeBloc.stream,
@@ -207,5 +216,35 @@ void main() {
         ]),
       );
     });
+
+    test('emit [getNotificationsLoading, getNotificationsSuccess] when GetNotificationsEvent is added', () async {
+      when(() => mockGetNotificationsUsecase(NoParams())).thenAnswer((_) async => const Right([]));
+
+      homeBloc.add(const GetNotificationsEvent());
+
+      await expectLater(
+        homeBloc.stream,
+        emitsInOrder([
+          const HomeState(status: HomeStatus.getNotificationsLoading),
+          const HomeState(status: HomeStatus.getNotificationsSuccess, notifications: []),
+        ]),
+      );
+    });
+
+    test('emit [getNotificationsError] when GetNotificationsEvent fails', () async {
+      when(() => mockGetNotificationsUsecase(NoParams())).thenAnswer((_) async => const Left(Failure.serverError('Server Failure')));
+
+      homeBloc.add(const GetNotificationsEvent());
+
+      await expectLater(
+        homeBloc.stream,
+        emitsInOrder([
+          const HomeState(status: HomeStatus.getNotificationsLoading),
+          const HomeState(status: HomeStatus.getNotificationsError, errorMessage: 'Server Failure'),
+        ]),
+      );
+    });
+
+    
   });
 }

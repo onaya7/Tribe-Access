@@ -4,6 +4,7 @@ import 'package:tribe/core/error/failure.dart';
 import 'package:tribe/core/local_data/local_data_storage.dart';
 import 'package:tribe/features/home/data/datasources/home_remote_datasource.dart';
 import 'package:tribe/features/home/data/models/event_model.dart';
+import 'package:tribe/features/home/data/models/notification_model.dart';
 import 'package:tribe/features/home/domain/repositories/home_repository.dart';
 import 'package:tribe/utils/either_safe_runner.dart';
 
@@ -66,11 +67,15 @@ class HomeRepositoryImpl implements HomeRepository {
   @override
   Future<Either<Failure, EventModel>> getEventWithSearch({
     required String search,
+    required String page,
+    required String limit,
   }) {
     return EitherSafeRunner()<EventModel>(
       safeCallback: () async {
         final result = await datasource.getEventWithSearch(
           search: search,
+          page: page,
+          limit: limit,
         );
         return result;
       },
@@ -86,6 +91,16 @@ class HomeRepositoryImpl implements HomeRepository {
         final result = await datasource.getEventById(
           id: id,
         );
+        return result;
+      },
+    );
+  }
+
+  @override
+  Future<Either<Failure, List<NotificationModel>>> getNotifications() {
+    return EitherSafeRunner()<List<NotificationModel>>(
+      safeCallback: () async {
+        final result = await datasource.getNotifications();
         return result;
       },
     );

@@ -4,12 +4,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:tribe/core/error/failure.dart';
+import 'package:tribe/core/usecase/usecase.dart';
 import 'package:tribe/features/home/data/models/event_model.dart';
+import 'package:tribe/features/home/data/models/notification_model.dart';
 import 'package:tribe/features/home/domain/usecases/geteventbyid_usecase.dart';
 import 'package:tribe/features/home/domain/usecases/geteventwithdates_usecase.dart';
 import 'package:tribe/features/home/domain/usecases/geteventwithlimit_usecase.dart';
 import 'package:tribe/features/home/domain/usecases/geteventwithsearch_usecase.dart';
 import 'package:tribe/features/home/domain/usecases/geteventwithtag_usecase.dart';
+import 'package:tribe/features/home/domain/usecases/getnotifications_usecase.dart';
 
 part 'home_bloc.freezed.dart';
 part 'home_event.dart';
@@ -23,12 +26,14 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     required this.getEventWithTagUsecase,
     required this.getEventWithSearchUsecase,
     required this.getEventByIdUsecase,
+    required this.getNotificationsUsecase,
   }) : super(const HomeState()) {
     on<GetEventWithLimitEvent>(getEventWithLimit);
     on<GetEventWithDatesEvent>(getEventWithDates);
     on<GetEventWithTagEvent>(getEventWithTag);
     on<GetEventWithSearchEvent>(getEventWithSearch);
     on<GetEventByIdEvent>(getEventById);
+    on<GetNotificationsEvent>(getNotifications);
   }
 
   final GetEventWithLimitUsecase getEventWithLimitUsecase;
@@ -36,6 +41,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   final GetEventWithTagUsecase getEventWithTagUsecase;
   final GetEventWithSearchUsecase getEventWithSearchUsecase;
   final GetEventByIdUsecase getEventByIdUsecase;
+  final GetNotificationsUsecase getNotificationsUsecase;
 
   // This method is called when the GetEventWithLimitEvent is dispatched
   FutureOr<void> getEventWithLimit(GetEventWithLimitEvent event, Emitter<HomeState> emit) async {
@@ -97,6 +103,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     final result = await getEventWithSearchUsecase(
       GetEventWithSearchParams(
         search: event.search,
+        page: event.page,
+        limit: event.limit,
       ),
     );
     result.fold(
@@ -121,6 +129,18 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         errorMessage: ConvertFailureToString()(failure),
       )),
       (event) => emit(state.copyWith(status: HomeStatus.getEventByIdSuccess, event: event)),
+    );
+  }
+
+  FutureOr<void> getNotifications(GetNotificationsEvent event, Emitter<HomeState> emit) async {
+    emit(state.copyWith(status: HomeStatus.getNotificationsLoading));
+    final result = await getNotificationsUsecase(NoParams());
+    result.fold(
+      (failure) => emit(state.copyWith(
+        status: HomeStatus.getNotificationsError,
+        errorMessage: ConvertFailureToString()(failure),
+      )),
+      (notifications) => emit(state.copyWith(status: HomeStatus.getNotificationsSuccess, notifications: notifications)),
     );
   }
 }

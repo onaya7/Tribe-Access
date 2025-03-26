@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tribe/config/navigators/navigators.dart';
+import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/components/custom_appbar.dart';
 import 'package:tribe/core/components/custom_button.dart';
 import 'package:tribe/core/components/custom_inputfield.dart';
@@ -57,7 +57,7 @@ class _UpdatePhoneViewState extends State<UpdatePhoneView> {
             context.read<ProfileBloc>().add(ProfileEvent.saveEmailPhone(
                   phone: _textController.text,
                 ));
-            UiHelpers.navigateToPage(context, RoutesPath.verifyPhoneRoute);
+            UiHelpers.navigateToPage(context, RoutesName.verifyPhoneRoute);
           }
         },
         builder: (context, state) {

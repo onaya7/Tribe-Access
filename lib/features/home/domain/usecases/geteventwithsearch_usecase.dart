@@ -9,8 +9,12 @@ import 'package:tribe/features/home/domain/repositories/home_repository.dart';
 class GetEventWithSearchParams extends Equatable {
   const GetEventWithSearchParams({
     required this.search,
+    required this.page,
+    required this.limit,
   });
   final String search;
+  final String page;
+  final String limit;
 
   @override
   List<Object> get props => [search];
@@ -27,6 +31,8 @@ class GetEventWithSearchUsecase extends UseCase<EventModel, GetEventWithSearchPa
   Future<Either<Failure, EventModel>> call(GetEventWithSearchParams params) {
     return repository.getEventWithSearch(
       search: params.search,
+      page: params.page,
+      limit: params.limit,
     );
   }
 }

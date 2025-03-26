@@ -62,15 +62,15 @@ class TTextTheme {
       fontWeight: FontWeight.w400,
       color: AppColor.black,
     ),
-    labelLarge: TextStyle(
-      fontSize: 14,
-      fontWeight: FontWeight.w500,
-      color: AppColor.black,
-    ),
     bodySmall: TextStyle(
       fontSize: 12,
       fontWeight: FontWeight.w400,
       letterSpacing: 0.004,
+      color: AppColor.black,
+    ),
+    labelLarge: TextStyle(
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
       color: AppColor.black,
     ),
     labelSmall: TextStyle(

@@ -9,6 +9,7 @@ import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/core/local_data/local_data_storage.dart';
 import 'package:tribe/core/network_info/api_client.dart';
 import 'package:tribe/core/network_info/network_info.dart';
+import 'package:tribe/core/services/firebase/firebasemessaging_service.dart';
 import 'package:tribe/features/auth/data/models/auth_model.dart';
 import 'package:tribe/utils/internet_safe_runner.dart';
 import 'package:tribe/utils/logger.dart';
@@ -84,9 +85,11 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
     required this.networkInfo,
     required this.localDataStorage,
     required this.dio,
+    required this.firebaseMessagingService,
   }) : super() {
     dio.interceptors.add(_prettyDioLogger);
     dio.interceptors.add(_retryInterceptor);
+
     client = ApiClient(
       dio,
       baseUrl: AppUrl.baseUrl,
@@ -98,6 +101,7 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
   final Dio dio;
   late final ApiClient client;
   late final InternetSafeRunner internetSafeRunner;
+  final FirebaseMessagingService firebaseMessagingService;
 
   @override
   Future<bool> deletePhoto() {

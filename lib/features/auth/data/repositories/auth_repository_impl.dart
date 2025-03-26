@@ -120,7 +120,6 @@ class AuthRepositoryImpl implements AuthRepository {
           bio: bio,
           interests: interests,
         );
-
         return result;
       },
     );

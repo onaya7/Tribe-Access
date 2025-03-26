@@ -14,6 +14,7 @@ class EventCard extends StatelessWidget {
     required this.hostImgUrl,
     required this.hostName,
     required this.eventTime,
+    required this.onTap,
     this.showBadge = false,
     super.key,
   });
@@ -25,103 +26,107 @@ class EventCard extends StatelessWidget {
   final String hostName;
   final bool showBadge;
   final String eventTime;
+  final void Function()? onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 153,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: AppColor.borderColor2,
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        height: 153,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+            color: AppColor.borderColor2,
+          ),
         ),
-      ),
-      child: Row(
-        children: [
-          RadarImageWrapper(imageUrl: imgUrl, width: 112, height: 153),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Container(
-                  margin: const EdgeInsets.fromLTRB(16, 16, 10, 0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                              overflow: TextOverflow.ellipsis,
-                              fontSize: 18,
-                              fontWeight: FontWeight.w600,
-                            ),
-                      ),
-                      AppSizes.h(8),
-                      Text(
-                        '$event/$venue',
-                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                              overflow: TextOverflow.ellipsis,
-                              fontWeight: FontWeight.w400,
-                            ),
-                      ),
-                      AppSizes.h(8),
-                      Row(
-                        children: [
-                          CustomCircularAvatar(
-                            imageUrl: hostImgUrl,
-                            radius: 12.5,
-                            iconSize: 10,
-                          ),
-                          AppSizes.w(8),
-                          Text(
-                            hostName,
-                            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                  overflow: TextOverflow.ellipsis,
-                                  fontWeight: FontWeight.w400,
-                                ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                if (showBadge)
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                        decoration: BoxDecoration(
-                          color: AppColor.greenDark11,
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(10),
-                            bottomRight: Radius.circular(10),
-                          ),
-                          border: Border.all(
-                            color: AppColor.greenDark8,
-                          ),
+        child: Row(
+          children: [
+            RadarImageWrapper(imageUrl: imgUrl, width: 112, height: 153),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(
+                    margin: const EdgeInsets.fromLTRB(16, 16, 10, 0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                                overflow: TextOverflow.ellipsis,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w600,
+                              ),
                         ),
-                        child: Row(
+                        AppSizes.h(8),
+                        Text(
+                          '$event/$venue',
+                          style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                                overflow: TextOverflow.ellipsis,
+                                fontWeight: FontWeight.w400,
+                              ),
+                        ),
+                        AppSizes.h(8),
+                        Row(
                           children: [
-                            Assets.icons.clock.svg(),
+                            CustomCircularAvatar(
+                              imageUrl: hostImgUrl,
+                              radius: 12.5,
+                              iconSize: 10,
+                            ),
                             AppSizes.w(8),
                             Text(
-                              eventTime,
+                              hostName,
                               style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                    color: AppColor.white,
-                                    fontWeight: FontWeight.w600,
+                                    overflow: TextOverflow.ellipsis,
+                                    fontWeight: FontWeight.w400,
                                   ),
                             ),
                           ],
                         ),
-                      )
-                    ],
-                  )
-              ],
+                      ],
+                    ),
+                  ),
+                  if (showBadge)
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                          decoration: BoxDecoration(
+                            color: AppColor.greenDark11,
+                            borderRadius: const BorderRadius.only(
+                              topLeft: Radius.circular(10),
+                              bottomRight: Radius.circular(10),
+                            ),
+                            border: Border.all(
+                              color: AppColor.greenDark8,
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              Assets.icons.clock.svg(),
+                              AppSizes.w(8),
+                              Text(
+                                eventTime,
+                                style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                                      color: AppColor.white,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                              ),
+                            ],
+                          ),
+                        )
+                      ],
+                    )
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

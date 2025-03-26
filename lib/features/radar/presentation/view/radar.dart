@@ -8,11 +8,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_cluster_manager_2/google_maps_cluster_manager_2.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' hide Cluster, ClusterManager;
+import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/components/custom_animatedlist.dart';
 import 'package:tribe/core/components/custom_emptystate.dart';
+import 'package:tribe/core/components/custom_errorstate.dart';
+import 'package:tribe/core/components/custom_interneterror.dart';
 import 'package:tribe/core/components/custom_refreshindicator.dart';
 import 'package:tribe/core/components/custom_scaffold.dart';
 import 'package:tribe/core/constants/app_size.dart';
+import 'package:tribe/core/constants/text.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/core/injections/injection.dart';
 import 'package:tribe/core/services/location/location_service.dart';
@@ -68,13 +72,7 @@ class _RadarState extends State<Radar> {
     final l10n = context.l10n;
     return BlocListener<RadarBloc, RadarState>(
       listener: (context, state) {
-        if (state.status == RadarStatus.getEventWithCoordinatesError) {
-          if (state.errorMessage.startsWith('Please')) {
-            UiHelpers.showToast(context, 'error', l10n.internetError);
-          } else {
-            UiHelpers.showToast(context, 'error', l10n.getEventError);
-          }
-        } else if (state.status == RadarStatus.getEventWithCoordinatesSuccess) {
+        if (state.status == RadarStatus.getEventWithCoordinatesSuccess) {
           logger.d('Event chief ${state.coordinateEventModel?.events}');
           setTodayCluster(state.coordinateEventModel?.events ?? []);
           determineUserPosition();
@@ -92,7 +90,7 @@ class _RadarState extends State<Radar> {
                     myLocationEnabled: true,
                     myLocationButtonEnabled: false,
                     initialCameraPosition: const CameraPosition(
-                      target: LatLng(6.7119125, 3.4213906),
+                      target: LatLng(43.4745, -79.7008),
                       zoom: 15,
                     ),
                     style: _mapStyle,
@@ -124,72 +122,110 @@ class _RadarState extends State<Radar> {
                     builder: (context, state) {
                       if (state.status == RadarStatus.getEventWithCoordinatesLoading) {
                         return const RadarEventShimmer();
-                      } else if (state.coordinateEventModel?.events?.isEmpty ?? true) {
-                        return CustomEmptyState(
-                          title: l10n.noEventArround,
-                          useBtn: true,
-                          onPressed: () => getEvents(),
-                        );
+                      } else if (state.status == RadarStatus.getEventWithCoordinatesError) {
+                        if (state.errorMessage.startsWith('Please')) {
+                          return CustomInternetError(
+                            title: l10n.internetError,
+                            useBtn: true,
+                            onPressed: () => getEvents(),
+                          );
+                        } else {
+                          return CustomErrorState(
+                            title: l10n.getEventError,
+                            useBtn: true,
+                            onPressed: () => getEvents(),
+                          );
+                        }
                       }
                       // Group events by date
-                      final groupedEvents = _groupEventsByDate(state.coordinateEventModel?.events ?? []);
-                      return CustomRefreshIndicator(
-                        displacement: 10,
-                        onRefresh: () async {
-                          getEvents();
-                          await context.read<RadarBloc>().stream.firstWhere(
-                                (state) => state.status == RadarStatus.getEventWithCoordinatesSuccess,
-                              );
-                        },
-                        child: ListView.builder(
-                          padding: const EdgeInsets.fromLTRB(16, 45, 16, 0),
-                          controller: scrollController,
-                          itemCount: groupedEvents.length,
-                          physics: const ClampingScrollPhysics(),
-                          itemBuilder: (context, index) {
-                            final date = groupedEvents.keys.elementAt(index);
-                            final eventList = groupedEvents[date] ?? [];
-                            return CustomAnimatedListItem(
-                              position: index,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    date,
-                                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                  ),
-                                  AppSizes.h(16),
-                                  ListView.separated(
-                                    itemCount: eventList.length,
-                                    shrinkWrap: true,
-                                    padding: EdgeInsets.zero,
-                                    physics: const NeverScrollableScrollPhysics(),
-                                    separatorBuilder: (context, index) => AppSizes.h(16),
-                                    itemBuilder: (context, index) {
-                                      final event = eventList[index];
-                                      final showBadge = UiHelpers.shouldShowBadge(
-                                          event.date?.start ?? DateTime.now(), event.date?.end ?? DateTime.now());
-                                      return EventCard(
-                                        imgUrl: event.imageUrls?.first ??
-                                            'https://images.pexels.com/photos/1563356/pexels-photo-1563356.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
-                                        title: event.title ?? '',
-                                        event: event.location?.placeName ?? '',
-                                        venue: event.location?.address ?? '',
-                                        hostImgUrl: event.hostImage ?? '',
-                                        hostName: event.hostname ?? '',
-                                        showBadge: showBadge,
-                                        eventTime: UiHelpers.formatEventTime(event.date?.start ?? DateTime.now()),
-                                      );
-                                    },
-                                  ),
-                                  AppSizes.h(16),
-                                ],
+                      final groupedEvents = UiHelpers.groupEventsByDate(state.coordinateEventModel?.events ?? []);
+                      return Column(
+                        children: [
+                          if (groupedEvents.isEmpty)
+                            Expanded(
+                              child: CustomEmptyState(
+                                title: l10n.noEventArround,
+                                useBtn: true,
+                                onPressed: () => getEvents(),
                               ),
-                            );
-                          },
-                        ),
+                            )
+                          else
+                            Expanded(
+                              child: CustomRefreshIndicator(
+                                displacement: 10,
+                                onRefresh: () async {
+                                  getEvents();
+                                  try {
+                                    await context
+                                        .read<RadarBloc>()
+                                        .stream
+                                        .firstWhere(
+                                          (state) => state.status == RadarStatus.getEventWithCoordinatesSuccess,
+                                        )
+                                        .timeout(const Duration(seconds: 10));
+                                  } catch (e) {
+                                    UiHelpers.showToast(context, 'error', l10n.internetError);
+                                  }
+                                },
+                                child: ListView.builder(
+                                  padding: const EdgeInsets.fromLTRB(16, 45, 16, 0),
+                                  controller: scrollController,
+                                  itemCount: groupedEvents.length,
+                                  physics: const ClampingScrollPhysics(),
+                                  itemBuilder: (context, index) {
+                                    final date = groupedEvents.keys.elementAt(index);
+                                    final eventList = groupedEvents[date] ?? [];
+                                    return CustomAnimatedListItem(
+                                      position: index,
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            date,
+                                            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                          ),
+                                          AppSizes.h(16),
+                                          ListView.separated(
+                                            itemCount: eventList.length,
+                                            shrinkWrap: true,
+                                            padding: EdgeInsets.zero,
+                                            physics: const NeverScrollableScrollPhysics(),
+                                            separatorBuilder: (context, index) => AppSizes.h(16),
+                                            itemBuilder: (context, index) {
+                                              final event = eventList[index];
+                                              final showBadge = UiHelpers.shouldShowBadge(
+                                                event.date?.start ?? DateTime.now(),
+                                                event.date?.end ?? DateTime.now(),
+                                              );
+                                              return EventCard(
+                                                imgUrl: (event.imageUrls != null && event.imageUrls!.isNotEmpty)
+                                                    ? event.imageUrls!.first
+                                                    : TextConst.imgError1,
+                                                title: event.title ?? '',
+                                                event: event.location?.placeName ?? '',
+                                                venue: event.location?.address ?? '',
+                                                hostImgUrl: event.hostImage ?? '',
+                                                hostName: event.hostname ?? '',
+                                                showBadge: showBadge,
+                                                eventTime:
+                                                    UiHelpers.formatEventTime(event.date?.start ?? DateTime.now()),
+                                                onTap: () => UiHelpers.navigateToPage(
+                                                    context, RoutesName.eventDetailsRoute,
+                                                    pathParameters: {'eventId': event.id ?? ''}),
+                                              );
+                                            },
+                                          ),
+                                          AppSizes.h(16),
+                                        ],
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
+                            ),
+                        ],
                       );
                     },
                   ),
@@ -289,20 +325,6 @@ class _RadarState extends State<Radar> {
     context
         .read<RadarBloc>()
         .add(const GetEventWithCoordinateEvent(latitude: '6.7119125', longitude: '3.4213906', radius: '10'));
-  }
-
-  // This method is used to group events by date
-  Map<String, List<Event>> _groupEventsByDate(List<Event> events) {
-    final groupedEvents = <String, List<Event>>{};
-    for (final event in events) {
-      final date = UiHelpers.formatDate(event.date?.start ?? DateTime.now());
-      if (groupedEvents.containsKey(date)) {
-        groupedEvents[date]!.add(event);
-      } else {
-        groupedEvents[date] = [event];
-      }
-    }
-    return groupedEvents;
   }
 
   // This method is used to set the cluster of all events on the map

@@ -18,9 +18,13 @@ class HomeEvent with _$HomeEvent {
 
   const factory HomeEvent.getEventWithSearch({
     required String search,
+    required String page,
+    required String limit,
   }) = GetEventWithSearchEvent;
 
   const factory HomeEvent.getEventById({
     required String id,
   }) = GetEventByIdEvent;
+
+  const factory HomeEvent.getNotifications() = GetNotificationsEvent;
 }

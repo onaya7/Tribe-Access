@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:gap/gap.dart';
 import 'package:scroll_loop_auto_scroll/scroll_loop_auto_scroll.dart';
-import 'package:tribe/config/navigators/routes_manager.dart';
+import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/components/custom_appbar.dart';
 import 'package:tribe/core/components/custom_button.dart';
 import 'package:tribe/core/components/custom_scaffold.dart';
@@ -35,7 +35,7 @@ class WelcomeView extends StatelessWidget {
         if (state.status == ProfileStatus.getUserSuccess) {
           UiHelpers.navigateToPageAndRemoveUntil(
             context,
-            RoutesPath.dashboardRoute,
+            RoutesName.dashboardRoute,
           );
         } else if (state.status == ProfileStatus.getUserError) {
           if (state.errorMessage.startsWith('Please')) {

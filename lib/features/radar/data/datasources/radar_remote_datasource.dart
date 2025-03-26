@@ -76,7 +76,7 @@ class RadarRemoteDatasourceImpl implements RadarRemoteDatasource {
           query: {
             'longitude': latitude,
             'latitude': longitude,
-            'radius': radius,
+            'radius': 18,
           },
         );
         final data = result.response.data['data'] as Map<String, dynamic>;

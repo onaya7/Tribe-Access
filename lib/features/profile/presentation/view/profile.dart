@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tribe/config/navigators/routes_manager.dart';
+import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/components/custom_appbar.dart';
 import 'package:tribe/core/components/custom_circularavatar.dart';
 import 'package:tribe/core/components/custom_scaffold.dart';
@@ -72,7 +72,7 @@ class Profile extends StatelessWidget {
           if (state.status == AuthStatus.logoutError) {
             UiHelpers.showToast(context, 'error', 'Logout Error');
           } else if (state.status == AuthStatus.logoutSuccess) {
-            UiHelpers.navigateToPageAndRemoveUntil(context, RoutesPath.onboardingRoute);
+            UiHelpers.navigateToPageAndRemoveUntil(context, RoutesName.onboardingRoute);
             UiHelpers.showToast(context, 'success', 'Logout Success');
           }
         },
@@ -109,7 +109,7 @@ class Profile extends StatelessWidget {
                               AppSizes.h(8),
                               ProfileBtn(
                                 title: l10n.editProfile,
-                                onTap: () => UiHelpers.navigateToPage(context, RoutesPath.editProfileRoute),
+                                onTap: () => UiHelpers.navigateToPage(context, RoutesName.editProfileRoute),
                               ),
                             ],
                           )
@@ -181,15 +181,15 @@ class Profile extends StatelessWidget {
     switch (index) {
       case 0:
         return () {
-          UiHelpers.navigateToPage(context, RoutesPath.preferredInterestsRoute);
+          UiHelpers.navigateToPage(context, RoutesName.preferredInterestsRoute);
         };
       case 1:
         return () {
-          UiHelpers.navigateToPage(context, RoutesPath.notificationsRoute);
+          UiHelpers.navigateToPage(context, RoutesName.notificationsRoute);
         };
       case 2:
         return () {
-          UiHelpers.navigateToPage(context, RoutesPath.languageRoute);
+          UiHelpers.navigateToPage(context, RoutesName.languageRoute);
         };
 
       default:
@@ -201,11 +201,11 @@ class Profile extends StatelessWidget {
     switch (index) {
       case 0:
         return () {
-          UiHelpers.navigateToPage(context, RoutesPath.dataPrivacyRoute);
+          UiHelpers.navigateToPage(context, RoutesName.dataPrivacyRoute);
         };
       case 1:
         return () {
-          UiHelpers.navigateToPage(context, RoutesPath.accountDeletionRoute);
+          UiHelpers.navigateToPage(context, RoutesName.accountDeletionRoute);
         };
       default:
         return null;

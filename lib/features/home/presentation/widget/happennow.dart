@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/components/custom_animatedlist.dart';
 import 'package:tribe/core/components/custom_emptystate.dart';
+import 'package:tribe/core/components/custom_errorstate.dart';
+import 'package:tribe/core/components/custom_interneterror.dart';
 import 'package:tribe/core/components/custom_refreshindicator.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
@@ -48,11 +51,6 @@ class _HappenNowState extends State<HappenNow> {
     return BlocConsumer<HomeBloc, HomeState>(
       listener: (context, state) {
         if (state.status == HomeStatus.getEventWithDatesError) {
-          if (state.errorMessage.startsWith('Please')) {
-            UiHelpers.showToast(context, 'error', l10n.internetError);
-          } else {
-            UiHelpers.showToast(context, 'error', l10n.getEventError);
-          }
           setState(() {
             _isLoadingMore = false;
           });
@@ -68,9 +66,21 @@ class _HappenNowState extends State<HappenNow> {
         if (state.status == HomeStatus.getEventWithDatesLoading && !_isLoadingMore) {
           return const EventShimmer();
         } else if (state.happenNowEventModel?.events?.isEmpty ?? true) {
-          return CustomEmptyState(
-            title: l10n.noEventRightNow,
-          );
+          return CustomEmptyState(title: l10n.noEventRightNow);
+        } else if (state.status == HomeStatus.getEventWithDatesError) {
+          if (state.errorMessage.startsWith('Please')) {
+            return CustomInternetError(
+              title: l10n.internetError,
+              useBtn: true,
+              onPressed: () => _retry(),
+            );
+          } else {
+            return CustomErrorState(
+              title: l10n.getEventError,
+              useBtn: true,
+              onPressed: () => _retry(),
+            );
+          }
         }
         return CustomRefreshIndicator(
           onRefresh: () async {
@@ -125,7 +135,8 @@ class _HappenNowState extends State<HappenNow> {
                     eventName: event?.title ?? '',
                     eventDescription: event?.description ?? '',
                     onAttend: () {},
-                    onMoreInfo: () {},
+                    onMoreInfo: () => UiHelpers.navigateToPage(context, RoutesName.eventDetailsRoute,
+                        pathParameters: {'eventId': event?.id ?? ''}),
                     onShare: () => UiHelpers.onShareWithResult(context, uri: 'https://flutter.dev/'),
                   ),
                 );
@@ -156,5 +167,14 @@ class _HappenNowState extends State<HappenNow> {
             ),
           );
     }
+  }
+
+  void _retry() {
+    context.read<HomeBloc>().add(
+          GetEventWithDatesEvent(
+            startDate: DateTime.now(),
+            endDate: DateTime.now().add(const Duration(days: 1)),
+          ),
+        );
   }
 }
