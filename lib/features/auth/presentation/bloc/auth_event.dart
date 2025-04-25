@@ -32,5 +32,6 @@ class AuthEvent with _$AuthEvent {
   }) = SaveUserEvent;
 
   const factory AuthEvent.googleAuth() = GoogleAuthEvent;
+  const factory AuthEvent.appleAuth() = AppleAuthEvent;
   const factory AuthEvent.logout() = LogoutEvent;
 }

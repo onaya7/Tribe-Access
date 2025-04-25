@@ -7,6 +7,7 @@ import 'package:tribe/core/error/failure.dart';
 import 'package:tribe/core/usecase/usecase.dart';
 import 'package:tribe/features/auth/data/models/auth_model.dart';
 import 'package:tribe/features/auth/data/models/user_model.dart';
+import 'package:tribe/features/auth/domain/usecases/appleauth_usecase.dart';
 import 'package:tribe/features/auth/domain/usecases/googleauth_usecase.dart';
 import 'package:tribe/features/auth/domain/usecases/logout_usecase.dart';
 import 'package:tribe/features/auth/domain/usecases/register_usecase.dart';
@@ -28,6 +29,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     required this.verifyphoneUsecase,
     required this.updateUserUsecase,
     required this.googleAuthUsecase,
+    required this.appleAuthUsecase,
     required this.logoutUsecase,
   }) : super(const AuthState()) {
     on<RegisterEvent>(registerEvent);
@@ -37,6 +39,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<UpdateUserEvent>(updateUserEvent);
     on<SaveUserEvent>(saveUserEvent);
     on<GoogleAuthEvent>(googleAuthEvent);
+    on<AppleAuthEvent>(appleAuthEvent);
     on<LogoutEvent>(logoutEvent);
   }
   final RegisterUsecase registerUsecase;
@@ -45,6 +48,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final VerifyphoneUsecase verifyphoneUsecase;
   final UpdateUserUsecase updateUserUsecase;
   final GoogleAuthUsecase googleAuthUsecase;
+  final AppleAuthUsecase appleAuthUsecase;
   final LogoutUsecase logoutUsecase;
 
   // This method is called when the RegisterEvent is dispatched
@@ -210,6 +214,30 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       (authModel) {
         emit(state.copyWith(
           status: AuthStatus.googleAuthSuccess,
+          authModel: authModel,
+        ));
+      },
+    );
+  }
+
+  // This method is called when the AppleAuthEvent is dispatched
+  FutureOr<void> appleAuthEvent(AppleAuthEvent event, Emitter<AuthState> emit) async {
+    emit(state.copyWith(status: AuthStatus.appleAuthLoading));
+
+    final result = await appleAuthUsecase(NoParams());
+
+    result.fold(
+      (failure) {
+        emit(
+          state.copyWith(
+            status: AuthStatus.appleAuthError,
+            errorMessage: ConvertFailureToString()(failure),
+          ),
+        );
+      },
+      (authModel) {
+        emit(state.copyWith(
+          status: AuthStatus.appleAuthSuccess,
           authModel: authModel,
         ));
       },

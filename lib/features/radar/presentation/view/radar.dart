@@ -48,7 +48,8 @@ class _RadarState extends State<Radar> {
   void initState() {
     super.initState();
     _markers = <Marker>{};
-    _clusterManager = ClusterManager<EventClusterModel>([], _updateMarkers, markerBuilder: _buildMarker);
+    _clusterManager = ClusterManager<EventClusterModel>([], _updateMarkers,
+        markerBuilder: _buildMarker, stopClusteringZoom: 15, extraPercent: 1);
     _mapStyle = '';
     _initialize();
   }
@@ -59,6 +60,7 @@ class _RadarState extends State<Radar> {
     determineUserPosition();
     getEvents();
     setTodayCluster([]);
+    // setCluster([]);
   }
 
   @override
@@ -75,6 +77,7 @@ class _RadarState extends State<Radar> {
         if (state.status == RadarStatus.getEventWithCoordinatesSuccess) {
           logger.d('Event chief ${state.coordinateEventModel?.events}');
           setTodayCluster(state.coordinateEventModel?.events ?? []);
+          // setCluster(state.coordinateEventModel?.events ?? []);
           determineUserPosition();
         }
       },
@@ -289,8 +292,10 @@ class _RadarState extends State<Radar> {
       final location = LatLng(event.location?.coordinates?.first ?? 0, event.location?.coordinates?.last ?? 0);
       logger.i('Sam Location: $location');
       return EventClusterModel(
+        id: event.id ?? '',
         title: event.title ?? '',
-        imgUrl: event.imageUrls?.first ?? '',
+        imgUrl: event.imageUrls?.firstOrNull ??
+            'https://images.pexels.com/photos/787961/pexels-photo-787961.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
         location: location,
       );
     }).toList();
@@ -313,8 +318,10 @@ class _RadarState extends State<Radar> {
       position: cluster.location,
       icon: cluster.isMultiple
           ? await RadarIconHelper.createClusterIcon(cluster.count)
-          : await RadarIconHelper.createEventIcon(cluster.items.first.imgUrl),
+          : await RadarIconHelper.createEventIcon(cluster.items.firstOrNull?.imgUrl ?? ''),
       onTap: () {
+        UiHelpers.navigateToPage(context, RoutesName.eventDetailsRoute,
+            pathParameters: {'eventId': cluster.items.firstOrNull?.id ?? ''});
         logger.d('Cluster size: ${cluster.count}');
       },
     );
@@ -328,20 +335,22 @@ class _RadarState extends State<Radar> {
   }
 
   // This method is used to set the cluster of all events on the map
-  // void setCluster(List<Event> events) {
-  //   logger.d('Whats happening: $events');
-  //   final clusterItems = events.map((event) {
-  //     logger.d('big chief: $event');
-  //     final location = LatLng(event.location?.coordinates?.first ?? 0, event.location?.coordinates?.last ?? 0);
-  //     logger.i('Sam Location: $location');
-  //     return EventClusterModel(
-  //       title: event.title ?? '',
-  //       imgUrl: event.imageUrls?.first ?? '',
-  //       location: location,
-  //     );
-  //   }).toList();
+  void setCluster(List<Event> events) {
+    logger.d('Whats happening: $events');
+    final clusterItems = events.map((event) {
+      logger.d('big chief: $event');
+      final location = LatLng(event.location?.coordinates?.first ?? 0, event.location?.coordinates?.last ?? 0);
+      logger.i('Sam Location: $location');
+      return EventClusterModel(
+        id: event.id ?? '',
+        title: event.title ?? '',
+        imgUrl: event.imageUrls?.firstOrNull ??
+            'https://images.pexels.com/photos/787961/pexels-photo-787961.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+        location: location,
+      );
+    }).toList();
 
-  //   _clusterManager.setItems(clusterItems);
-  //   _clusterManager.updateMap();
-  // }
+    _clusterManager.setItems(clusterItems);
+    _clusterManager.updateMap();
+  }
 }

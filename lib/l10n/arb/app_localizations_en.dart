@@ -26,6 +26,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get googleAuthSuccess => 'Google authentication was successful.';
 
   @override
+  String get appleAuthError => 'An error occurred during Apple authentication.';
+
+  @override
+  String get appleAuthSuccess => 'Apple authentication was successful.';
+
+  @override
   String get enterCode => 'Enter Code';
 
   @override

@@ -354,6 +354,8 @@ mixin _$UserEvent {
   String? get title => throw _privateConstructorUsedError;
   @JsonKey(name: 'description')
   String? get description => throw _privateConstructorUsedError;
+  @JsonKey(name: 'isExternalEvent')
+  bool? get isExternalEvent => throw _privateConstructorUsedError;
   @JsonKey(name: 'hostname')
   String? get hostname => throw _privateConstructorUsedError;
   @JsonKey(name: 'hostNumber')
@@ -407,6 +409,7 @@ abstract class $UserEventCopyWith<$Res> {
       @JsonKey(name: '_id') String? id,
       @JsonKey(name: 'title') String? title,
       @JsonKey(name: 'description') String? description,
+      @JsonKey(name: 'isExternalEvent') bool? isExternalEvent,
       @JsonKey(name: 'hostname') String? hostname,
       @JsonKey(name: 'hostNumber') String? hostNumber,
       @JsonKey(name: 'hostEmailAddress') String? hostEmailAddress,
@@ -447,6 +450,7 @@ class _$UserEventCopyWithImpl<$Res, $Val extends UserEvent> implements $UserEven
     Object? id = freezed,
     Object? title = freezed,
     Object? description = freezed,
+    Object? isExternalEvent = freezed,
     Object? hostname = freezed,
     Object? hostNumber = freezed,
     Object? hostEmailAddress = freezed,
@@ -482,6 +486,10 @@ class _$UserEventCopyWithImpl<$Res, $Val extends UserEvent> implements $UserEven
           ? _value.description
           : description // ignore: cast_nullable_to_non_nullable
               as String?,
+      isExternalEvent: freezed == isExternalEvent
+          ? _value.isExternalEvent
+          : isExternalEvent // ignore: cast_nullable_to_non_nullable
+              as bool?,
       hostname: freezed == hostname
           ? _value.hostname
           : hostname // ignore: cast_nullable_to_non_nullable
@@ -593,6 +601,7 @@ abstract class _$$UserEventImplCopyWith<$Res> implements $UserEventCopyWith<$Res
       @JsonKey(name: '_id') String? id,
       @JsonKey(name: 'title') String? title,
       @JsonKey(name: 'description') String? description,
+      @JsonKey(name: 'isExternalEvent') bool? isExternalEvent,
       @JsonKey(name: 'hostname') String? hostname,
       @JsonKey(name: 'hostNumber') String? hostNumber,
       @JsonKey(name: 'hostEmailAddress') String? hostEmailAddress,
@@ -631,6 +640,7 @@ class __$$UserEventImplCopyWithImpl<$Res> extends _$UserEventCopyWithImpl<$Res, 
     Object? id = freezed,
     Object? title = freezed,
     Object? description = freezed,
+    Object? isExternalEvent = freezed,
     Object? hostname = freezed,
     Object? hostNumber = freezed,
     Object? hostEmailAddress = freezed,
@@ -666,6 +676,10 @@ class __$$UserEventImplCopyWithImpl<$Res> extends _$UserEventCopyWithImpl<$Res, 
           ? _value.description
           : description // ignore: cast_nullable_to_non_nullable
               as String?,
+      isExternalEvent: freezed == isExternalEvent
+          ? _value.isExternalEvent
+          : isExternalEvent // ignore: cast_nullable_to_non_nullable
+              as bool?,
       hostname: freezed == hostname
           ? _value.hostname
           : hostname // ignore: cast_nullable_to_non_nullable
@@ -746,6 +760,7 @@ class _$UserEventImpl implements _UserEvent {
       @JsonKey(name: '_id') this.id,
       @JsonKey(name: 'title') this.title,
       @JsonKey(name: 'description') this.description,
+      @JsonKey(name: 'isExternalEvent') this.isExternalEvent,
       @JsonKey(name: 'hostname') this.hostname,
       @JsonKey(name: 'hostNumber') this.hostNumber,
       @JsonKey(name: 'hostEmailAddress') this.hostEmailAddress,
@@ -781,6 +796,9 @@ class _$UserEventImpl implements _UserEvent {
   @override
   @JsonKey(name: 'description')
   final String? description;
+  @override
+  @JsonKey(name: 'isExternalEvent')
+  final bool? isExternalEvent;
   @override
   @JsonKey(name: 'hostname')
   final String? hostname;
@@ -859,7 +877,7 @@ class _$UserEventImpl implements _UserEvent {
 
   @override
   String toString() {
-    return 'UserEvent(date: $date, id: $id, title: $title, description: $description, hostname: $hostname, hostNumber: $hostNumber, hostEmailAddress: $hostEmailAddress, createdBy: $createdBy, location: $location, tags: $tags, capacity: $capacity, tickets: $tickets, imageUrls: $imageUrls, visibility: $visibility, status: $status, createdAt: $createdAt, updatedAt: $updatedAt, v: $v, hostImage: $hostImage, availableTickets: $availableTickets, eventId: $eventId)';
+    return 'UserEvent(date: $date, id: $id, title: $title, description: $description, isExternalEvent: $isExternalEvent, hostname: $hostname, hostNumber: $hostNumber, hostEmailAddress: $hostEmailAddress, createdBy: $createdBy, location: $location, tags: $tags, capacity: $capacity, tickets: $tickets, imageUrls: $imageUrls, visibility: $visibility, status: $status, createdAt: $createdAt, updatedAt: $updatedAt, v: $v, hostImage: $hostImage, availableTickets: $availableTickets, eventId: $eventId)';
   }
 
   @override
@@ -871,6 +889,7 @@ class _$UserEventImpl implements _UserEvent {
             (identical(other.id, id) || other.id == id) &&
             (identical(other.title, title) || other.title == title) &&
             (identical(other.description, description) || other.description == description) &&
+            (identical(other.isExternalEvent, isExternalEvent) || other.isExternalEvent == isExternalEvent) &&
             (identical(other.hostname, hostname) || other.hostname == hostname) &&
             (identical(other.hostNumber, hostNumber) || other.hostNumber == hostNumber) &&
             (identical(other.hostEmailAddress, hostEmailAddress) || other.hostEmailAddress == hostEmailAddress) &&
@@ -898,6 +917,7 @@ class _$UserEventImpl implements _UserEvent {
         id,
         title,
         description,
+        isExternalEvent,
         hostname,
         hostNumber,
         hostEmailAddress,
@@ -939,6 +959,7 @@ abstract class _UserEvent implements UserEvent {
       @JsonKey(name: '_id') final String? id,
       @JsonKey(name: 'title') final String? title,
       @JsonKey(name: 'description') final String? description,
+      @JsonKey(name: 'isExternalEvent') final bool? isExternalEvent,
       @JsonKey(name: 'hostname') final String? hostname,
       @JsonKey(name: 'hostNumber') final String? hostNumber,
       @JsonKey(name: 'hostEmailAddress') final String? hostEmailAddress,
@@ -971,6 +992,9 @@ abstract class _UserEvent implements UserEvent {
   @override
   @JsonKey(name: 'description')
   String? get description;
+  @override
+  @JsonKey(name: 'isExternalEvent')
+  bool? get isExternalEvent;
   @override
   @JsonKey(name: 'hostname')
   String? get hostname;

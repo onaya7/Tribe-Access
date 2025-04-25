@@ -26,6 +26,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get googleAuthSuccess => 'La autenticación de Google fue exitosa.';
 
   @override
+  String get appleAuthError => 'Ocurrió un error durante la autenticación con Apple.';
+
+  @override
+  String get appleAuthSuccess => 'La autenticación de Apple fue exitosa.';
+
+  @override
   String get enterCode => 'Introducir código';
 
   @override

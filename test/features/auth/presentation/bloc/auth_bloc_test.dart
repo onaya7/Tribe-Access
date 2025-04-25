@@ -4,6 +4,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:tribe/core/error/failure.dart';
 import 'package:tribe/core/usecase/usecase.dart';
 import 'package:tribe/features/auth/data/models/auth_model.dart';
+import 'package:tribe/features/auth/domain/usecases/appleauth_usecase.dart';
 import 'package:tribe/features/auth/domain/usecases/googleauth_usecase.dart';
 import 'package:tribe/features/auth/domain/usecases/logout_usecase.dart';
 import 'package:tribe/features/auth/domain/usecases/register_usecase.dart';
@@ -26,6 +27,8 @@ class MockUpdateUserUsecase extends Mock implements UpdateUserUsecase {}
 
 class MockGoogleAuthUsecase extends Mock implements GoogleAuthUsecase {}
 
+class MockAppleAuthUsecase extends Mock implements AppleAuthUsecase {}
+
 class MockLogoutUsecase extends Mock implements LogoutUsecase {}
 
 void main() {
@@ -37,6 +40,7 @@ void main() {
   late MockUpdateUserUsecase mockUpdateUserUsecase;
   late MockGoogleAuthUsecase mockGoogleAuthUsecase;
   late MockLogoutUsecase mockLogoutUsecase;
+  late MockAppleAuthUsecase mockAppleAuthUsecase;
 
   setUp(() {
     // Initializing the mock use cases
@@ -46,6 +50,7 @@ void main() {
     mockVerifyPhoneUsecase = MockVerifyphoneUsecase();
     mockUpdateUserUsecase = MockUpdateUserUsecase();
     mockGoogleAuthUsecase = MockGoogleAuthUsecase();
+    mockAppleAuthUsecase = MockAppleAuthUsecase();
     mockLogoutUsecase = MockLogoutUsecase();
 
     // Initialize the Bloc with mocked use cases
@@ -56,6 +61,7 @@ void main() {
       verifyphoneUsecase: mockVerifyPhoneUsecase,
       updateUserUsecase: mockUpdateUserUsecase,
       googleAuthUsecase: mockGoogleAuthUsecase,
+      appleAuthUsecase: mockAppleAuthUsecase,
       logoutUsecase: mockLogoutUsecase,
     );
   });
@@ -300,6 +306,42 @@ void main() {
         emitsInOrder([
           const AuthState(status: AuthStatus.googleAuthLoading),
           const AuthState(status: AuthStatus.googleAuthError, errorMessage: 'User Not Found'),
+        ]),
+      );
+    });
+
+    test('emit [appleAuthLoading, appleAuthSuccess] when AppleAuthEvent is added', () async {
+      // Arrange: Mock the AppleAuthUsecase to return a successful response
+      const authModel = AuthModel();
+      when(() => mockAppleAuthUsecase(NoParams())).thenAnswer((_) async => const Right(authModel));
+
+      // Act: Add the AppleAuthEvent to the BLoC
+      authBloc.add(const AppleAuthEvent());
+
+      // Assert: Expect the correct sequence of states
+      await expectLater(
+        authBloc.stream,
+        emitsInOrder([
+          const AuthState(status: AuthStatus.appleAuthLoading),
+          const AuthState(status: AuthStatus.appleAuthSuccess, authModel: authModel),
+        ]),
+      );
+    });
+
+    test('emit [appleAuthError] when AppleAuthEvent fails', () async {
+      // Arrange: Simulate a failed Apple authentication (e.g., user not found)
+      when(() => mockAppleAuthUsecase(NoParams()))
+          .thenAnswer((_) async => const Left(Failure.serverError('User Not Found')));
+
+      // Act: Add the AppleAuthEvent to the BLoC
+      authBloc.add(const AppleAuthEvent());
+
+      // Assert: Expect the error state after loading state
+      await expectLater(
+        authBloc.stream,
+        emitsInOrder([
+          const AuthState(status: AuthStatus.appleAuthLoading),
+          const AuthState(status: AuthStatus.appleAuthError, errorMessage: 'User Not Found'),
         ]),
       );
     });

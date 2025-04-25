@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/components/custom_appbar.dart';
 import 'package:tribe/core/components/custom_button.dart';
 import 'package:tribe/core/components/custom_circularavatar.dart';
@@ -127,7 +126,6 @@ class _EventDetailsViewState extends State<EventDetailsView> {
                             leadingIconPath: isEventSaved ? Assets.icons.bookmark2.path : Assets.icons.bookmark.path,
                             leadingIconColor: isEventSaved ? AppColor.black : AppColor.white,
                             backgroundColor: isEventSaved ? AppColor.white : AppColor.black,
-                            // onPressed: () {},
                             onPressed: () => isEventSaved
                                 ? context.read<YoureventBloc>().add(UnSaveEvent(eventId: widget.eventId))
                                 : context.read<YoureventBloc>().add(SaveEvent(eventId: widget.eventId)),
@@ -145,10 +143,11 @@ class _EventDetailsViewState extends State<EventDetailsView> {
                             textColor: AppColor.black,
                             borderRadius: 8,
                             backgroundColor: AppColor.white,
-                            onPressed: () => UiHelpers.navigateToPage(
-                              context,
-                              RoutesName.orderSummaryRoute,
-                            ),
+                            onPressed: () {},
+                            // onPressed: () => UiHelpers.navigateToPage(
+                            //   context,
+                            //   RoutesName.orderSummaryRoute,
+                            // ),
                           ),
                         ),
                         AppSizes.w(10),
@@ -185,41 +184,50 @@ class _EventDetailsViewState extends State<EventDetailsView> {
                             fontWeight: FontWeight.w400,
                           ),
                     ),
-                    AppSizes.h(30),
-                    Text(
-                      'Host',
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w700,
-                          ),
-                    ),
-                    AppSizes.h(20),
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: AppColor.borderColor,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: AppColor.grey100, width: 1),
-                      ),
-                      child: Row(
-                        children: [
-                          CustomCircularAvatar(
-                            imageUrl: state.eventDetails?.event?.hostImage ?? '',
-                            radius: 16,
-                            iconSize: 12,
-                          ),
-                          AppSizes.w(8),
-                          Text(
-                            state.eventDetails?.event?.hostname ?? '',
-                            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    AppSizes.h(32),
+                    if (state.eventDetails?.event?.isExternalEvent == false)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 30, bottom: 32),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Host',
+                              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                            ),
+                            AppSizes.h(20),
+                            Container(
+                              padding: const EdgeInsets.all(16),
+                              decoration: BoxDecoration(
+                                color: AppColor.borderColor,
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(color: AppColor.grey100, width: 1),
+                              ),
+                              child: Row(
+                                children: [
+                                  CustomCircularAvatar(
+                                    imageUrl: state.eventDetails?.event?.hostImage ?? '',
+                                    radius: 16,
+                                    iconSize: 12,
+                                  ),
+                                  AppSizes.w(8),
+                                  Text(
+                                    state.eventDetails?.event?.hostname ?? '',
+                                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                    else
+                      AppSizes.h(32),
                     Text(
                       'Location',
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(

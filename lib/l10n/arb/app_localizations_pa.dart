@@ -26,6 +26,12 @@ class AppLocalizationsPa extends AppLocalizations {
   String get googleAuthSuccess => 'ਗੂਗਲ ਪ੍ਰਮਾਣਿਕਤਾ ਸਫਲ ਰਹੀ।';
 
   @override
+  String get appleAuthError => 'ਐਪਲ ਪ੍ਰਮਾਣਿਕਤਾ ਦੌਰਾਨ ਇੱਕ ਗਲਤੀ ਹੋਈ।';
+
+  @override
+  String get appleAuthSuccess => 'ਐਪਲ ਪ੍ਰਮਾਣਿਕਤਾ ਸਫਲ ਰਹੀ।';
+
+  @override
   String get enterCode => 'ਕੋਡ ਦਰਜ ਕਰੋ';
 
   @override

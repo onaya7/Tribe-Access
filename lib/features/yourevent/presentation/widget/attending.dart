@@ -87,7 +87,7 @@ class Attending extends StatelessWidget {
                                 final showBadge = UiHelpers.shouldShowBadge(
                                     event?.date?.start ?? DateTime.now(), event?.date?.end ?? DateTime.now());
                                 return EventCard(
-                                  imgUrl: event?.imageUrls?.first ?? '',
+                                  imgUrl: event?.imageUrls?.firstOrNull ?? '',
                                   title: event?.title ?? '',
                                   event: event?.location?.placeName ?? '',
                                   venue: event?.location?.address ?? '',

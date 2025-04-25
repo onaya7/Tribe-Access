@@ -164,6 +164,44 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<Either<Failure, AuthModel>> appleAuth() {
+    return EitherSafeRunner()<AuthModel>(
+      safeCallback: () async {
+        final result = await datasource.appleAuth();
+        final user = await localDataStorage.getUserDetails();
+        final userModel = UserModel(
+          id: result.user?.id,
+          name: result.user?.name,
+          email: result.user?.email,
+          googleId: result.user?.googleId,
+          picture: result.user?.picture,
+          emailVerified: result.user?.emailVerified,
+          phoneVerified: result.user?.phoneVerified,
+          roles: result.user?.roles,
+          mfaEnabled: result.user?.mfaEnabled,
+          interests: result.user?.interests,
+          phone: result.user?.phone,
+          bio: result.user?.bio,
+          dateOfBirth: result.user?.dateOfBirth,
+          newEventsNearYou: result.userPreference?.notificationPreferences?.newEventsNearYou,
+          eventsBasedOnInterest: result.userPreference?.notificationPreferences?.eventsBasedOnInterest,
+          reminders: result.userPreference?.notificationPreferences?.reminders,
+          offersDiscounts: result.userPreference?.notificationPreferences?.offersDiscounts,
+          appUpdates: result.userPreference?.notificationPreferences?.appUpdates,
+          userId: result.userPreference?.userId,
+          languagePreference: result.userPreference?.languagePreference,
+          sharePrivateData: result.userPreference?.sharePrivateData,
+          useSystemlanguage: user.useSystemlanguage,
+        );
+        await localDataStorage.setIsLoggedIn(value: true);
+        await localDataStorage.setUserDetails(value: userModel);
+        await localDataStorage.setAccessToken(value: result.authToken ?? '');
+        return result;
+      },
+    );
+  }
+
+  @override
   Future<Either<Failure, bool>> logout() {
     return EitherSafeRunner()<bool>(
       safeCallback: () async {

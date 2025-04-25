@@ -28,6 +28,14 @@
   "@googleAuthSuccess": {
     "description": "Google認証が成功した時に表示されるメッセージ"
   },
+  "appleAuthError": "Apple認証中にエラーが発生しました。",
+  "@appleAuthError": {
+    "description": "Apple認証が失敗した時に表示されるエラーメッセージ"
+  },
+  "appleAuthSuccess": "Apple認証に成功しました。",
+  "@appleAuthSuccess": {
+    "description": "Apple認証が成功した時に表示されるメッセージ"
+  },
   "enterCode": "コードを入力",
   "@enterCode": {
     "description": "サインインプロセスの二ページ目のタイトル"

@@ -145,6 +145,18 @@ abstract class AppLocalizations {
   /// **'Google authentication was successful.'**
   String get googleAuthSuccess;
 
+  /// Error message shown when Apple authentication fails
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred during Apple authentication.'**
+  String get appleAuthError;
+
+  /// Message shown when Apple authentication is successful
+  ///
+  /// In en, this message translates to:
+  /// **'Apple authentication was successful.'**
+  String get appleAuthSuccess;
+
   /// Title for the second page of the sign-in process
   ///
   /// In en, this message translates to:

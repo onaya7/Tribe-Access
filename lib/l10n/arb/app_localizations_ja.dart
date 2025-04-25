@@ -26,6 +26,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get googleAuthSuccess => 'Google認証に成功しました。';
 
   @override
+  String get appleAuthError => 'Apple認証中にエラーが発生しました。';
+
+  @override
+  String get appleAuthSuccess => 'Apple認証に成功しました。';
+
+  @override
   String get enterCode => 'コードを入力';
 
   @override

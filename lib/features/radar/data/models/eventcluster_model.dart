@@ -3,11 +3,13 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class EventClusterModel with ClusterItem {
   EventClusterModel({
+    required this.id,
     required this.title,
     required this.imgUrl,
     required this.location,
   });
 
+  final String id;
   final String title;
   final String imgUrl;
 

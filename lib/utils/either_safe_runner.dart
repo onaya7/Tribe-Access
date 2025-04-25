@@ -18,6 +18,11 @@ class EitherSafeRunner {
 
       if (e is DioException) {
         final response = e.response;
+        if (response?.statusCode == 429) {
+          return const Left(
+            Failure.serverError('Too Many Requests Please try again later'),
+          );
+        }
         if (response != null) {
           final data = response.data as Map<String, dynamic>? ?? {};
           if (!kDebugMode && response.statusCode! >= 500) {
@@ -30,6 +35,7 @@ class EitherSafeRunner {
               Failure.serverError('Session Expired, Please Login'),
             );
           }
+
           if (data.isNotEmpty) {
             return Left(
               Failure.serverError(

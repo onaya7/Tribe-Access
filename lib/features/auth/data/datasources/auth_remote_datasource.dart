@@ -5,6 +5,7 @@ import 'package:dio_smart_retry/dio_smart_retry.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:injectable/injectable.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:tribe/core/constants/app_url.dart';
 import 'package:tribe/core/local_data/local_data_storage.dart';
 import 'package:tribe/core/network_info/api_client.dart';
@@ -39,6 +40,7 @@ abstract class AuthRemoteDatasource {
   });
 
   Future<AuthModel> googleAuth();
+  Future<AuthModel> appleAuth();
 
   Future<bool> logout();
 }
@@ -65,6 +67,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
     required this.localDataStorage,
     required this.dio,
     required this.googleSignIn,
+    required this.appleSignIn,
     required this.firebaseMessagingService,
     required this.locationService,
   }) : super() {
@@ -82,6 +85,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
   late final ApiClient client;
   late final InternetSafeRunner internetSafeRunner;
   final GoogleSignIn googleSignIn;
+  final SignInWithApple appleSignIn;
   final FirebaseMessagingService firebaseMessagingService;
   final LocationService locationService;
 
@@ -217,12 +221,63 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
         final user = await googleSignIn.signIn();
         final result = await client.postRequest(
           language: locale.languagePreference ?? 'en',
-          path: AppUrl.googleAuth,
+          path: AppUrl.oauth,
           body: {
-            'email': user?.email ?? '',
-            'googleId': user?.id ?? '',
-            'name': user?.displayName ?? '',
-            'picture': user?.photoUrl ?? '',
+            'type': 'google',
+            'email': user?.email,
+            'googleId': user?.id,
+            'name': user?.displayName,
+            'picture': user?.photoUrl,
+            'fcmToken': fcmToken,
+            'location': {
+              'type': 'Point',
+              'coordinates': [latitude, longitude]
+            }
+          },
+        );
+        final data = result.response.data['data'] as Map<String, dynamic>;
+        return AuthModel.fromJson(data);
+      },
+    );
+  }
+
+  @override
+  Future<AuthModel> appleAuth() {
+    return internetSafeRunner<AuthModel>(
+      safeCallback: () async {
+        final fcmToken = await firebaseMessagingService.getToken();
+        final position = await locationService.determineUserPosition();
+        final latitude = position?.latitude ?? 0;
+        final longitude = position?.longitude ?? 0;
+        final locale = await localDataStorage.getUserDetails();
+        final AuthorizationCredentialAppleID credential;
+        if (Platform.isIOS) {
+          credential = await SignInWithApple.getAppleIDCredential(
+            scopes: [AppleIDAuthorizationScopes.email, AppleIDAuthorizationScopes.fullName],
+          );
+        } else if (Platform.isAndroid) {
+          credential = await SignInWithApple.getAppleIDCredential(
+            scopes: [AppleIDAuthorizationScopes.email, AppleIDAuthorizationScopes.fullName],
+            webAuthenticationOptions: WebAuthenticationOptions(
+              clientId: 'com.tribe.org.tribe-service',
+              redirectUri: Uri.parse(
+                'https://www.wetribe.io/api/v1/user/callbacks/sign_in_with_apple',
+              ),
+            ),
+          );
+        } else {
+          throw UnsupportedError('Unsupported platform');
+        }
+        final result = await client.postRequest(
+          language: locale.languagePreference ?? 'en',
+          path: AppUrl.oauth,
+          body: {
+            'type': 'apple',
+            'email': credential.email,
+            'apple_authorization_code': credential.authorizationCode,
+            'apple_identity_token': credential.identityToken,
+            'apple_user_identifier': credential.userIdentifier,
+            'name': '${credential.givenName} ${credential.familyName}',
             'fcmToken': fcmToken,
             'location': {
               'type': 'Point',

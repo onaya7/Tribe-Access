@@ -28,6 +28,14 @@
   "@googleAuthSuccess": {
     "description": "Message shown when Google authentication is successful"
   },
+  "appleAuthError": "An error occurred during Apple authentication.",
+  "@appleAuthError": {
+    "description": "Error message shown when Apple authentication fails"
+  },
+  "appleAuthSuccess": "Apple authentication was successful.",
+  "@appleAuthSuccess": {
+    "description": "Message shown when Apple authentication is successful"
+  },
   "enterCode": "Enter Code",
   "@enterCode": {
     "description": "Title for the second page of the sign-in process"

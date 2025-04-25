@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -20,10 +22,6 @@ class OnBoardingView extends StatefulWidget {
 }
 
 class _OnBoardingViewState extends State<OnBoardingView> {
-  void googleSignin() {
-    BlocProvider.of<AuthBloc>(context).add(const GoogleAuthEvent());
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -38,6 +36,19 @@ class _OnBoardingViewState extends State<OnBoardingView> {
               UiHelpers.showToast(context, 'error', l10n.googleAuthError);
             }
           } else if (state.status == AuthStatus.googleAuthSuccess) {
+            if (state.authModel?.user?.phoneVerified != true) {
+              UiHelpers.navigateToPage(context, RoutesName.signUpRoute);
+            } else {
+              context.read<ProfileBloc>().add(const ProfileEvent.saveUser());
+              UiHelpers.navigateToPageAndRemoveUntil(context, RoutesName.dashboardRoute);
+            }
+          } else if (state.status == AuthStatus.appleAuthError) {
+            if (state.errorMessage.startsWith('Please')) {
+              UiHelpers.showToast(context, 'error', l10n.internetError);
+            } else {
+              UiHelpers.showToast(context, 'error', l10n.appleAuthError);
+            }
+          } else if (state.status == AuthStatus.appleAuthSuccess) {
             if (state.authModel?.user?.phoneVerified != true) {
               UiHelpers.navigateToPage(context, RoutesName.signUpRoute);
             } else {
@@ -115,23 +126,29 @@ class _OnBoardingViewState extends State<OnBoardingView> {
                             duration: 1000.ms,
                           ),
                     ),
-                    const Gap(12),
-                    SizedBox(
-                      width: double.infinity,
-                      child: CustomButton(
-                        text: l10n.continueWithApple,
-                        hasLeadingIcon: true,
-                        leadingIconPath: Assets.icons.appLogo.path,
-                        leadingIconColor: AppColor.gray1,
-                        borderColor: AppColor.gray1,
-                        textColor: AppColor.gray1,
-                        backgroundColor: Colors.transparent,
-                        onPressed: () {},
-                      ).animate().fadeIn(
-                            delay: 400.ms,
-                            duration: 1000.ms,
+                    if (Platform.isIOS)
+                      Column(
+                        children: [
+                          const Gap(12),
+                          SizedBox(
+                            width: double.infinity,
+                            child: CustomButton(
+                              text: l10n.continueWithApple,
+                              hasLeadingIcon: true,
+                              leadingIconPath: Assets.icons.appLogo.path,
+                              leadingIconColor: AppColor.gray1,
+                              borderColor: AppColor.gray1,
+                              textColor: AppColor.gray1,
+                              backgroundColor: Colors.transparent,
+                              onPressed: () => appleSignin(),
+                              isLoading: state.status == AuthStatus.appleAuthLoading,
+                            ).animate().fadeIn(
+                                  delay: 400.ms,
+                                  duration: 1000.ms,
+                                ),
                           ),
-                    ),
+                        ],
+                      ),
                     const Gap(12),
                     SizedBox(
                       width: double.infinity,
@@ -173,5 +190,13 @@ class _OnBoardingViewState extends State<OnBoardingView> {
         },
       ),
     );
+  }
+
+  void googleSignin() {
+    BlocProvider.of<AuthBloc>(context).add(const GoogleAuthEvent());
+  }
+
+  void appleSignin() {
+    BlocProvider.of<AuthBloc>(context).add(const AppleAuthEvent());
   }
 }

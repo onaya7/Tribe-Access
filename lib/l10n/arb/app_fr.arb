@@ -28,6 +28,14 @@
   "@googleAuthSuccess": {
     "description": "Message affiché lorsque l'authentification Google est réussie"
   },
+  "appleAuthError": "Une erreur est survenue lors de l'authentification Apple.",
+  "@appleAuthError": {
+    "description": "Message d'erreur affiché lorsque l'authentification Apple échoue"
+  },
+  "appleAuthSuccess": "L'authentification Apple a réussi.",
+  "@appleAuthSuccess": {
+    "description": "Message affiché lorsque l'authentification Apple est réussie"
+  },
   "enterCode": "Entrez le Code",
   "@enterCode": {
     "description": "Titre pour la deuxième page du processus de connexion"

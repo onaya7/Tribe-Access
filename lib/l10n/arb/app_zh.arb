@@ -28,6 +28,14 @@
     "@googleAuthSuccess": {
         "description": "谷歌认证成功时显示的信息"
     },
+    "appleAuthError": "苹果认证过程中发生错误。",
+    "@appleAuthError": {
+        "description": "苹果认证失败时显示的错误信息"
+    },
+    "appleAuthSuccess": "苹果认证成功。",
+    "@appleAuthSuccess": {
+        "description": "苹果认证成功时显示的信息"
+    },
     "enterCode": "输入代码",
     "@enterCode": {
         "description": "登录过程第二页的标题"

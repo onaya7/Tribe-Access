@@ -17,6 +17,7 @@ import 'package:hive_flutter/hive_flutter.dart' as _i986;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:internet_connection_checker/internet_connection_checker.dart'
     as _i973;
+import 'package:sign_in_with_apple/sign_in_with_apple.dart' as _i264;
 import 'package:tribe/app/data/repositories/app_repository_impl.dart' as _i176;
 import 'package:tribe/app/domain/repositories/app_repository.dart' as _i652;
 import 'package:tribe/app/domain/usecases/savedevicedata_usecase.dart' as _i574;
@@ -37,6 +38,8 @@ import 'package:tribe/features/auth/data/repositories/auth_repository_impl.dart'
     as _i260;
 import 'package:tribe/features/auth/domain/repositories/auth_repository.dart'
     as _i133;
+import 'package:tribe/features/auth/domain/usecases/appleauth_usecase.dart'
+    as _i719;
 import 'package:tribe/features/auth/domain/usecases/googleauth_usecase.dart'
     as _i441;
 import 'package:tribe/features/auth/domain/usecases/logout_usecase.dart'
@@ -153,6 +156,7 @@ _i174.GetIt init(
   gh.factory<_i361.Dio>(() => registerModule.dio);
   gh.factory<_i855.Flutternativedata>(() => registerModule.flutternativedata);
   gh.factory<_i116.GoogleSignIn>(() => registerModule.googleSignIn);
+  gh.factory<_i264.SignInWithApple>(() => registerModule.appleSignIn);
   gh.lazySingleton<_i826.LocalNotificationServices>(
       () => _i826.LocalNotificationServices());
   gh.lazySingleton<_i247.LocationService>(() => _i247.LocationService());
@@ -171,15 +175,6 @@ _i174.GetIt init(
           ));
   gh.lazySingleton<_i634.AuthLocalDataSource>(
       () => _i634.AuthLocalDataSourceImpl(gh<_i986.Box<dynamic>>()));
-  gh.lazySingleton<_i707.AuthRemoteDatasource>(
-      () => _i707.AuthRemoteDatasourceImpl(
-            networkInfo: gh<_i749.NetworkInfo>(),
-            localDataStorage: gh<_i903.LocalDataStorage>(),
-            dio: gh<_i361.Dio>(),
-            googleSignIn: gh<_i116.GoogleSignIn>(),
-            firebaseMessagingService: gh<_i242.FirebaseMessagingService>(),
-            locationService: gh<_i247.LocationService>(),
-          ));
   gh.lazySingleton<_i66.ProfileRemoteDatasource>(
       () => _i66.ProfileRemoteDatasourceImpl(
             networkInfo: gh<_i749.NetworkInfo>(),
@@ -187,10 +182,6 @@ _i174.GetIt init(
             dio: gh<_i361.Dio>(),
             firebaseMessagingService: gh<_i242.FirebaseMessagingService>(),
           ));
-  gh.lazySingleton<_i133.AuthRepository>(() => _i260.AuthRepositoryImpl(
-        datasource: gh<_i707.AuthRemoteDatasource>(),
-        localDataStorage: gh<_i903.LocalDataStorage>(),
-      ));
   gh.lazySingleton<_i274.HomeRemoteDatasource>(
       () => _i274.HomeRemoteDatasourceImpl(
             networkInfo: gh<_i749.NetworkInfo>(),
@@ -207,20 +198,16 @@ _i174.GetIt init(
         datasource: gh<_i819.RadarRemoteDatasource>(),
         localDataStorage: gh<_i903.LocalDataStorage>(),
       ));
-  gh.lazySingleton<_i98.VerifyphoneUsecase>(
-      () => _i98.VerifyphoneUsecase(repository: gh<_i133.AuthRepository>()));
-  gh.lazySingleton<_i768.RegisterUsecase>(
-      () => _i768.RegisterUsecase(repository: gh<_i133.AuthRepository>()));
-  gh.lazySingleton<_i404.VerifyemailUsecase>(
-      () => _i404.VerifyemailUsecase(repository: gh<_i133.AuthRepository>()));
-  gh.lazySingleton<_i341.LogoutUsecase>(
-      () => _i341.LogoutUsecase(repository: gh<_i133.AuthRepository>()));
-  gh.lazySingleton<_i533.UpdateUserPhoneUsecase>(() =>
-      _i533.UpdateUserPhoneUsecase(repository: gh<_i133.AuthRepository>()));
-  gh.lazySingleton<_i664.UpdateUserUsecase>(
-      () => _i664.UpdateUserUsecase(repository: gh<_i133.AuthRepository>()));
-  gh.lazySingleton<_i441.GoogleAuthUsecase>(
-      () => _i441.GoogleAuthUsecase(repository: gh<_i133.AuthRepository>()));
+  gh.lazySingleton<_i707.AuthRemoteDatasource>(
+      () => _i707.AuthRemoteDatasourceImpl(
+            networkInfo: gh<_i749.NetworkInfo>(),
+            localDataStorage: gh<_i903.LocalDataStorage>(),
+            dio: gh<_i361.Dio>(),
+            googleSignIn: gh<_i116.GoogleSignIn>(),
+            appleSignIn: gh<_i264.SignInWithApple>(),
+            firebaseMessagingService: gh<_i242.FirebaseMessagingService>(),
+            locationService: gh<_i247.LocationService>(),
+          ));
   gh.lazySingleton<_i652.AppRepository>(() => _i176.AppRepositoryImpl(
         localDataStorage: gh<_i903.LocalDataStorage>(),
         flutternativedata: gh<_i855.Flutternativedata>(),
@@ -296,6 +283,59 @@ _i174.GetIt init(
   gh.lazySingleton<_i483.UpdateNotificationPreferenceUsecase>(() =>
       _i483.UpdateNotificationPreferenceUsecase(
           repository: gh<_i644.ProfileRepository>()));
+  gh.lazySingleton<_i409.HomeBloc>(() => _i409.HomeBloc(
+        getEventWithLimitUsecase: gh<_i36.GetEventWithLimitUsecase>(),
+        getEventWithDatesUsecase: gh<_i580.GetEventWithDatesUsecase>(),
+        getEventWithTagUsecase: gh<_i314.GetEventWithTagUsecase>(),
+        getEventWithSearchUsecase: gh<_i140.GetEventWithSearchUsecase>(),
+        getEventByIdUsecase: gh<_i358.GetEventByIdUsecase>(),
+        getNotificationsUsecase: gh<_i884.GetNotificationsUsecase>(),
+      ));
+  gh.lazySingleton<_i133.AuthRepository>(() => _i260.AuthRepositoryImpl(
+        datasource: gh<_i707.AuthRemoteDatasource>(),
+        localDataStorage: gh<_i903.LocalDataStorage>(),
+      ));
+  gh.lazySingleton<_i574.SaveDeviceUsecase>(
+      () => _i574.SaveDeviceUsecase(repository: gh<_i652.AppRepository>()));
+  gh.lazySingleton<_i421.RadarBloc>(() => _i421.RadarBloc(
+        getEventWithCoordinateUsecase:
+            gh<_i1012.GetEventWithCoordinateUsecase>(),
+        getEventByIdUsecase: gh<_i591.GetEventByIdUsecase>(),
+      ));
+  gh.lazySingleton<_i98.VerifyphoneUsecase>(
+      () => _i98.VerifyphoneUsecase(repository: gh<_i133.AuthRepository>()));
+  gh.lazySingleton<_i768.RegisterUsecase>(
+      () => _i768.RegisterUsecase(repository: gh<_i133.AuthRepository>()));
+  gh.lazySingleton<_i404.VerifyemailUsecase>(
+      () => _i404.VerifyemailUsecase(repository: gh<_i133.AuthRepository>()));
+  gh.lazySingleton<_i341.LogoutUsecase>(
+      () => _i341.LogoutUsecase(repository: gh<_i133.AuthRepository>()));
+  gh.lazySingleton<_i719.AppleAuthUsecase>(
+      () => _i719.AppleAuthUsecase(repository: gh<_i133.AuthRepository>()));
+  gh.lazySingleton<_i533.UpdateUserPhoneUsecase>(() =>
+      _i533.UpdateUserPhoneUsecase(repository: gh<_i133.AuthRepository>()));
+  gh.lazySingleton<_i664.UpdateUserUsecase>(
+      () => _i664.UpdateUserUsecase(repository: gh<_i133.AuthRepository>()));
+  gh.lazySingleton<_i441.GoogleAuthUsecase>(
+      () => _i441.GoogleAuthUsecase(repository: gh<_i133.AuthRepository>()));
+  gh.lazySingleton<_i828.YoureventBloc>(() => _i828.YoureventBloc(
+        getUserEventUsecase: gh<_i103.GetUserEventUsecase>(),
+        getEventDetailsUsecase: gh<_i172.GetEventDetailsUsecase>(),
+        saveEventUsecase: gh<_i312.SaveEventUsecase>(),
+        unSaveEventUsecase: gh<_i764.UnSaveEventUsecase>(),
+      ));
+  gh.lazySingleton<_i581.AuthBloc>(() => _i581.AuthBloc(
+        registerUsecase: gh<_i768.RegisterUsecase>(),
+        verifyemailUsecase: gh<_i404.VerifyemailUsecase>(),
+        updateUserPhoneUsecase: gh<_i533.UpdateUserPhoneUsecase>(),
+        verifyphoneUsecase: gh<_i98.VerifyphoneUsecase>(),
+        updateUserUsecase: gh<_i664.UpdateUserUsecase>(),
+        googleAuthUsecase: gh<_i441.GoogleAuthUsecase>(),
+        appleAuthUsecase: gh<_i719.AppleAuthUsecase>(),
+        logoutUsecase: gh<_i341.LogoutUsecase>(),
+      ));
+  gh.lazySingleton<_i914.AppBloc>(
+      () => _i914.AppBloc(saveDeviceUsecase: gh<_i574.SaveDeviceUsecase>()));
   gh.lazySingleton<_i46.ProfileBloc>(() => _i46.ProfileBloc(
         deletePhotoUsecase: gh<_i914.DeletePhotoUsecase>(),
         updateUserPhotoUsecase: gh<_i1057.UpdateUserPhotoUsecase>(),
@@ -315,38 +355,6 @@ _i174.GetIt init(
         deleteUserUsecase: gh<_i116.DeleteUserUsecase>(),
         localDataStorage: gh<_i903.LocalDataStorage>(),
       ));
-  gh.lazySingleton<_i409.HomeBloc>(() => _i409.HomeBloc(
-        getEventWithLimitUsecase: gh<_i36.GetEventWithLimitUsecase>(),
-        getEventWithDatesUsecase: gh<_i580.GetEventWithDatesUsecase>(),
-        getEventWithTagUsecase: gh<_i314.GetEventWithTagUsecase>(),
-        getEventWithSearchUsecase: gh<_i140.GetEventWithSearchUsecase>(),
-        getEventByIdUsecase: gh<_i358.GetEventByIdUsecase>(),
-        getNotificationsUsecase: gh<_i884.GetNotificationsUsecase>(),
-      ));
-  gh.lazySingleton<_i574.SaveDeviceUsecase>(
-      () => _i574.SaveDeviceUsecase(repository: gh<_i652.AppRepository>()));
-  gh.lazySingleton<_i421.RadarBloc>(() => _i421.RadarBloc(
-        getEventWithCoordinateUsecase:
-            gh<_i1012.GetEventWithCoordinateUsecase>(),
-        getEventByIdUsecase: gh<_i591.GetEventByIdUsecase>(),
-      ));
-  gh.lazySingleton<_i581.AuthBloc>(() => _i581.AuthBloc(
-        registerUsecase: gh<_i768.RegisterUsecase>(),
-        verifyemailUsecase: gh<_i404.VerifyemailUsecase>(),
-        updateUserPhoneUsecase: gh<_i533.UpdateUserPhoneUsecase>(),
-        verifyphoneUsecase: gh<_i98.VerifyphoneUsecase>(),
-        updateUserUsecase: gh<_i664.UpdateUserUsecase>(),
-        googleAuthUsecase: gh<_i441.GoogleAuthUsecase>(),
-        logoutUsecase: gh<_i341.LogoutUsecase>(),
-      ));
-  gh.lazySingleton<_i828.YoureventBloc>(() => _i828.YoureventBloc(
-        getUserEventUsecase: gh<_i103.GetUserEventUsecase>(),
-        getEventDetailsUsecase: gh<_i172.GetEventDetailsUsecase>(),
-        saveEventUsecase: gh<_i312.SaveEventUsecase>(),
-        unSaveEventUsecase: gh<_i764.UnSaveEventUsecase>(),
-      ));
-  gh.lazySingleton<_i914.AppBloc>(
-      () => _i914.AppBloc(saveDeviceUsecase: gh<_i574.SaveDeviceUsecase>()));
   return getIt;
 }
 

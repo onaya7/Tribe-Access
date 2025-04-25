@@ -12,7 +12,7 @@ class AppUrl {
   static String updateUserPhone = '/api/v1/user/update-user-phone';
   static String verifyPhone = '/api/v1/user/verify-phone';
   static String updateUser = '/api/v1/user/update-user';
-  static String googleAuth = '/api/v1/user/google-auth';
+  static String oauth = '/api/v1/user/oauth';
   static String logout = '/api/v1/user/logout';
 
   // Home Endpoints ------------------------------------------------------------

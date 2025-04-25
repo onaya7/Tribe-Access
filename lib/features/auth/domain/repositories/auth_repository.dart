@@ -27,6 +27,7 @@ abstract class AuthRepository {
   });
 
   Future<Either<Failure, AuthModel>> googleAuth();
+  Future<Either<Failure, AuthModel>> appleAuth();
 
   Future<Either<Failure, bool>> logout();
 }

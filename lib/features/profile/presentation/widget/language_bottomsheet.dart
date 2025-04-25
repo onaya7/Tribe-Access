@@ -28,41 +28,41 @@ class BottomSheet extends StatefulWidget {
 }
 
 class _BottomSheetState extends State<BottomSheet> {
-  late List<Map<String, dynamic>> details;
+  late List<LangModel>? details;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     // final l10n = context.l10n;
     details = [
-      {
-        'title': 'English',
-        'checked': false,
-      },
-      {
-        'title': 'Spanish',
-        'checked': false,
-      },
-      {
-        'title': 'French',
-        'checked': false,
-      },
-      {
-        'title': 'Japanese',
-        'checked': false,
-      },
-      {
-        'title': 'Portuguese',
-        'checked': false,
-      },
-      {
-        'title': 'Punjabi',
-        'checked': false,
-      },
-      {
-        'title': 'Chinese',
-        'checked': false,
-      },
+      LangModel(
+        title: 'English',
+        isChecked: true,
+      ),
+      LangModel(
+        title: 'Spanish',
+        isChecked: false,
+      ),
+      LangModel(
+        title: 'French',
+        isChecked: false,
+      ),
+      LangModel(
+        title: 'Japanese',
+        isChecked: false,
+      ),
+      LangModel(
+        title: 'Portuguese',
+        isChecked: false,
+      ),
+      LangModel(
+        title: 'Punjabi',
+        isChecked: false,
+      ),
+      LangModel(
+        title: 'Chinese',
+        isChecked: false,
+      ),
     ];
   }
 
@@ -84,20 +84,30 @@ class _BottomSheetState extends State<BottomSheet> {
             padding: EdgeInsets.zero,
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            itemCount: details.length,
+            itemCount: details?.length ?? 0,
             separatorBuilder: (context, index) => AppSizes.h(10),
             itemBuilder: (context, index) {
               return LangCheckboxRow(
-                title: details[index]['title'] as String,
-                isChecked: details[index]['checked'] as bool,
+                title: details?[index].title ?? '',
+                isChecked: details?[index].isChecked ?? false,
                 onChanged: (bool? value) {
                   setState(() {
-                    for (final item in details) {
-                      item['checked'] = false;
+                    for (final item in details ?? []) {
+                      item.isChecked = false;
                     }
-                    details[index]['checked'] = value;
+                    details?[index].isChecked = value ?? false;
                   });
                 },
+                // title: details[index]['title'] as String,
+                // isChecked: details[index]['checked'] as bool,
+                // onChanged: (bool? value) {
+                //   setState(() {
+                //     for (final item in details) {
+                //       item['checked'] = false;
+                //     }
+                //     details[index]['checked'] = value;
+                //   });
+                // },
               );
             },
           ),
@@ -117,9 +127,19 @@ class _BottomSheetState extends State<BottomSheet> {
   }
 
   void onSaveChanges() {
-    // Find the selected language
-    final selected = details.firstWhere((item) => item['checked'] == true);
-    widget.onSave(selected['title'] as String);
+    final selected = details?.firstWhere((item) => item.isChecked);
+    if (selected != null) {
+      widget.onSave(selected.title);
+    }
     Navigator.pop(context);
   }
+}
+
+class LangModel {
+  LangModel({
+    required this.title,
+    required this.isChecked,
+  });
+  String title;
+  bool isChecked;
 }

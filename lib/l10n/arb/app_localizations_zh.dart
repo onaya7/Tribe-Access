@@ -26,6 +26,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get googleAuthSuccess => '谷歌认证成功。';
 
   @override
+  String get appleAuthError => '苹果认证过程中发生错误。';
+
+  @override
+  String get appleAuthSuccess => '苹果认证成功。';
+
+  @override
   String get enterCode => '输入代码';
 
   @override

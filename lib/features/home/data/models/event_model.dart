@@ -20,6 +20,7 @@ class Event with _$Event {
     @JsonKey(name: '_id') String? id,
     @JsonKey(name: 'title') String? title,
     @JsonKey(name: 'description') String? description,
+    @JsonKey(name: 'isExternalEvent') bool? isExternalEvent,
     @JsonKey(name: 'hostname') String? hostname,
     @JsonKey(name: 'hostNumber') String? hostNumber,
     @JsonKey(name: 'hostEmailAddress') String? hostEmailAddress,

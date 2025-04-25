@@ -502,6 +502,8 @@ class UiHelpers {
         '&style=feature:water|element:labels.text.fill|color:0x4e6d70'
         '&markers=color:red%7Clabel:C%7C$lat,$long'
         '&key=${Env.googleApiKey}';
+
+        logger.i('Map snapshot URL: $mapSnapshotUrl');
     return mapSnapshotUrl;
   }
 

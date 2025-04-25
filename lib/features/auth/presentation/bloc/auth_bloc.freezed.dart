@@ -25,6 +25,7 @@ mixin _$AuthEvent {
     required TResult Function(String name, String dateOfBirth, String bio, List<String> interests) updateUser,
     required TResult Function(String name, String dateOfBirth, String bio) saveUser,
     required TResult Function() googleAuth,
+    required TResult Function() appleAuth,
     required TResult Function() logout,
   }) =>
       throw _privateConstructorUsedError;
@@ -37,6 +38,7 @@ mixin _$AuthEvent {
     TResult? Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult? Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult? Function()? googleAuth,
+    TResult? Function()? appleAuth,
     TResult? Function()? logout,
   }) =>
       throw _privateConstructorUsedError;
@@ -49,6 +51,7 @@ mixin _$AuthEvent {
     TResult Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult Function()? googleAuth,
+    TResult Function()? appleAuth,
     TResult Function()? logout,
     required TResult orElse(),
   }) =>
@@ -62,6 +65,7 @@ mixin _$AuthEvent {
     required TResult Function(UpdateUserEvent value) updateUser,
     required TResult Function(SaveUserEvent value) saveUser,
     required TResult Function(GoogleAuthEvent value) googleAuth,
+    required TResult Function(AppleAuthEvent value) appleAuth,
     required TResult Function(LogoutEvent value) logout,
   }) =>
       throw _privateConstructorUsedError;
@@ -74,6 +78,7 @@ mixin _$AuthEvent {
     TResult? Function(UpdateUserEvent value)? updateUser,
     TResult? Function(SaveUserEvent value)? saveUser,
     TResult? Function(GoogleAuthEvent value)? googleAuth,
+    TResult? Function(AppleAuthEvent value)? appleAuth,
     TResult? Function(LogoutEvent value)? logout,
   }) =>
       throw _privateConstructorUsedError;
@@ -86,6 +91,7 @@ mixin _$AuthEvent {
     TResult Function(UpdateUserEvent value)? updateUser,
     TResult Function(SaveUserEvent value)? saveUser,
     TResult Function(GoogleAuthEvent value)? googleAuth,
+    TResult Function(AppleAuthEvent value)? appleAuth,
     TResult Function(LogoutEvent value)? logout,
     required TResult orElse(),
   }) =>
@@ -182,6 +188,7 @@ class _$RegisterEventImpl implements RegisterEvent {
     required TResult Function(String name, String dateOfBirth, String bio, List<String> interests) updateUser,
     required TResult Function(String name, String dateOfBirth, String bio) saveUser,
     required TResult Function() googleAuth,
+    required TResult Function() appleAuth,
     required TResult Function() logout,
   }) {
     return register(email);
@@ -197,6 +204,7 @@ class _$RegisterEventImpl implements RegisterEvent {
     TResult? Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult? Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult? Function()? googleAuth,
+    TResult? Function()? appleAuth,
     TResult? Function()? logout,
   }) {
     return register?.call(email);
@@ -212,6 +220,7 @@ class _$RegisterEventImpl implements RegisterEvent {
     TResult Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult Function()? googleAuth,
+    TResult Function()? appleAuth,
     TResult Function()? logout,
     required TResult orElse(),
   }) {
@@ -231,6 +240,7 @@ class _$RegisterEventImpl implements RegisterEvent {
     required TResult Function(UpdateUserEvent value) updateUser,
     required TResult Function(SaveUserEvent value) saveUser,
     required TResult Function(GoogleAuthEvent value) googleAuth,
+    required TResult Function(AppleAuthEvent value) appleAuth,
     required TResult Function(LogoutEvent value) logout,
   }) {
     return register(this);
@@ -246,6 +256,7 @@ class _$RegisterEventImpl implements RegisterEvent {
     TResult? Function(UpdateUserEvent value)? updateUser,
     TResult? Function(SaveUserEvent value)? saveUser,
     TResult? Function(GoogleAuthEvent value)? googleAuth,
+    TResult? Function(AppleAuthEvent value)? appleAuth,
     TResult? Function(LogoutEvent value)? logout,
   }) {
     return register?.call(this);
@@ -261,6 +272,7 @@ class _$RegisterEventImpl implements RegisterEvent {
     TResult Function(UpdateUserEvent value)? updateUser,
     TResult Function(SaveUserEvent value)? saveUser,
     TResult Function(GoogleAuthEvent value)? googleAuth,
+    TResult Function(AppleAuthEvent value)? appleAuth,
     TResult Function(LogoutEvent value)? logout,
     required TResult orElse(),
   }) {
@@ -354,6 +366,7 @@ class _$VerifyEmailEventImpl implements VerifyEmailEvent {
     required TResult Function(String name, String dateOfBirth, String bio, List<String> interests) updateUser,
     required TResult Function(String name, String dateOfBirth, String bio) saveUser,
     required TResult Function() googleAuth,
+    required TResult Function() appleAuth,
     required TResult Function() logout,
   }) {
     return verifyEmail(token);
@@ -369,6 +382,7 @@ class _$VerifyEmailEventImpl implements VerifyEmailEvent {
     TResult? Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult? Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult? Function()? googleAuth,
+    TResult? Function()? appleAuth,
     TResult? Function()? logout,
   }) {
     return verifyEmail?.call(token);
@@ -384,6 +398,7 @@ class _$VerifyEmailEventImpl implements VerifyEmailEvent {
     TResult Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult Function()? googleAuth,
+    TResult Function()? appleAuth,
     TResult Function()? logout,
     required TResult orElse(),
   }) {
@@ -403,6 +418,7 @@ class _$VerifyEmailEventImpl implements VerifyEmailEvent {
     required TResult Function(UpdateUserEvent value) updateUser,
     required TResult Function(SaveUserEvent value) saveUser,
     required TResult Function(GoogleAuthEvent value) googleAuth,
+    required TResult Function(AppleAuthEvent value) appleAuth,
     required TResult Function(LogoutEvent value) logout,
   }) {
     return verifyEmail(this);
@@ -418,6 +434,7 @@ class _$VerifyEmailEventImpl implements VerifyEmailEvent {
     TResult? Function(UpdateUserEvent value)? updateUser,
     TResult? Function(SaveUserEvent value)? saveUser,
     TResult? Function(GoogleAuthEvent value)? googleAuth,
+    TResult? Function(AppleAuthEvent value)? appleAuth,
     TResult? Function(LogoutEvent value)? logout,
   }) {
     return verifyEmail?.call(this);
@@ -433,6 +450,7 @@ class _$VerifyEmailEventImpl implements VerifyEmailEvent {
     TResult Function(UpdateUserEvent value)? updateUser,
     TResult Function(SaveUserEvent value)? saveUser,
     TResult Function(GoogleAuthEvent value)? googleAuth,
+    TResult Function(AppleAuthEvent value)? appleAuth,
     TResult Function(LogoutEvent value)? logout,
     required TResult orElse(),
   }) {
@@ -528,6 +546,7 @@ class _$UpdateUserPhoneEventImpl implements UpdateUserPhoneEvent {
     required TResult Function(String name, String dateOfBirth, String bio, List<String> interests) updateUser,
     required TResult Function(String name, String dateOfBirth, String bio) saveUser,
     required TResult Function() googleAuth,
+    required TResult Function() appleAuth,
     required TResult Function() logout,
   }) {
     return updateUserPhone(phone);
@@ -543,6 +562,7 @@ class _$UpdateUserPhoneEventImpl implements UpdateUserPhoneEvent {
     TResult? Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult? Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult? Function()? googleAuth,
+    TResult? Function()? appleAuth,
     TResult? Function()? logout,
   }) {
     return updateUserPhone?.call(phone);
@@ -558,6 +578,7 @@ class _$UpdateUserPhoneEventImpl implements UpdateUserPhoneEvent {
     TResult Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult Function()? googleAuth,
+    TResult Function()? appleAuth,
     TResult Function()? logout,
     required TResult orElse(),
   }) {
@@ -577,6 +598,7 @@ class _$UpdateUserPhoneEventImpl implements UpdateUserPhoneEvent {
     required TResult Function(UpdateUserEvent value) updateUser,
     required TResult Function(SaveUserEvent value) saveUser,
     required TResult Function(GoogleAuthEvent value) googleAuth,
+    required TResult Function(AppleAuthEvent value) appleAuth,
     required TResult Function(LogoutEvent value) logout,
   }) {
     return updateUserPhone(this);
@@ -592,6 +614,7 @@ class _$UpdateUserPhoneEventImpl implements UpdateUserPhoneEvent {
     TResult? Function(UpdateUserEvent value)? updateUser,
     TResult? Function(SaveUserEvent value)? saveUser,
     TResult? Function(GoogleAuthEvent value)? googleAuth,
+    TResult? Function(AppleAuthEvent value)? appleAuth,
     TResult? Function(LogoutEvent value)? logout,
   }) {
     return updateUserPhone?.call(this);
@@ -607,6 +630,7 @@ class _$UpdateUserPhoneEventImpl implements UpdateUserPhoneEvent {
     TResult Function(UpdateUserEvent value)? updateUser,
     TResult Function(SaveUserEvent value)? saveUser,
     TResult Function(GoogleAuthEvent value)? googleAuth,
+    TResult Function(AppleAuthEvent value)? appleAuth,
     TResult Function(LogoutEvent value)? logout,
     required TResult orElse(),
   }) {
@@ -700,6 +724,7 @@ class _$VerifyPhoneEventImpl implements VerifyPhoneEvent {
     required TResult Function(String name, String dateOfBirth, String bio, List<String> interests) updateUser,
     required TResult Function(String name, String dateOfBirth, String bio) saveUser,
     required TResult Function() googleAuth,
+    required TResult Function() appleAuth,
     required TResult Function() logout,
   }) {
     return verifyPhone(token);
@@ -715,6 +740,7 @@ class _$VerifyPhoneEventImpl implements VerifyPhoneEvent {
     TResult? Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult? Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult? Function()? googleAuth,
+    TResult? Function()? appleAuth,
     TResult? Function()? logout,
   }) {
     return verifyPhone?.call(token);
@@ -730,6 +756,7 @@ class _$VerifyPhoneEventImpl implements VerifyPhoneEvent {
     TResult Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult Function()? googleAuth,
+    TResult Function()? appleAuth,
     TResult Function()? logout,
     required TResult orElse(),
   }) {
@@ -749,6 +776,7 @@ class _$VerifyPhoneEventImpl implements VerifyPhoneEvent {
     required TResult Function(UpdateUserEvent value) updateUser,
     required TResult Function(SaveUserEvent value) saveUser,
     required TResult Function(GoogleAuthEvent value) googleAuth,
+    required TResult Function(AppleAuthEvent value) appleAuth,
     required TResult Function(LogoutEvent value) logout,
   }) {
     return verifyPhone(this);
@@ -764,6 +792,7 @@ class _$VerifyPhoneEventImpl implements VerifyPhoneEvent {
     TResult? Function(UpdateUserEvent value)? updateUser,
     TResult? Function(SaveUserEvent value)? saveUser,
     TResult? Function(GoogleAuthEvent value)? googleAuth,
+    TResult? Function(AppleAuthEvent value)? appleAuth,
     TResult? Function(LogoutEvent value)? logout,
   }) {
     return verifyPhone?.call(this);
@@ -779,6 +808,7 @@ class _$VerifyPhoneEventImpl implements VerifyPhoneEvent {
     TResult Function(UpdateUserEvent value)? updateUser,
     TResult Function(SaveUserEvent value)? saveUser,
     TResult Function(GoogleAuthEvent value)? googleAuth,
+    TResult Function(AppleAuthEvent value)? appleAuth,
     TResult Function(LogoutEvent value)? logout,
     required TResult orElse(),
   }) {
@@ -903,6 +933,7 @@ class _$UpdateUserEventImpl implements UpdateUserEvent {
     required TResult Function(String name, String dateOfBirth, String bio, List<String> interests) updateUser,
     required TResult Function(String name, String dateOfBirth, String bio) saveUser,
     required TResult Function() googleAuth,
+    required TResult Function() appleAuth,
     required TResult Function() logout,
   }) {
     return updateUser(name, dateOfBirth, bio, interests);
@@ -918,6 +949,7 @@ class _$UpdateUserEventImpl implements UpdateUserEvent {
     TResult? Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult? Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult? Function()? googleAuth,
+    TResult? Function()? appleAuth,
     TResult? Function()? logout,
   }) {
     return updateUser?.call(name, dateOfBirth, bio, interests);
@@ -933,6 +965,7 @@ class _$UpdateUserEventImpl implements UpdateUserEvent {
     TResult Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult Function()? googleAuth,
+    TResult Function()? appleAuth,
     TResult Function()? logout,
     required TResult orElse(),
   }) {
@@ -952,6 +985,7 @@ class _$UpdateUserEventImpl implements UpdateUserEvent {
     required TResult Function(UpdateUserEvent value) updateUser,
     required TResult Function(SaveUserEvent value) saveUser,
     required TResult Function(GoogleAuthEvent value) googleAuth,
+    required TResult Function(AppleAuthEvent value) appleAuth,
     required TResult Function(LogoutEvent value) logout,
   }) {
     return updateUser(this);
@@ -967,6 +1001,7 @@ class _$UpdateUserEventImpl implements UpdateUserEvent {
     TResult? Function(UpdateUserEvent value)? updateUser,
     TResult? Function(SaveUserEvent value)? saveUser,
     TResult? Function(GoogleAuthEvent value)? googleAuth,
+    TResult? Function(AppleAuthEvent value)? appleAuth,
     TResult? Function(LogoutEvent value)? logout,
   }) {
     return updateUser?.call(this);
@@ -982,6 +1017,7 @@ class _$UpdateUserEventImpl implements UpdateUserEvent {
     TResult Function(UpdateUserEvent value)? updateUser,
     TResult Function(SaveUserEvent value)? saveUser,
     TResult Function(GoogleAuthEvent value)? googleAuth,
+    TResult Function(AppleAuthEvent value)? appleAuth,
     TResult Function(LogoutEvent value)? logout,
     required TResult orElse(),
   }) {
@@ -1098,6 +1134,7 @@ class _$SaveUserEventImpl implements SaveUserEvent {
     required TResult Function(String name, String dateOfBirth, String bio, List<String> interests) updateUser,
     required TResult Function(String name, String dateOfBirth, String bio) saveUser,
     required TResult Function() googleAuth,
+    required TResult Function() appleAuth,
     required TResult Function() logout,
   }) {
     return saveUser(name, dateOfBirth, bio);
@@ -1113,6 +1150,7 @@ class _$SaveUserEventImpl implements SaveUserEvent {
     TResult? Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult? Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult? Function()? googleAuth,
+    TResult? Function()? appleAuth,
     TResult? Function()? logout,
   }) {
     return saveUser?.call(name, dateOfBirth, bio);
@@ -1128,6 +1166,7 @@ class _$SaveUserEventImpl implements SaveUserEvent {
     TResult Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult Function()? googleAuth,
+    TResult Function()? appleAuth,
     TResult Function()? logout,
     required TResult orElse(),
   }) {
@@ -1147,6 +1186,7 @@ class _$SaveUserEventImpl implements SaveUserEvent {
     required TResult Function(UpdateUserEvent value) updateUser,
     required TResult Function(SaveUserEvent value) saveUser,
     required TResult Function(GoogleAuthEvent value) googleAuth,
+    required TResult Function(AppleAuthEvent value) appleAuth,
     required TResult Function(LogoutEvent value) logout,
   }) {
     return saveUser(this);
@@ -1162,6 +1202,7 @@ class _$SaveUserEventImpl implements SaveUserEvent {
     TResult? Function(UpdateUserEvent value)? updateUser,
     TResult? Function(SaveUserEvent value)? saveUser,
     TResult? Function(GoogleAuthEvent value)? googleAuth,
+    TResult? Function(AppleAuthEvent value)? appleAuth,
     TResult? Function(LogoutEvent value)? logout,
   }) {
     return saveUser?.call(this);
@@ -1177,6 +1218,7 @@ class _$SaveUserEventImpl implements SaveUserEvent {
     TResult Function(UpdateUserEvent value)? updateUser,
     TResult Function(SaveUserEvent value)? saveUser,
     TResult Function(GoogleAuthEvent value)? googleAuth,
+    TResult Function(AppleAuthEvent value)? appleAuth,
     TResult Function(LogoutEvent value)? logout,
     required TResult orElse(),
   }) {
@@ -1245,6 +1287,7 @@ class _$GoogleAuthEventImpl implements GoogleAuthEvent {
     required TResult Function(String name, String dateOfBirth, String bio, List<String> interests) updateUser,
     required TResult Function(String name, String dateOfBirth, String bio) saveUser,
     required TResult Function() googleAuth,
+    required TResult Function() appleAuth,
     required TResult Function() logout,
   }) {
     return googleAuth();
@@ -1260,6 +1303,7 @@ class _$GoogleAuthEventImpl implements GoogleAuthEvent {
     TResult? Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult? Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult? Function()? googleAuth,
+    TResult? Function()? appleAuth,
     TResult? Function()? logout,
   }) {
     return googleAuth?.call();
@@ -1275,6 +1319,7 @@ class _$GoogleAuthEventImpl implements GoogleAuthEvent {
     TResult Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult Function()? googleAuth,
+    TResult Function()? appleAuth,
     TResult Function()? logout,
     required TResult orElse(),
   }) {
@@ -1294,6 +1339,7 @@ class _$GoogleAuthEventImpl implements GoogleAuthEvent {
     required TResult Function(UpdateUserEvent value) updateUser,
     required TResult Function(SaveUserEvent value) saveUser,
     required TResult Function(GoogleAuthEvent value) googleAuth,
+    required TResult Function(AppleAuthEvent value) appleAuth,
     required TResult Function(LogoutEvent value) logout,
   }) {
     return googleAuth(this);
@@ -1309,6 +1355,7 @@ class _$GoogleAuthEventImpl implements GoogleAuthEvent {
     TResult? Function(UpdateUserEvent value)? updateUser,
     TResult? Function(SaveUserEvent value)? saveUser,
     TResult? Function(GoogleAuthEvent value)? googleAuth,
+    TResult? Function(AppleAuthEvent value)? appleAuth,
     TResult? Function(LogoutEvent value)? logout,
   }) {
     return googleAuth?.call(this);
@@ -1324,6 +1371,7 @@ class _$GoogleAuthEventImpl implements GoogleAuthEvent {
     TResult Function(UpdateUserEvent value)? updateUser,
     TResult Function(SaveUserEvent value)? saveUser,
     TResult Function(GoogleAuthEvent value)? googleAuth,
+    TResult Function(AppleAuthEvent value)? appleAuth,
     TResult Function(LogoutEvent value)? logout,
     required TResult orElse(),
   }) {
@@ -1336,6 +1384,149 @@ class _$GoogleAuthEventImpl implements GoogleAuthEvent {
 
 abstract class GoogleAuthEvent implements AuthEvent {
   const factory GoogleAuthEvent() = _$GoogleAuthEventImpl;
+}
+
+/// @nodoc
+abstract class _$$AppleAuthEventImplCopyWith<$Res> {
+  factory _$$AppleAuthEventImplCopyWith(_$AppleAuthEventImpl value, $Res Function(_$AppleAuthEventImpl) then) =
+      __$$AppleAuthEventImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$AppleAuthEventImplCopyWithImpl<$Res> extends _$AuthEventCopyWithImpl<$Res, _$AppleAuthEventImpl>
+    implements _$$AppleAuthEventImplCopyWith<$Res> {
+  __$$AppleAuthEventImplCopyWithImpl(_$AppleAuthEventImpl _value, $Res Function(_$AppleAuthEventImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of AuthEvent
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$AppleAuthEventImpl implements AppleAuthEvent {
+  const _$AppleAuthEventImpl();
+
+  @override
+  String toString() {
+    return 'AuthEvent.appleAuth()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType && other is _$AppleAuthEventImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(String email) register,
+    required TResult Function(String token) verifyEmail,
+    required TResult Function(String phone) updateUserPhone,
+    required TResult Function(String token) verifyPhone,
+    required TResult Function(String name, String dateOfBirth, String bio, List<String> interests) updateUser,
+    required TResult Function(String name, String dateOfBirth, String bio) saveUser,
+    required TResult Function() googleAuth,
+    required TResult Function() appleAuth,
+    required TResult Function() logout,
+  }) {
+    return appleAuth();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(String email)? register,
+    TResult? Function(String token)? verifyEmail,
+    TResult? Function(String phone)? updateUserPhone,
+    TResult? Function(String token)? verifyPhone,
+    TResult? Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
+    TResult? Function(String name, String dateOfBirth, String bio)? saveUser,
+    TResult? Function()? googleAuth,
+    TResult? Function()? appleAuth,
+    TResult? Function()? logout,
+  }) {
+    return appleAuth?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(String email)? register,
+    TResult Function(String token)? verifyEmail,
+    TResult Function(String phone)? updateUserPhone,
+    TResult Function(String token)? verifyPhone,
+    TResult Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
+    TResult Function(String name, String dateOfBirth, String bio)? saveUser,
+    TResult Function()? googleAuth,
+    TResult Function()? appleAuth,
+    TResult Function()? logout,
+    required TResult orElse(),
+  }) {
+    if (appleAuth != null) {
+      return appleAuth();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(RegisterEvent value) register,
+    required TResult Function(VerifyEmailEvent value) verifyEmail,
+    required TResult Function(UpdateUserPhoneEvent value) updateUserPhone,
+    required TResult Function(VerifyPhoneEvent value) verifyPhone,
+    required TResult Function(UpdateUserEvent value) updateUser,
+    required TResult Function(SaveUserEvent value) saveUser,
+    required TResult Function(GoogleAuthEvent value) googleAuth,
+    required TResult Function(AppleAuthEvent value) appleAuth,
+    required TResult Function(LogoutEvent value) logout,
+  }) {
+    return appleAuth(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(RegisterEvent value)? register,
+    TResult? Function(VerifyEmailEvent value)? verifyEmail,
+    TResult? Function(UpdateUserPhoneEvent value)? updateUserPhone,
+    TResult? Function(VerifyPhoneEvent value)? verifyPhone,
+    TResult? Function(UpdateUserEvent value)? updateUser,
+    TResult? Function(SaveUserEvent value)? saveUser,
+    TResult? Function(GoogleAuthEvent value)? googleAuth,
+    TResult? Function(AppleAuthEvent value)? appleAuth,
+    TResult? Function(LogoutEvent value)? logout,
+  }) {
+    return appleAuth?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(RegisterEvent value)? register,
+    TResult Function(VerifyEmailEvent value)? verifyEmail,
+    TResult Function(UpdateUserPhoneEvent value)? updateUserPhone,
+    TResult Function(VerifyPhoneEvent value)? verifyPhone,
+    TResult Function(UpdateUserEvent value)? updateUser,
+    TResult Function(SaveUserEvent value)? saveUser,
+    TResult Function(GoogleAuthEvent value)? googleAuth,
+    TResult Function(AppleAuthEvent value)? appleAuth,
+    TResult Function(LogoutEvent value)? logout,
+    required TResult orElse(),
+  }) {
+    if (appleAuth != null) {
+      return appleAuth(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class AppleAuthEvent implements AuthEvent {
+  const factory AppleAuthEvent() = _$AppleAuthEventImpl;
 }
 
 /// @nodoc
@@ -1382,6 +1573,7 @@ class _$LogoutEventImpl implements LogoutEvent {
     required TResult Function(String name, String dateOfBirth, String bio, List<String> interests) updateUser,
     required TResult Function(String name, String dateOfBirth, String bio) saveUser,
     required TResult Function() googleAuth,
+    required TResult Function() appleAuth,
     required TResult Function() logout,
   }) {
     return logout();
@@ -1397,6 +1589,7 @@ class _$LogoutEventImpl implements LogoutEvent {
     TResult? Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult? Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult? Function()? googleAuth,
+    TResult? Function()? appleAuth,
     TResult? Function()? logout,
   }) {
     return logout?.call();
@@ -1412,6 +1605,7 @@ class _$LogoutEventImpl implements LogoutEvent {
     TResult Function(String name, String dateOfBirth, String bio, List<String> interests)? updateUser,
     TResult Function(String name, String dateOfBirth, String bio)? saveUser,
     TResult Function()? googleAuth,
+    TResult Function()? appleAuth,
     TResult Function()? logout,
     required TResult orElse(),
   }) {
@@ -1431,6 +1625,7 @@ class _$LogoutEventImpl implements LogoutEvent {
     required TResult Function(UpdateUserEvent value) updateUser,
     required TResult Function(SaveUserEvent value) saveUser,
     required TResult Function(GoogleAuthEvent value) googleAuth,
+    required TResult Function(AppleAuthEvent value) appleAuth,
     required TResult Function(LogoutEvent value) logout,
   }) {
     return logout(this);
@@ -1446,6 +1641,7 @@ class _$LogoutEventImpl implements LogoutEvent {
     TResult? Function(UpdateUserEvent value)? updateUser,
     TResult? Function(SaveUserEvent value)? saveUser,
     TResult? Function(GoogleAuthEvent value)? googleAuth,
+    TResult? Function(AppleAuthEvent value)? appleAuth,
     TResult? Function(LogoutEvent value)? logout,
   }) {
     return logout?.call(this);
@@ -1461,6 +1657,7 @@ class _$LogoutEventImpl implements LogoutEvent {
     TResult Function(UpdateUserEvent value)? updateUser,
     TResult Function(SaveUserEvent value)? saveUser,
     TResult Function(GoogleAuthEvent value)? googleAuth,
+    TResult Function(AppleAuthEvent value)? appleAuth,
     TResult Function(LogoutEvent value)? logout,
     required TResult orElse(),
   }) {

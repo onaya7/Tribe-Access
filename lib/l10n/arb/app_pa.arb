@@ -28,6 +28,14 @@
   "@googleAuthSuccess": {
     "description": "ਜਦੋਂ ਗੂਗਲ ਪ੍ਰਮਾਣਿਕਤਾ ਸਫਲ ਹੋਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਸੁਨੇਹਾ"
   },
+  "appleAuthError": "ਐਪਲ ਪ੍ਰਮਾਣਿਕਤਾ ਦੌਰਾਨ ਇੱਕ ਗਲਤੀ ਹੋਈ।",
+  "@appleAuthError": {
+    "description": "ਜਦੋਂ ਐਪਲ ਪ੍ਰਮਾਣਿਕਤਾ ਅਸਫਲ ਹੋ ਜਾਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਗਲਤੀ ਸੁਨੇਹਾ"
+  },
+  "appleAuthSuccess": "ਐਪਲ ਪ੍ਰਮਾਣਿਕਤਾ ਸਫਲ ਰਹੀ।",
+  "@appleAuthSuccess": {
+    "description": "ਜਦੋਂ ਐਪਲ ਪ੍ਰਮਾਣਿਕਤਾ ਸਫਲ ਹੋਵੇ ਤਾਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ ਸੁਨੇਹਾ"
+  },
   "enterCode": "ਕੋਡ ਦਰਜ ਕਰੋ",
   "@enterCode": {
     "description": "ਸਾਈਨ-ਇਨ ਪ੍ਰਕ੍ਰਿਆ ਦੇ ਦੂਜੇ ਪੰਨੇ ਦਾ ਸਿਰਲੇਖ"
