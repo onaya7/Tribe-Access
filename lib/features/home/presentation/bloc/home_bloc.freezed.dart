@@ -23,7 +23,9 @@ mixin _$HomeEvent {
     required TResult Function(String tag) getEventWithTag,
     required TResult Function(String search, String page, String limit) getEventWithSearch,
     required TResult Function(String id) getEventById,
-    required TResult Function() getNotifications,
+    required TResult Function(int page) getNotifications,
+    required TResult Function() getMoreNotifications,
+    required TResult Function() getNotificationCount,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -33,7 +35,9 @@ mixin _$HomeEvent {
     TResult? Function(String tag)? getEventWithTag,
     TResult? Function(String search, String page, String limit)? getEventWithSearch,
     TResult? Function(String id)? getEventById,
-    TResult? Function()? getNotifications,
+    TResult? Function(int page)? getNotifications,
+    TResult? Function()? getMoreNotifications,
+    TResult? Function()? getNotificationCount,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -43,7 +47,9 @@ mixin _$HomeEvent {
     TResult Function(String tag)? getEventWithTag,
     TResult Function(String search, String page, String limit)? getEventWithSearch,
     TResult Function(String id)? getEventById,
-    TResult Function()? getNotifications,
+    TResult Function(int page)? getNotifications,
+    TResult Function()? getMoreNotifications,
+    TResult Function()? getNotificationCount,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -55,6 +61,8 @@ mixin _$HomeEvent {
     required TResult Function(GetEventWithSearchEvent value) getEventWithSearch,
     required TResult Function(GetEventByIdEvent value) getEventById,
     required TResult Function(GetNotificationsEvent value) getNotifications,
+    required TResult Function(GetMoreNotificationsEvent value) getMoreNotifications,
+    required TResult Function(GetNotificationCountEvent value) getNotificationCount,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -65,6 +73,8 @@ mixin _$HomeEvent {
     TResult? Function(GetEventWithSearchEvent value)? getEventWithSearch,
     TResult? Function(GetEventByIdEvent value)? getEventById,
     TResult? Function(GetNotificationsEvent value)? getNotifications,
+    TResult? Function(GetMoreNotificationsEvent value)? getMoreNotifications,
+    TResult? Function(GetNotificationCountEvent value)? getNotificationCount,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -75,6 +85,8 @@ mixin _$HomeEvent {
     TResult Function(GetEventWithSearchEvent value)? getEventWithSearch,
     TResult Function(GetEventByIdEvent value)? getEventById,
     TResult Function(GetNotificationsEvent value)? getNotifications,
+    TResult Function(GetMoreNotificationsEvent value)? getMoreNotifications,
+    TResult Function(GetNotificationCountEvent value)? getNotificationCount,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -179,7 +191,9 @@ class _$GetEventWithLimitEventImpl implements GetEventWithLimitEvent {
     required TResult Function(String tag) getEventWithTag,
     required TResult Function(String search, String page, String limit) getEventWithSearch,
     required TResult Function(String id) getEventById,
-    required TResult Function() getNotifications,
+    required TResult Function(int page) getNotifications,
+    required TResult Function() getMoreNotifications,
+    required TResult Function() getNotificationCount,
   }) {
     return getEventWithLimit(page, limit);
   }
@@ -192,7 +206,9 @@ class _$GetEventWithLimitEventImpl implements GetEventWithLimitEvent {
     TResult? Function(String tag)? getEventWithTag,
     TResult? Function(String search, String page, String limit)? getEventWithSearch,
     TResult? Function(String id)? getEventById,
-    TResult? Function()? getNotifications,
+    TResult? Function(int page)? getNotifications,
+    TResult? Function()? getMoreNotifications,
+    TResult? Function()? getNotificationCount,
   }) {
     return getEventWithLimit?.call(page, limit);
   }
@@ -205,7 +221,9 @@ class _$GetEventWithLimitEventImpl implements GetEventWithLimitEvent {
     TResult Function(String tag)? getEventWithTag,
     TResult Function(String search, String page, String limit)? getEventWithSearch,
     TResult Function(String id)? getEventById,
-    TResult Function()? getNotifications,
+    TResult Function(int page)? getNotifications,
+    TResult Function()? getMoreNotifications,
+    TResult Function()? getNotificationCount,
     required TResult orElse(),
   }) {
     if (getEventWithLimit != null) {
@@ -223,6 +241,8 @@ class _$GetEventWithLimitEventImpl implements GetEventWithLimitEvent {
     required TResult Function(GetEventWithSearchEvent value) getEventWithSearch,
     required TResult Function(GetEventByIdEvent value) getEventById,
     required TResult Function(GetNotificationsEvent value) getNotifications,
+    required TResult Function(GetMoreNotificationsEvent value) getMoreNotifications,
+    required TResult Function(GetNotificationCountEvent value) getNotificationCount,
   }) {
     return getEventWithLimit(this);
   }
@@ -236,6 +256,8 @@ class _$GetEventWithLimitEventImpl implements GetEventWithLimitEvent {
     TResult? Function(GetEventWithSearchEvent value)? getEventWithSearch,
     TResult? Function(GetEventByIdEvent value)? getEventById,
     TResult? Function(GetNotificationsEvent value)? getNotifications,
+    TResult? Function(GetMoreNotificationsEvent value)? getMoreNotifications,
+    TResult? Function(GetNotificationCountEvent value)? getNotificationCount,
   }) {
     return getEventWithLimit?.call(this);
   }
@@ -249,6 +271,8 @@ class _$GetEventWithLimitEventImpl implements GetEventWithLimitEvent {
     TResult Function(GetEventWithSearchEvent value)? getEventWithSearch,
     TResult Function(GetEventByIdEvent value)? getEventById,
     TResult Function(GetNotificationsEvent value)? getNotifications,
+    TResult Function(GetMoreNotificationsEvent value)? getMoreNotifications,
+    TResult Function(GetNotificationCountEvent value)? getNotificationCount,
     required TResult orElse(),
   }) {
     if (getEventWithLimit != null) {
@@ -353,7 +377,9 @@ class _$GetEventWithDatesEventImpl implements GetEventWithDatesEvent {
     required TResult Function(String tag) getEventWithTag,
     required TResult Function(String search, String page, String limit) getEventWithSearch,
     required TResult Function(String id) getEventById,
-    required TResult Function() getNotifications,
+    required TResult Function(int page) getNotifications,
+    required TResult Function() getMoreNotifications,
+    required TResult Function() getNotificationCount,
   }) {
     return getEventWithDates(startDate, endDate);
   }
@@ -366,7 +392,9 @@ class _$GetEventWithDatesEventImpl implements GetEventWithDatesEvent {
     TResult? Function(String tag)? getEventWithTag,
     TResult? Function(String search, String page, String limit)? getEventWithSearch,
     TResult? Function(String id)? getEventById,
-    TResult? Function()? getNotifications,
+    TResult? Function(int page)? getNotifications,
+    TResult? Function()? getMoreNotifications,
+    TResult? Function()? getNotificationCount,
   }) {
     return getEventWithDates?.call(startDate, endDate);
   }
@@ -379,7 +407,9 @@ class _$GetEventWithDatesEventImpl implements GetEventWithDatesEvent {
     TResult Function(String tag)? getEventWithTag,
     TResult Function(String search, String page, String limit)? getEventWithSearch,
     TResult Function(String id)? getEventById,
-    TResult Function()? getNotifications,
+    TResult Function(int page)? getNotifications,
+    TResult Function()? getMoreNotifications,
+    TResult Function()? getNotificationCount,
     required TResult orElse(),
   }) {
     if (getEventWithDates != null) {
@@ -397,6 +427,8 @@ class _$GetEventWithDatesEventImpl implements GetEventWithDatesEvent {
     required TResult Function(GetEventWithSearchEvent value) getEventWithSearch,
     required TResult Function(GetEventByIdEvent value) getEventById,
     required TResult Function(GetNotificationsEvent value) getNotifications,
+    required TResult Function(GetMoreNotificationsEvent value) getMoreNotifications,
+    required TResult Function(GetNotificationCountEvent value) getNotificationCount,
   }) {
     return getEventWithDates(this);
   }
@@ -410,6 +442,8 @@ class _$GetEventWithDatesEventImpl implements GetEventWithDatesEvent {
     TResult? Function(GetEventWithSearchEvent value)? getEventWithSearch,
     TResult? Function(GetEventByIdEvent value)? getEventById,
     TResult? Function(GetNotificationsEvent value)? getNotifications,
+    TResult? Function(GetMoreNotificationsEvent value)? getMoreNotifications,
+    TResult? Function(GetNotificationCountEvent value)? getNotificationCount,
   }) {
     return getEventWithDates?.call(this);
   }
@@ -423,6 +457,8 @@ class _$GetEventWithDatesEventImpl implements GetEventWithDatesEvent {
     TResult Function(GetEventWithSearchEvent value)? getEventWithSearch,
     TResult Function(GetEventByIdEvent value)? getEventById,
     TResult Function(GetNotificationsEvent value)? getNotifications,
+    TResult Function(GetMoreNotificationsEvent value)? getMoreNotifications,
+    TResult Function(GetNotificationCountEvent value)? getNotificationCount,
     required TResult orElse(),
   }) {
     if (getEventWithDates != null) {
@@ -518,7 +554,9 @@ class _$GetEventWithTagEventImpl implements GetEventWithTagEvent {
     required TResult Function(String tag) getEventWithTag,
     required TResult Function(String search, String page, String limit) getEventWithSearch,
     required TResult Function(String id) getEventById,
-    required TResult Function() getNotifications,
+    required TResult Function(int page) getNotifications,
+    required TResult Function() getMoreNotifications,
+    required TResult Function() getNotificationCount,
   }) {
     return getEventWithTag(tag);
   }
@@ -531,7 +569,9 @@ class _$GetEventWithTagEventImpl implements GetEventWithTagEvent {
     TResult? Function(String tag)? getEventWithTag,
     TResult? Function(String search, String page, String limit)? getEventWithSearch,
     TResult? Function(String id)? getEventById,
-    TResult? Function()? getNotifications,
+    TResult? Function(int page)? getNotifications,
+    TResult? Function()? getMoreNotifications,
+    TResult? Function()? getNotificationCount,
   }) {
     return getEventWithTag?.call(tag);
   }
@@ -544,7 +584,9 @@ class _$GetEventWithTagEventImpl implements GetEventWithTagEvent {
     TResult Function(String tag)? getEventWithTag,
     TResult Function(String search, String page, String limit)? getEventWithSearch,
     TResult Function(String id)? getEventById,
-    TResult Function()? getNotifications,
+    TResult Function(int page)? getNotifications,
+    TResult Function()? getMoreNotifications,
+    TResult Function()? getNotificationCount,
     required TResult orElse(),
   }) {
     if (getEventWithTag != null) {
@@ -562,6 +604,8 @@ class _$GetEventWithTagEventImpl implements GetEventWithTagEvent {
     required TResult Function(GetEventWithSearchEvent value) getEventWithSearch,
     required TResult Function(GetEventByIdEvent value) getEventById,
     required TResult Function(GetNotificationsEvent value) getNotifications,
+    required TResult Function(GetMoreNotificationsEvent value) getMoreNotifications,
+    required TResult Function(GetNotificationCountEvent value) getNotificationCount,
   }) {
     return getEventWithTag(this);
   }
@@ -575,6 +619,8 @@ class _$GetEventWithTagEventImpl implements GetEventWithTagEvent {
     TResult? Function(GetEventWithSearchEvent value)? getEventWithSearch,
     TResult? Function(GetEventByIdEvent value)? getEventById,
     TResult? Function(GetNotificationsEvent value)? getNotifications,
+    TResult? Function(GetMoreNotificationsEvent value)? getMoreNotifications,
+    TResult? Function(GetNotificationCountEvent value)? getNotificationCount,
   }) {
     return getEventWithTag?.call(this);
   }
@@ -588,6 +634,8 @@ class _$GetEventWithTagEventImpl implements GetEventWithTagEvent {
     TResult Function(GetEventWithSearchEvent value)? getEventWithSearch,
     TResult Function(GetEventByIdEvent value)? getEventById,
     TResult Function(GetNotificationsEvent value)? getNotifications,
+    TResult Function(GetMoreNotificationsEvent value)? getMoreNotifications,
+    TResult Function(GetNotificationCountEvent value)? getNotificationCount,
     required TResult orElse(),
   }) {
     if (getEventWithTag != null) {
@@ -697,7 +745,9 @@ class _$GetEventWithSearchEventImpl implements GetEventWithSearchEvent {
     required TResult Function(String tag) getEventWithTag,
     required TResult Function(String search, String page, String limit) getEventWithSearch,
     required TResult Function(String id) getEventById,
-    required TResult Function() getNotifications,
+    required TResult Function(int page) getNotifications,
+    required TResult Function() getMoreNotifications,
+    required TResult Function() getNotificationCount,
   }) {
     return getEventWithSearch(search, page, limit);
   }
@@ -710,7 +760,9 @@ class _$GetEventWithSearchEventImpl implements GetEventWithSearchEvent {
     TResult? Function(String tag)? getEventWithTag,
     TResult? Function(String search, String page, String limit)? getEventWithSearch,
     TResult? Function(String id)? getEventById,
-    TResult? Function()? getNotifications,
+    TResult? Function(int page)? getNotifications,
+    TResult? Function()? getMoreNotifications,
+    TResult? Function()? getNotificationCount,
   }) {
     return getEventWithSearch?.call(search, page, limit);
   }
@@ -723,7 +775,9 @@ class _$GetEventWithSearchEventImpl implements GetEventWithSearchEvent {
     TResult Function(String tag)? getEventWithTag,
     TResult Function(String search, String page, String limit)? getEventWithSearch,
     TResult Function(String id)? getEventById,
-    TResult Function()? getNotifications,
+    TResult Function(int page)? getNotifications,
+    TResult Function()? getMoreNotifications,
+    TResult Function()? getNotificationCount,
     required TResult orElse(),
   }) {
     if (getEventWithSearch != null) {
@@ -741,6 +795,8 @@ class _$GetEventWithSearchEventImpl implements GetEventWithSearchEvent {
     required TResult Function(GetEventWithSearchEvent value) getEventWithSearch,
     required TResult Function(GetEventByIdEvent value) getEventById,
     required TResult Function(GetNotificationsEvent value) getNotifications,
+    required TResult Function(GetMoreNotificationsEvent value) getMoreNotifications,
+    required TResult Function(GetNotificationCountEvent value) getNotificationCount,
   }) {
     return getEventWithSearch(this);
   }
@@ -754,6 +810,8 @@ class _$GetEventWithSearchEventImpl implements GetEventWithSearchEvent {
     TResult? Function(GetEventWithSearchEvent value)? getEventWithSearch,
     TResult? Function(GetEventByIdEvent value)? getEventById,
     TResult? Function(GetNotificationsEvent value)? getNotifications,
+    TResult? Function(GetMoreNotificationsEvent value)? getMoreNotifications,
+    TResult? Function(GetNotificationCountEvent value)? getNotificationCount,
   }) {
     return getEventWithSearch?.call(this);
   }
@@ -767,6 +825,8 @@ class _$GetEventWithSearchEventImpl implements GetEventWithSearchEvent {
     TResult Function(GetEventWithSearchEvent value)? getEventWithSearch,
     TResult Function(GetEventByIdEvent value)? getEventById,
     TResult Function(GetNotificationsEvent value)? getNotifications,
+    TResult Function(GetMoreNotificationsEvent value)? getMoreNotifications,
+    TResult Function(GetNotificationCountEvent value)? getNotificationCount,
     required TResult orElse(),
   }) {
     if (getEventWithSearch != null) {
@@ -863,7 +923,9 @@ class _$GetEventByIdEventImpl implements GetEventByIdEvent {
     required TResult Function(String tag) getEventWithTag,
     required TResult Function(String search, String page, String limit) getEventWithSearch,
     required TResult Function(String id) getEventById,
-    required TResult Function() getNotifications,
+    required TResult Function(int page) getNotifications,
+    required TResult Function() getMoreNotifications,
+    required TResult Function() getNotificationCount,
   }) {
     return getEventById(id);
   }
@@ -876,7 +938,9 @@ class _$GetEventByIdEventImpl implements GetEventByIdEvent {
     TResult? Function(String tag)? getEventWithTag,
     TResult? Function(String search, String page, String limit)? getEventWithSearch,
     TResult? Function(String id)? getEventById,
-    TResult? Function()? getNotifications,
+    TResult? Function(int page)? getNotifications,
+    TResult? Function()? getMoreNotifications,
+    TResult? Function()? getNotificationCount,
   }) {
     return getEventById?.call(id);
   }
@@ -889,7 +953,9 @@ class _$GetEventByIdEventImpl implements GetEventByIdEvent {
     TResult Function(String tag)? getEventWithTag,
     TResult Function(String search, String page, String limit)? getEventWithSearch,
     TResult Function(String id)? getEventById,
-    TResult Function()? getNotifications,
+    TResult Function(int page)? getNotifications,
+    TResult Function()? getMoreNotifications,
+    TResult Function()? getNotificationCount,
     required TResult orElse(),
   }) {
     if (getEventById != null) {
@@ -907,6 +973,8 @@ class _$GetEventByIdEventImpl implements GetEventByIdEvent {
     required TResult Function(GetEventWithSearchEvent value) getEventWithSearch,
     required TResult Function(GetEventByIdEvent value) getEventById,
     required TResult Function(GetNotificationsEvent value) getNotifications,
+    required TResult Function(GetMoreNotificationsEvent value) getMoreNotifications,
+    required TResult Function(GetNotificationCountEvent value) getNotificationCount,
   }) {
     return getEventById(this);
   }
@@ -920,6 +988,8 @@ class _$GetEventByIdEventImpl implements GetEventByIdEvent {
     TResult? Function(GetEventWithSearchEvent value)? getEventWithSearch,
     TResult? Function(GetEventByIdEvent value)? getEventById,
     TResult? Function(GetNotificationsEvent value)? getNotifications,
+    TResult? Function(GetMoreNotificationsEvent value)? getMoreNotifications,
+    TResult? Function(GetNotificationCountEvent value)? getNotificationCount,
   }) {
     return getEventById?.call(this);
   }
@@ -933,6 +1003,8 @@ class _$GetEventByIdEventImpl implements GetEventByIdEvent {
     TResult Function(GetEventWithSearchEvent value)? getEventWithSearch,
     TResult Function(GetEventByIdEvent value)? getEventById,
     TResult Function(GetNotificationsEvent value)? getNotifications,
+    TResult Function(GetMoreNotificationsEvent value)? getMoreNotifications,
+    TResult Function(GetNotificationCountEvent value)? getNotificationCount,
     required TResult orElse(),
   }) {
     if (getEventById != null) {
@@ -958,6 +1030,8 @@ abstract class _$$GetNotificationsEventImplCopyWith<$Res> {
   factory _$$GetNotificationsEventImplCopyWith(
           _$GetNotificationsEventImpl value, $Res Function(_$GetNotificationsEventImpl) then) =
       __$$GetNotificationsEventImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({int page});
 }
 
 /// @nodoc
@@ -969,25 +1043,51 @@ class __$$GetNotificationsEventImplCopyWithImpl<$Res> extends _$HomeEventCopyWit
 
   /// Create a copy of HomeEvent
   /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? page = null,
+  }) {
+    return _then(_$GetNotificationsEventImpl(
+      page: null == page
+          ? _value.page
+          : page // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
 }
 
 /// @nodoc
 
 class _$GetNotificationsEventImpl implements GetNotificationsEvent {
-  const _$GetNotificationsEventImpl();
+  const _$GetNotificationsEventImpl({required this.page});
+
+  @override
+  final int page;
 
   @override
   String toString() {
-    return 'HomeEvent.getNotifications()';
+    return 'HomeEvent.getNotifications(page: $page)';
   }
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType && other is _$GetNotificationsEventImpl);
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$GetNotificationsEventImpl &&
+            (identical(other.page, page) || other.page == page));
   }
 
   @override
-  int get hashCode => runtimeType.hashCode;
+  int get hashCode => Object.hash(runtimeType, page);
+
+  /// Create a copy of HomeEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$GetNotificationsEventImplCopyWith<_$GetNotificationsEventImpl> get copyWith =>
+      __$$GetNotificationsEventImplCopyWithImpl<_$GetNotificationsEventImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -997,9 +1097,11 @@ class _$GetNotificationsEventImpl implements GetNotificationsEvent {
     required TResult Function(String tag) getEventWithTag,
     required TResult Function(String search, String page, String limit) getEventWithSearch,
     required TResult Function(String id) getEventById,
-    required TResult Function() getNotifications,
+    required TResult Function(int page) getNotifications,
+    required TResult Function() getMoreNotifications,
+    required TResult Function() getNotificationCount,
   }) {
-    return getNotifications();
+    return getNotifications(page);
   }
 
   @override
@@ -1010,9 +1112,11 @@ class _$GetNotificationsEventImpl implements GetNotificationsEvent {
     TResult? Function(String tag)? getEventWithTag,
     TResult? Function(String search, String page, String limit)? getEventWithSearch,
     TResult? Function(String id)? getEventById,
-    TResult? Function()? getNotifications,
+    TResult? Function(int page)? getNotifications,
+    TResult? Function()? getMoreNotifications,
+    TResult? Function()? getNotificationCount,
   }) {
-    return getNotifications?.call();
+    return getNotifications?.call(page);
   }
 
   @override
@@ -1023,11 +1127,13 @@ class _$GetNotificationsEventImpl implements GetNotificationsEvent {
     TResult Function(String tag)? getEventWithTag,
     TResult Function(String search, String page, String limit)? getEventWithSearch,
     TResult Function(String id)? getEventById,
-    TResult Function()? getNotifications,
+    TResult Function(int page)? getNotifications,
+    TResult Function()? getMoreNotifications,
+    TResult Function()? getNotificationCount,
     required TResult orElse(),
   }) {
     if (getNotifications != null) {
-      return getNotifications();
+      return getNotifications(page);
     }
     return orElse();
   }
@@ -1041,6 +1147,8 @@ class _$GetNotificationsEventImpl implements GetNotificationsEvent {
     required TResult Function(GetEventWithSearchEvent value) getEventWithSearch,
     required TResult Function(GetEventByIdEvent value) getEventById,
     required TResult Function(GetNotificationsEvent value) getNotifications,
+    required TResult Function(GetMoreNotificationsEvent value) getMoreNotifications,
+    required TResult Function(GetNotificationCountEvent value) getNotificationCount,
   }) {
     return getNotifications(this);
   }
@@ -1054,6 +1162,8 @@ class _$GetNotificationsEventImpl implements GetNotificationsEvent {
     TResult? Function(GetEventWithSearchEvent value)? getEventWithSearch,
     TResult? Function(GetEventByIdEvent value)? getEventById,
     TResult? Function(GetNotificationsEvent value)? getNotifications,
+    TResult? Function(GetMoreNotificationsEvent value)? getMoreNotifications,
+    TResult? Function(GetNotificationCountEvent value)? getNotificationCount,
   }) {
     return getNotifications?.call(this);
   }
@@ -1067,6 +1177,8 @@ class _$GetNotificationsEventImpl implements GetNotificationsEvent {
     TResult Function(GetEventWithSearchEvent value)? getEventWithSearch,
     TResult Function(GetEventByIdEvent value)? getEventById,
     TResult Function(GetNotificationsEvent value)? getNotifications,
+    TResult Function(GetMoreNotificationsEvent value)? getMoreNotifications,
+    TResult Function(GetNotificationCountEvent value)? getNotificationCount,
     required TResult orElse(),
   }) {
     if (getNotifications != null) {
@@ -1077,7 +1189,294 @@ class _$GetNotificationsEventImpl implements GetNotificationsEvent {
 }
 
 abstract class GetNotificationsEvent implements HomeEvent {
-  const factory GetNotificationsEvent() = _$GetNotificationsEventImpl;
+  const factory GetNotificationsEvent({required final int page}) = _$GetNotificationsEventImpl;
+
+  int get page;
+
+  /// Create a copy of HomeEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$GetNotificationsEventImplCopyWith<_$GetNotificationsEventImpl> get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$GetMoreNotificationsEventImplCopyWith<$Res> {
+  factory _$$GetMoreNotificationsEventImplCopyWith(
+          _$GetMoreNotificationsEventImpl value, $Res Function(_$GetMoreNotificationsEventImpl) then) =
+      __$$GetMoreNotificationsEventImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$GetMoreNotificationsEventImplCopyWithImpl<$Res>
+    extends _$HomeEventCopyWithImpl<$Res, _$GetMoreNotificationsEventImpl>
+    implements _$$GetMoreNotificationsEventImplCopyWith<$Res> {
+  __$$GetMoreNotificationsEventImplCopyWithImpl(
+      _$GetMoreNotificationsEventImpl _value, $Res Function(_$GetMoreNotificationsEventImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of HomeEvent
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$GetMoreNotificationsEventImpl implements GetMoreNotificationsEvent {
+  const _$GetMoreNotificationsEventImpl();
+
+  @override
+  String toString() {
+    return 'HomeEvent.getMoreNotifications()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType && other is _$GetMoreNotificationsEventImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(String page, String limit) getEventWithLimit,
+    required TResult Function(DateTime startDate, DateTime endDate) getEventWithDates,
+    required TResult Function(String tag) getEventWithTag,
+    required TResult Function(String search, String page, String limit) getEventWithSearch,
+    required TResult Function(String id) getEventById,
+    required TResult Function(int page) getNotifications,
+    required TResult Function() getMoreNotifications,
+    required TResult Function() getNotificationCount,
+  }) {
+    return getMoreNotifications();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(String page, String limit)? getEventWithLimit,
+    TResult? Function(DateTime startDate, DateTime endDate)? getEventWithDates,
+    TResult? Function(String tag)? getEventWithTag,
+    TResult? Function(String search, String page, String limit)? getEventWithSearch,
+    TResult? Function(String id)? getEventById,
+    TResult? Function(int page)? getNotifications,
+    TResult? Function()? getMoreNotifications,
+    TResult? Function()? getNotificationCount,
+  }) {
+    return getMoreNotifications?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(String page, String limit)? getEventWithLimit,
+    TResult Function(DateTime startDate, DateTime endDate)? getEventWithDates,
+    TResult Function(String tag)? getEventWithTag,
+    TResult Function(String search, String page, String limit)? getEventWithSearch,
+    TResult Function(String id)? getEventById,
+    TResult Function(int page)? getNotifications,
+    TResult Function()? getMoreNotifications,
+    TResult Function()? getNotificationCount,
+    required TResult orElse(),
+  }) {
+    if (getMoreNotifications != null) {
+      return getMoreNotifications();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(GetEventWithLimitEvent value) getEventWithLimit,
+    required TResult Function(GetEventWithDatesEvent value) getEventWithDates,
+    required TResult Function(GetEventWithTagEvent value) getEventWithTag,
+    required TResult Function(GetEventWithSearchEvent value) getEventWithSearch,
+    required TResult Function(GetEventByIdEvent value) getEventById,
+    required TResult Function(GetNotificationsEvent value) getNotifications,
+    required TResult Function(GetMoreNotificationsEvent value) getMoreNotifications,
+    required TResult Function(GetNotificationCountEvent value) getNotificationCount,
+  }) {
+    return getMoreNotifications(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(GetEventWithLimitEvent value)? getEventWithLimit,
+    TResult? Function(GetEventWithDatesEvent value)? getEventWithDates,
+    TResult? Function(GetEventWithTagEvent value)? getEventWithTag,
+    TResult? Function(GetEventWithSearchEvent value)? getEventWithSearch,
+    TResult? Function(GetEventByIdEvent value)? getEventById,
+    TResult? Function(GetNotificationsEvent value)? getNotifications,
+    TResult? Function(GetMoreNotificationsEvent value)? getMoreNotifications,
+    TResult? Function(GetNotificationCountEvent value)? getNotificationCount,
+  }) {
+    return getMoreNotifications?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(GetEventWithLimitEvent value)? getEventWithLimit,
+    TResult Function(GetEventWithDatesEvent value)? getEventWithDates,
+    TResult Function(GetEventWithTagEvent value)? getEventWithTag,
+    TResult Function(GetEventWithSearchEvent value)? getEventWithSearch,
+    TResult Function(GetEventByIdEvent value)? getEventById,
+    TResult Function(GetNotificationsEvent value)? getNotifications,
+    TResult Function(GetMoreNotificationsEvent value)? getMoreNotifications,
+    TResult Function(GetNotificationCountEvent value)? getNotificationCount,
+    required TResult orElse(),
+  }) {
+    if (getMoreNotifications != null) {
+      return getMoreNotifications(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class GetMoreNotificationsEvent implements HomeEvent {
+  const factory GetMoreNotificationsEvent() = _$GetMoreNotificationsEventImpl;
+}
+
+/// @nodoc
+abstract class _$$GetNotificationCountEventImplCopyWith<$Res> {
+  factory _$$GetNotificationCountEventImplCopyWith(
+          _$GetNotificationCountEventImpl value, $Res Function(_$GetNotificationCountEventImpl) then) =
+      __$$GetNotificationCountEventImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$GetNotificationCountEventImplCopyWithImpl<$Res>
+    extends _$HomeEventCopyWithImpl<$Res, _$GetNotificationCountEventImpl>
+    implements _$$GetNotificationCountEventImplCopyWith<$Res> {
+  __$$GetNotificationCountEventImplCopyWithImpl(
+      _$GetNotificationCountEventImpl _value, $Res Function(_$GetNotificationCountEventImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of HomeEvent
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$GetNotificationCountEventImpl implements GetNotificationCountEvent {
+  const _$GetNotificationCountEventImpl();
+
+  @override
+  String toString() {
+    return 'HomeEvent.getNotificationCount()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType && other is _$GetNotificationCountEventImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(String page, String limit) getEventWithLimit,
+    required TResult Function(DateTime startDate, DateTime endDate) getEventWithDates,
+    required TResult Function(String tag) getEventWithTag,
+    required TResult Function(String search, String page, String limit) getEventWithSearch,
+    required TResult Function(String id) getEventById,
+    required TResult Function(int page) getNotifications,
+    required TResult Function() getMoreNotifications,
+    required TResult Function() getNotificationCount,
+  }) {
+    return getNotificationCount();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(String page, String limit)? getEventWithLimit,
+    TResult? Function(DateTime startDate, DateTime endDate)? getEventWithDates,
+    TResult? Function(String tag)? getEventWithTag,
+    TResult? Function(String search, String page, String limit)? getEventWithSearch,
+    TResult? Function(String id)? getEventById,
+    TResult? Function(int page)? getNotifications,
+    TResult? Function()? getMoreNotifications,
+    TResult? Function()? getNotificationCount,
+  }) {
+    return getNotificationCount?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(String page, String limit)? getEventWithLimit,
+    TResult Function(DateTime startDate, DateTime endDate)? getEventWithDates,
+    TResult Function(String tag)? getEventWithTag,
+    TResult Function(String search, String page, String limit)? getEventWithSearch,
+    TResult Function(String id)? getEventById,
+    TResult Function(int page)? getNotifications,
+    TResult Function()? getMoreNotifications,
+    TResult Function()? getNotificationCount,
+    required TResult orElse(),
+  }) {
+    if (getNotificationCount != null) {
+      return getNotificationCount();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(GetEventWithLimitEvent value) getEventWithLimit,
+    required TResult Function(GetEventWithDatesEvent value) getEventWithDates,
+    required TResult Function(GetEventWithTagEvent value) getEventWithTag,
+    required TResult Function(GetEventWithSearchEvent value) getEventWithSearch,
+    required TResult Function(GetEventByIdEvent value) getEventById,
+    required TResult Function(GetNotificationsEvent value) getNotifications,
+    required TResult Function(GetMoreNotificationsEvent value) getMoreNotifications,
+    required TResult Function(GetNotificationCountEvent value) getNotificationCount,
+  }) {
+    return getNotificationCount(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(GetEventWithLimitEvent value)? getEventWithLimit,
+    TResult? Function(GetEventWithDatesEvent value)? getEventWithDates,
+    TResult? Function(GetEventWithTagEvent value)? getEventWithTag,
+    TResult? Function(GetEventWithSearchEvent value)? getEventWithSearch,
+    TResult? Function(GetEventByIdEvent value)? getEventById,
+    TResult? Function(GetNotificationsEvent value)? getNotifications,
+    TResult? Function(GetMoreNotificationsEvent value)? getMoreNotifications,
+    TResult? Function(GetNotificationCountEvent value)? getNotificationCount,
+  }) {
+    return getNotificationCount?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(GetEventWithLimitEvent value)? getEventWithLimit,
+    TResult Function(GetEventWithDatesEvent value)? getEventWithDates,
+    TResult Function(GetEventWithTagEvent value)? getEventWithTag,
+    TResult Function(GetEventWithSearchEvent value)? getEventWithSearch,
+    TResult Function(GetEventByIdEvent value)? getEventById,
+    TResult Function(GetNotificationsEvent value)? getNotifications,
+    TResult Function(GetMoreNotificationsEvent value)? getMoreNotifications,
+    TResult Function(GetNotificationCountEvent value)? getNotificationCount,
+    required TResult orElse(),
+  }) {
+    if (getNotificationCount != null) {
+      return getNotificationCount(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class GetNotificationCountEvent implements HomeEvent {
+  const factory GetNotificationCountEvent() = _$GetNotificationCountEventImpl;
 }
 
 /// @nodoc
@@ -1089,7 +1488,8 @@ mixin _$HomeState {
   EventModel? get tagsEventModel => throw _privateConstructorUsedError;
   EventModel? get searchModel => throw _privateConstructorUsedError;
   Event? get event => throw _privateConstructorUsedError;
-  List<NotificationModel>? get notifications => throw _privateConstructorUsedError;
+  NotificationData? get notifications => throw _privateConstructorUsedError;
+  int get notificationCount => throw _privateConstructorUsedError;
 
   /// Create a copy of HomeState
   /// with the given fields replaced by the non-null parameter values.
@@ -1109,13 +1509,15 @@ abstract class $HomeStateCopyWith<$Res> {
       EventModel? tagsEventModel,
       EventModel? searchModel,
       Event? event,
-      List<NotificationModel>? notifications});
+      NotificationData? notifications,
+      int notificationCount});
 
   $EventModelCopyWith<$Res>? get exploreEventModel;
   $EventModelCopyWith<$Res>? get happenNowEventModel;
   $EventModelCopyWith<$Res>? get tagsEventModel;
   $EventModelCopyWith<$Res>? get searchModel;
   $EventCopyWith<$Res>? get event;
+  $NotificationDataCopyWith<$Res>? get notifications;
 }
 
 /// @nodoc
@@ -1140,6 +1542,7 @@ class _$HomeStateCopyWithImpl<$Res, $Val extends HomeState> implements $HomeStat
     Object? searchModel = freezed,
     Object? event = freezed,
     Object? notifications = freezed,
+    Object? notificationCount = null,
   }) {
     return _then(_value.copyWith(
       status: null == status
@@ -1173,7 +1576,11 @@ class _$HomeStateCopyWithImpl<$Res, $Val extends HomeState> implements $HomeStat
       notifications: freezed == notifications
           ? _value.notifications
           : notifications // ignore: cast_nullable_to_non_nullable
-              as List<NotificationModel>?,
+              as NotificationData?,
+      notificationCount: null == notificationCount
+          ? _value.notificationCount
+          : notificationCount // ignore: cast_nullable_to_non_nullable
+              as int,
     ) as $Val);
   }
 
@@ -1246,6 +1653,20 @@ class _$HomeStateCopyWithImpl<$Res, $Val extends HomeState> implements $HomeStat
       return _then(_value.copyWith(event: value) as $Val);
     });
   }
+
+  /// Create a copy of HomeState
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $NotificationDataCopyWith<$Res>? get notifications {
+    if (_value.notifications == null) {
+      return null;
+    }
+
+    return $NotificationDataCopyWith<$Res>(_value.notifications!, (value) {
+      return _then(_value.copyWith(notifications: value) as $Val);
+    });
+  }
 }
 
 /// @nodoc
@@ -1262,7 +1683,8 @@ abstract class _$$HomeStateImplCopyWith<$Res> implements $HomeStateCopyWith<$Res
       EventModel? tagsEventModel,
       EventModel? searchModel,
       Event? event,
-      List<NotificationModel>? notifications});
+      NotificationData? notifications,
+      int notificationCount});
 
   @override
   $EventModelCopyWith<$Res>? get exploreEventModel;
@@ -1274,6 +1696,8 @@ abstract class _$$HomeStateImplCopyWith<$Res> implements $HomeStateCopyWith<$Res
   $EventModelCopyWith<$Res>? get searchModel;
   @override
   $EventCopyWith<$Res>? get event;
+  @override
+  $NotificationDataCopyWith<$Res>? get notifications;
 }
 
 /// @nodoc
@@ -1294,6 +1718,7 @@ class __$$HomeStateImplCopyWithImpl<$Res> extends _$HomeStateCopyWithImpl<$Res, 
     Object? searchModel = freezed,
     Object? event = freezed,
     Object? notifications = freezed,
+    Object? notificationCount = null,
   }) {
     return _then(_$HomeStateImpl(
       status: null == status
@@ -1325,9 +1750,13 @@ class __$$HomeStateImplCopyWithImpl<$Res> extends _$HomeStateCopyWithImpl<$Res, 
           : event // ignore: cast_nullable_to_non_nullable
               as Event?,
       notifications: freezed == notifications
-          ? _value._notifications
+          ? _value.notifications
           : notifications // ignore: cast_nullable_to_non_nullable
-              as List<NotificationModel>?,
+              as NotificationData?,
+      notificationCount: null == notificationCount
+          ? _value.notificationCount
+          : notificationCount // ignore: cast_nullable_to_non_nullable
+              as int,
     ));
   }
 }
@@ -1343,8 +1772,8 @@ class _$HomeStateImpl implements _HomeState {
       this.tagsEventModel,
       this.searchModel,
       this.event,
-      final List<NotificationModel>? notifications})
-      : _notifications = notifications;
+      this.notifications,
+      this.notificationCount = 0});
 
   @override
   @JsonKey()
@@ -1362,19 +1791,15 @@ class _$HomeStateImpl implements _HomeState {
   final EventModel? searchModel;
   @override
   final Event? event;
-  final List<NotificationModel>? _notifications;
   @override
-  List<NotificationModel>? get notifications {
-    final value = _notifications;
-    if (value == null) return null;
-    if (_notifications is EqualUnmodifiableListView) return _notifications;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
+  final NotificationData? notifications;
+  @override
+  @JsonKey()
+  final int notificationCount;
 
   @override
   String toString() {
-    return 'HomeState(status: $status, errorMessage: $errorMessage, exploreEventModel: $exploreEventModel, happenNowEventModel: $happenNowEventModel, tagsEventModel: $tagsEventModel, searchModel: $searchModel, event: $event, notifications: $notifications)';
+    return 'HomeState(status: $status, errorMessage: $errorMessage, exploreEventModel: $exploreEventModel, happenNowEventModel: $happenNowEventModel, tagsEventModel: $tagsEventModel, searchModel: $searchModel, event: $event, notifications: $notifications, notificationCount: $notificationCount)';
   }
 
   @override
@@ -1390,12 +1815,13 @@ class _$HomeStateImpl implements _HomeState {
             (identical(other.tagsEventModel, tagsEventModel) || other.tagsEventModel == tagsEventModel) &&
             (identical(other.searchModel, searchModel) || other.searchModel == searchModel) &&
             (identical(other.event, event) || other.event == event) &&
-            const DeepCollectionEquality().equals(other._notifications, _notifications));
+            (identical(other.notifications, notifications) || other.notifications == notifications) &&
+            (identical(other.notificationCount, notificationCount) || other.notificationCount == notificationCount));
   }
 
   @override
   int get hashCode => Object.hash(runtimeType, status, errorMessage, exploreEventModel, happenNowEventModel,
-      tagsEventModel, searchModel, event, const DeepCollectionEquality().hash(_notifications));
+      tagsEventModel, searchModel, event, notifications, notificationCount);
 
   /// Create a copy of HomeState
   /// with the given fields replaced by the non-null parameter values.
@@ -1415,7 +1841,8 @@ abstract class _HomeState implements HomeState {
       final EventModel? tagsEventModel,
       final EventModel? searchModel,
       final Event? event,
-      final List<NotificationModel>? notifications}) = _$HomeStateImpl;
+      final NotificationData? notifications,
+      final int notificationCount}) = _$HomeStateImpl;
 
   @override
   HomeStatus get status;
@@ -1432,7 +1859,9 @@ abstract class _HomeState implements HomeState {
   @override
   Event? get event;
   @override
-  List<NotificationModel>? get notifications;
+  NotificationData? get notifications;
+  @override
+  int get notificationCount;
 
   /// Create a copy of HomeState
   /// with the given fields replaced by the non-null parameter values.

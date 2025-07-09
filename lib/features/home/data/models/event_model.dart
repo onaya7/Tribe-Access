@@ -21,6 +21,7 @@ class Event with _$Event {
     @JsonKey(name: 'title') String? title,
     @JsonKey(name: 'description') String? description,
     @JsonKey(name: 'isExternalEvent') bool? isExternalEvent,
+    @JsonKey(name: 'hostImage') String? hostImage,
     @JsonKey(name: 'hostname') String? hostname,
     @JsonKey(name: 'hostNumber') String? hostNumber,
     @JsonKey(name: 'hostEmailAddress') String? hostEmailAddress,
@@ -28,16 +29,21 @@ class Event with _$Event {
     @JsonKey(name: 'location') Location? location,
     @JsonKey(name: 'tags') List<String>? tags,
     @JsonKey(name: 'capacity') int? capacity,
-    @JsonKey(name: 'tickets') List<Ticket>? tickets,
+    @JsonKey(name: 'tickets') List<String>? tickets,
     @JsonKey(name: 'imageUrls') List<String>? imageUrls,
     @JsonKey(name: 'visibility') String? visibility,
     @JsonKey(name: 'status') String? status,
+    @JsonKey(name: 'socialLinks') SocialLinks? socialLinks,
+    @JsonKey(name: 'paymentProviders') List<PaymentProvider>? paymentProviders,
+    @JsonKey(name: 'eventType') String? eventType,
+    @JsonKey(name: 'repeats') int? repeats,
+    @JsonKey(name: 'currency') String? currency,
+    @JsonKey(name: 'totalTicketsSold') int? totalTicketsSold,
+    @JsonKey(name: 'ticketsVariation') String? ticketsVariation,
     @JsonKey(name: 'createdAt') DateTime? createdAt,
     @JsonKey(name: 'updatedAt') DateTime? updatedAt,
     @JsonKey(name: '__v') int? v,
-    @JsonKey(name: 'availableTickets') int? availableTickets,
     @JsonKey(name: 'id') String? eventId,
-    @JsonKey(name: 'hostImage') String? hostImage,
   }) = _Event;
 
   factory Event.fromJson(Map<String, dynamic> json) => _$EventFromJson(json);
@@ -66,16 +72,24 @@ class Location with _$Location {
 }
 
 @freezed
-class Ticket with _$Ticket {
-  const factory Ticket({
-    @JsonKey(name: 'name') String? name,
-    @JsonKey(name: 'price') int? price,
-    @JsonKey(name: 'quantity') int? quantity,
-    @JsonKey(name: 'sold') int? sold,
-    @JsonKey(name: '_id') String? id,
-  }) = _Ticket;
+class PaymentProvider with _$PaymentProvider {
+  const factory PaymentProvider({
+    @JsonKey(name: 'type') String? type,
+  }) = _PaymentProvider;
 
-  factory Ticket.fromJson(Map<String, dynamic> json) => _$TicketFromJson(json);
+  factory PaymentProvider.fromJson(Map<String, dynamic> json) => _$PaymentProviderFromJson(json);
+}
+
+@freezed
+class SocialLinks with _$SocialLinks {
+  const factory SocialLinks({
+    @JsonKey(name: 'twitter') String? twitter,
+    @JsonKey(name: 'instagram') String? instagram,
+    @JsonKey(name: 'facebook') String? facebook,
+    @JsonKey(name: 'website') String? website,
+  }) = _SocialLinks;
+
+  factory SocialLinks.fromJson(Map<String, dynamic> json) => _$SocialLinksFromJson(json);
 }
 
 @freezed

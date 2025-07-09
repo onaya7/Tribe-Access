@@ -1,9 +1,9 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tribe/app/presentation/bloc/app_bloc.dart';
+import 'package:tribe/config/navigators/navigators.dart';
 import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/components/custom_scaffold.dart';
 import 'package:tribe/core/constants/app_color.dart';
@@ -13,6 +13,7 @@ import 'package:tribe/core/local_data/local_data_storage.dart';
 import 'package:tribe/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:tribe/gen/assets.gen.dart';
 import 'package:tribe/l10n/l10n.dart';
+import 'package:tribe/utils/logger.dart';
 
 class SplashView extends StatelessWidget {
   const SplashView({super.key});
@@ -21,6 +22,7 @@ class SplashView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final localDataStorage = sl<LocalDataStorage>();
+
     return BlocProvider(
       create: (context) => sl<AppBloc>()..add(const SaveDeviceDataEvent()),
       child: MultiBlocListener(
@@ -37,18 +39,25 @@ class SplashView extends StatelessWidget {
           BlocListener<ProfileBloc, ProfileState>(
             listener: (context, state) async {
               if (state.status == ProfileStatus.getUserSuccess) {
+                final user = await localDataStorage.getUserDetails();
+                logger.i('User Details: ${user.toJson()}');
                 final isLoggedIn = await localDataStorage.getIsLoggedIn();
+                logger.i('Is Logged In: $isLoggedIn');
                 if (isLoggedIn == true) {
-                  UiHelpers.navigateToPageAndRemoveUntil(context, RoutesName.dashboardRoute);
+                  UiHelpers.goToPage(context, RoutesPath.homeTab);
                 } else {
-                  UiHelpers.navigateToPageAndRemoveUntil(context, RoutesName.onboardingRoute);
+                  await Future<void>.delayed(const Duration(seconds: 1)).then((_) {
+                    UiHelpers.navigateToPageAndRemoveUntil(context, RoutesName.onboardingRoute);
+                  });
                 }
               } else if (state.status == ProfileStatus.getUserError) {
                 if (state.errorMessage.startsWith('Please')) {
                   UiHelpers.navigateToPageAndRemoveUntil(context, RoutesName.onboardingRoute);
                   UiHelpers.showToast(context, 'error', l10n.internetError);
                 } else {
-                  UiHelpers.navigateToPageAndRemoveUntil(context, RoutesName.onboardingRoute);
+                  await Future<void>.delayed(const Duration(seconds: 1)).then((_) {
+                    UiHelpers.navigateToPageAndRemoveUntil(context, RoutesName.onboardingRoute);
+                  });
                 }
               }
             },
@@ -67,19 +76,10 @@ class SplashView extends StatelessWidget {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: <Widget>[
-                          Assets.images.appLogo
-                              .image(
-                                width: 300,
-                                height: 300,
-                              )
-                              .animate()
-                              .flipH(
-                                delay: 100.ms,
-                                duration: 500.ms,
-                              )
-                              .then(
-                                delay: 500.ms,
-                              ),
+                          Assets.images.appSplashanimation.image(
+                            width: 200,
+                            height: 200,
+                          )
                         ],
                       ),
                     ),

@@ -474,4 +474,82 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get search => 'Recherche';
+
+  @override
+  String get attend => 'Participer';
+
+  @override
+  String get moreInfo => 'Plus d\'Infos';
+
+  @override
+  String get save => 'Enregistrer';
+
+  @override
+  String get eventInfo => 'Infos sur l\'Événement';
+
+  @override
+  String get host => 'Hôte';
+
+  @override
+  String get location => 'Lieu';
+
+  @override
+  String get reportAnIssue => 'Signaler un Problème';
+
+  @override
+  String get orderSummary => 'Résumé de la Commande';
+
+  @override
+  String get checkout => 'Paiement';
+
+  @override
+  String get subTotal => 'Sous-total';
+
+  @override
+  String get fees => 'Frais';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get iAccept => 'J\'accepte les';
+
+  @override
+  String get termsOfService => 'Conditions d\'Utilisation de TRIBE';
+
+  @override
+  String get pay => 'Payer';
+
+  @override
+  String get orPaywithCard => 'Ou payer par carte';
+
+  @override
+  String get proceedToPayment => 'Procéder au Paiement';
+
+  @override
+  String get orderComplete => 'Commande Terminée';
+
+  @override
+  String get orderCompleteDesc1 => 'Votre commande a été complétée avec succès. Voici les détails';
+
+  @override
+  String get orderCompleteDesc2 => 'Un email de confirmation vous a été envoyé. Vous pouvez également trouver ces informations dans l\'onglet Vos Événements.';
+
+  @override
+  String get gotoYourEvents => 'Aller à Vos Événements';
+
+  @override
+  String get seeAllTickets => 'Voir Tous les Billets';
+
+  @override
+  String get trySearchingForEvents => 'Essayez de rechercher des événements';
+
+  @override
+  String get refresh => 'Actualiser';
+
+  @override
+  String get noNotificationsYet => 'Pas encore de notifications';
+
+  @override
+  String get youHaveNoTicketPurchased => 'Vous n\'avez pas encore acheté de billets.';
 }

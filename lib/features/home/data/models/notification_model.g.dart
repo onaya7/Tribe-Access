@@ -6,6 +6,20 @@ part of 'notification_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
+_$NotificationDataImpl _$$NotificationDataImplFromJson(Map<String, dynamic> json) => _$NotificationDataImpl(
+      notifications: (json['notifications'] as List<dynamic>?)
+          ?.map((e) => NotificationModel.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      pagination: json['pagination'] == null ? null : Pagination.fromJson(json['pagination'] as Map<String, dynamic>),
+      v: (json['__v'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$$NotificationDataImplToJson(_$NotificationDataImpl instance) => <String, dynamic>{
+      'notifications': instance.notifications,
+      'pagination': instance.pagination,
+      '__v': instance.v,
+    };
+
 _$NotificationModelImpl _$$NotificationModelImplFromJson(Map<String, dynamic> json) => _$NotificationModelImpl(
       id: json['_id'] as String?,
       user: json['user'] as String?,
@@ -50,4 +64,18 @@ Map<String, dynamic> _$$MetadataImplToJson(_$MetadataImpl instance) => <String, 
       'action': instance.action,
       'priority': instance.priority,
       'startTime': instance.startTime?.toIso8601String(),
+    };
+
+_$PaginationImpl _$$PaginationImplFromJson(Map<String, dynamic> json) => _$PaginationImpl(
+      page: (json['page'] as num?)?.toInt(),
+      limit: (json['limit'] as num?)?.toInt(),
+      totalCount: (json['totalCount'] as num?)?.toInt(),
+      totalPages: (json['totalPages'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$$PaginationImplToJson(_$PaginationImpl instance) => <String, dynamic>{
+      'page': instance.page,
+      'limit': instance.limit,
+      'totalCount': instance.totalCount,
+      'totalPages': instance.totalPages,
     };

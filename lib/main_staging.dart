@@ -2,13 +2,15 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'package:tribe/app/app.dart';
 import 'package:tribe/bootstrap.dart';
 import 'package:tribe/core/constants/env.dart';
 import 'package:tribe/core/injections/injection.dart';
 import 'package:tribe/core/local_data/model/devicedetails_model.dart';
-import 'package:tribe/core/services/firebase/firebasemessaging_service.dart';
+import 'package:tribe/core/services/firebase/messaging/firebasemessaging_service.dart';
+import 'package:tribe/core/services/force_update_service/tribe_remote_config_service.dart';
 import 'package:tribe/core/services/localnotification/localnotification_service.dart';
 import 'package:tribe/core/services/location/location_service.dart';
 import 'package:tribe/features/auth/data/models/user_model.dart';
@@ -17,10 +19,11 @@ import 'package:tribe/gen/assets.gen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: Assets.aStg);
+  Stripe.publishableKey = Env.stripePublishableKey;
+  Stripe.merchantIdentifier = Env.stripeMerchantIdentifier;
+  await Stripe.instance.applySettings();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-  await dotenv.load(
-    fileName: Assets.aStg,
-  );
   await Hive.initFlutter();
   Hive.registerAdapter(DeviceDetailsModelAdapter());
   Hive.registerAdapter(UserModelAdapter());
@@ -30,5 +33,6 @@ void main() async {
   await sl<FirebaseMessagingService>().init();
   await sl<LocalNotificationServices>().init();
   await sl<LocationService>().requestPermission();
+  await sl<TribeFirebaseRemoteConfig>().initialize();
   await bootstrap(() => const App());
 }

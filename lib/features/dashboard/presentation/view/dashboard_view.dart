@@ -2,12 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tribe/app/data/models/pushnotification_model.dart';
 import 'package:tribe/config/navigators/routes_names.dart';
-import 'package:tribe/core/components/custom_navigationbar.dart';
 import 'package:tribe/core/components/custom_scaffold.dart';
 import 'package:tribe/core/constants/enums.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/core/injections/injection.dart';
-import 'package:tribe/core/services/firebase/firebasemessaging_service.dart';
+import 'package:tribe/core/services/firebase/messaging/firebasemessaging_service.dart';
 import 'package:tribe/features/home/presentation/bloc/home_bloc.dart';
 import 'package:tribe/features/home/presentation/view/home.dart';
 import 'package:tribe/features/profile/presentation/view/profile.dart';
@@ -39,14 +38,14 @@ class _DashboardViewState extends State<DashboardView> {
   void initialize() {
     context.read<HomeBloc>().add(const GetEventWithLimitEvent(page: '1', limit: '10'));
     context.read<YoureventBloc>().add(const GetUserEvent(status: 'all'));
-    context.read<HomeBloc>().add(const GetNotificationsEvent());
+    // context.read<HomeBloc>().add(const GetNotificationsEvent());
   }
 
-  void _goToTab(DashboardTab tabItem) {
-    setState(() {
-      _currentTab = tabItem;
-    });
-  }
+  // void _goToTab(DashboardTab tabItem) {
+  //   setState(() {
+  //     _currentTab = tabItem;
+  //   });
+  // }
 
   @override
   void dispose() {
@@ -67,24 +66,24 @@ class _DashboardViewState extends State<DashboardView> {
               Profile(),
             ],
           )),
-      bottomNavigationBar: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 500),
-        transitionBuilder: (Widget child, Animation<double> animation) {
-          return SlideTransition(
-            position: Tween<Offset>(
-              begin: const Offset(0, 1),
-              end: Offset.zero,
-            ).animate(animation),
-            child: child,
-          );
-        },
-        child: CustomNavigationBar(
-          selectedIndex: DashboardTab.values.indexOf(_currentTab),
-          onChange: (index) {
-            _goToTab(DashboardTab.values[index]);
-          },
-        ),
-      ),
+      // bottomNavigationBar: AnimatedSwitcher(
+      //   duration: const Duration(milliseconds: 500),
+      //   transitionBuilder: (Widget child, Animation<double> animation) {
+      //     return SlideTransition(
+      //       position: Tween<Offset>(
+      //         begin: const Offset(0, 1),
+      //         end: Offset.zero,
+      //       ).animate(animation),
+      //       child: child,
+      //     );
+      //   },
+      //   child: CustomNavigationBar(
+      //     selectedIndex: DashboardTab.values.indexOf(_currentTab),
+      //     onChange: (index) {
+      //       _goToTab(DashboardTab.values[index]);
+      //     },
+      //   ),
+      // ),
     );
   }
 

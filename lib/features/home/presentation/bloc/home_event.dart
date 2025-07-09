@@ -26,5 +26,10 @@ class HomeEvent with _$HomeEvent {
     required String id,
   }) = GetEventByIdEvent;
 
-  const factory HomeEvent.getNotifications() = GetNotificationsEvent;
+  const factory HomeEvent.getNotifications({
+    required int page,
+  }) = GetNotificationsEvent;
+
+  const factory HomeEvent.getMoreNotifications() = GetMoreNotificationsEvent;
+  const factory HomeEvent.getNotificationCount() = GetNotificationCountEvent;
 }

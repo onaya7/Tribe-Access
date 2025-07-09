@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/components/custom_appbar.dart';
 import 'package:tribe/core/components/custom_divider.dart';
@@ -12,8 +13,9 @@ import 'package:tribe/core/components/custom_refreshindicator.dart';
 import 'package:tribe/core/components/custom_ripple.dart';
 import 'package:tribe/core/components/custom_scaffold.dart';
 import 'package:tribe/core/components/customloading.dart';
+import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
-import 'package:tribe/core/services/firebase/firebasemessaging_service.dart';
+import 'package:tribe/core/services/firebase/messaging/firebasemessaging_service.dart';
 import 'package:tribe/core/services/localnotification/localnotification_service.dart';
 import 'package:tribe/features/home/data/models/notification_model.dart';
 import 'package:tribe/features/home/presentation/bloc/home_bloc.dart';
@@ -28,16 +30,25 @@ class HnotificationsView extends StatefulWidget {
 }
 
 class _HnotificationsViewState extends State<HnotificationsView> {
+  final ScrollController _scrollController = ScrollController();
+
   @override
   void initState() {
     super.initState();
+
     getNotifications(context);
+    _scrollController.addListener(_onScroll);
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _scrollController.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-
     return CustomScaffold(
       appBar: const CustomAppBar(),
       body: BlocConsumer<HomeBloc, HomeState>(
@@ -67,11 +78,11 @@ class _HnotificationsViewState extends State<HnotificationsView> {
             padding: const EdgeInsets.only(top: 20),
             child: Column(
               children: [
-                if (state.notifications?.isEmpty ?? true)
-                  const Expanded(
+                if (state.notifications?.notifications?.isEmpty ?? true)
+                  Expanded(
                     child: CustomEmptyState(
                       icon: Icons.notifications,
-                      title: 'No Notifications Yet',
+                      title: l10n.noNotificationsYet,
                     ),
                   )
                 else
@@ -88,9 +99,11 @@ class _HnotificationsViewState extends State<HnotificationsView> {
                           height: 0,
                           thickness: 1.5,
                         ),
-                        itemCount: state.notifications?.length ?? 0,
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        controller: _scrollController,
+                        itemCount: state.notifications?.notifications?.length ?? 0,
                         itemBuilder: (context, index) {
-                          final data = state.notifications?[index];
+                          final data = state.notifications?.notifications?[index];
                           return CustomRipple(
                             // onTap: () => showSimpleNotification(),
                             onTap: () => navigateToEventDetails(data ?? const NotificationModel()),
@@ -120,7 +133,24 @@ class _HnotificationsViewState extends State<HnotificationsView> {
                         },
                       ),
                     ),
-                  )
+                  ),
+                ColoredBox(
+                  color: Colors.transparent,
+                  child: BlocBuilder<HomeBloc, HomeState>(
+                    builder: (context, state) {
+                      if (state.status == HomeStatus.getMoreNotificationsLoading) {
+                        return const Padding(
+                          padding: EdgeInsets.all(8),
+                          child: SpinKitThreeBounce(
+                            color: AppColor.white,
+                            size: 20,
+                          ),
+                        );
+                      }
+                      return const SizedBox.shrink();
+                    },
+                  ),
+                )
               ],
             ),
           );
@@ -130,7 +160,13 @@ class _HnotificationsViewState extends State<HnotificationsView> {
   }
 
   void getNotifications(BuildContext context) {
-    context.read<HomeBloc>().add(const GetNotificationsEvent());
+    context.read<HomeBloc>().add(const GetNotificationsEvent(page: 1));
+  }
+
+  void _onScroll() {
+    if (_scrollController.position.pixels == _scrollController.position.maxScrollExtent) {
+      context.read<HomeBloc>().add(const GetMoreNotificationsEvent());
+    }
   }
 
   void navigateToEventDetails(NotificationModel data) {

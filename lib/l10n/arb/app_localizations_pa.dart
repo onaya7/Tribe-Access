@@ -474,4 +474,82 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get search => 'ਖੋਜ';
+
+  @override
+  String get attend => 'ਹਾਜ਼ਰ ਹੋਵੋ';
+
+  @override
+  String get moreInfo => 'ਹੋਰ ਜਾਣਕਾਰੀ';
+
+  @override
+  String get save => 'ਸੰਭਾਲੋ';
+
+  @override
+  String get eventInfo => 'ਸਮਾਗਮ ਜਾਣਕਾਰੀ';
+
+  @override
+  String get host => 'ਮੇਜ਼ਬਾਨ';
+
+  @override
+  String get location => 'ਸਥਾਨ';
+
+  @override
+  String get reportAnIssue => 'ਸਮੱਸਿਆ ਦੀ ਰਿਪੋਰਟ ਕਰੋ';
+
+  @override
+  String get orderSummary => 'ਆਰਡਰ ਸੰਖੇਪ';
+
+  @override
+  String get checkout => 'ਭੁਗਤਾਨ ਕਰੋ';
+
+  @override
+  String get subTotal => 'ਉਪ-ਕੁੱਲ';
+
+  @override
+  String get fees => 'ਫੀਸ';
+
+  @override
+  String get total => 'ਕੁੱਲ';
+
+  @override
+  String get iAccept => 'ਮੈਂ ਮੰਨਦਾ/ਮੰਨਦੀ ਹਾਂ';
+
+  @override
+  String get termsOfService => 'ਟਰਾਈਬ ਸੇਵਾ ਦੀਆਂ ਸ਼ਰਤਾਂ';
+
+  @override
+  String get pay => 'ਭੁਗਤਾਨ ਕਰੋ';
+
+  @override
+  String get orPaywithCard => 'ਜਾਂ ਕਾਰਡ ਨਾਲ ਭੁਗਤਾਨ ਕਰੋ';
+
+  @override
+  String get proceedToPayment => 'ਭੁਗਤਾਨ ਲਈ ਅੱਗੇ ਵਧੋ';
+
+  @override
+  String get orderComplete => 'ਆਰਡਰ ਪੂਰਾ ਹੋਇਆ';
+
+  @override
+  String get orderCompleteDesc1 => 'ਤੁਹਾਡਾ ਆਰਡਰ ਸਫਲਤਾਪੂਰਵਕ ਪੂਰਾ ਹੋ ਗਿਆ ਹੈ। ਹੇਠਾਂ ਵੇਰਵੇ ਹਨ';
+
+  @override
+  String get orderCompleteDesc2 => 'ਇੱਕ ਪੁਸ਼ਟੀਕਰਨ ਈਮੇਲ ਤੁਹਾਨੂੰ ਭੇਜੀ ਗਈ ਹੈ। ਤੁਸੀਂ ਇਹ ਜਾਣਕਾਰੀ \'ਤੁਹਾਡੇ ਸਮਾਗਮ\' ਟੈਬ ਵਿੱਚ ਵੀ ਪਾ ਸਕਦੇ ਹੋ।';
+
+  @override
+  String get gotoYourEvents => 'ਤੁਹਾਡੇ ਸਮਾਗਮਾਂ \'ਤੇ ਜਾਓ';
+
+  @override
+  String get seeAllTickets => 'ਸਾਰੇ ਟਿਕਟ ਵੇਖੋ';
+
+  @override
+  String get trySearchingForEvents => 'ਸਮਾਗਮਾਂ ਲਈ ਖੋਜਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ';
+
+  @override
+  String get refresh => 'ਰਿਫਰੈਸ਼ ਕਰੋ';
+
+  @override
+  String get noNotificationsYet => 'ਅਜੇ ਕੋਈ ਨੋਟੀਫਿਕੇਸ਼ਨ ਨਹੀਂ';
+
+  @override
+  String get youHaveNoTicketPurchased => 'ਤੁਸੀਂ ਅਜੇ ਕੋਈ ਟਿਕਟ ਨਹੀਂ ਖਰੀਦੇ ਹਨ।';
 }

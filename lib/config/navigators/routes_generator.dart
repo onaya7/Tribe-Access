@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:tribe/config/navigators/routes_manager.dart';
 import 'package:tribe/config/navigators/routes_names.dart';
+import 'package:tribe/config/navigators/routes_path.dart';
 import 'package:tribe/config/navigators/undefined_route.dart';
+import 'package:tribe/core/components/custom_navigationbar.dart';
 import 'package:tribe/core/constants/keys.dart';
 import 'package:tribe/features/auth/presentation/view/onboarding_view.dart';
 import 'package:tribe/features/auth/presentation/view/sigin_view.dart';
@@ -12,6 +13,7 @@ import 'package:tribe/features/auth/presentation/view/topic_view.dart';
 import 'package:tribe/features/auth/presentation/view/welcome_view.dart';
 import 'package:tribe/features/dashboard/presentation/view/dashboard_view.dart';
 import 'package:tribe/features/home/presentation/view/hnotifications_view.dart';
+import 'package:tribe/features/home/presentation/view/home.dart';
 import 'package:tribe/features/home/presentation/view/search_view.dart';
 import 'package:tribe/features/profile/presentation/view/accountdeletion_view.dart';
 import 'package:tribe/features/profile/presentation/view/confirmdeletion_view.dart';
@@ -20,14 +22,20 @@ import 'package:tribe/features/profile/presentation/view/editprofile_view.dart';
 import 'package:tribe/features/profile/presentation/view/language_view.dart';
 import 'package:tribe/features/profile/presentation/view/notifications_view.dart';
 import 'package:tribe/features/profile/presentation/view/preferredinterest_view.dart';
+import 'package:tribe/features/profile/presentation/view/profile.dart';
+import 'package:tribe/features/profile/presentation/view/profilephoto_view.dart';
 import 'package:tribe/features/profile/presentation/view/updateemail_view.dart';
 import 'package:tribe/features/profile/presentation/view/updatephone_view.dart';
 import 'package:tribe/features/profile/presentation/view/verifyemail_view.dart';
 import 'package:tribe/features/profile/presentation/view/verifyphone_view.dart';
+import 'package:tribe/features/radar/presentation/view/radar.dart';
+import 'package:tribe/features/yourevent/data/models/paidticket_model.dart';
+import 'package:tribe/features/yourevent/presentation/view/alltickets_view.dart';
 import 'package:tribe/features/yourevent/presentation/view/eventdetails_view.dart';
 import 'package:tribe/features/yourevent/presentation/view/ordercompleted_view.dart';
 import 'package:tribe/features/yourevent/presentation/view/orderfailure_view.dart';
 import 'package:tribe/features/yourevent/presentation/view/ordersummary_view.dart';
+import 'package:tribe/features/yourevent/presentation/view/yourevent.dart';
 
 class RoutesGenerator {
   RoutesGenerator._();
@@ -36,8 +44,8 @@ class RoutesGenerator {
   static GoRouter router = GoRouter(
     navigatorKey: Keys.navigatorKey,
     initialLocation: RoutesPath.splashRoute,
+    debugLogDiagnostics: true,
     routes: [
-      // Auth Routes
       GoRoute(
         path: RoutesPath.splashRoute,
         name: RoutesName.splashRoute,
@@ -100,12 +108,18 @@ class RoutesGenerator {
       GoRoute(
         path: RoutesPath.orderSummaryRoute,
         name: RoutesName.orderSummaryRoute,
-        builder: (context, state) => const OrderSummaryView(),
+        builder: (context, state) {
+          final eventId = state.pathParameters['eventId']!;
+          return OrderSummaryView(eventId: eventId);
+        },
       ),
       GoRoute(
         path: RoutesPath.orderCompletedRoute,
         name: RoutesName.orderCompletedRoute,
-        builder: (context, state) => const OrderCompletedView(),
+        builder: (context, state) {
+          final paymentId = state.pathParameters['paymentId']!;
+          return OrderCompletedView(paymentId: paymentId);
+        },
       ),
       GoRoute(
         path: RoutesPath.orderFailureRoute,
@@ -169,7 +183,110 @@ class RoutesGenerator {
         name: RoutesName.confirmDeletionRoute,
         builder: (context, state) => const ConfirmDeletionView(),
       ),
+      GoRoute(
+        path: RoutesPath.deepLinkErrorRoute,
+        name: RoutesName.deepLinkErrorRoute,
+        builder: (context, state) => const UndefinedRoute(),
+      ),
+
+      // Tribe Bottom Navigation Routes
+      _buildMainNavigationRoutes(),
     ],
     errorPageBuilder: (context, state) => const MaterialPage(child: UndefinedRoute()),
   );
+
+  // Tribe Bottom Navigation Route ------------------------------------------------
+  static StatefulShellRoute _buildMainNavigationRoutes() {
+    return StatefulShellRoute.indexedStack(
+      builder: (context, state, navigationShell) {
+        final showBottomNavigation = !_shouldHideBottomNavigation(state);
+        return CustomNavigationBar(
+          navigationShell: navigationShell,
+          showBottomNavigation: showBottomNavigation,
+        );
+      },
+      branches: [
+        // HOME BRANCH
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: RoutesPath.homeTab,
+              name: RoutesName.homeTab,
+              builder: (context, state) {
+                return const Home();
+              },
+              routes: const [],
+            ),
+          ],
+        ),
+
+        // RADAR BRANCH
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: RoutesPath.radarTab,
+              name: RoutesName.radarTab,
+              builder: (context, state) => const Radar(),
+              routes: const [],
+            ),
+          ],
+        ),
+
+        // YOUR EVENTS BRANCH
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: RoutesPath.yourEventsTab,
+              name: RoutesName.yourEventsTab,
+              builder: (context, state) => const YourEvents(),
+              routes: [
+                GoRoute(
+                    path: RoutesPath.allTicketsRoute,
+                    name: RoutesName.allTicketsRoute,
+                    builder: (context, state) {
+                      final extra = state.extra as Map<String, dynamic>? ?? {};
+                      final data = extra['data'] as List<PaidTicket>? ?? [];
+                      return AllticketsView(
+                        cards: data,
+                      );
+                    }),
+              ],
+            ),
+          ],
+        ),
+
+        // PROFILE BRANCH
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: RoutesPath.profileTab,
+              name: RoutesName.profileTab,
+              builder: (context, state) => const Profile(),
+              routes: [
+                GoRoute(
+                  path: RoutesPath.profilePhotoRoute,
+                  name: RoutesName.profilePhotoRoute,
+                  builder: (context, state) {
+                    final extra = state.extra as Map<String, dynamic>? ?? {};
+                    final imageUrl = extra['imageUrl'] as String? ?? '';
+                    return ProfilePhotoView(imageUrl: imageUrl);
+                  },
+                ),
+              ],
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  /// Determines whether to hide the bottom navigation based on the current route
+  static bool _shouldHideBottomNavigation(GoRouterState state) {
+    const hideNavRoutePrefixes = [
+      '/hnotificationsView',
+    ];
+
+    final currentPath = state.uri.toString();
+    return hideNavRoutePrefixes.any((prefix) => currentPath.startsWith(prefix));
+  }
 }

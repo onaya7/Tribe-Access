@@ -474,4 +474,82 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get search => '検索';
+
+  @override
+  String get attend => '参加する';
+
+  @override
+  String get moreInfo => '詳細情報';
+
+  @override
+  String get save => '保存';
+
+  @override
+  String get eventInfo => 'イベント情報';
+
+  @override
+  String get host => '主催者';
+
+  @override
+  String get location => '場所';
+
+  @override
+  String get reportAnIssue => '問題を報告';
+
+  @override
+  String get orderSummary => '注文概要';
+
+  @override
+  String get checkout => 'チェックアウト';
+
+  @override
+  String get subTotal => '小計';
+
+  @override
+  String get fees => '手数料';
+
+  @override
+  String get total => '合計';
+
+  @override
+  String get iAccept => '私は以下を承諾します';
+
+  @override
+  String get termsOfService => 'TRIBEの利用規約';
+
+  @override
+  String get pay => '支払う';
+
+  @override
+  String get orPaywithCard => 'またはカードで支払う';
+
+  @override
+  String get proceedToPayment => '支払いに進む';
+
+  @override
+  String get orderComplete => '注文完了';
+
+  @override
+  String get orderCompleteDesc1 => '注文が正常に完了しました。以下は詳細です';
+
+  @override
+  String get orderCompleteDesc2 => '確認メールが送信されました。この情報はあなたのイベントタブでも確認できます。';
+
+  @override
+  String get gotoYourEvents => 'あなたのイベントに移動';
+
+  @override
+  String get seeAllTickets => 'すべてのチケットを見る';
+
+  @override
+  String get trySearchingForEvents => 'イベントを検索してみてください';
+
+  @override
+  String get refresh => '更新';
+
+  @override
+  String get noNotificationsYet => 'まだ通知はありません';
+
+  @override
+  String get youHaveNoTicketPurchased => 'まだチケットを購入していません。';
 }

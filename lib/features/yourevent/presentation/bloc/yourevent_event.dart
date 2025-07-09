@@ -17,4 +17,33 @@ class YourEvent with _$YourEvent {
   const factory YourEvent.unSaveEvent({
     required String eventId,
   }) = UnSaveEvent;
+
+  const factory YourEvent.getOrderSummary({
+    required String eventId,
+  }) = GetOrderSummary;
+
+  const factory YourEvent.incrementTicket({
+    required String eventId,
+    required Map<String, int> ticketQuantities,
+  }) = IncrementTicket;
+  const factory YourEvent.decrementTicket({
+    required String eventId,
+    required Map<String, int> ticketQuantities,
+  }) = DecrementTicket;
+
+  const factory YourEvent.purchaseTicketApple({
+    required Map<String, int> ticketQuantities,
+    required PaymentType type,
+  }) = PurchaseTicketApple;
+
+  const factory YourEvent.purchaseTicketCard({
+    required Map<String, int> ticketQuantities,
+    required PaymentType type,
+  }) = PurchaseTicketCard;
+
+  const factory YourEvent.getOrderDetails({
+    required String paymentId,
+  }) = GetOrderDetails;
+
+  const factory YourEvent.getUserTickets() = GetUserTickets;
 }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:flutter_vibrate/flutter_vibrate.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
@@ -28,6 +28,7 @@ class CustomButton extends StatelessWidget {
     this.borderRadius = 100,
     this.height = 48,
     this.isLoading = false,
+    this.useApplePayBtn = false,
     super.key,
   });
   final String text;
@@ -50,6 +51,7 @@ class CustomButton extends StatelessWidget {
   final double height;
   final void Function()? onPressed;
   final bool isLoading;
+  final bool useApplePayBtn;
 
   void _handleButtonPress() {
     UiHelpers.hapticFeedback(FeedbackType.medium);
@@ -93,48 +95,55 @@ class CustomButton extends StatelessWidget {
                 size: 20,
               ),
             )
-          : Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                if (hasLeadingIcon)
-                  (useLeadingImage == false)
-                      ? SvgPicture.asset(
-                          leadingIconPath ?? Assets.icons.mail.path,
-                          width: iconWidth,
-                          height: iconHeight,
-                          colorFilter: ColorFilter.mode(
-                            leadingIconColor,
-                            BlendMode.srcIn,
-                          ),
-                        )
-                      : Image.asset(
-                          leadingImagePath ?? Assets.images.appLogo.path,
-                          width: iconWidth,
-                          height: iconHeight,
-                        ),
-                if (hasLeadingIcon) const SizedBox(width: 8),
-                Text(
-                  text,
-                  style: TextStyle(
-                    color: textColor,
-                    fontSize: textSize,
-                    fontWeight: textFontWeight,
-                  ),
-                ),
-                if (hasSuffixIcon) const SizedBox(width: 8),
-                if (hasSuffixIcon)
-                  SvgPicture.asset(
-                    sufficIconPath ?? Assets.icons.mail.path,
-                    width: iconWidth,
-                    height: iconHeight,
-                    colorFilter: ColorFilter.mode(
-                      suffixIconColor,
-                      BlendMode.srcIn,
+          : useApplePayBtn
+              ? Image.asset(
+                  Assets.images.img9.path,
+                  width: 84,
+                  height: 48,
+                )
+              : Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    if (hasLeadingIcon)
+                      (useLeadingImage == false)
+                          ? SvgPicture.asset(
+                              leadingIconPath ?? Assets.icons.mail.path,
+                              width: iconWidth,
+                              height: iconHeight,
+                              colorFilter: ColorFilter.mode(
+                                leadingIconColor,
+                                BlendMode.srcIn,
+                              ),
+                            )
+                          : Image.asset(
+                              leadingImagePath ?? Assets.images.appLogo.path,
+                              width: iconWidth,
+                              height: iconHeight,
+                            ),
+                    if (hasLeadingIcon) const SizedBox(width: 8),
+                    Text(
+                      text,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: textColor,
+                        fontSize: textSize,
+                        fontWeight: textFontWeight,
+                      ),
                     ),
-                  ),
-              ],
-            ),
+                    if (hasSuffixIcon) const SizedBox(width: 8),
+                    if (hasSuffixIcon)
+                      SvgPicture.asset(
+                        sufficIconPath ?? Assets.icons.mail.path,
+                        width: iconWidth,
+                        height: iconHeight,
+                        colorFilter: ColorFilter.mode(
+                          suffixIconColor,
+                          BlendMode.srcIn,
+                        ),
+                      ),
+                  ],
+                ),
     );
   }
 }

@@ -648,4 +648,109 @@
     "@search": {
         "description": "“搜索”按钮的文本"
     }
+    ,
+        "attend": "参加",
+        "@attend": {
+            "description": "'参加'按钮的文本"
+        },
+        "moreInfo": "更多信息",
+        "@moreInfo": {
+            "description": "'更多信息'按钮的文本"
+        },
+        "save": "保存",
+        "@save": {
+            "description": "'保存'按钮的文本"
+        },
+        "eventInfo": "活动信息",
+        "@eventInfo": {
+            "description": "'活动信息'文本"
+        },
+        "host": "主办方",
+        "@host": {
+            "description": "'主办方'文本"
+        },
+        "location": "位置",
+        "@location": {
+            "description": "'位置'文本"
+        },
+        "reportAnIssue": "报告问题",
+        "@reportAnIssue": {
+            "description": "'报告问题'按钮的文本"
+        },
+        "orderSummary": "订单摘要",
+        "@orderSummary": {
+            "description": "'订单摘要'文本"
+        },
+        "checkout": "结账",
+        "@checkout": {
+            "description": "'结账'文本"
+        },
+        "subTotal": "小计",
+        "@subTotal": {
+            "description": "'小计'文本"
+        },
+        "fees": "费用",
+        "@fees": {
+            "description": "'费用'文本"
+        },
+        "total": "总计",
+        "@total": {
+            "description": "'总计'文本"
+        },
+        "iAccept": "我接受",
+        "@iAccept": {
+            "description": "'我接受'文本"
+        },
+        "termsOfService": "TRIBE服务条款",
+        "@termsOfService": {
+            "description": "'服务条款'文本"
+        },
+        "pay": "支付",
+        "@pay": {
+            "description": "'支付'按钮的文本"
+        },
+        "orPaywithCard": "或使用卡支付",
+        "@orPaywithCard": {
+            "description": "'或使用卡支付'文本"
+        },
+        "proceedToPayment": "继续支付",
+        "@proceedToPayment": {
+            "description": "'继续支付'按钮的文本"
+        },
+        "orderComplete": "订单完成",
+        "@orderComplete": {
+            "description": "'订单完成'文本"
+        },
+        "orderCompleteDesc1": "您的订单已成功完成。以下是详细信息",
+        "@orderCompleteDesc1": {
+            "description": "'订单完成'文本的描述"
+        },
+        "orderCompleteDesc2": "已向您发送了一封确认电子邮件。您也可以在“您的活动”选项卡中找到此信息",
+        "@orderCompleteDesc2": {
+            "description": "'订单完成'文本的描述"
+        },
+        "gotoYourEvents": "前往您的活动",
+        "@gotoYourEvents": {
+            "description": "'前往您的活动'按钮的文本"
+        },
+        "seeAllTickets": "查看所有票券",
+        "@seeAllTickets": {
+            "description": "'查看所有票券'文本"
+        },
+        "trySearchingForEvents": "尝试搜索活动",
+        "@trySearchingForEvents": {
+            "description": "'尝试搜索活动'文本"
+        },
+        "refresh": "刷新",
+        "@refresh": {
+            "description": "'刷新'按钮的文本"
+        },
+        "noNotificationsYet": "暂无通知",
+        "@noNotificationsYet": {
+            "description": "'暂无通知'文本"
+        },
+        "youHaveNoTicketPurchased": "您尚未购买任何票券。",
+        "@youHaveNoTicketPurchased": {
+            "description": "'您尚未购买任何票券'文本"
+        }
 }

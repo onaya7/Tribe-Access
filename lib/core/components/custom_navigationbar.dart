@@ -1,67 +1,52 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:flutter_vibrate/flutter_vibrate.dart';
+import 'package:go_router/go_router.dart';
+import 'package:tribe/config/navigators/routes_path.dart';
 import 'package:tribe/core/components/custom_ripple.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/gen/assets.gen.dart';
 import 'package:tribe/l10n/l10n.dart';
 
-class CustomNavigationBar extends StatefulWidget {
+class CustomNavigationBar extends StatelessWidget {
   const CustomNavigationBar({
-    required this.selectedIndex,
-    required this.onChange,
+    required this.navigationShell,
+    this.showBottomNavigation = true,
     super.key,
   });
-  final int selectedIndex;
-  final void Function(int) onChange;
+  final StatefulNavigationShell navigationShell;
+  final bool showBottomNavigation;
 
-  @override
-  CustomNavigationBarState createState() => CustomNavigationBarState();
-}
-
-class CustomNavigationBarState extends State<CustomNavigationBar> {
   @override
   Widget build(BuildContext context) {
-    return _oldNavBar(context);
+    return Scaffold(
+      body:  navigationShell,
+      bottomNavigationBar: showBottomNavigation
+          ? _oldNavBar(context)
+          : const SizedBox.shrink(),
+    );
   }
 
-  Widget newNavBar(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(top: 10),
-      child: NavigationBar(
-        height: 56,
-        backgroundColor: AppColor.black,
-        selectedIndex: widget.selectedIndex,
-        onDestinationSelected: (index) {
-          UiHelpers.hapticFeedback(FeedbackType.medium);
-          widget.onChange(index);
-        },
-        indicatorColor: Colors.transparent,
-        destinations: [
-          NavigationDestination(
-            icon: Assets.icons.iconHome.svg(),
-            selectedIcon: Assets.icons.iconHome2.svg(),
-            label: context.l10n.home,
-          ),
-          NavigationDestination(
-            icon: Assets.icons.iconMap.svg(),
-            selectedIcon: Assets.icons.iconMap2.svg(),
-            label: context.l10n.radar,
-          ),
-          NavigationDestination(
-            icon: Assets.icons.iconEvents.svg(),
-            selectedIcon: Assets.icons.iconEvents2.svg(),
-            label: context.l10n.yourEvents,
-          ),
-          NavigationDestination(
-            icon: Assets.icons.iconProfile.svg(),
-            selectedIcon: Assets.icons.iconProfile2.svg(),
-            label: context.l10n.profile,
-          ),
-        ],
-      ),
-    );
+  void _goBranch(BuildContext context, int index) {
+    if (index == navigationShell.currentIndex) {
+      final rootRoutes = {
+        0: RoutesPath.homeTab,
+        1: RoutesPath.radarTab,
+        2: RoutesPath.yourEventsTab,
+        3: RoutesPath.profileTab,
+      };
+
+      final rootRoute = rootRoutes[index];
+      if (rootRoute != null) {
+        context.go(rootRoute);
+      }
+    } else {
+      navigationShell.goBranch(
+        index,
+        initialLocation: false,
+      );
+    }
   }
 
   Widget _oldNavBar(BuildContext context) {
@@ -84,14 +69,14 @@ class CustomNavigationBarState extends State<CustomNavigationBar> {
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: List.generate(4, _buildNavItem),
+          children: List.generate(4, (index) => _buildNavItem(index, context)),
         ),
       ),
     );
   }
 
-  Widget _buildNavItem(int index) {
-    final isSelected = index == widget.selectedIndex;
+  Widget _buildNavItem(int index, BuildContext context) {
+    final isSelected = index == navigationShell.currentIndex;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -100,7 +85,7 @@ class CustomNavigationBarState extends State<CustomNavigationBar> {
           color: Colors.transparent,
           onTap: () {
             UiHelpers.hapticFeedback(FeedbackType.medium);
-            widget.onChange(index);
+            _goBranch(context, index);
           },
           child: AnimatedContainer(
             height: 30,
@@ -138,7 +123,7 @@ class CustomNavigationBarState extends State<CustomNavigationBar> {
           alignment: Alignment.center,
           child: isSelected
               ? Text(
-                  getLabelForIndex(index),
+                  getLabelForIndex(index, context),
                   style: TextStyle(
                     color: isSelected
                         ? Theme.of(context).brightness == Brightness.dark
@@ -188,7 +173,7 @@ class CustomNavigationBarState extends State<CustomNavigationBar> {
     }
   }
 
-  String getLabelForIndex(int index) {
+  String getLabelForIndex(int index, BuildContext context) {
     final l10n = context.l10n;
     switch (index) {
       case 0:

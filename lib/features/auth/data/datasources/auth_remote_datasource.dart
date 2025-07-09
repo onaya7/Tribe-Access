@@ -10,7 +10,7 @@ import 'package:tribe/core/constants/app_url.dart';
 import 'package:tribe/core/local_data/local_data_storage.dart';
 import 'package:tribe/core/network_info/api_client.dart';
 import 'package:tribe/core/network_info/network_info.dart';
-import 'package:tribe/core/services/firebase/firebasemessaging_service.dart';
+import 'package:tribe/core/services/firebase/messaging/firebasemessaging_service.dart';
 import 'package:tribe/core/services/location/location_service.dart';
 import 'package:tribe/features/auth/data/models/auth_model.dart';
 import 'package:tribe/utils/internet_safe_runner.dart';
@@ -127,7 +127,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
             'fcmToken': fcmToken,
             'location': {
               'type': 'Point',
-              'coordinates': [latitude, longitude]
+              'coordinates': [longitude, latitude]
             }
           },
         );
@@ -231,7 +231,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
             'fcmToken': fcmToken,
             'location': {
               'type': 'Point',
-              'coordinates': [latitude, longitude]
+              'coordinates': [longitude, latitude]
             }
           },
         );
@@ -281,7 +281,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
             'fcmToken': fcmToken,
             'location': {
               'type': 'Point',
-              'coordinates': [latitude, longitude]
+              'coordinates': [longitude, latitude]
             }
           },
         );

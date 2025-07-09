@@ -14,8 +14,10 @@ import 'package:timeago/timeago.dart' as timeago;
 import 'package:toastification/toastification.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/env.dart';
+import 'package:tribe/core/constants/keys.dart';
 import 'package:tribe/features/home/data/models/event_model.dart';
 import 'package:tribe/utils/logger.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
 
 class UiHelpers {
@@ -75,6 +77,7 @@ class UiHelpers {
 
   //SnackBar -------------------------------------------------------------------
   static void showToast(BuildContext context, String status, String message) {
+    final contexts = Keys.navigatorKey.currentContext ?? context;
     if (status == 'error') {
       hapticFeedback(FeedbackType.error);
     } else {
@@ -98,10 +101,11 @@ class UiHelpers {
         color: AppColor.yellow9,
       ),
     };
-    ScaffoldMessenger.of(context).showSnackBar(
+    ScaffoldMessenger.of(contexts).showSnackBar(
       SnackBar(
         padding: const EdgeInsets.symmetric(horizontal: 10),
         content: Container(
+          margin: const EdgeInsets.only(bottom: 30),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
           decoration: BoxDecoration(
             color: AppColor.white,
@@ -116,18 +120,39 @@ class UiHelpers {
           ),
           child: Row(
             children: [
-              statusToIcon[status] ?? const SizedBox(),
-              const SizedBox(width: 10),
-              Flexible(
-                child: Text(
-                  message,
-                  style: const TextStyle(
-                    color: AppColor.black,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                  ),
+              Expanded(
+                child: Row(
+                  children: [
+                    statusToIcon[status] ?? const SizedBox(),
+                    const SizedBox(width: 10),
+                    Flexible(
+                      child: Text(
+                        message,
+                        style: const TextStyle(
+                          color: AppColor.black,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
+              const SizedBox(width: 10),
+              if (status == 'error')
+                GestureDetector(
+                  onTap: () {
+                    ScaffoldMessenger.of(contexts).hideCurrentSnackBar();
+                  },
+                  child: const Text(
+                    'Dismiss',
+                    style: TextStyle(
+                      color: AppColor.black,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                ),
             ],
           ),
         ),
@@ -209,6 +234,23 @@ class UiHelpers {
       routeName,
       pathParameters: pathParameters ?? {},
       queryParameters: queryParameters ?? {},
+      extra: extra,
+    );
+  }
+
+  // Go to Page
+  static dynamic goToPage(
+    BuildContext context,
+    String routeName, {
+    Map<String, String>? pathParameters,
+    Map<String, String>? queryParameters,
+    Object? extra,
+  }) {
+    logger.i(
+      ':::::::::::::::::::::::::::Going to $routeName::::::::::::::::::::',
+    );
+    context.go(
+      routeName,
       extra: extra,
     );
   }
@@ -370,8 +412,8 @@ class UiHelpers {
       );
     } else if (uri != null && uri.isNotEmpty) {
       shareResult = await Share.shareUri(
-          // Uri.parse(uri),
-          Uri.parse('https://www.tribeapp.ca/'));
+        Uri.parse(uri),
+      );
     } else {
       shareResult = await Share.share(
         text ?? 'Hello World',
@@ -379,9 +421,16 @@ class UiHelpers {
       );
     }
     if (shareResult == ShareResult.unavailable) {
-      // showToast(context, 'error', 'Failed to share');
+      logger.e('Share failed: ShareResult.unavailable');
     } else {
-      // showToast(context, 'success', 'Shared successfully');
+      if (shareResult.status == ShareResultStatus.success) {
+        UiHelpers.showToast(
+          context,
+          'success',
+          'Copied to clipboard',
+        );
+        logger.i('Share successful: $shareResult');
+      }
     }
   }
 
@@ -503,7 +552,7 @@ class UiHelpers {
         '&markers=color:red%7Clabel:C%7C$lat,$long'
         '&key=${Env.googleApiKey}';
 
-        logger.i('Map snapshot URL: $mapSnapshotUrl');
+    logger.i('Map snapshot URL: $mapSnapshotUrl');
     return mapSnapshotUrl;
   }
 
@@ -524,5 +573,50 @@ class UiHelpers {
   static String getTimeAgo(DateTime date, {String locale = 'en'}) {
     final time = timeago.format(date, locale: locale);
     return time;
+  }
+
+  /// Formats a DateTime to display as "6:00pm, 30th January 2025"
+  static String formatDateTime(DateTime dateTime) {
+    // Format the time (6:00pm)
+    final timeFormat = DateFormat('h:mma');
+    final time = timeFormat.format(dateTime).toLowerCase();
+
+    // Format the day with ordinal suffix (30th)
+    final day = dateTime.day;
+    final dayWithSuffix = '$day${_getDaySuffix(day)}';
+
+    // Format the month and year (January 2025)
+    final monthYearFormat = DateFormat('MMMM yyyy');
+    final monthYear = monthYearFormat.format(dateTime);
+
+    // Combine all parts
+    return '$time, $dayWithSuffix $monthYear';
+  }
+
+  /// Helper method to get the correct ordinal suffix for a day (st, nd, rd, th)
+  static String _getDaySuffix(int day) {
+    if (day >= 11 && day <= 13) {
+      return 'th';
+    }
+
+    switch (day % 10) {
+      case 1:
+        return 'st';
+      case 2:
+        return 'nd';
+      case 3:
+        return 'rd';
+      default:
+        return 'th';
+    }
+  }
+
+  // Helper to launch url
+  static Future<void> launchUrl(String url) async {
+    if (await canLaunchUrl(Uri.parse(url))) {
+      await launchUrl(url);
+    } else {
+      logger.e('Could not launch $url');
+    }
   }
 }

@@ -1,3 +1,4 @@
+import 'package:app_links/app_links.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_http_cache_fix/dio_http_cache.dart';
 import 'package:flutternativedata/flutternativedata.dart';
@@ -26,4 +27,5 @@ abstract class RegisterModule {
 
   GoogleSignIn get googleSignIn => GoogleSignIn();
   SignInWithApple get appleSignIn => SignInWithApple();
+  AppLinks get appLinks => AppLinks();
 }

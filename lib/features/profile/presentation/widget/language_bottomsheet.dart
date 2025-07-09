@@ -127,14 +127,20 @@ class _BottomSheetState extends State<BottomSheet> {
   }
 
   void onSaveChanges() {
-    final selected = details?.firstWhere((item) => item.isChecked);
-    if (selected != null) {
-      widget.onSave(selected.title);
-    }
+    final selectedLanguage = details?.firstWhere(
+      (element) => element.isChecked,
+      orElse: () => LangModel(title: 'English', isChecked: false),
+    );
+    widget.onSave(selectedLanguage?.title ?? '');
     Navigator.pop(context);
   }
 }
 
+// final selected = details?.firstWhere((item) => item.isChecked);
+//   if (selected != null) {
+//     widget.onSave(selected.title);
+//   }
+//   Navigator.pop(context);
 class LangModel {
   LangModel({
     required this.title,

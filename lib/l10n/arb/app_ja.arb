@@ -648,4 +648,109 @@
   "@search": {
     "description": "'検索'ボタンのテキスト"
   }
+  ,
+    "attend": "参加する",
+    "@attend": {
+      "description": "Text for the 'Attend' button"
+    },
+    "moreInfo": "詳細情報",
+    "@moreInfo": {
+      "description": "Text for the 'More Info' button"
+    },
+    "save": "保存",
+    "@save": {
+      "description": "Text for the 'Save' button"
+    },
+    "eventInfo": "イベント情報",
+    "@eventInfo": {
+      "description": "Text for the 'Event Info' text"
+    },
+    "host": "主催者",
+    "@host": {
+      "description": "Text for the 'Host' text"
+    },
+    "location": "場所",
+    "@location": {
+      "description": "Text for the 'Location' text"
+    },
+    "reportAnIssue": "問題を報告",
+    "@reportAnIssue": {
+      "description": "Text for the 'Report an Issue' button"
+    },
+    "orderSummary": "注文概要",
+    "@orderSummary": {
+      "description": "Text for the 'Order Summary' text"
+    },
+    "checkout": "チェックアウト",
+    "@checkout": {
+      "description": "Text for the 'Checkout' text"
+    },
+    "subTotal": "小計",
+    "@subTotal": {
+      "description": "Text for the 'Subtotal' text"
+    },
+    "fees": "手数料",
+    "@fees": {
+      "description": "Text for the 'Fees' text"
+    },
+    "total": "合計",
+    "@total": {
+      "description": "Text for the 'Total' text"
+    },
+    "iAccept": "私は以下を承諾します",
+    "@iAccept": {
+      "description": "Text for the 'I accept the' text"
+    },
+    "termsOfService": "TRIBEの利用規約",
+    "@termsOfService": {
+      "description": "Text for the 'Terms of Service' text"
+    },
+    "pay": "支払う",
+    "@pay": {
+      "description": "Text for the 'Pay' button"
+    },
+    "orPaywithCard": "またはカードで支払う",
+    "@orPaywithCard": {
+      "description": "Text for the 'Or pay with card' text"
+    },
+    "proceedToPayment": "支払いに進む",
+    "@proceedToPayment": {
+      "description": "Text for the 'Proceed to Payment' button"
+    },
+    "orderComplete": "注文完了",
+    "@orderComplete": {
+      "description": "Text for the 'Order Complete' text"
+    },
+    "orderCompleteDesc1": "注文が正常に完了しました。以下は詳細です",
+    "@orderCompleteDesc1": {
+      "description": "Description for the 'Order Complete' text"
+    },
+    "orderCompleteDesc2": "確認メールが送信されました。この情報はあなたのイベントタブでも確認できます。",
+    "@orderCompleteDesc2": {
+      "description": "Description for the 'Order Complete' text"
+    },
+    "gotoYourEvents": "あなたのイベントに移動",
+    "@gotoYourEvents": {
+      "description": "Text for the 'Go to Your Events' button"
+    },
+    "seeAllTickets": "すべてのチケットを見る",
+    "@seeAllTickets": {
+      "description": "Text for the 'See All Tickets' text"
+    },
+    "trySearchingForEvents": "イベントを検索してみてください",
+    "@trySearchingForEvents": {
+      "description": "「イベントを検索してみてください」のテキスト"
+    },
+    "refresh": "更新",
+    "@refresh": {
+      "description": "「更新」ボタンのテキスト"
+    },
+    "noNotificationsYet": "まだ通知はありません",
+    "@noNotificationsYet": {
+      "description": "「まだ通知はありません」のテキスト"
+    },
+    "youHaveNoTicketPurchased": "まだチケットを購入していません。",
+    "@youHaveNoTicketPurchased": {
+      "description": "「まだチケットを購入していません。」のテキスト"
+    }
 }

@@ -1,10 +1,10 @@
 // ignore_for_file: use_build_context_synchronously
-
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_cluster_manager_2/google_maps_cluster_manager_2.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' hide Cluster, ClusterManager;
@@ -15,6 +15,7 @@ import 'package:tribe/core/components/custom_errorstate.dart';
 import 'package:tribe/core/components/custom_interneterror.dart';
 import 'package:tribe/core/components/custom_refreshindicator.dart';
 import 'package:tribe/core/components/custom_scaffold.dart';
+import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/core/constants/text.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
@@ -43,14 +44,16 @@ class _RadarState extends State<Radar> {
   late Set<Marker> _markers;
   late ClusterManager<EventClusterModel> _clusterManager;
   late String _mapStyle;
+  late bool _isMapLoaded;
 
   @override
   void initState() {
     super.initState();
     _markers = <Marker>{};
     _clusterManager = ClusterManager<EventClusterModel>([], _updateMarkers,
-        markerBuilder: _buildMarker, stopClusteringZoom: 15, extraPercent: 1);
+        markerBuilder: _buildMarker, stopClusteringZoom: 10, extraPercent: 0.2);
     _mapStyle = '';
+    _isMapLoaded = false;
     _initialize();
   }
 
@@ -60,7 +63,6 @@ class _RadarState extends State<Radar> {
     determineUserPosition();
     getEvents();
     setTodayCluster([]);
-    // setCluster([]);
   }
 
   @override
@@ -77,7 +79,6 @@ class _RadarState extends State<Radar> {
         if (state.status == RadarStatus.getEventWithCoordinatesSuccess) {
           logger.d('Event chief ${state.coordinateEventModel?.events}');
           setTodayCluster(state.coordinateEventModel?.events ?? []);
-          // setCluster(state.coordinateEventModel?.events ?? []);
           determineUserPosition();
         }
       },
@@ -89,22 +90,37 @@ class _RadarState extends State<Radar> {
                 return SizedBox(
                   width: constraints.maxWidth,
                   height: AppSizes.screenHeight(context) * 0.5,
-                  child: GoogleMap(
-                    myLocationEnabled: true,
-                    myLocationButtonEnabled: false,
-                    initialCameraPosition: const CameraPosition(
-                      target: LatLng(43.4745, -79.7008),
-                      zoom: 15,
-                    ),
-                    style: _mapStyle,
-                    zoomControlsEnabled: false,
-                    markers: _markers,
-                    onMapCreated: (controller) {
-                      mapController.complete(controller);
-                      _clusterManager.setMapId(controller.mapId);
-                    },
-                    onCameraMove: (position) => _clusterManager.onCameraMove(position),
-                    onCameraIdle: () => _clusterManager.updateMap(),
+                  child: Stack(
+                    children: [
+                      GoogleMap(
+                        myLocationEnabled: true,
+                        myLocationButtonEnabled: false,
+                        initialCameraPosition: const CameraPosition(
+                          target: LatLng(37.42796133580664, -122.085749655962),
+                          zoom: 14.4746,
+                        ),
+                        style: _mapStyle,
+                        zoomControlsEnabled: false,
+                        markers: _markers,
+                        onMapCreated: (controller) {
+                          mapController.complete(controller);
+                          _clusterManager.setMapId(controller.mapId);
+                          setState(() {
+                            _isMapLoaded = true;
+                          });
+                        },
+                        onCameraMove: (position) => _clusterManager.onCameraMove(position),
+                        onCameraIdle: () => _clusterManager.updateMap(),
+                      ),
+                      if (!_isMapLoaded)
+                        const ColoredBox(
+                          color: Colors.black,
+                          child: SpinKitRipple(
+                            color: AppColor.white,
+                            size: 30,
+                          ),
+                        ),
+                    ],
                   ),
                 );
               },
@@ -140,7 +156,6 @@ class _RadarState extends State<Radar> {
                           );
                         }
                       }
-                      // Group events by date
                       final groupedEvents = UiHelpers.groupEventsByDate(state.coordinateEventModel?.events ?? []);
                       return Column(
                         children: [
@@ -215,8 +230,10 @@ class _RadarState extends State<Radar> {
                                                 eventTime:
                                                     UiHelpers.formatEventTime(event.date?.start ?? DateTime.now()),
                                                 onTap: () => UiHelpers.navigateToPage(
-                                                    context, RoutesName.eventDetailsRoute,
-                                                    pathParameters: {'eventId': event.id ?? ''}),
+                                                  context,
+                                                  RoutesName.eventDetailsRoute,
+                                                  pathParameters: {'eventId': event.id ?? ''},
+                                                ),
                                               );
                                             },
                                           ),
@@ -241,46 +258,40 @@ class _RadarState extends State<Radar> {
     );
   }
 
-  //This method is used to set the map style
   Future<void> setMapStyle() async {
     _mapStyle = await rootBundle.loadString(Assets.txt.mapStyle);
     setState(() {});
   }
 
-  //This method is used to request permission to access the user's location
   Future<void> requestPermission() async {
     final permission = await _locationService.requestPermission();
     logger.d('Permission: $permission');
     if (!permission) {
       await UiHelpers.showPermissionDialog(context);
-      // await _locationService.openLocationSettings();
     }
   }
 
-  //This method is used to determine the user's position on the map
   void determineUserPosition() {
     _locationService.determineUserPosition().then((position) {
       if (position != null) {
         final latLng = LatLng(position.latitude, position.longitude);
         final controller = mapController.future;
         controller.then(
-            (value) => value.animateCamera(CameraUpdate.newCameraPosition(CameraPosition(target: latLng, zoom: 15))));
+            (value) => value.animateCamera(CameraUpdate.newCameraPosition(CameraPosition(target: latLng, zoom: 10))));
       }
     });
   }
 
-  // This method is used to listen to the position changes of the user
   void listentoPositionChanges() {
     logger.d('Listening for position changes');
     _locationService.listenForPositionChanges((Position position) async {
       logger.d('Position: $position');
       final latLng = LatLng(position.latitude, position.longitude);
       final controller = await mapController.future;
-      await controller.animateCamera(CameraUpdate.newCameraPosition(CameraPosition(target: latLng, zoom: 15)));
+      await controller.animateCamera(CameraUpdate.newCameraPosition(CameraPosition(target: latLng, zoom: 10)));
     });
   }
 
-  // This method is used to set the cluster of all the event happening today o the map
   void setTodayCluster(List<Event> events) {
     final todayEvents = events.where((event) {
       final eventDate = event.date?.start ?? DateTime.now();
@@ -289,13 +300,12 @@ class _RadarState extends State<Radar> {
     }).toList();
 
     final clusterItems = todayEvents.map((event) {
-      final location = LatLng(event.location?.coordinates?.first ?? 0, event.location?.coordinates?.last ?? 0);
+      final location = LatLng(event.location?.coordinates?.last ?? 0, event.location?.coordinates?.first ?? 0);
       logger.i('Sam Location: $location');
       return EventClusterModel(
         id: event.id ?? '',
         title: event.title ?? '',
-        imgUrl: event.imageUrls?.firstOrNull ??
-            'https://images.pexels.com/photos/787961/pexels-photo-787961.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+        imgUrl: event.imageUrls?.firstOrNull ?? TextConst.imgError1,
         location: location,
       );
     }).toList();
@@ -304,14 +314,12 @@ class _RadarState extends State<Radar> {
     _clusterManager.updateMap();
   }
 
-  // This method is used to update the markers on the map
   void _updateMarkers(Set<Marker> markers) {
     setState(() {
       _markers = markers;
     });
   }
 
-  // This method is used to build the marker on the map
   Future<Marker> _buildMarker(Cluster<EventClusterModel> cluster) async {
     return Marker(
       markerId: MarkerId(cluster.getId()),
@@ -327,19 +335,17 @@ class _RadarState extends State<Radar> {
     );
   }
 
-  // This method is used to get the events
   void getEvents() {
     context
         .read<RadarBloc>()
         .add(const GetEventWithCoordinateEvent(latitude: '6.7119125', longitude: '3.4213906', radius: '10'));
   }
 
-  // This method is used to set the cluster of all events on the map
   void setCluster(List<Event> events) {
     logger.d('Whats happening: $events');
     final clusterItems = events.map((event) {
       logger.d('big chief: $event');
-      final location = LatLng(event.location?.coordinates?.first ?? 0, event.location?.coordinates?.last ?? 0);
+      final location = LatLng(event.location?.coordinates?.last ?? 0, event.location?.coordinates?.first ?? 0);
       logger.i('Sam Location: $location');
       return EventClusterModel(
         id: event.id ?? '',

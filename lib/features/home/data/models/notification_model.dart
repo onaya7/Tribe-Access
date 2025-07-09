@@ -4,6 +4,17 @@ part 'notification_model.freezed.dart';
 part 'notification_model.g.dart';
 
 @freezed
+class NotificationData with _$NotificationData {
+  const factory NotificationData({
+    @JsonKey(name: 'notifications') List<NotificationModel>? notifications,
+    @JsonKey(name: 'pagination') Pagination? pagination,
+    @JsonKey(name: '__v') int? v,
+  }) = _NotificationData;
+
+  factory NotificationData.fromJson(Map<String, dynamic> json) => _$NotificationDataFromJson(json);
+}
+
+@freezed
 class NotificationModel with _$NotificationModel {
   const factory NotificationModel({
     @JsonKey(name: '_id') String? id,
@@ -34,4 +45,16 @@ class Metadata with _$Metadata {
   }) = _Metadata;
 
   factory Metadata.fromJson(Map<String, dynamic> json) => _$MetadataFromJson(json);
+}
+
+@freezed
+class Pagination with _$Pagination {
+  const factory Pagination({
+    @JsonKey(name: 'page') int? page,
+    @JsonKey(name: 'limit') int? limit,
+    @JsonKey(name: 'totalCount') int? totalCount,
+    @JsonKey(name: 'totalPages') int? totalPages,
+  }) = _Pagination;
+
+  factory Pagination.fromJson(Map<String, dynamic> json) => _$PaginationFromJson(json);
 }

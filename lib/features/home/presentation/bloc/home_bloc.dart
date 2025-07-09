@@ -12,6 +12,7 @@ import 'package:tribe/features/home/domain/usecases/geteventwithdates_usecase.da
 import 'package:tribe/features/home/domain/usecases/geteventwithlimit_usecase.dart';
 import 'package:tribe/features/home/domain/usecases/geteventwithsearch_usecase.dart';
 import 'package:tribe/features/home/domain/usecases/geteventwithtag_usecase.dart';
+import 'package:tribe/features/home/domain/usecases/getnotificationcount_usecase.dart';
 import 'package:tribe/features/home/domain/usecases/getnotifications_usecase.dart';
 
 part 'home_bloc.freezed.dart';
@@ -27,6 +28,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     required this.getEventWithSearchUsecase,
     required this.getEventByIdUsecase,
     required this.getNotificationsUsecase,
+    required this.getNotificationCountUsecase,
   }) : super(const HomeState()) {
     on<GetEventWithLimitEvent>(getEventWithLimit);
     on<GetEventWithDatesEvent>(getEventWithDates);
@@ -34,6 +36,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<GetEventWithSearchEvent>(getEventWithSearch);
     on<GetEventByIdEvent>(getEventById);
     on<GetNotificationsEvent>(getNotifications);
+    on<GetMoreNotificationsEvent>(getMoreNotifications);
+    on<GetNotificationCountEvent>(getNotificationCount);
   }
 
   final GetEventWithLimitUsecase getEventWithLimitUsecase;
@@ -42,6 +46,10 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   final GetEventWithSearchUsecase getEventWithSearchUsecase;
   final GetEventByIdUsecase getEventByIdUsecase;
   final GetNotificationsUsecase getNotificationsUsecase;
+  final GetNotificationCountUsecase getNotificationCountUsecase;
+
+  int notificationPage = 1;
+  NotificationData? notificationData = const NotificationData();
 
   // This method is called when the GetEventWithLimitEvent is dispatched
   FutureOr<void> getEventWithLimit(GetEventWithLimitEvent event, Emitter<HomeState> emit) async {
@@ -134,13 +142,50 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
   FutureOr<void> getNotifications(GetNotificationsEvent event, Emitter<HomeState> emit) async {
     emit(state.copyWith(status: HomeStatus.getNotificationsLoading));
-    final result = await getNotificationsUsecase(NoParams());
+    notificationPage = event.page;
+    notificationData = const NotificationData();
+    final result = await getNotificationsUsecase(GetNotificationsParams(page: event.page));
+    result.fold(
+        (failure) => emit(state.copyWith(
+              status: HomeStatus.getNotificationsError,
+              errorMessage: ConvertFailureToString()(failure),
+            )), (notifications) {
+      notificationData = notifications;
+      emit(state.copyWith(status: HomeStatus.getNotificationsSuccess, notifications: notifications));
+    });
+  }
+
+  FutureOr<void> getMoreNotifications(GetMoreNotificationsEvent event, Emitter<HomeState> emit) async {
+    if (notificationData?.pagination?.page == notificationData?.pagination?.totalPages) {
+      return;
+    }
+    emit(state.copyWith(status: HomeStatus.getMoreNotificationsLoading));
+    notificationPage += 1;
+    final result = await getNotificationsUsecase(GetNotificationsParams(page: notificationPage));
+    result.fold(
+        (failure) => emit(state.copyWith(
+              status: HomeStatus.getNotificationsError,
+              errorMessage: ConvertFailureToString()(failure),
+            )), (notifications) {
+      final currentData = notificationData?.notifications ?? [];
+      final newData = notifications.notifications ?? [];
+      final combinedNotifications = notifications.copyWith(
+        notifications: [...currentData, ...newData],
+      );
+      notificationData = combinedNotifications;
+      emit(state.copyWith(status: HomeStatus.getNotificationsSuccess, notifications: combinedNotifications));
+    });
+  }
+
+  FutureOr<void> getNotificationCount(GetNotificationCountEvent event, Emitter<HomeState> emit) async {
+    emit(state.copyWith(status: HomeStatus.getNotificationCountLoading));
+    final result = await getNotificationCountUsecase(NoParams());
     result.fold(
       (failure) => emit(state.copyWith(
-        status: HomeStatus.getNotificationsError,
+        status: HomeStatus.getNotificationCountError,
         errorMessage: ConvertFailureToString()(failure),
       )),
-      (notifications) => emit(state.copyWith(status: HomeStatus.getNotificationsSuccess, notifications: notifications)),
+      (count) => emit(state.copyWith(status: HomeStatus.getNotificationCountSuccess, notificationCount: count)),
     );
   }
 }

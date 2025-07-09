@@ -647,5 +647,109 @@
   "search": "ਖੋਜ",
   "@search": {
     "description": "'ਖੋਜ' ਬਟਨ ਲਈ ਪਾਠ"
+  },
+  "attend": "ਹਾਜ਼ਰ ਹੋਵੋ",
+  "@attend": {
+    "description": "ਹਾਜ਼ਰ ਹੋਵੋ' ਬਟਨ ਲਈ ਪਾਠ"
+  },
+  "moreInfo": "ਹੋਰ ਜਾਣਕਾਰੀ",
+  "@moreInfo": {
+    "description": "'ਹੋਰ ਜਾਣਕਾਰੀ' ਬਟਨ ਲਈ ਪਾਠ"
+  },
+  "save" : "ਸੰਭਾਲੋ",
+  "@save": {
+    "description": "'ਸੰਭਾਲੋ' ਬਟਨ ਲਈ ਪਾਠ"
+  },
+  "eventInfo": "ਸਮਾਗਮ ਜਾਣਕਾਰੀ",
+  "@eventInfo": {
+    "description": "'ਸਮਾਗਮ ਜਾਣਕਾਰੀ' ਪਾਠ ਲਈ ਪਾਠ"
+  },
+  "host" : "ਮੇਜ਼ਬਾਨ",
+  "@host": {
+    "description": "'ਮੇਜ਼ਬਾਨ' ਪਾਠ ਲਈ ਪਾਠ"
+  },
+  "location": "ਸਥਾਨ",
+  "@location": {
+    "description": "'ਸਥਾਨ' ਪਾਠ ਲਈ ਪਾਠ"
+  },
+  "reportAnIssue": "ਸਮੱਸਿਆ ਦੀ ਰਿਪੋਰਟ ਕਰੋ",
+  "@reportAnIssue": {
+    "description": "'ਸਮੱਸਿਆ ਦੀ ਰਿਪੋਰਟ ਕਰੋ' ਬਟਨ ਲਈ ਪਾਠ"
+  },
+  "orderSummary": "ਆਰਡਰ ਸੰਖੇਪ",
+  "@orderSummary": {
+    "description": "'ਆਰਡਰ ਸੰਖੇਪ' ਪਾਠ ਲਈ ਪਾਠ"
+  },
+  "checkout": "ਭੁਗਤਾਨ ਕਰੋ",
+  "@checkout": {
+    "description": "'ਭੁਗਤਾਨ ਕਰੋ' ਪਾਠ ਲਈ ਪਾਠ"
+  },
+  "subTotal": "ਉਪ-ਕੁੱਲ",
+  "@subTotal": {
+    "description": "'ਉਪ-ਕੁੱਲ' ਪਾਠ ਲਈ ਪਾਠ"
+  },
+  "fees": "ਫੀਸ",
+  "@fees": {
+    "description": "'ਫੀਸ' ਪਾਠ ਲਈ ਪਾਠ"
+  },
+  "total": "ਕੁੱਲ",
+  "@total": {
+    "description": "'ਕੁੱਲ' ਪਾਠ ਲਈ ਪਾਠ"
+  },
+  "iAccept": "ਮੈਂ ਮੰਨਦਾ/ਮੰਨਦੀ ਹਾਂ",
+  "@iAccept": {
+    "description": "'ਮੈਂ ਮੰਨਦਾ/ਮੰਨਦੀ ਹਾਂ' ਪਾਠ ਲਈ ਪਾਠ"
+  },
+  "termsOfService": "ਟਰਾਈਬ ਸੇਵਾ ਦੀਆਂ ਸ਼ਰਤਾਂ",
+  "@termsOfService": {
+    "description": "'ਸੇਵਾ ਦੀਆਂ ਸ਼ਰਤਾਂ' ਪਾਠ ਲਈ ਪਾਠ"
+  },
+  "pay": "ਭੁਗਤਾਨ ਕਰੋ",
+  "@pay": {
+    "description": "'ਭੁਗਤਾਨ ਕਰੋ' ਬਟਨ ਲਈ ਪਾਠ"
+  },
+  "orPaywithCard": "ਜਾਂ ਕਾਰਡ ਨਾਲ ਭੁਗਤਾਨ ਕਰੋ",
+  "@orPaywithCard": {
+    "description": "'ਜਾਂ ਕਾਰਡ ਨਾਲ ਭੁਗਤਾਨ ਕਰੋ' ਪਾਠ ਲਈ ਪਾਠ"
+  },
+  "proceedToPayment": "ਭੁਗਤਾਨ ਲਈ ਅੱਗੇ ਵਧੋ",
+  "@proceedToPayment": {
+    "description": "'ਭੁਗਤਾਨ ਲਈ ਅੱਗੇ ਵਧੋ' ਬਟਨ ਲਈ ਪਾਠ"
+  },
+  "orderComplete": "ਆਰਡਰ ਪੂਰਾ ਹੋਇਆ",
+  "@orderComplete": {
+    "description": "'ਆਰਡਰ ਪੂਰਾ ਹੋਇਆ' ਪਾਠ ਲਈ ਪਾਠ"
+  },
+  "orderCompleteDesc1": "ਤੁਹਾਡਾ ਆਰਡਰ ਸਫਲਤਾਪੂਰਵਕ ਪੂਰਾ ਹੋ ਗਿਆ ਹੈ। ਹੇਠਾਂ ਵੇਰਵੇ ਹਨ",
+  "@orderCompleteDesc1": {
+    "description": "'ਆਰਡਰ ਪੂਰਾ ਹੋਇਆ' ਪਾਠ ਲਈ ਵੇਰਵਾ"
+  },
+  "orderCompleteDesc2": "ਇੱਕ ਪੁਸ਼ਟੀਕਰਨ ਈਮੇਲ ਤੁਹਾਨੂੰ ਭੇਜੀ ਗਈ ਹੈ। ਤੁਸੀਂ ਇਹ ਜਾਣਕਾਰੀ 'ਤੁਹਾਡੇ ਸਮਾਗਮ' ਟੈਬ ਵਿੱਚ ਵੀ ਪਾ ਸਕਦੇ ਹੋ।",
+  "@orderCompleteDesc2": {
+    "description": "'ਆਰਡਰ ਪੂਰਾ ਹੋਇਆ' ਪਾਠ ਲਈ ਵੇਰਵਾ"
+  },
+  "gotoYourEvents": "ਤੁਹਾਡੇ ਸਮਾਗਮਾਂ 'ਤੇ ਜਾਓ",
+  "@gotoYourEvents": {
+    "description": "'ਤੁਹਾਡੇ ਸਮਾਗਮਾਂ 'ਤੇ ਜਾਓ' ਬਟਨ ਲਈ ਪਾਠ"
+  },
+  "seeAllTickets": "ਸਾਰੇ ਟਿਕਟ ਵੇਖੋ",
+  "@seeAllTickets": {
+    "description": "'ਸਾਰੇ ਟਿਕਟ ਵੇਖੋ' ਪਾਠ ਲਈ ਪਾਠ"
+  },
+  "trySearchingForEvents": "ਸਮਾਗਮਾਂ ਲਈ ਖੋਜਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
+  "@trySearchingForEvents": {
+    "description": "'ਸਮਾਗਮਾਂ ਲਈ ਖੋਜਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ' ਪਾਠ ਲਈ ਪਾਠ"
+  },
+  "refresh": "ਰਿਫਰੈਸ਼ ਕਰੋ",
+  "@refresh": {
+    "description": "'ਰਿਫਰੈਸ਼ ਕਰੋ' ਬਟਨ ਲਈ ਪਾਠ"
+  },
+  "noNotificationsYet": "ਅਜੇ ਕੋਈ ਨੋਟੀਫਿਕੇਸ਼ਨ ਨਹੀਂ",
+  "@noNotificationsYet": {
+    "description": "'ਅਜੇ ਕੋਈ ਨੋਟੀਫਿਕੇਸ਼ਨ ਨਹੀਂ' ਪਾਠ ਲਈ ਪਾਠ"
+  },
+  "youHaveNoTicketPurchased": "ਤੁਸੀਂ ਅਜੇ ਕੋਈ ਟਿਕਟ ਨਹੀਂ ਖਰੀਦੇ ਹਨ।",
+  "@youHaveNoTicketPurchased": {
+    "description": "'ਤੁਸੀਂ ਅਜੇ ਕੋਈ ਟਿਕਟ ਨਹੀਂ ਖਰੀਦੇ ਹਨ।' ਪਾਠ ਲਈ ਪਾਠ"
   }
 }

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:tribe/config/navigators/routes_names.dart';
+import 'package:tribe/config/navigators/routes_path.dart';
 import 'package:tribe/core/components/custom_appbar.dart';
 import 'package:tribe/core/components/custom_button.dart';
 import 'package:tribe/core/components/custom_inputfield.dart';
@@ -112,7 +113,7 @@ class _SignInViewState extends State<SignInView> {
               UiHelpers.navigateToPage(context, RoutesName.signUpRoute);
             } else {
               context.read<ProfileBloc>().add(const ProfileEvent.saveUser());
-              UiHelpers.navigateToPageAndRemoveUntil(context, RoutesName.dashboardRoute);
+              UiHelpers.goToPage(context, RoutesPath.homeTab);
             }
           }
         },

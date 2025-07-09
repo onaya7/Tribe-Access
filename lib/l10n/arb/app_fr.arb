@@ -648,4 +648,111 @@
   "@search": {
     "description": "Texte pour le bouton 'Recherche'"
   }
+  ,
+    "attend": "Participer",
+    "@attend": {
+      "description": "Texte pour le bouton 'Participer'"
+    },
+    "moreInfo": "Plus d'Infos",
+    "@moreInfo": {
+      "description": "Texte pour le bouton 'Plus d'Infos'"
+    },
+    "save": "Enregistrer",
+    "@save": {
+      "description": "Texte pour le bouton 'Enregistrer'"
+    },
+    "eventInfo": "Infos sur l'Événement",
+    "@eventInfo": {
+      "description": "Texte pour 'Infos sur l'Événement'"
+    },
+    "host": "Hôte",
+    "@host": {
+      "description": "Texte pour 'Hôte'"
+    },
+    "location": "Lieu",
+    "@location": {
+      "description": "Texte pour 'Lieu'"
+    },
+    "reportAnIssue": "Signaler un Problème",
+    "@reportAnIssue": {
+      "description": "Texte pour le bouton 'Signaler un Problème'"
+    },
+    "orderSummary": "Résumé de la Commande",
+    "@orderSummary": {
+      "description": "Texte pour 'Résumé de la Commande'"
+    },
+    "checkout": "Paiement",
+    "@checkout": {
+      "description": "Texte pour 'Paiement'"
+    },
+    "subTotal": "Sous-total",
+    "@subTotal": {
+      "description": "Texte pour 'Sous-total'"
+    },
+    "fees": "Frais",
+    "@fees": {
+      "description": "Texte pour 'Frais'"
+    },
+    "total": "Total",
+    "@total": {
+      "description": "Texte pour 'Total'"
+    },
+    "iAccept": "J'accepte les",
+    "@iAccept": {
+      "description": "Texte pour 'J'accepte les'"
+    },
+    "termsOfService": "Conditions d'Utilisation de TRIBE",
+    "@termsOfService": {
+      "description": "Texte pour 'Conditions d'Utilisation'"
+    },
+    "pay": "Payer",
+    "@pay": {
+      "description": "Texte pour le bouton 'Payer'"
+    },
+    "orPaywithCard": "Ou payer par carte",
+    "@orPaywithCard": {
+      "description": "Texte pour 'Ou payer par carte'"
+    },
+    "proceedToPayment": "Procéder au Paiement",
+    "@proceedToPayment": {
+      "description": "Texte pour le bouton 'Procéder au Paiement'"
+    },
+    "orderComplete": "Commande Terminée",
+    "@orderComplete": {
+      "description": "Texte pour 'Commande Terminée'"
+    },
+    "orderCompleteDesc1": "Votre commande a été complétée avec succès. Voici les détails",
+    "@orderCompleteDesc1": {
+      "description": "Description pour 'Commande Terminée'"
+    },
+    "orderCompleteDesc2": "Un email de confirmation vous a été envoyé. Vous pouvez également trouver ces informations dans l'onglet Vos Événements.",
+    "@orderCompleteDesc2": {
+      "description": "Description pour 'Commande Terminée'"
+    },
+    "gotoYourEvents": "Aller à Vos Événements",
+    "@gotoYourEvents": {
+      "description": "Texte pour le bouton 'Aller à Vos Événements'"
+    },
+    "seeAllTickets": "Voir Tous les Billets",
+    "@seeAllTickets": {
+      "description": "Texte pour 'Voir Tous les Billets'"
+    }
+    ,
+    "trySearchingForEvents": "Essayez de rechercher des événements",
+    "@trySearchingForEvents": {
+      "description": "Texte pour 'Essayez de rechercher des événements'"
+    },
+    "refresh": "Actualiser",
+    "@refresh": {
+      "description": "Texte pour le bouton 'Actualiser'"
+    },
+    "noNotificationsYet": "Pas encore de notifications",
+    "@noNotificationsYet": {
+      "description": "Texte pour 'Pas encore de notifications'"
+    },
+    "youHaveNoTicketPurchased": "Vous n'avez pas encore acheté de billets.",
+    "@youHaveNoTicketPurchased": {
+      "description": "Texte pour 'Vous n'avez pas encore acheté de billets.'"
+    }
+
 }

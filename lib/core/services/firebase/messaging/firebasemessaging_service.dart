@@ -5,7 +5,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:injectable/injectable.dart';
 import 'package:tribe/core/services/localnotification/localnotification_service.dart';
 
-import '../../../utils/logger.dart';
+import '../../../../utils/logger.dart';
 
 typedef MessageHandler = void Function(RemoteMessage message);
 

@@ -5,6 +5,7 @@ import 'package:toastification/toastification.dart';
 import 'package:tribe/config/navigators/routes_generator.dart';
 import 'package:tribe/config/theme/theme.dart';
 import 'package:tribe/core/injections/injection.dart';
+import 'package:tribe/core/services/force_update_service/cubit/force_update_cubit.dart';
 import 'package:tribe/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:tribe/features/home/presentation/bloc/home_bloc.dart';
 import 'package:tribe/features/profile/presentation/bloc/profile_bloc.dart';
@@ -35,6 +36,9 @@ class App extends StatelessWidget {
         BlocProvider<ProfileBloc>(
           create: (context) => sl<ProfileBloc>(),
         ),
+         BlocProvider<ForceUpdateCubit>(
+          create: (context) => sl<ForceUpdateCubit>(),
+        ),
       ],
       child: BlocBuilder<ProfileBloc, ProfileState>(
         builder: (context, state) {
@@ -56,9 +60,7 @@ class App extends StatelessWidget {
               themeMode: ThemeMode.dark,
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
-              routerDelegate: RoutesGenerator.router.routerDelegate,
-              routeInformationParser: RoutesGenerator.router.routeInformationParser,
-              routeInformationProvider: RoutesGenerator.router.routeInformationProvider,
+              routerConfig: RoutesGenerator.router,
             ),
           );
         },

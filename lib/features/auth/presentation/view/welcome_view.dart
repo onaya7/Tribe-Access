@@ -4,12 +4,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:gap/gap.dart';
 import 'package:scroll_loop_auto_scroll/scroll_loop_auto_scroll.dart';
-import 'package:tribe/config/navigators/routes_names.dart';
+import 'package:tribe/config/navigators/routes_path.dart';
 import 'package:tribe/core/components/custom_appbar.dart';
 import 'package:tribe/core/components/custom_button.dart';
 import 'package:tribe/core/components/custom_scaffold.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
+import 'package:tribe/core/injections/injection.dart';
+import 'package:tribe/core/local_data/local_data_storage.dart';
 import 'package:tribe/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:tribe/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:tribe/gen/assets.gen.dart';
@@ -33,10 +35,8 @@ class WelcomeView extends StatelessWidget {
     return BlocConsumer<ProfileBloc, ProfileState>(
       listener: (context, state) {
         if (state.status == ProfileStatus.getUserSuccess) {
-          UiHelpers.navigateToPageAndRemoveUntil(
-            context,
-            RoutesName.dashboardRoute,
-          );
+          UiHelpers.goToPage(context, RoutesPath.homeTab);
+          sl<LocalDataStorage>().setIsLoggedIn(value: true);
         } else if (state.status == ProfileStatus.getUserError) {
           if (state.errorMessage.startsWith('Please')) {
             UiHelpers.showToast(context, 'error', l10n.internetError);

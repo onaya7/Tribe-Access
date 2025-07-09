@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/components/custom_animatedlist.dart';
 import 'package:tribe/core/components/custom_emptystate.dart';
 import 'package:tribe/core/components/custom_errorstate.dart';
@@ -9,7 +8,6 @@ import 'package:tribe/core/components/custom_interneterror.dart';
 import 'package:tribe/core/components/custom_refreshindicator.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
-import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/features/home/presentation/bloc/home_bloc.dart';
 import 'package:tribe/features/home/presentation/widget/eventshimmer.dart';
 import 'package:tribe/features/home/presentation/widget/homeeventcard.dart';
@@ -66,7 +64,7 @@ class _ConcertsState extends State<Concerts> {
         if (state.status == HomeStatus.getEventWithTagLoading && !_isLoadingMore) {
           return const EventShimmer();
         } else if (state.tagsEventModel?.events?.isEmpty ?? true) {
-          return CustomEmptyState(title: l10n.noEventRightNow);
+          return CustomEmptyState(title: l10n.noEventRightNow, useBtn: true, onPressed: () => _retry());
         } else if (state.status == HomeStatus.getEventWithTagError) {
           if (state.errorMessage.startsWith('Please')) {
             return CustomInternetError(
@@ -133,10 +131,7 @@ class _ConcertsState extends State<Concerts> {
                     date: event?.date?.start ?? DateTime.now(),
                     eventName: event?.title ?? '',
                     eventDescription: event?.description ?? '',
-                    onAttend: () {},
-                    onMoreInfo: () => UiHelpers.navigateToPage(context, RoutesName.eventDetailsRoute,
-                        pathParameters: {'eventId': event?.id ?? ''}),
-                    onShare: () => UiHelpers.onShareWithResult(context, uri: 'https://flutter.dev/'),
+                    eventId: event?.id ?? '',
                   ),
                 );
               },

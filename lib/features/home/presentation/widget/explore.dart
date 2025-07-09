@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/components/custom_animatedlist.dart';
 import 'package:tribe/core/components/custom_emptystate.dart';
 import 'package:tribe/core/components/custom_errorstate.dart';
@@ -9,7 +8,6 @@ import 'package:tribe/core/components/custom_interneterror.dart';
 import 'package:tribe/core/components/custom_refreshindicator.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
-import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/features/home/presentation/bloc/home_bloc.dart';
 import 'package:tribe/features/home/presentation/widget/eventshimmer.dart';
 import 'package:tribe/features/home/presentation/widget/homeeventcard.dart';
@@ -69,7 +67,7 @@ class _ExploreState extends State<Explore> {
         if (state.status == HomeStatus.getEventWithLimitLoading && !_isLoadingMore) {
           return const EventShimmer();
         } else if (state.exploreEventModel?.events?.isEmpty ?? true) {
-          return CustomEmptyState(title: l10n.noEventRightNow);
+          return CustomEmptyState(title: l10n.noEventRightNow, useBtn: true, onPressed: () => _retry());
         } else if (state.status == HomeStatus.getEventWithLimitError) {
           if (state.errorMessage.startsWith('Please')) {
             return CustomInternetError(
@@ -90,6 +88,7 @@ class _ExploreState extends State<Explore> {
             _limit = 10;
             _hasMorePages = true;
             context.read<HomeBloc>().add(GetEventWithLimitEvent(page: '1', limit: _limit.toString()));
+            context.read<HomeBloc>().add(const GetNotificationCountEvent());
             await context
                 .read<HomeBloc>()
                 .stream
@@ -132,10 +131,7 @@ class _ExploreState extends State<Explore> {
                     date: event?.date?.start ?? DateTime.now(),
                     eventName: event?.title ?? '',
                     eventDescription: event?.description ?? '',
-                    onAttend: () {},
-                    onMoreInfo: () => UiHelpers.navigateToPage(context, RoutesName.eventDetailsRoute,
-                        pathParameters: {'eventId': event?.id ?? ''}),
-                    onShare: () => UiHelpers.onShareWithResult(context, uri: 'https://flutter.dev/'),
+                    eventId: event?.id ?? '',
                   ),
                 );
               },

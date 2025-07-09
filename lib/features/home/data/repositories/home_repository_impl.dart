@@ -97,10 +97,20 @@ class HomeRepositoryImpl implements HomeRepository {
   }
 
   @override
-  Future<Either<Failure, List<NotificationModel>>> getNotifications() {
-    return EitherSafeRunner()<List<NotificationModel>>(
+  Future<Either<Failure, NotificationData>> getNotifications({required int page}) {
+    return EitherSafeRunner()<NotificationData>(
       safeCallback: () async {
-        final result = await datasource.getNotifications();
+        final result = await datasource.getNotifications(page: page);
+        return result;
+      },
+    );
+  }
+
+  @override
+  Future<Either<Failure, int>> getNotificationCount() {
+    return EitherSafeRunner()<int>(
+      safeCallback: () async {
+        final result = await datasource.getNotificationCount();
         return result;
       },
     );

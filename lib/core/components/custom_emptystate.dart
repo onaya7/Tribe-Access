@@ -46,7 +46,7 @@ class CustomEmptyState extends StatelessWidget {
           SizedBox(
             width: 100,
             child: CustomButton(
-              text: 'retry',
+              text: 'refresh',
               textSize: 14,
               textColor: AppColor.black,
               leadingIconColor: AppColor.white,

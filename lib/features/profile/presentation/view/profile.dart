@@ -92,8 +92,20 @@ class Profile extends StatelessWidget {
                       padding: const EdgeInsets.only(left: 16, right: 16, bottom: 28),
                       child: Row(
                         children: [
-                          CustomCircularAvatar(
-                            imageUrl: state.user.picture ?? '',
+                          GestureDetector(
+                            onTap: () {
+                              UiHelpers.navigateToPage(
+                                context,
+                                RoutesName.profilePhotoRoute,
+                                extra: {'imageUrl': state.user.picture ?? ''},
+                              );
+                            },
+                            child: Hero(
+                              tag: state.user.picture ?? '',
+                              child: CustomCircularAvatar(
+                                imageUrl: state.user.picture ?? '',
+                              ),
+                            ),
                           ),
                           AppSizes.w(16),
                           Column(

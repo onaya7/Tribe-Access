@@ -35,6 +35,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/alarm.svg
   SvgGenImage get alarm => const SvgGenImage('assets/icons/alarm.svg');
 
+  /// File path: assets/icons/alerttriangle.svg
+  SvgGenImage get alerttriangle =>
+      const SvgGenImage('assets/icons/alerttriangle.svg');
+
   /// File path: assets/icons/app-logo.svg
   SvgGenImage get appLogo => const SvgGenImage('assets/icons/app-logo.svg');
 
@@ -95,6 +99,13 @@ class $AssetsIconsGen {
   SvgGenImage get iconProfile2 =>
       const SvgGenImage('assets/icons/icon-profile2.svg');
 
+  /// File path: assets/icons/link-break.svg
+  SvgGenImage get linkBreak => const SvgGenImage('assets/icons/link-break.svg');
+
+  /// File path: assets/icons/loading-forever.svg
+  SvgGenImage get loadingForever =>
+      const SvgGenImage('assets/icons/loading-forever.svg');
+
   /// File path: assets/icons/mail.svg
   SvgGenImage get mail => const SvgGenImage('assets/icons/mail.svg');
 
@@ -116,6 +127,7 @@ class $AssetsIconsGen {
   /// List of all assets
   List<SvgGenImage> get values => [
         alarm,
+        alerttriangle,
         appLogo,
         arrowBack,
         bookmark,
@@ -134,6 +146,8 @@ class $AssetsIconsGen {
         iconMap2,
         iconProfile,
         iconProfile2,
+        linkBreak,
+        loadingForever,
         mail,
         minus,
         phone,
@@ -149,6 +163,14 @@ class $AssetsImagesGen {
   /// File path: assets/images/app_logo.png
   AssetGenImage get appLogo =>
       const AssetGenImage('assets/images/app_logo.png');
+
+  /// File path: assets/images/app_logo2.png
+  AssetGenImage get appLogo2 =>
+      const AssetGenImage('assets/images/app_logo2.png');
+
+  /// File path: assets/images/app_splashanimation.gif
+  AssetGenImage get appSplashanimation =>
+      const AssetGenImage('assets/images/app_splashanimation.gif');
 
   /// File path: assets/images/arrow.png
   AssetGenImage get arrow => const AssetGenImage('assets/images/arrow.png');
@@ -172,6 +194,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/img1.png
   AssetGenImage get img1 => const AssetGenImage('assets/images/img1.png');
 
+  /// File path: assets/images/img10.png
+  AssetGenImage get img10 => const AssetGenImage('assets/images/img10.png');
+
   /// File path: assets/images/img2.png
   AssetGenImage get img2 => const AssetGenImage('assets/images/img2.png');
 
@@ -193,6 +218,12 @@ class $AssetsImagesGen {
   /// File path: assets/images/img8.png
   AssetGenImage get img8 => const AssetGenImage('assets/images/img8.png');
 
+  /// File path: assets/images/img9.png
+  AssetGenImage get img9 => const AssetGenImage('assets/images/img9.png');
+
+  /// File path: assets/images/loading.gif
+  AssetGenImage get loading => const AssetGenImage('assets/images/loading.gif');
+
   /// File path: assets/images/map.png
   AssetGenImage get map => const AssetGenImage('assets/images/map.png');
 
@@ -203,12 +234,15 @@ class $AssetsImagesGen {
   /// List of all assets
   List<AssetGenImage> get values => [
         appLogo,
+        appLogo2,
+        appSplashanimation,
         arrow,
         backgroundGlow,
         gradientBottom,
         gradientOverlayImage,
         gradientTop,
         img1,
+        img10,
         img2,
         img3,
         img4,
@@ -216,6 +250,8 @@ class $AssetsImagesGen {
         img6,
         img7,
         img8,
+        img9,
+        loading,
         map,
         onboarding1
       ];
@@ -232,7 +268,7 @@ class $AssetsTxtGen {
 }
 
 class Assets {
-  Assets._();
+  const Assets._();
 
   static const String aDev = '.dev.env';
   static const String aPrd = '.prd.env';
@@ -276,10 +312,10 @@ class AssetGenImage {
     ImageRepeat repeat = ImageRepeat.noRepeat,
     Rect? centerSlice,
     bool matchTextDirection = false,
-    bool gaplessPlayback = false,
+    bool gaplessPlayback = true,
     bool isAntiAlias = false,
     String? package,
-    FilterQuality filterQuality = FilterQuality.low,
+    FilterQuality filterQuality = FilterQuality.medium,
     int? cacheWidth,
     int? cacheHeight,
   }) {

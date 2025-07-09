@@ -4,9 +4,14 @@ import 'package:mocktail/mocktail.dart';
 import 'package:tribe/core/error/failure.dart';
 import 'package:tribe/features/yourevent/data/models/userevent_model.dart';
 import 'package:tribe/features/yourevent/domain/usecases/geteventdetails_usecase.dart';
+import 'package:tribe/features/yourevent/domain/usecases/getorderdetails_usecase.dart';
+import 'package:tribe/features/yourevent/domain/usecases/getordersummary_usecase.dart';
 import 'package:tribe/features/yourevent/domain/usecases/getuserevent_usecase.dart';
+import 'package:tribe/features/yourevent/domain/usecases/getusertickets_usecase.dart';
+import 'package:tribe/features/yourevent/domain/usecases/purchaseticket_usecase.dart';
 import 'package:tribe/features/yourevent/domain/usecases/saveevent_usecase.dart';
 import 'package:tribe/features/yourevent/domain/usecases/unsaveevent_usecase.dart';
+import 'package:tribe/features/yourevent/domain/usecases/updateordersummary_usecase.dart';
 import 'package:tribe/features/yourevent/presentation/bloc/yourevent_bloc.dart';
 
 // Mock classes
@@ -18,24 +23,49 @@ class MockSaveEventUsecase extends Mock implements SaveEventUsecase {}
 
 class MockUnSaveEventUsecase extends Mock implements UnSaveEventUsecase {}
 
+class MockGetOrderSummaryUsecase extends Mock implements GetOrderSummaryUsecase {}
+
+class MockUpdateOrderSummaryUsecase extends Mock implements UpdateOrderSummaryUsecase {}
+
+class MockPurchaseTicketUsecase extends Mock implements PurchaseTicketUsecase {}
+
+class MockGetOrderDetailsUsecase extends Mock implements GetOrderDetailsUsecase {}
+
+class MockGetUserTicketsUsecase extends Mock implements GetUserTicketsUsecase {}
+
 void main() {
   late YoureventBloc youreventBloc;
   late MockGetUserEventUsecase mockGetUserEventUsecase;
   late MockGetEventDetailsUsecase mockGetEventDetailsUsecase;
   late MockSaveEventUsecase mockSaveEventUsecase;
   late MockUnSaveEventUsecase mockUnSaveEventUsecase;
+  late MockGetOrderSummaryUsecase mockGetOrderSummaryUsecase;
+  late MockUpdateOrderSummaryUsecase mockUpdateOrderSummaryUsecase;
+  late MockPurchaseTicketUsecase mockPurchaseTicketUsecase;
+  late MockGetOrderDetailsUsecase mockGetOrderDetailsUsecase;
+  late MockGetUserTicketsUsecase mockGetUserTicketsUsecase;
 
   setUp(() {
     mockGetUserEventUsecase = MockGetUserEventUsecase();
     mockGetEventDetailsUsecase = MockGetEventDetailsUsecase();
     mockSaveEventUsecase = MockSaveEventUsecase();
     mockUnSaveEventUsecase = MockUnSaveEventUsecase();
+    mockGetOrderSummaryUsecase = MockGetOrderSummaryUsecase();
+    mockUpdateOrderSummaryUsecase = MockUpdateOrderSummaryUsecase();
+    mockPurchaseTicketUsecase = MockPurchaseTicketUsecase();
+    mockGetOrderDetailsUsecase = MockGetOrderDetailsUsecase();
+    mockGetUserTicketsUsecase = MockGetUserTicketsUsecase();
 
     youreventBloc = YoureventBloc(
       getUserEventUsecase: mockGetUserEventUsecase,
       getEventDetailsUsecase: mockGetEventDetailsUsecase,
       saveEventUsecase: mockSaveEventUsecase,
       unSaveEventUsecase: mockUnSaveEventUsecase,
+      getOrderSummaryUsecase: mockGetOrderSummaryUsecase,
+      updateOrderSummaryUsecase: mockUpdateOrderSummaryUsecase,
+      purchaseTicketUsecase: mockPurchaseTicketUsecase,
+      getOrderDetailsUsecase: mockGetOrderDetailsUsecase,
+      getUserTicketsUsecase: mockGetUserTicketsUsecase,
     );
   });
 

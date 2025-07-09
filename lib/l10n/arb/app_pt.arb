@@ -648,4 +648,109 @@
     "@search": {
       "description": "Texto para o botão 'Pesquisar'"
     }
+    ,
+    "attend": "Participar",
+    "@attend": {
+      "description": "Texto para o botão 'Participar'"
+    },
+    "moreInfo": "Mais Informações",
+    "@moreInfo": {
+      "description": "Texto para o botão 'Mais Informações'"
+    },
+    "save": "Salvar",
+    "@save": {
+      "description": "Texto para o botão 'Salvar'"
+    },
+    "eventInfo": "Informações do Evento",
+    "@eventInfo": {
+      "description": "Texto para o texto 'Informações do Evento'"
+    },
+    "host": "Organizador",
+    "@host": {
+      "description": "Texto para o texto 'Organizador'"
+    },
+    "location": "Localização",
+    "@location": {
+      "description": "Texto para o texto 'Localização'"
+    },
+    "reportAnIssue": "Reportar um Problema",
+    "@reportAnIssue": {
+      "description": "Texto para o botão 'Reportar um Problema'"
+    },
+    "orderSummary": "Resumo do Pedido",
+    "@orderSummary": {
+      "description": "Texto para o texto 'Resumo do Pedido'"
+    },
+    "checkout": "Finalizar Compra",
+    "@checkout": {
+      "description": "Texto para o texto 'Finalizar Compra'"
+    },
+    "subTotal": "Subtotal",
+    "@subTotal": {
+      "description": "Texto para o texto 'Subtotal'"
+    },
+    "fees": "Taxas",
+    "@fees": {
+      "description": "Texto para o texto 'Taxas'"
+    },
+    "total": "Total",
+    "@total": {
+      "description": "Texto para o texto 'Total'"
+    },
+    "iAccept": "Eu aceito os",
+    "@iAccept": {
+      "description": "Texto para o texto 'Eu aceito os'"
+    },
+    "termsOfService": "Termos de Serviço do TRIBE",
+    "@termsOfService": {
+      "description": "Texto para o texto 'Termos de Serviço'"
+    },
+    "pay": "Pagar",
+    "@pay": {
+      "description": "Texto para o botão 'Pagar'"
+    },
+    "orPaywithCard": "Ou pague com cartão",
+    "@orPaywithCard": {
+      "description": "Texto para o texto 'Ou pague com cartão'"
+    },
+    "proceedToPayment": "Prosseguir para Pagamento",
+    "@proceedToPayment": {
+      "description": "Texto para o botão 'Prosseguir para Pagamento'"
+    },
+    "orderComplete": "Pedido Concluído",
+    "@orderComplete": {
+      "description": "Texto para o texto 'Pedido Concluído'"
+    },
+    "orderCompleteDesc1": "Seu pedido foi concluído com sucesso. Abaixo estão os detalhes",
+    "@orderCompleteDesc1": {
+      "description": "Descrição para o texto 'Pedido Concluído'"
+    },
+    "orderCompleteDesc2": "Um email de confirmação foi enviado para você. Você também pode encontrar essas informações na aba Seus Eventos.",
+    "@orderCompleteDesc2": {
+      "description": "Descrição para o texto 'Pedido Concluído'"
+    },
+    "gotoYourEvents": "Ir para Seus Eventos",
+    "@gotoYourEvents": {
+      "description": "Texto para o botão 'Ir para Seus Eventos'"
+    },
+    "seeAllTickets": "Ver Todos os Ingressos",
+    "@seeAllTickets": {
+      "description": "Texto para o texto 'Ver Todos os Ingressos'"
+    },
+    "trySearchingForEvents": "Tente pesquisar por eventos",
+    "@trySearchingForEvents": {
+      "description": "Texto para o texto 'Tente pesquisar por eventos'"
+    },
+    "refresh": "Atualizar",
+    "@refresh": {
+      "description": "Texto para o botão 'Atualizar'"
+    },
+    "noNotificationsYet": "Nenhuma notificação ainda",
+    "@noNotificationsYet": {
+      "description": "Texto para o texto 'Nenhuma notificação ainda'"
+    },
+    "youHaveNoTicketPurchased": "Você ainda não comprou nenhum ingresso.",
+    "@youHaveNoTicketPurchased": {
+      "description": "Texto para o texto 'Você ainda não comprou nenhum ingresso.'"
+    }
   }

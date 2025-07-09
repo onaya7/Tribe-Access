@@ -67,7 +67,11 @@ class AuthRepositoryImpl implements AuthRepository {
           sharePrivateData: result.userPreference?.sharePrivateData,
           useSystemlanguage: user.useSystemlanguage,
         );
-        await localDataStorage.setIsLoggedIn(value: true);
+        if ((user.phoneVerified ?? false) && (user.emailVerified ?? false)) {
+          await localDataStorage.setIsLoggedIn(value: true);
+        } else {
+          await localDataStorage.setIsLoggedIn(value: false);
+        }
         await localDataStorage.setUserDetails(value: userModel);
         await localDataStorage.setAccessToken(value: result.authToken ?? '');
         return result;
@@ -84,7 +88,6 @@ class AuthRepositoryImpl implements AuthRepository {
         final result = await datasource.updateUserPhone(
           phone: phone,
         );
-
         return result;
       },
     );
@@ -155,7 +158,11 @@ class AuthRepositoryImpl implements AuthRepository {
           sharePrivateData: result.userPreference?.sharePrivateData,
           useSystemlanguage: user.useSystemlanguage,
         );
-        await localDataStorage.setIsLoggedIn(value: true);
+        if ((user.phoneVerified ?? false) && (user.emailVerified ?? false)) {
+          await localDataStorage.setIsLoggedIn(value: true);
+        } else {
+          await localDataStorage.setIsLoggedIn(value: false);
+        }
         await localDataStorage.setUserDetails(value: userModel);
         await localDataStorage.setAccessToken(value: result.authToken ?? '');
         return result;
@@ -193,7 +200,11 @@ class AuthRepositoryImpl implements AuthRepository {
           sharePrivateData: result.userPreference?.sharePrivateData,
           useSystemlanguage: user.useSystemlanguage,
         );
-        await localDataStorage.setIsLoggedIn(value: true);
+        if ((user.phoneVerified ?? false) && (user.emailVerified ?? false)) {
+          await localDataStorage.setIsLoggedIn(value: true);
+        } else {
+          await localDataStorage.setIsLoggedIn(value: false);
+        }
         await localDataStorage.setUserDetails(value: userModel);
         await localDataStorage.setAccessToken(value: result.authToken ?? '');
         return result;

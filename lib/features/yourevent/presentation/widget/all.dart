@@ -21,6 +21,10 @@ class All extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return BlocBuilder<YoureventBloc, YourEventState>(
+      buildWhen: (previous, current) =>
+          current.status == YourEventStatus.getUserEventLoading ||
+          current.status == YourEventStatus.getUserEventError ||
+          current.status == YourEventStatus.getUserEventSuccess,
       builder: (context, state) {
         if (state.status == YourEventStatus.getUserEventLoading) {
           return const YourEventShimmer();
@@ -46,6 +50,8 @@ class All extends StatelessWidget {
               Expanded(
                 child: CustomEmptyState(
                   title: l10n.noEvent,
+                  useBtn: true,
+                  onPressed: () => getEvents(context),
                 ),
               )
             else

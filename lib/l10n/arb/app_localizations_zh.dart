@@ -474,4 +474,82 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get search => '搜索';
+
+  @override
+  String get attend => '参加';
+
+  @override
+  String get moreInfo => '更多信息';
+
+  @override
+  String get save => '保存';
+
+  @override
+  String get eventInfo => '活动信息';
+
+  @override
+  String get host => '主办方';
+
+  @override
+  String get location => '位置';
+
+  @override
+  String get reportAnIssue => '报告问题';
+
+  @override
+  String get orderSummary => '订单摘要';
+
+  @override
+  String get checkout => '结账';
+
+  @override
+  String get subTotal => '小计';
+
+  @override
+  String get fees => '费用';
+
+  @override
+  String get total => '总计';
+
+  @override
+  String get iAccept => '我接受';
+
+  @override
+  String get termsOfService => 'TRIBE服务条款';
+
+  @override
+  String get pay => '支付';
+
+  @override
+  String get orPaywithCard => '或使用卡支付';
+
+  @override
+  String get proceedToPayment => '继续支付';
+
+  @override
+  String get orderComplete => '订单完成';
+
+  @override
+  String get orderCompleteDesc1 => '您的订单已成功完成。以下是详细信息';
+
+  @override
+  String get orderCompleteDesc2 => '已向您发送了一封确认电子邮件。您也可以在“您的活动”选项卡中找到此信息';
+
+  @override
+  String get gotoYourEvents => '前往您的活动';
+
+  @override
+  String get seeAllTickets => '查看所有票券';
+
+  @override
+  String get trySearchingForEvents => '尝试搜索活动';
+
+  @override
+  String get refresh => '刷新';
+
+  @override
+  String get noNotificationsYet => '暂无通知';
+
+  @override
+  String get youHaveNoTicketPurchased => '您尚未购买任何票券。';
 }

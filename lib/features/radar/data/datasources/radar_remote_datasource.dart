@@ -74,8 +74,10 @@ class RadarRemoteDatasourceImpl implements RadarRemoteDatasource {
         final result = await client.getRequest(
           path: AppUrl.allEvents,
           query: {
-            'longitude': latitude,
-            'latitude': longitude,
+            // 'longitude': '43.4675',
+            // 'latitude': '-79.6877',
+            'longitude': longitude,
+            'latitude': latitude,
             'radius': 18,
           },
         );

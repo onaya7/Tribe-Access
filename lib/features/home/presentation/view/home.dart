@@ -4,9 +4,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/components/custom_pagetransformer.dart';
 import 'package:tribe/core/components/custom_scaffold.dart';
+import 'package:tribe/core/components/custom_upgrade_alert.dart';
 import 'package:tribe/core/components/customblurbg.dart';
 import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
+import 'package:tribe/core/injections/injection.dart';
+import 'package:tribe/core/services/deeplink/deeplink_service.dart';
+import 'package:tribe/core/services/force_update_service/cubit/force_update_cubit.dart';
+import 'package:tribe/core/services/push/pushnotification_service.dart';
 import 'package:tribe/features/home/presentation/bloc/home_bloc.dart';
 import 'package:tribe/features/home/presentation/widget/concerts.dart';
 import 'package:tribe/features/home/presentation/widget/djs.dart';
@@ -38,6 +43,12 @@ class _HomeState extends State<Home> {
     _pageController = PageController();
     _scrollController = ScrollController();
     _scrollController.addListener(_scrollListener);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<HomeBloc>().add(const GetEventWithLimitEvent(page: '1', limit: '10'));
+      context.read<HomeBloc>().add(const GetNotificationCountEvent());
+    });
+    sl<DeepLinkService>().init();
+    sl<PushNotificationService>().init();
   }
 
   @override
@@ -51,104 +62,123 @@ class _HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return CustomScaffold(
-      body: Stack(
-        children: [
-          Container(
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                image: Assets.images.backgroundGlow.image().image,
-                fit: BoxFit.cover,
+    return BlocListener<ForceUpdateCubit, ForceUpdateState>(
+      listener: (context, state) {
+        state.maybeWhen(
+          orElse: () => null,
+          recommended: () => CustomUpgradeAlert.show(
+            context: context,
+            isRequired: false,
+            message:
+                'New features and improvements await! We\'ve enhanced Tribe with better performance, new events and ticketing options, and fixed several bugs. Update now for the best experience.',
+          ),
+          required: () => CustomUpgradeAlert.show(
+            context: context,
+            isRequired: true,
+            message:
+                'Important update required: This version is no longer supported. To continue accessing Tribe services and ensure your account security, please update to the latest version immediately.',
+          ),
+        );
+      },
+      child: CustomScaffold(
+        body: Stack(
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  image: Assets.images.backgroundGlow.image().image,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
-          ),
-          NestedScrollView(
-            floatHeaderSlivers: true,
-            controller: _scrollController,
-            headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
-              return <Widget>[
-                SliverAppBar(
-                  floating: true,
-                  snap: true,
-                  pinned: false,
-                  backgroundColor: Colors.transparent,
-                  flexibleSpace: FlexibleSpaceBar(
-                    background: CustomBlurBg(
-                      child: Container(
-                        color: Colors.transparent,
+            NestedScrollView(
+              floatHeaderSlivers: true,
+              controller: _scrollController,
+              headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
+                return <Widget>[
+                  SliverAppBar(
+                    floating: true,
+                    snap: true,
+                    pinned: false,
+                    backgroundColor: Colors.transparent,
+                    flexibleSpace: FlexibleSpaceBar(
+                      background: CustomBlurBg(
+                        child: Container(
+                          color: Colors.transparent,
+                        ),
+                      ),
+                    ),
+                    bottom: PreferredSize(
+                      preferredSize: const Size.fromHeight(0),
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 10, right: 0, bottom: 10),
+                        child: Row(
+                          children: [
+                            BlocBuilder<HomeBloc, HomeState>(
+                              builder: (context, state) {
+                                final count = state.notificationCount;
+                                return NotificationIcon(
+                                  hasNotification: count > 0,
+                                );
+                              },
+                            ),
+                            AppSizes.w(8),
+                            HomeAppBarFilter(
+                              selectedIndex: _selectedIndex,
+                              onChange: _onItemTapped,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                  bottom: PreferredSize(
-                    preferredSize: const Size.fromHeight(0),
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 10, right: 0, bottom: 10),
-                      child: Row(
-                        children: [
-                          BlocBuilder<HomeBloc, HomeState>(
-                            builder: (context, state) {
-                              final notifications = state.notifications ?? [];
-                              return NotificationIcon(
-                                hasNotification: notifications.isNotEmpty,
-                              );
-                            },
-                          ),
-                          AppSizes.w(8),
-                          HomeAppBarFilter(
-                            selectedIndex: _selectedIndex,
-                            onChange: _onItemTapped,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
+                ];
+              },
+              body: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
+                child: CustomPageTransformer(
+                  pageController: _pageController,
+                  onPageChanged: _onPageChanged,
+                  children: const <Widget>[
+                    Explore(),
+                    HappenNow(),
+                    Djs(),
+                    Concerts(),
+                  ],
                 ),
-              ];
-            },
-            body: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
-              child: CustomPageTransformer(
-                pageController: _pageController,
-                onPageChanged: _onPageChanged,
-                children: const <Widget>[
-                  Explore(),
-                  HappenNow(),
-                  Djs(),
-                  Concerts(),
-                ],
               ),
             ),
-          ),
-        ],
-      ),
-      floatingActionButton: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 500),
-        transitionBuilder: (Widget child, Animation<double> animation) {
-          return SlideTransition(
-            position: Tween<Offset>(
-              begin: const Offset(0, 1),
-              end: Offset.zero,
-            ).animate(animation),
-            child: child,
-          );
-        },
-        child: _showFab
-            ? Padding(
-                key: ValueKey<bool>(_showFab),
-                padding: const EdgeInsets.all(20),
-                child: GestureDetector(
-                  onTap: () => UiHelpers.navigateToPage(context, RoutesName.searchRoute),
-                  child: SearchInputField(
-                    prefixIconPath: Assets.icons.search.path,
-                    hintText: l10n.search,
-                    enabled: false,
-                    fillColor: Colors.black,
+          ],
+        ),
+        floatingActionButton: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 500),
+          transitionBuilder: (Widget child, Animation<double> animation) {
+            return SlideTransition(
+              position: Tween<Offset>(
+                begin: const Offset(0, 1),
+                end: Offset.zero,
+              ).animate(animation),
+              child: child,
+            );
+          },
+          child: _showFab
+              ? Padding(
+                  key: ValueKey<bool>(_showFab),
+                  padding: const EdgeInsets.all(20),
+                  child: GestureDetector(
+                    onTap: () => UiHelpers.navigateToPage(context, RoutesName.searchRoute),
+                    child: SearchInputField(
+                      prefixIconPath: Assets.icons.search.path,
+                      hintText: l10n.search,
+                      enabled: false,
+                      fillColor: Colors.black,
+                    ),
                   ),
+                )
+              : SizedBox.shrink(
+                  key: ValueKey<bool>(_showFab),
                 ),
-              )
-            : SizedBox.shrink(
-                key: ValueKey<bool>(_showFab),
-              ),
+        ),
       ),
     );
   }

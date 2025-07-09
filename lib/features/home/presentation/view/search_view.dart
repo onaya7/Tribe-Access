@@ -187,7 +187,7 @@ class _SearchViewState extends State<SearchView> {
                   }
                 }
                 return Text(
-                  'Try searching for events',
+                  l10n.trySearchingForEvents,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w600,
                       ),

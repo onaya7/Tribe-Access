@@ -28,5 +28,6 @@ abstract class HomeRepository {
     required String id,
   });
 
-  Future<Either<Failure, List<NotificationModel>>> getNotifications();
+  Future<Either<Failure, NotificationData>> getNotifications({required int page});
+  Future<Either<Failure, int>> getNotificationCount();
 }

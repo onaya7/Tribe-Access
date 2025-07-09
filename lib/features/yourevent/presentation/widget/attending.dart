@@ -46,6 +46,8 @@ class Attending extends StatelessWidget {
               Expanded(
                 child: CustomEmptyState(
                   title: l10n.noEvent,
+                  useBtn: true,
+                  onPressed: () => getEvents(context),
                 ),
               )
             else

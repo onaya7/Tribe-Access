@@ -25,7 +25,9 @@ class SignUpView extends StatefulWidget {
 
 class _SignUpViewState extends State<SignUpView> {
   final TextEditingController _fullNameController = TextEditingController();
-  final TextEditingController _phoneController = TextEditingController();
+  final TextEditingController _phoneController = TextEditingController(
+    text: '+1',
+  );
   final TextEditingController _codeController = TextEditingController();
   final TextEditingController _birthdayController = TextEditingController();
   final TextEditingController _aboutController = TextEditingController();
@@ -131,7 +133,8 @@ class _SignUpViewState extends State<SignUpView> {
             if (state.errorMessage.startsWith('Please')) {
               UiHelpers.showToast(context, 'error', l10n.internetError);
             } else {
-              UiHelpers.showToast(context, 'error', l10n.toastPhoneError);
+              UiHelpers.showToast(context, 'error', state.errorMessage);
+              // UiHelpers.showToast(context, 'error', l10n.toastPhoneError);
             }
           } else if (state.status == AuthStatus.updateUserPhoneSuccess) {
             _pageController.nextPage(
@@ -142,7 +145,8 @@ class _SignUpViewState extends State<SignUpView> {
             if (state.errorMessage.startsWith('Please')) {
               UiHelpers.showToast(context, 'error', l10n.internetError);
             } else {
-              UiHelpers.showToast(context, 'error', l10n.verifyPhoneError);
+              UiHelpers.showToast(context, 'error', state.errorMessage);
+              // UiHelpers.showToast(context, 'error', l10n.verifyPhoneError);
             }
           } else if (state.status == AuthStatus.verifyPhoneSuccess) {
             _pageController.nextPage(

@@ -220,6 +220,8 @@ mixin _$Event {
   String? get description => throw _privateConstructorUsedError;
   @JsonKey(name: 'isExternalEvent')
   bool? get isExternalEvent => throw _privateConstructorUsedError;
+  @JsonKey(name: 'hostImage')
+  String? get hostImage => throw _privateConstructorUsedError;
   @JsonKey(name: 'hostname')
   String? get hostname => throw _privateConstructorUsedError;
   @JsonKey(name: 'hostNumber')
@@ -235,25 +237,35 @@ mixin _$Event {
   @JsonKey(name: 'capacity')
   int? get capacity => throw _privateConstructorUsedError;
   @JsonKey(name: 'tickets')
-  List<Ticket>? get tickets => throw _privateConstructorUsedError;
+  List<String>? get tickets => throw _privateConstructorUsedError;
   @JsonKey(name: 'imageUrls')
   List<String>? get imageUrls => throw _privateConstructorUsedError;
   @JsonKey(name: 'visibility')
   String? get visibility => throw _privateConstructorUsedError;
   @JsonKey(name: 'status')
   String? get status => throw _privateConstructorUsedError;
+  @JsonKey(name: 'socialLinks')
+  SocialLinks? get socialLinks => throw _privateConstructorUsedError;
+  @JsonKey(name: 'paymentProviders')
+  List<PaymentProvider>? get paymentProviders => throw _privateConstructorUsedError;
+  @JsonKey(name: 'eventType')
+  String? get eventType => throw _privateConstructorUsedError;
+  @JsonKey(name: 'repeats')
+  int? get repeats => throw _privateConstructorUsedError;
+  @JsonKey(name: 'currency')
+  String? get currency => throw _privateConstructorUsedError;
+  @JsonKey(name: 'totalTicketsSold')
+  int? get totalTicketsSold => throw _privateConstructorUsedError;
+  @JsonKey(name: 'ticketsVariation')
+  String? get ticketsVariation => throw _privateConstructorUsedError;
   @JsonKey(name: 'createdAt')
   DateTime? get createdAt => throw _privateConstructorUsedError;
   @JsonKey(name: 'updatedAt')
   DateTime? get updatedAt => throw _privateConstructorUsedError;
   @JsonKey(name: '__v')
   int? get v => throw _privateConstructorUsedError;
-  @JsonKey(name: 'availableTickets')
-  int? get availableTickets => throw _privateConstructorUsedError;
   @JsonKey(name: 'id')
   String? get eventId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'hostImage')
-  String? get hostImage => throw _privateConstructorUsedError;
 
   /// Serializes this Event to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -274,6 +286,7 @@ abstract class $EventCopyWith<$Res> {
       @JsonKey(name: 'title') String? title,
       @JsonKey(name: 'description') String? description,
       @JsonKey(name: 'isExternalEvent') bool? isExternalEvent,
+      @JsonKey(name: 'hostImage') String? hostImage,
       @JsonKey(name: 'hostname') String? hostname,
       @JsonKey(name: 'hostNumber') String? hostNumber,
       @JsonKey(name: 'hostEmailAddress') String? hostEmailAddress,
@@ -281,19 +294,25 @@ abstract class $EventCopyWith<$Res> {
       @JsonKey(name: 'location') Location? location,
       @JsonKey(name: 'tags') List<String>? tags,
       @JsonKey(name: 'capacity') int? capacity,
-      @JsonKey(name: 'tickets') List<Ticket>? tickets,
+      @JsonKey(name: 'tickets') List<String>? tickets,
       @JsonKey(name: 'imageUrls') List<String>? imageUrls,
       @JsonKey(name: 'visibility') String? visibility,
       @JsonKey(name: 'status') String? status,
+      @JsonKey(name: 'socialLinks') SocialLinks? socialLinks,
+      @JsonKey(name: 'paymentProviders') List<PaymentProvider>? paymentProviders,
+      @JsonKey(name: 'eventType') String? eventType,
+      @JsonKey(name: 'repeats') int? repeats,
+      @JsonKey(name: 'currency') String? currency,
+      @JsonKey(name: 'totalTicketsSold') int? totalTicketsSold,
+      @JsonKey(name: 'ticketsVariation') String? ticketsVariation,
       @JsonKey(name: 'createdAt') DateTime? createdAt,
       @JsonKey(name: 'updatedAt') DateTime? updatedAt,
       @JsonKey(name: '__v') int? v,
-      @JsonKey(name: 'availableTickets') int? availableTickets,
-      @JsonKey(name: 'id') String? eventId,
-      @JsonKey(name: 'hostImage') String? hostImage});
+      @JsonKey(name: 'id') String? eventId});
 
   $DateCopyWith<$Res>? get date;
   $LocationCopyWith<$Res>? get location;
+  $SocialLinksCopyWith<$Res>? get socialLinks;
 }
 
 /// @nodoc
@@ -315,6 +334,7 @@ class _$EventCopyWithImpl<$Res, $Val extends Event> implements $EventCopyWith<$R
     Object? title = freezed,
     Object? description = freezed,
     Object? isExternalEvent = freezed,
+    Object? hostImage = freezed,
     Object? hostname = freezed,
     Object? hostNumber = freezed,
     Object? hostEmailAddress = freezed,
@@ -326,12 +346,17 @@ class _$EventCopyWithImpl<$Res, $Val extends Event> implements $EventCopyWith<$R
     Object? imageUrls = freezed,
     Object? visibility = freezed,
     Object? status = freezed,
+    Object? socialLinks = freezed,
+    Object? paymentProviders = freezed,
+    Object? eventType = freezed,
+    Object? repeats = freezed,
+    Object? currency = freezed,
+    Object? totalTicketsSold = freezed,
+    Object? ticketsVariation = freezed,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
     Object? v = freezed,
-    Object? availableTickets = freezed,
     Object? eventId = freezed,
-    Object? hostImage = freezed,
   }) {
     return _then(_value.copyWith(
       date: freezed == date
@@ -354,6 +379,10 @@ class _$EventCopyWithImpl<$Res, $Val extends Event> implements $EventCopyWith<$R
           ? _value.isExternalEvent
           : isExternalEvent // ignore: cast_nullable_to_non_nullable
               as bool?,
+      hostImage: freezed == hostImage
+          ? _value.hostImage
+          : hostImage // ignore: cast_nullable_to_non_nullable
+              as String?,
       hostname: freezed == hostname
           ? _value.hostname
           : hostname // ignore: cast_nullable_to_non_nullable
@@ -385,7 +414,7 @@ class _$EventCopyWithImpl<$Res, $Val extends Event> implements $EventCopyWith<$R
       tickets: freezed == tickets
           ? _value.tickets
           : tickets // ignore: cast_nullable_to_non_nullable
-              as List<Ticket>?,
+              as List<String>?,
       imageUrls: freezed == imageUrls
           ? _value.imageUrls
           : imageUrls // ignore: cast_nullable_to_non_nullable
@@ -397,6 +426,34 @@ class _$EventCopyWithImpl<$Res, $Val extends Event> implements $EventCopyWith<$R
       status: freezed == status
           ? _value.status
           : status // ignore: cast_nullable_to_non_nullable
+              as String?,
+      socialLinks: freezed == socialLinks
+          ? _value.socialLinks
+          : socialLinks // ignore: cast_nullable_to_non_nullable
+              as SocialLinks?,
+      paymentProviders: freezed == paymentProviders
+          ? _value.paymentProviders
+          : paymentProviders // ignore: cast_nullable_to_non_nullable
+              as List<PaymentProvider>?,
+      eventType: freezed == eventType
+          ? _value.eventType
+          : eventType // ignore: cast_nullable_to_non_nullable
+              as String?,
+      repeats: freezed == repeats
+          ? _value.repeats
+          : repeats // ignore: cast_nullable_to_non_nullable
+              as int?,
+      currency: freezed == currency
+          ? _value.currency
+          : currency // ignore: cast_nullable_to_non_nullable
+              as String?,
+      totalTicketsSold: freezed == totalTicketsSold
+          ? _value.totalTicketsSold
+          : totalTicketsSold // ignore: cast_nullable_to_non_nullable
+              as int?,
+      ticketsVariation: freezed == ticketsVariation
+          ? _value.ticketsVariation
+          : ticketsVariation // ignore: cast_nullable_to_non_nullable
               as String?,
       createdAt: freezed == createdAt
           ? _value.createdAt
@@ -410,17 +467,9 @@ class _$EventCopyWithImpl<$Res, $Val extends Event> implements $EventCopyWith<$R
           ? _value.v
           : v // ignore: cast_nullable_to_non_nullable
               as int?,
-      availableTickets: freezed == availableTickets
-          ? _value.availableTickets
-          : availableTickets // ignore: cast_nullable_to_non_nullable
-              as int?,
       eventId: freezed == eventId
           ? _value.eventId
           : eventId // ignore: cast_nullable_to_non_nullable
-              as String?,
-      hostImage: freezed == hostImage
-          ? _value.hostImage
-          : hostImage // ignore: cast_nullable_to_non_nullable
               as String?,
     ) as $Val);
   }
@@ -452,6 +501,20 @@ class _$EventCopyWithImpl<$Res, $Val extends Event> implements $EventCopyWith<$R
       return _then(_value.copyWith(location: value) as $Val);
     });
   }
+
+  /// Create a copy of Event
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $SocialLinksCopyWith<$Res>? get socialLinks {
+    if (_value.socialLinks == null) {
+      return null;
+    }
+
+    return $SocialLinksCopyWith<$Res>(_value.socialLinks!, (value) {
+      return _then(_value.copyWith(socialLinks: value) as $Val);
+    });
+  }
 }
 
 /// @nodoc
@@ -465,6 +528,7 @@ abstract class _$$EventImplCopyWith<$Res> implements $EventCopyWith<$Res> {
       @JsonKey(name: 'title') String? title,
       @JsonKey(name: 'description') String? description,
       @JsonKey(name: 'isExternalEvent') bool? isExternalEvent,
+      @JsonKey(name: 'hostImage') String? hostImage,
       @JsonKey(name: 'hostname') String? hostname,
       @JsonKey(name: 'hostNumber') String? hostNumber,
       @JsonKey(name: 'hostEmailAddress') String? hostEmailAddress,
@@ -472,21 +536,28 @@ abstract class _$$EventImplCopyWith<$Res> implements $EventCopyWith<$Res> {
       @JsonKey(name: 'location') Location? location,
       @JsonKey(name: 'tags') List<String>? tags,
       @JsonKey(name: 'capacity') int? capacity,
-      @JsonKey(name: 'tickets') List<Ticket>? tickets,
+      @JsonKey(name: 'tickets') List<String>? tickets,
       @JsonKey(name: 'imageUrls') List<String>? imageUrls,
       @JsonKey(name: 'visibility') String? visibility,
       @JsonKey(name: 'status') String? status,
+      @JsonKey(name: 'socialLinks') SocialLinks? socialLinks,
+      @JsonKey(name: 'paymentProviders') List<PaymentProvider>? paymentProviders,
+      @JsonKey(name: 'eventType') String? eventType,
+      @JsonKey(name: 'repeats') int? repeats,
+      @JsonKey(name: 'currency') String? currency,
+      @JsonKey(name: 'totalTicketsSold') int? totalTicketsSold,
+      @JsonKey(name: 'ticketsVariation') String? ticketsVariation,
       @JsonKey(name: 'createdAt') DateTime? createdAt,
       @JsonKey(name: 'updatedAt') DateTime? updatedAt,
       @JsonKey(name: '__v') int? v,
-      @JsonKey(name: 'availableTickets') int? availableTickets,
-      @JsonKey(name: 'id') String? eventId,
-      @JsonKey(name: 'hostImage') String? hostImage});
+      @JsonKey(name: 'id') String? eventId});
 
   @override
   $DateCopyWith<$Res>? get date;
   @override
   $LocationCopyWith<$Res>? get location;
+  @override
+  $SocialLinksCopyWith<$Res>? get socialLinks;
 }
 
 /// @nodoc
@@ -504,6 +575,7 @@ class __$$EventImplCopyWithImpl<$Res> extends _$EventCopyWithImpl<$Res, _$EventI
     Object? title = freezed,
     Object? description = freezed,
     Object? isExternalEvent = freezed,
+    Object? hostImage = freezed,
     Object? hostname = freezed,
     Object? hostNumber = freezed,
     Object? hostEmailAddress = freezed,
@@ -515,12 +587,17 @@ class __$$EventImplCopyWithImpl<$Res> extends _$EventCopyWithImpl<$Res, _$EventI
     Object? imageUrls = freezed,
     Object? visibility = freezed,
     Object? status = freezed,
+    Object? socialLinks = freezed,
+    Object? paymentProviders = freezed,
+    Object? eventType = freezed,
+    Object? repeats = freezed,
+    Object? currency = freezed,
+    Object? totalTicketsSold = freezed,
+    Object? ticketsVariation = freezed,
     Object? createdAt = freezed,
     Object? updatedAt = freezed,
     Object? v = freezed,
-    Object? availableTickets = freezed,
     Object? eventId = freezed,
-    Object? hostImage = freezed,
   }) {
     return _then(_$EventImpl(
       date: freezed == date
@@ -543,6 +620,10 @@ class __$$EventImplCopyWithImpl<$Res> extends _$EventCopyWithImpl<$Res, _$EventI
           ? _value.isExternalEvent
           : isExternalEvent // ignore: cast_nullable_to_non_nullable
               as bool?,
+      hostImage: freezed == hostImage
+          ? _value.hostImage
+          : hostImage // ignore: cast_nullable_to_non_nullable
+              as String?,
       hostname: freezed == hostname
           ? _value.hostname
           : hostname // ignore: cast_nullable_to_non_nullable
@@ -574,7 +655,7 @@ class __$$EventImplCopyWithImpl<$Res> extends _$EventCopyWithImpl<$Res, _$EventI
       tickets: freezed == tickets
           ? _value._tickets
           : tickets // ignore: cast_nullable_to_non_nullable
-              as List<Ticket>?,
+              as List<String>?,
       imageUrls: freezed == imageUrls
           ? _value._imageUrls
           : imageUrls // ignore: cast_nullable_to_non_nullable
@@ -586,6 +667,34 @@ class __$$EventImplCopyWithImpl<$Res> extends _$EventCopyWithImpl<$Res, _$EventI
       status: freezed == status
           ? _value.status
           : status // ignore: cast_nullable_to_non_nullable
+              as String?,
+      socialLinks: freezed == socialLinks
+          ? _value.socialLinks
+          : socialLinks // ignore: cast_nullable_to_non_nullable
+              as SocialLinks?,
+      paymentProviders: freezed == paymentProviders
+          ? _value._paymentProviders
+          : paymentProviders // ignore: cast_nullable_to_non_nullable
+              as List<PaymentProvider>?,
+      eventType: freezed == eventType
+          ? _value.eventType
+          : eventType // ignore: cast_nullable_to_non_nullable
+              as String?,
+      repeats: freezed == repeats
+          ? _value.repeats
+          : repeats // ignore: cast_nullable_to_non_nullable
+              as int?,
+      currency: freezed == currency
+          ? _value.currency
+          : currency // ignore: cast_nullable_to_non_nullable
+              as String?,
+      totalTicketsSold: freezed == totalTicketsSold
+          ? _value.totalTicketsSold
+          : totalTicketsSold // ignore: cast_nullable_to_non_nullable
+              as int?,
+      ticketsVariation: freezed == ticketsVariation
+          ? _value.ticketsVariation
+          : ticketsVariation // ignore: cast_nullable_to_non_nullable
               as String?,
       createdAt: freezed == createdAt
           ? _value.createdAt
@@ -599,17 +708,9 @@ class __$$EventImplCopyWithImpl<$Res> extends _$EventCopyWithImpl<$Res, _$EventI
           ? _value.v
           : v // ignore: cast_nullable_to_non_nullable
               as int?,
-      availableTickets: freezed == availableTickets
-          ? _value.availableTickets
-          : availableTickets // ignore: cast_nullable_to_non_nullable
-              as int?,
       eventId: freezed == eventId
           ? _value.eventId
           : eventId // ignore: cast_nullable_to_non_nullable
-              as String?,
-      hostImage: freezed == hostImage
-          ? _value.hostImage
-          : hostImage // ignore: cast_nullable_to_non_nullable
               as String?,
     ));
   }
@@ -624,6 +725,7 @@ class _$EventImpl implements _Event {
       @JsonKey(name: 'title') this.title,
       @JsonKey(name: 'description') this.description,
       @JsonKey(name: 'isExternalEvent') this.isExternalEvent,
+      @JsonKey(name: 'hostImage') this.hostImage,
       @JsonKey(name: 'hostname') this.hostname,
       @JsonKey(name: 'hostNumber') this.hostNumber,
       @JsonKey(name: 'hostEmailAddress') this.hostEmailAddress,
@@ -631,19 +733,25 @@ class _$EventImpl implements _Event {
       @JsonKey(name: 'location') this.location,
       @JsonKey(name: 'tags') final List<String>? tags,
       @JsonKey(name: 'capacity') this.capacity,
-      @JsonKey(name: 'tickets') final List<Ticket>? tickets,
+      @JsonKey(name: 'tickets') final List<String>? tickets,
       @JsonKey(name: 'imageUrls') final List<String>? imageUrls,
       @JsonKey(name: 'visibility') this.visibility,
       @JsonKey(name: 'status') this.status,
+      @JsonKey(name: 'socialLinks') this.socialLinks,
+      @JsonKey(name: 'paymentProviders') final List<PaymentProvider>? paymentProviders,
+      @JsonKey(name: 'eventType') this.eventType,
+      @JsonKey(name: 'repeats') this.repeats,
+      @JsonKey(name: 'currency') this.currency,
+      @JsonKey(name: 'totalTicketsSold') this.totalTicketsSold,
+      @JsonKey(name: 'ticketsVariation') this.ticketsVariation,
       @JsonKey(name: 'createdAt') this.createdAt,
       @JsonKey(name: 'updatedAt') this.updatedAt,
       @JsonKey(name: '__v') this.v,
-      @JsonKey(name: 'availableTickets') this.availableTickets,
-      @JsonKey(name: 'id') this.eventId,
-      @JsonKey(name: 'hostImage') this.hostImage})
+      @JsonKey(name: 'id') this.eventId})
       : _tags = tags,
         _tickets = tickets,
-        _imageUrls = imageUrls;
+        _imageUrls = imageUrls,
+        _paymentProviders = paymentProviders;
 
   factory _$EventImpl.fromJson(Map<String, dynamic> json) => _$$EventImplFromJson(json);
 
@@ -662,6 +770,9 @@ class _$EventImpl implements _Event {
   @override
   @JsonKey(name: 'isExternalEvent')
   final bool? isExternalEvent;
+  @override
+  @JsonKey(name: 'hostImage')
+  final String? hostImage;
   @override
   @JsonKey(name: 'hostname')
   final String? hostname;
@@ -691,10 +802,10 @@ class _$EventImpl implements _Event {
   @override
   @JsonKey(name: 'capacity')
   final int? capacity;
-  final List<Ticket>? _tickets;
+  final List<String>? _tickets;
   @override
   @JsonKey(name: 'tickets')
-  List<Ticket>? get tickets {
+  List<String>? get tickets {
     final value = _tickets;
     if (value == null) return null;
     if (_tickets is EqualUnmodifiableListView) return _tickets;
@@ -720,6 +831,35 @@ class _$EventImpl implements _Event {
   @JsonKey(name: 'status')
   final String? status;
   @override
+  @JsonKey(name: 'socialLinks')
+  final SocialLinks? socialLinks;
+  final List<PaymentProvider>? _paymentProviders;
+  @override
+  @JsonKey(name: 'paymentProviders')
+  List<PaymentProvider>? get paymentProviders {
+    final value = _paymentProviders;
+    if (value == null) return null;
+    if (_paymentProviders is EqualUnmodifiableListView) return _paymentProviders;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  @override
+  @JsonKey(name: 'eventType')
+  final String? eventType;
+  @override
+  @JsonKey(name: 'repeats')
+  final int? repeats;
+  @override
+  @JsonKey(name: 'currency')
+  final String? currency;
+  @override
+  @JsonKey(name: 'totalTicketsSold')
+  final int? totalTicketsSold;
+  @override
+  @JsonKey(name: 'ticketsVariation')
+  final String? ticketsVariation;
+  @override
   @JsonKey(name: 'createdAt')
   final DateTime? createdAt;
   @override
@@ -729,18 +869,12 @@ class _$EventImpl implements _Event {
   @JsonKey(name: '__v')
   final int? v;
   @override
-  @JsonKey(name: 'availableTickets')
-  final int? availableTickets;
-  @override
   @JsonKey(name: 'id')
   final String? eventId;
-  @override
-  @JsonKey(name: 'hostImage')
-  final String? hostImage;
 
   @override
   String toString() {
-    return 'Event(date: $date, id: $id, title: $title, description: $description, isExternalEvent: $isExternalEvent, hostname: $hostname, hostNumber: $hostNumber, hostEmailAddress: $hostEmailAddress, createdBy: $createdBy, location: $location, tags: $tags, capacity: $capacity, tickets: $tickets, imageUrls: $imageUrls, visibility: $visibility, status: $status, createdAt: $createdAt, updatedAt: $updatedAt, v: $v, availableTickets: $availableTickets, eventId: $eventId, hostImage: $hostImage)';
+    return 'Event(date: $date, id: $id, title: $title, description: $description, isExternalEvent: $isExternalEvent, hostImage: $hostImage, hostname: $hostname, hostNumber: $hostNumber, hostEmailAddress: $hostEmailAddress, createdBy: $createdBy, location: $location, tags: $tags, capacity: $capacity, tickets: $tickets, imageUrls: $imageUrls, visibility: $visibility, status: $status, socialLinks: $socialLinks, paymentProviders: $paymentProviders, eventType: $eventType, repeats: $repeats, currency: $currency, totalTicketsSold: $totalTicketsSold, ticketsVariation: $ticketsVariation, createdAt: $createdAt, updatedAt: $updatedAt, v: $v, eventId: $eventId)';
   }
 
   @override
@@ -753,6 +887,7 @@ class _$EventImpl implements _Event {
             (identical(other.title, title) || other.title == title) &&
             (identical(other.description, description) || other.description == description) &&
             (identical(other.isExternalEvent, isExternalEvent) || other.isExternalEvent == isExternalEvent) &&
+            (identical(other.hostImage, hostImage) || other.hostImage == hostImage) &&
             (identical(other.hostname, hostname) || other.hostname == hostname) &&
             (identical(other.hostNumber, hostNumber) || other.hostNumber == hostNumber) &&
             (identical(other.hostEmailAddress, hostEmailAddress) || other.hostEmailAddress == hostEmailAddress) &&
@@ -764,12 +899,17 @@ class _$EventImpl implements _Event {
             const DeepCollectionEquality().equals(other._imageUrls, _imageUrls) &&
             (identical(other.visibility, visibility) || other.visibility == visibility) &&
             (identical(other.status, status) || other.status == status) &&
+            (identical(other.socialLinks, socialLinks) || other.socialLinks == socialLinks) &&
+            const DeepCollectionEquality().equals(other._paymentProviders, _paymentProviders) &&
+            (identical(other.eventType, eventType) || other.eventType == eventType) &&
+            (identical(other.repeats, repeats) || other.repeats == repeats) &&
+            (identical(other.currency, currency) || other.currency == currency) &&
+            (identical(other.totalTicketsSold, totalTicketsSold) || other.totalTicketsSold == totalTicketsSold) &&
+            (identical(other.ticketsVariation, ticketsVariation) || other.ticketsVariation == ticketsVariation) &&
             (identical(other.createdAt, createdAt) || other.createdAt == createdAt) &&
             (identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt) &&
             (identical(other.v, v) || other.v == v) &&
-            (identical(other.availableTickets, availableTickets) || other.availableTickets == availableTickets) &&
-            (identical(other.eventId, eventId) || other.eventId == eventId) &&
-            (identical(other.hostImage, hostImage) || other.hostImage == hostImage));
+            (identical(other.eventId, eventId) || other.eventId == eventId));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -781,6 +921,7 @@ class _$EventImpl implements _Event {
         title,
         description,
         isExternalEvent,
+        hostImage,
         hostname,
         hostNumber,
         hostEmailAddress,
@@ -792,12 +933,17 @@ class _$EventImpl implements _Event {
         const DeepCollectionEquality().hash(_imageUrls),
         visibility,
         status,
+        socialLinks,
+        const DeepCollectionEquality().hash(_paymentProviders),
+        eventType,
+        repeats,
+        currency,
+        totalTicketsSold,
+        ticketsVariation,
         createdAt,
         updatedAt,
         v,
-        availableTickets,
-        eventId,
-        hostImage
+        eventId
       ]);
 
   /// Create a copy of Event
@@ -822,6 +968,7 @@ abstract class _Event implements Event {
       @JsonKey(name: 'title') final String? title,
       @JsonKey(name: 'description') final String? description,
       @JsonKey(name: 'isExternalEvent') final bool? isExternalEvent,
+      @JsonKey(name: 'hostImage') final String? hostImage,
       @JsonKey(name: 'hostname') final String? hostname,
       @JsonKey(name: 'hostNumber') final String? hostNumber,
       @JsonKey(name: 'hostEmailAddress') final String? hostEmailAddress,
@@ -829,16 +976,21 @@ abstract class _Event implements Event {
       @JsonKey(name: 'location') final Location? location,
       @JsonKey(name: 'tags') final List<String>? tags,
       @JsonKey(name: 'capacity') final int? capacity,
-      @JsonKey(name: 'tickets') final List<Ticket>? tickets,
+      @JsonKey(name: 'tickets') final List<String>? tickets,
       @JsonKey(name: 'imageUrls') final List<String>? imageUrls,
       @JsonKey(name: 'visibility') final String? visibility,
       @JsonKey(name: 'status') final String? status,
+      @JsonKey(name: 'socialLinks') final SocialLinks? socialLinks,
+      @JsonKey(name: 'paymentProviders') final List<PaymentProvider>? paymentProviders,
+      @JsonKey(name: 'eventType') final String? eventType,
+      @JsonKey(name: 'repeats') final int? repeats,
+      @JsonKey(name: 'currency') final String? currency,
+      @JsonKey(name: 'totalTicketsSold') final int? totalTicketsSold,
+      @JsonKey(name: 'ticketsVariation') final String? ticketsVariation,
       @JsonKey(name: 'createdAt') final DateTime? createdAt,
       @JsonKey(name: 'updatedAt') final DateTime? updatedAt,
       @JsonKey(name: '__v') final int? v,
-      @JsonKey(name: 'availableTickets') final int? availableTickets,
-      @JsonKey(name: 'id') final String? eventId,
-      @JsonKey(name: 'hostImage') final String? hostImage}) = _$EventImpl;
+      @JsonKey(name: 'id') final String? eventId}) = _$EventImpl;
 
   factory _Event.fromJson(Map<String, dynamic> json) = _$EventImpl.fromJson;
 
@@ -857,6 +1009,9 @@ abstract class _Event implements Event {
   @override
   @JsonKey(name: 'isExternalEvent')
   bool? get isExternalEvent;
+  @override
+  @JsonKey(name: 'hostImage')
+  String? get hostImage;
   @override
   @JsonKey(name: 'hostname')
   String? get hostname;
@@ -880,7 +1035,7 @@ abstract class _Event implements Event {
   int? get capacity;
   @override
   @JsonKey(name: 'tickets')
-  List<Ticket>? get tickets;
+  List<String>? get tickets;
   @override
   @JsonKey(name: 'imageUrls')
   List<String>? get imageUrls;
@@ -891,6 +1046,27 @@ abstract class _Event implements Event {
   @JsonKey(name: 'status')
   String? get status;
   @override
+  @JsonKey(name: 'socialLinks')
+  SocialLinks? get socialLinks;
+  @override
+  @JsonKey(name: 'paymentProviders')
+  List<PaymentProvider>? get paymentProviders;
+  @override
+  @JsonKey(name: 'eventType')
+  String? get eventType;
+  @override
+  @JsonKey(name: 'repeats')
+  int? get repeats;
+  @override
+  @JsonKey(name: 'currency')
+  String? get currency;
+  @override
+  @JsonKey(name: 'totalTicketsSold')
+  int? get totalTicketsSold;
+  @override
+  @JsonKey(name: 'ticketsVariation')
+  String? get ticketsVariation;
+  @override
   @JsonKey(name: 'createdAt')
   DateTime? get createdAt;
   @override
@@ -900,14 +1076,8 @@ abstract class _Event implements Event {
   @JsonKey(name: '__v')
   int? get v;
   @override
-  @JsonKey(name: 'availableTickets')
-  int? get availableTickets;
-  @override
   @JsonKey(name: 'id')
   String? get eventId;
-  @override
-  @JsonKey(name: 'hostImage')
-  String? get hostImage;
 
   /// Create a copy of Event
   /// with the given fields replaced by the non-null parameter values.
@@ -1296,139 +1466,83 @@ abstract class _Location implements Location {
   _$$LocationImplCopyWith<_$LocationImpl> get copyWith => throw _privateConstructorUsedError;
 }
 
-Ticket _$TicketFromJson(Map<String, dynamic> json) {
-  return _Ticket.fromJson(json);
+PaymentProvider _$PaymentProviderFromJson(Map<String, dynamic> json) {
+  return _PaymentProvider.fromJson(json);
 }
 
 /// @nodoc
-mixin _$Ticket {
-  @JsonKey(name: 'name')
-  String? get name => throw _privateConstructorUsedError;
-  @JsonKey(name: 'price')
-  int? get price => throw _privateConstructorUsedError;
-  @JsonKey(name: 'quantity')
-  int? get quantity => throw _privateConstructorUsedError;
-  @JsonKey(name: 'sold')
-  int? get sold => throw _privateConstructorUsedError;
-  @JsonKey(name: '_id')
-  String? get id => throw _privateConstructorUsedError;
+mixin _$PaymentProvider {
+  @JsonKey(name: 'type')
+  String? get type => throw _privateConstructorUsedError;
 
-  /// Serializes this Ticket to a JSON map.
+  /// Serializes this PaymentProvider to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
-  /// Create a copy of Ticket
+  /// Create a copy of PaymentProvider
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $TicketCopyWith<Ticket> get copyWith => throw _privateConstructorUsedError;
+  $PaymentProviderCopyWith<PaymentProvider> get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $TicketCopyWith<$Res> {
-  factory $TicketCopyWith(Ticket value, $Res Function(Ticket) then) = _$TicketCopyWithImpl<$Res, Ticket>;
+abstract class $PaymentProviderCopyWith<$Res> {
+  factory $PaymentProviderCopyWith(PaymentProvider value, $Res Function(PaymentProvider) then) =
+      _$PaymentProviderCopyWithImpl<$Res, PaymentProvider>;
   @useResult
-  $Res call(
-      {@JsonKey(name: 'name') String? name,
-      @JsonKey(name: 'price') int? price,
-      @JsonKey(name: 'quantity') int? quantity,
-      @JsonKey(name: 'sold') int? sold,
-      @JsonKey(name: '_id') String? id});
+  $Res call({@JsonKey(name: 'type') String? type});
 }
 
 /// @nodoc
-class _$TicketCopyWithImpl<$Res, $Val extends Ticket> implements $TicketCopyWith<$Res> {
-  _$TicketCopyWithImpl(this._value, this._then);
+class _$PaymentProviderCopyWithImpl<$Res, $Val extends PaymentProvider> implements $PaymentProviderCopyWith<$Res> {
+  _$PaymentProviderCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of Ticket
+  /// Create a copy of PaymentProvider
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? name = freezed,
-    Object? price = freezed,
-    Object? quantity = freezed,
-    Object? sold = freezed,
-    Object? id = freezed,
+    Object? type = freezed,
   }) {
     return _then(_value.copyWith(
-      name: freezed == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String?,
-      price: freezed == price
-          ? _value.price
-          : price // ignore: cast_nullable_to_non_nullable
-              as int?,
-      quantity: freezed == quantity
-          ? _value.quantity
-          : quantity // ignore: cast_nullable_to_non_nullable
-              as int?,
-      sold: freezed == sold
-          ? _value.sold
-          : sold // ignore: cast_nullable_to_non_nullable
-              as int?,
-      id: freezed == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
+      type: freezed == type
+          ? _value.type
+          : type // ignore: cast_nullable_to_non_nullable
               as String?,
     ) as $Val);
   }
 }
 
 /// @nodoc
-abstract class _$$TicketImplCopyWith<$Res> implements $TicketCopyWith<$Res> {
-  factory _$$TicketImplCopyWith(_$TicketImpl value, $Res Function(_$TicketImpl) then) =
-      __$$TicketImplCopyWithImpl<$Res>;
+abstract class _$$PaymentProviderImplCopyWith<$Res> implements $PaymentProviderCopyWith<$Res> {
+  factory _$$PaymentProviderImplCopyWith(_$PaymentProviderImpl value, $Res Function(_$PaymentProviderImpl) then) =
+      __$$PaymentProviderImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {@JsonKey(name: 'name') String? name,
-      @JsonKey(name: 'price') int? price,
-      @JsonKey(name: 'quantity') int? quantity,
-      @JsonKey(name: 'sold') int? sold,
-      @JsonKey(name: '_id') String? id});
+  $Res call({@JsonKey(name: 'type') String? type});
 }
 
 /// @nodoc
-class __$$TicketImplCopyWithImpl<$Res> extends _$TicketCopyWithImpl<$Res, _$TicketImpl>
-    implements _$$TicketImplCopyWith<$Res> {
-  __$$TicketImplCopyWithImpl(_$TicketImpl _value, $Res Function(_$TicketImpl) _then) : super(_value, _then);
+class __$$PaymentProviderImplCopyWithImpl<$Res> extends _$PaymentProviderCopyWithImpl<$Res, _$PaymentProviderImpl>
+    implements _$$PaymentProviderImplCopyWith<$Res> {
+  __$$PaymentProviderImplCopyWithImpl(_$PaymentProviderImpl _value, $Res Function(_$PaymentProviderImpl) _then)
+      : super(_value, _then);
 
-  /// Create a copy of Ticket
+  /// Create a copy of PaymentProvider
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? name = freezed,
-    Object? price = freezed,
-    Object? quantity = freezed,
-    Object? sold = freezed,
-    Object? id = freezed,
+    Object? type = freezed,
   }) {
-    return _then(_$TicketImpl(
-      name: freezed == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String?,
-      price: freezed == price
-          ? _value.price
-          : price // ignore: cast_nullable_to_non_nullable
-              as int?,
-      quantity: freezed == quantity
-          ? _value.quantity
-          : quantity // ignore: cast_nullable_to_non_nullable
-              as int?,
-      sold: freezed == sold
-          ? _value.sold
-          : sold // ignore: cast_nullable_to_non_nullable
-              as int?,
-      id: freezed == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
+    return _then(_$PaymentProviderImpl(
+      type: freezed == type
+          ? _value.type
+          : type // ignore: cast_nullable_to_non_nullable
               as String?,
     ));
   }
@@ -1436,99 +1550,277 @@ class __$$TicketImplCopyWithImpl<$Res> extends _$TicketCopyWithImpl<$Res, _$Tick
 
 /// @nodoc
 @JsonSerializable()
-class _$TicketImpl implements _Ticket {
-  const _$TicketImpl(
-      {@JsonKey(name: 'name') this.name,
-      @JsonKey(name: 'price') this.price,
-      @JsonKey(name: 'quantity') this.quantity,
-      @JsonKey(name: 'sold') this.sold,
-      @JsonKey(name: '_id') this.id});
+class _$PaymentProviderImpl implements _PaymentProvider {
+  const _$PaymentProviderImpl({@JsonKey(name: 'type') this.type});
 
-  factory _$TicketImpl.fromJson(Map<String, dynamic> json) => _$$TicketImplFromJson(json);
+  factory _$PaymentProviderImpl.fromJson(Map<String, dynamic> json) => _$$PaymentProviderImplFromJson(json);
 
   @override
-  @JsonKey(name: 'name')
-  final String? name;
-  @override
-  @JsonKey(name: 'price')
-  final int? price;
-  @override
-  @JsonKey(name: 'quantity')
-  final int? quantity;
-  @override
-  @JsonKey(name: 'sold')
-  final int? sold;
-  @override
-  @JsonKey(name: '_id')
-  final String? id;
+  @JsonKey(name: 'type')
+  final String? type;
 
   @override
   String toString() {
-    return 'Ticket(name: $name, price: $price, quantity: $quantity, sold: $sold, id: $id)';
+    return 'PaymentProvider(type: $type)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$TicketImpl &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.price, price) || other.price == price) &&
-            (identical(other.quantity, quantity) || other.quantity == quantity) &&
-            (identical(other.sold, sold) || other.sold == sold) &&
-            (identical(other.id, id) || other.id == id));
+            other is _$PaymentProviderImpl &&
+            (identical(other.type, type) || other.type == type));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, name, price, quantity, sold, id);
+  int get hashCode => Object.hash(runtimeType, type);
 
-  /// Create a copy of Ticket
+  /// Create a copy of PaymentProvider
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$TicketImplCopyWith<_$TicketImpl> get copyWith => __$$TicketImplCopyWithImpl<_$TicketImpl>(this, _$identity);
+  _$$PaymentProviderImplCopyWith<_$PaymentProviderImpl> get copyWith =>
+      __$$PaymentProviderImplCopyWithImpl<_$PaymentProviderImpl>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$TicketImplToJson(
+    return _$$PaymentProviderImplToJson(
       this,
     );
   }
 }
 
-abstract class _Ticket implements Ticket {
-  const factory _Ticket(
-      {@JsonKey(name: 'name') final String? name,
-      @JsonKey(name: 'price') final int? price,
-      @JsonKey(name: 'quantity') final int? quantity,
-      @JsonKey(name: 'sold') final int? sold,
-      @JsonKey(name: '_id') final String? id}) = _$TicketImpl;
+abstract class _PaymentProvider implements PaymentProvider {
+  const factory _PaymentProvider({@JsonKey(name: 'type') final String? type}) = _$PaymentProviderImpl;
 
-  factory _Ticket.fromJson(Map<String, dynamic> json) = _$TicketImpl.fromJson;
+  factory _PaymentProvider.fromJson(Map<String, dynamic> json) = _$PaymentProviderImpl.fromJson;
 
   @override
-  @JsonKey(name: 'name')
-  String? get name;
-  @override
-  @JsonKey(name: 'price')
-  int? get price;
-  @override
-  @JsonKey(name: 'quantity')
-  int? get quantity;
-  @override
-  @JsonKey(name: 'sold')
-  int? get sold;
-  @override
-  @JsonKey(name: '_id')
-  String? get id;
+  @JsonKey(name: 'type')
+  String? get type;
 
-  /// Create a copy of Ticket
+  /// Create a copy of PaymentProvider
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$TicketImplCopyWith<_$TicketImpl> get copyWith => throw _privateConstructorUsedError;
+  _$$PaymentProviderImplCopyWith<_$PaymentProviderImpl> get copyWith => throw _privateConstructorUsedError;
+}
+
+SocialLinks _$SocialLinksFromJson(Map<String, dynamic> json) {
+  return _SocialLinks.fromJson(json);
+}
+
+/// @nodoc
+mixin _$SocialLinks {
+  @JsonKey(name: 'twitter')
+  String? get twitter => throw _privateConstructorUsedError;
+  @JsonKey(name: 'instagram')
+  String? get instagram => throw _privateConstructorUsedError;
+  @JsonKey(name: 'facebook')
+  String? get facebook => throw _privateConstructorUsedError;
+  @JsonKey(name: 'website')
+  String? get website => throw _privateConstructorUsedError;
+
+  /// Serializes this SocialLinks to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of SocialLinks
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $SocialLinksCopyWith<SocialLinks> get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $SocialLinksCopyWith<$Res> {
+  factory $SocialLinksCopyWith(SocialLinks value, $Res Function(SocialLinks) then) =
+      _$SocialLinksCopyWithImpl<$Res, SocialLinks>;
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'twitter') String? twitter,
+      @JsonKey(name: 'instagram') String? instagram,
+      @JsonKey(name: 'facebook') String? facebook,
+      @JsonKey(name: 'website') String? website});
+}
+
+/// @nodoc
+class _$SocialLinksCopyWithImpl<$Res, $Val extends SocialLinks> implements $SocialLinksCopyWith<$Res> {
+  _$SocialLinksCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of SocialLinks
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? twitter = freezed,
+    Object? instagram = freezed,
+    Object? facebook = freezed,
+    Object? website = freezed,
+  }) {
+    return _then(_value.copyWith(
+      twitter: freezed == twitter
+          ? _value.twitter
+          : twitter // ignore: cast_nullable_to_non_nullable
+              as String?,
+      instagram: freezed == instagram
+          ? _value.instagram
+          : instagram // ignore: cast_nullable_to_non_nullable
+              as String?,
+      facebook: freezed == facebook
+          ? _value.facebook
+          : facebook // ignore: cast_nullable_to_non_nullable
+              as String?,
+      website: freezed == website
+          ? _value.website
+          : website // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$SocialLinksImplCopyWith<$Res> implements $SocialLinksCopyWith<$Res> {
+  factory _$$SocialLinksImplCopyWith(_$SocialLinksImpl value, $Res Function(_$SocialLinksImpl) then) =
+      __$$SocialLinksImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {@JsonKey(name: 'twitter') String? twitter,
+      @JsonKey(name: 'instagram') String? instagram,
+      @JsonKey(name: 'facebook') String? facebook,
+      @JsonKey(name: 'website') String? website});
+}
+
+/// @nodoc
+class __$$SocialLinksImplCopyWithImpl<$Res> extends _$SocialLinksCopyWithImpl<$Res, _$SocialLinksImpl>
+    implements _$$SocialLinksImplCopyWith<$Res> {
+  __$$SocialLinksImplCopyWithImpl(_$SocialLinksImpl _value, $Res Function(_$SocialLinksImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of SocialLinks
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? twitter = freezed,
+    Object? instagram = freezed,
+    Object? facebook = freezed,
+    Object? website = freezed,
+  }) {
+    return _then(_$SocialLinksImpl(
+      twitter: freezed == twitter
+          ? _value.twitter
+          : twitter // ignore: cast_nullable_to_non_nullable
+              as String?,
+      instagram: freezed == instagram
+          ? _value.instagram
+          : instagram // ignore: cast_nullable_to_non_nullable
+              as String?,
+      facebook: freezed == facebook
+          ? _value.facebook
+          : facebook // ignore: cast_nullable_to_non_nullable
+              as String?,
+      website: freezed == website
+          ? _value.website
+          : website // ignore: cast_nullable_to_non_nullable
+              as String?,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$SocialLinksImpl implements _SocialLinks {
+  const _$SocialLinksImpl(
+      {@JsonKey(name: 'twitter') this.twitter,
+      @JsonKey(name: 'instagram') this.instagram,
+      @JsonKey(name: 'facebook') this.facebook,
+      @JsonKey(name: 'website') this.website});
+
+  factory _$SocialLinksImpl.fromJson(Map<String, dynamic> json) => _$$SocialLinksImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'twitter')
+  final String? twitter;
+  @override
+  @JsonKey(name: 'instagram')
+  final String? instagram;
+  @override
+  @JsonKey(name: 'facebook')
+  final String? facebook;
+  @override
+  @JsonKey(name: 'website')
+  final String? website;
+
+  @override
+  String toString() {
+    return 'SocialLinks(twitter: $twitter, instagram: $instagram, facebook: $facebook, website: $website)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SocialLinksImpl &&
+            (identical(other.twitter, twitter) || other.twitter == twitter) &&
+            (identical(other.instagram, instagram) || other.instagram == instagram) &&
+            (identical(other.facebook, facebook) || other.facebook == facebook) &&
+            (identical(other.website, website) || other.website == website));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, twitter, instagram, facebook, website);
+
+  /// Create a copy of SocialLinks
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SocialLinksImplCopyWith<_$SocialLinksImpl> get copyWith =>
+      __$$SocialLinksImplCopyWithImpl<_$SocialLinksImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$SocialLinksImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _SocialLinks implements SocialLinks {
+  const factory _SocialLinks(
+      {@JsonKey(name: 'twitter') final String? twitter,
+      @JsonKey(name: 'instagram') final String? instagram,
+      @JsonKey(name: 'facebook') final String? facebook,
+      @JsonKey(name: 'website') final String? website}) = _$SocialLinksImpl;
+
+  factory _SocialLinks.fromJson(Map<String, dynamic> json) = _$SocialLinksImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'twitter')
+  String? get twitter;
+  @override
+  @JsonKey(name: 'instagram')
+  String? get instagram;
+  @override
+  @JsonKey(name: 'facebook')
+  String? get facebook;
+  @override
+  @JsonKey(name: 'website')
+  String? get website;
+
+  /// Create a copy of SocialLinks
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SocialLinksImplCopyWith<_$SocialLinksImpl> get copyWith => throw _privateConstructorUsedError;
 }
 
 Metadata _$MetadataFromJson(Map<String, dynamic> json) {

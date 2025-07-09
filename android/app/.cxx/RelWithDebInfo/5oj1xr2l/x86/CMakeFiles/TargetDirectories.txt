@@ -1,0 +1,2 @@
+/Users/user/Desktop/flutter_projects/tribe/android/app/.cxx/RelWithDebInfo/5oj1xr2l/x86/CMakeFiles/rebuild_cache.dir
+/Users/user/Desktop/flutter_projects/tribe/android/app/.cxx/RelWithDebInfo/5oj1xr2l/x86/CMakeFiles/edit_cache.dir

@@ -474,4 +474,82 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get search => 'Pesquisar';
+
+  @override
+  String get attend => 'Participar';
+
+  @override
+  String get moreInfo => 'Mais Informações';
+
+  @override
+  String get save => 'Salvar';
+
+  @override
+  String get eventInfo => 'Informações do Evento';
+
+  @override
+  String get host => 'Organizador';
+
+  @override
+  String get location => 'Localização';
+
+  @override
+  String get reportAnIssue => 'Reportar um Problema';
+
+  @override
+  String get orderSummary => 'Resumo do Pedido';
+
+  @override
+  String get checkout => 'Finalizar Compra';
+
+  @override
+  String get subTotal => 'Subtotal';
+
+  @override
+  String get fees => 'Taxas';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get iAccept => 'Eu aceito os';
+
+  @override
+  String get termsOfService => 'Termos de Serviço do TRIBE';
+
+  @override
+  String get pay => 'Pagar';
+
+  @override
+  String get orPaywithCard => 'Ou pague com cartão';
+
+  @override
+  String get proceedToPayment => 'Prosseguir para Pagamento';
+
+  @override
+  String get orderComplete => 'Pedido Concluído';
+
+  @override
+  String get orderCompleteDesc1 => 'Seu pedido foi concluído com sucesso. Abaixo estão os detalhes';
+
+  @override
+  String get orderCompleteDesc2 => 'Um email de confirmação foi enviado para você. Você também pode encontrar essas informações na aba Seus Eventos.';
+
+  @override
+  String get gotoYourEvents => 'Ir para Seus Eventos';
+
+  @override
+  String get seeAllTickets => 'Ver Todos os Ingressos';
+
+  @override
+  String get trySearchingForEvents => 'Tente pesquisar por eventos';
+
+  @override
+  String get refresh => 'Atualizar';
+
+  @override
+  String get noNotificationsYet => 'Nenhuma notificação ainda';
+
+  @override
+  String get youHaveNoTicketPurchased => 'Você ainda não comprou nenhum ingresso.';
 }

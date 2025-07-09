@@ -5,3 +5,9 @@ enum DashboardTab {
   yourEvents,
   profile,
 }
+
+//PaymentMethod Enum
+enum PaymentType {
+  applePay,
+  card,
+}

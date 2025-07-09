@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
-import 'package:tribe/config/navigators/navigators.dart';
 import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/components/custom_appbar.dart';
 import 'package:tribe/core/components/custom_button.dart';
@@ -292,7 +291,7 @@ class _EditProfileViewState extends State<EditProfileView> {
                             content: l10n.change,
                             onTap: () => UiHelpers.navigateToPage(
                               context,
-                              RoutesPath.updatePhoneRoute,
+                              RoutesName.updatePhoneRoute,
                             ),
                           ),
                           AppSizes.h(10),

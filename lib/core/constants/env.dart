@@ -6,4 +6,6 @@ class Env {
   static String apiBaseUrl = dotenv.env['BASE_URL']!;
   static String tribeDb = dotenv.env['TRIBE_DB']!;
   static String googleApiKey = dotenv.env['GOOGLE_API_KEY']!;
+  static String stripePublishableKey = dotenv.env['STRIPE_PUBLISHABLE_KEY']!;
+  static String stripeMerchantIdentifier = dotenv.env['STRIPE_MERCHANT_IDENTIFIER']!;
 }

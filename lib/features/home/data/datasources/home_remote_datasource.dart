@@ -35,7 +35,9 @@ abstract class HomeRemoteDatasource {
     required String id,
   });
 
-  Future<List<NotificationModel>> getNotifications();
+  Future<NotificationData> getNotifications({required int page});
+
+  Future<int> getNotificationCount();
 }
 
 final PrettyDioLogger _prettyDioLogger = PrettyDioLogger(
@@ -179,13 +181,36 @@ class HomeRemoteDatasourceImpl implements HomeRemoteDatasource {
   }
 
   @override
-  Future<List<NotificationModel>> getNotifications() {
-    return internetSafeRunner<List<NotificationModel>>(
+  Future<NotificationData> getNotifications({required int page}) {
+    return internetSafeRunner<NotificationData>(
       safeCallback: () async {
         final userToken = await localDataStorage.getAccessToken();
-        final result = await client.getRequest(token: 'Bearer $userToken', path: AppUrl.getNotifications, query: {});
-        final data = result.response.data['data']['notifications'] as List<dynamic>;
-        return data.map((json) => NotificationModel.fromJson(json as Map<String, dynamic>)).toList();
+        final result = await client.getRequest(
+          token: 'Bearer $userToken',
+          path: AppUrl.getNotifications,
+          query: {
+            'page': page,
+            'limit': '20',
+          },
+        );
+        final data = result.response.data['data'] as Map<String, dynamic>;
+        return NotificationData.fromJson(data);
+      },
+    );
+  }
+
+  @override
+  Future<int> getNotificationCount() {
+    return internetSafeRunner<int>(
+      safeCallback: () async {
+        final userToken = await localDataStorage.getAccessToken();
+        final result = await client.getRequest(
+          token: 'Bearer $userToken',
+          path: AppUrl.getNotificationCount,
+          query: {},
+        );
+        final data = result.response.data['data'] as Map<String, dynamic>;
+        return data['count'] as int;
       },
     );
   }

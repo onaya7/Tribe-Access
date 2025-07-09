@@ -1020,6 +1020,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search'**
   String get search;
+
+  /// Text for the 'Attend' button
+  ///
+  /// In en, this message translates to:
+  /// **'Attend'**
+  String get attend;
+
+  /// Text for the 'More Info' button
+  ///
+  /// In en, this message translates to:
+  /// **'More Info'**
+  String get moreInfo;
+
+  /// Text for the 'Save' button
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// Text for the 'Event Info' text
+  ///
+  /// In en, this message translates to:
+  /// **'Event Info'**
+  String get eventInfo;
+
+  /// Text for the 'Host' text
+  ///
+  /// In en, this message translates to:
+  /// **'Host'**
+  String get host;
+
+  /// Text for the 'Location' text
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get location;
+
+  /// Text for the 'Report an Issue' button
+  ///
+  /// In en, this message translates to:
+  /// **'Report an Issue'**
+  String get reportAnIssue;
+
+  /// Text for the 'Order Summary' text
+  ///
+  /// In en, this message translates to:
+  /// **'Order Summary'**
+  String get orderSummary;
+
+  /// Text for the 'Checkout' text
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout'**
+  String get checkout;
+
+  /// Text for the 'Subtotal' text
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get subTotal;
+
+  /// Text for the 'Fees' text
+  ///
+  /// In en, this message translates to:
+  /// **'Fees'**
+  String get fees;
+
+  /// Text for the 'Total' text
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get total;
+
+  /// Text for the 'I accept the' text
+  ///
+  /// In en, this message translates to:
+  /// **'I accept the'**
+  String get iAccept;
+
+  /// Text for the 'Terms of Service' text
+  ///
+  /// In en, this message translates to:
+  /// **'TRIBE Terms of Service'**
+  String get termsOfService;
+
+  /// Text for the 'Pay' button
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get pay;
+
+  /// Text for the 'Or pay with card' text
+  ///
+  /// In en, this message translates to:
+  /// **'Or pay with card'**
+  String get orPaywithCard;
+
+  /// Text for the 'Proceed to Payment' button
+  ///
+  /// In en, this message translates to:
+  /// **'Proceed to Payment'**
+  String get proceedToPayment;
+
+  /// Text for the 'Order Complete' text
+  ///
+  /// In en, this message translates to:
+  /// **'Order Complete'**
+  String get orderComplete;
+
+  /// Description for the 'Order Complete' text
+  ///
+  /// In en, this message translates to:
+  /// **'Your order has been successfully completed. Below are the details'**
+  String get orderCompleteDesc1;
+
+  /// Description for the 'Order Complete' text
+  ///
+  /// In en, this message translates to:
+  /// **'A confirmation email has been sent to you. You can also find this information in the Your Events tab.'**
+  String get orderCompleteDesc2;
+
+  /// Text for the 'Go to Your Events' button
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Your Events'**
+  String get gotoYourEvents;
+
+  /// Text for the 'See All Tickets' text
+  ///
+  /// In en, this message translates to:
+  /// **'See All Tickets'**
+  String get seeAllTickets;
+
+  /// Text for the 'Try searching for events' text
+  ///
+  /// In en, this message translates to:
+  /// **'Try searching for events'**
+  String get trySearchingForEvents;
+
+  /// Text for the 'Refresh' button
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
+
+  /// Text for the 'No notifications yet' text
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet'**
+  String get noNotificationsYet;
+
+  /// Text for the 'You have not purchased any tickets yet.' text
+  ///
+  /// In en, this message translates to:
+  /// **'You have not purchased any tickets yet.'**
+  String get youHaveNoTicketPurchased;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

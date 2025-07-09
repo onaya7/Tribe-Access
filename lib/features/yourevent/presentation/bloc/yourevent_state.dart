@@ -14,6 +14,27 @@ enum YourEventStatus {
   unSaveEventLoading,
   unSaveEventSuccess,
   unSaveEventError,
+  getOrderSummaryLoading,
+  getOrderSummarySuccess,
+  getOrderSummaryError,
+  incrementTicketLoading,
+  incrementTicketSuccess,
+  incrementTicketError,
+  decrementTicketLoading,
+  decrementTicketSuccess,
+  decrementTicketError,
+  purchaseTicketAppleLoading,
+  purchaseTicketAppleSuccess,
+  purchaseTicketAppleError,
+  purchaseTicketCardLoading,
+  purchaseTicketCardSuccess,
+  purchaseTicketCardError,
+  getOrderDetailsLoading,
+  getOrderDetailsSuccess,
+  getOrderDetailsError,
+  getUserTicketsLoading,
+  getUserTicketsSuccess,
+  getUserTicketsError,
 }
 
 @freezed
@@ -23,5 +44,9 @@ class YourEventState with _$YourEventState {
     @Default('') String errorMessage,
     List<UserEventModel>? userEventModel,
     UserEventModel? eventDetails,
+    OrderSummaryModel? orderSummary,
+    PaymentModel? paymentModel,
+    OrderDetails? orderDetails,
+    List<PaidTicket>? paidTickets,
   }) = _YourEventState;
 }

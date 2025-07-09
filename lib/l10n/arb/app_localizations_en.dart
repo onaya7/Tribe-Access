@@ -474,4 +474,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get search => 'Search';
+
+  @override
+  String get attend => 'Attend';
+
+  @override
+  String get moreInfo => 'More Info';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get eventInfo => 'Event Info';
+
+  @override
+  String get host => 'Host';
+
+  @override
+  String get location => 'Location';
+
+  @override
+  String get reportAnIssue => 'Report an Issue';
+
+  @override
+  String get orderSummary => 'Order Summary';
+
+  @override
+  String get checkout => 'Checkout';
+
+  @override
+  String get subTotal => 'Subtotal';
+
+  @override
+  String get fees => 'Fees';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get iAccept => 'I accept the';
+
+  @override
+  String get termsOfService => 'TRIBE Terms of Service';
+
+  @override
+  String get pay => 'Pay';
+
+  @override
+  String get orPaywithCard => 'Or pay with card';
+
+  @override
+  String get proceedToPayment => 'Proceed to Payment';
+
+  @override
+  String get orderComplete => 'Order Complete';
+
+  @override
+  String get orderCompleteDesc1 => 'Your order has been successfully completed. Below are the details';
+
+  @override
+  String get orderCompleteDesc2 => 'A confirmation email has been sent to you. You can also find this information in the Your Events tab.';
+
+  @override
+  String get gotoYourEvents => 'Go to Your Events';
+
+  @override
+  String get seeAllTickets => 'See All Tickets';
+
+  @override
+  String get trySearchingForEvents => 'Try searching for events';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get noNotificationsYet => 'No notifications yet';
+
+  @override
+  String get youHaveNoTicketPurchased => 'You have not purchased any tickets yet.';
 }

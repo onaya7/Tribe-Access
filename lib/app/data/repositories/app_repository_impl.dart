@@ -5,7 +5,7 @@ import 'package:tribe/app/domain/repositories/app_repository.dart';
 import 'package:tribe/core/error/failure.dart';
 import 'package:tribe/core/local_data/local_data_storage.dart';
 import 'package:tribe/core/local_data/model/devicedetails_model.dart';
-import 'package:tribe/core/services/firebase/firebasemessaging_service.dart';
+import 'package:tribe/core/services/firebase/messaging/firebasemessaging_service.dart';
 import 'package:tribe/utils/either_safe_runner.dart';
 
 @LazySingleton(as: AppRepository)

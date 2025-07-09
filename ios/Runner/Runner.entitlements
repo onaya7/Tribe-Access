@@ -8,5 +8,14 @@
 	<array>
 		<string>Default</string>
 	</array>
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:wetribe.io</string>
+		<string>applinks:www.wetribe.io</string>
+	</array>
+	<key>com.apple.developer.in-app-payments</key>
+	<array>
+		<string>merchant.tribe.ca</string>
+	</array>
 </dict>
 </plist>

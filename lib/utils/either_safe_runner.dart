@@ -3,8 +3,13 @@ import 'dart:io';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+import 'package:tribe/config/navigators/routes_names.dart';
+import 'package:tribe/core/constants/keys.dart';
 import 'package:tribe/core/error/error.dart';
 import 'package:tribe/core/error/failure.dart';
+import 'package:tribe/core/helpers/ui_helpers.dart';
+import 'package:tribe/core/injections/injection.dart';
+import 'package:tribe/core/local_data/local_data_storage.dart';
 import 'package:tribe/utils/logger.dart';
 
 class EitherSafeRunner {
@@ -15,7 +20,6 @@ class EitherSafeRunner {
       return Right(await safeCallback());
     } catch (e, stackTrace) {
       logger.e('EitherSafeRunner', error: e, stackTrace: stackTrace);
-
       if (e is DioException) {
         final response = e.response;
         if (response?.statusCode == 429) {
@@ -30,10 +34,25 @@ class EitherSafeRunner {
               Failure.serverError('Service Unavailable'),
             );
           }
-          if (response.statusCode == 401 && data['message'] == 'Token has expired') {
+          if (response.statusCode == 401 &&
+              data['message'] == 'Token has expired' &&
+              data['message'] == 'Unauthorized') {
+            await sl<LocalDataStorage>().setIsLoggedIn(value: false);
+            UiHelpers.navigateToPageAndRemoveUntil(
+              // ignore: use_build_context_synchronously
+              Keys.navigatorKey.currentState!.context,
+              RoutesName.onboardingRoute,
+            );
             return const Left(
               Failure.serverError('Session Expired, Please Login'),
             );
+          }
+          final error = response.data['errors'] as List;
+          if (error.isNotEmpty) {
+            final errors = (response.data['errors'] as List).map((e) => e['msg'] as String);
+            final error = errors.join(', ');
+            logger.e('Errors: $error');
+            return Left(Failure.serverError(error));
           }
 
           if (data.isNotEmpty) {
@@ -44,6 +63,7 @@ class EitherSafeRunner {
             );
           }
         }
+
         return const Left(
           Failure.serverError('Server error, please try again'),
         );

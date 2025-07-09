@@ -12,7 +12,7 @@ build_apk() {
 
 # Check if a flavor is provided
 if [ -z "$1" ]; then
-  echo "No flavor specified. Usage: ./build_apk.sh <flavor>"
+  echo "No flavor specified. Usage: ./build_apk.sh <flavor> [mode]"
   exit 1
 fi
 
@@ -33,8 +33,14 @@ case $1 in
     ;;
 esac
 
-# Build the APK for the specified flavor in both debug and release modes
-build_apk $1 $target "debug"
-build_apk $1 $target "release"
+# Set the mode (default to release if not specified)
+mode=${2:-"release"}
+if [[ "$mode" != "debug" && "$mode" != "release" ]]; then
+  echo "Invalid mode specified. Valid modes are: debug, release"
+  exit 1
+fi
+
+# Build the APK for the specified flavor in the specified mode
+build_apk $1 $target $mode
 
 echo "Build process completed."

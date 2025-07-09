@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/components/custom_appbar.dart';
 import 'package:tribe/core/components/custom_button.dart';
 import 'package:tribe/core/components/custom_circularavatar.dart';
@@ -118,7 +119,7 @@ class _EventDetailsViewState extends State<EventDetailsView> {
                           width: 96,
                           height: 36,
                           child: CustomButton(
-                            text: isEventSaved ? 'Saved' : 'Save',
+                            text: isEventSaved ? l10n.saved : l10n.save,
                             textSize: 14,
                             textColor: isEventSaved ? AppColor.black : AppColor.white,
                             hasLeadingIcon: true,
@@ -138,21 +139,22 @@ class _EventDetailsViewState extends State<EventDetailsView> {
                           width: 96,
                           height: 36,
                           child: CustomButton(
-                            text: 'Attend',
+                            text: l10n.attend,
                             textSize: 14,
                             textColor: AppColor.black,
                             borderRadius: 8,
                             backgroundColor: AppColor.white,
-                            onPressed: () {},
-                            // onPressed: () => UiHelpers.navigateToPage(
-                            //   context,
-                            //   RoutesName.orderSummaryRoute,
-                            // ),
+                            onPressed: () => UiHelpers.navigateToPage(
+                              context,
+                              RoutesName.orderSummaryRoute,
+                              pathParameters: {'eventId': widget.eventId},
+                            ),
                           ),
                         ),
                         AppSizes.w(10),
                         CustomRipple(
-                          onTap: () => UiHelpers.onShareWithResult(context, uri: 'https://flutter.dev/'),
+                          onTap: () => UiHelpers.onShareWithResult(context,
+                              uri: 'https://wetribe.io/app/event/${widget.eventId}'),
                           color: AppColor.white,
                           borderRadius: 100,
                           child: Container(
@@ -170,7 +172,7 @@ class _EventDetailsViewState extends State<EventDetailsView> {
                     ),
                     AppSizes.h(32),
                     Text(
-                      'Event Info',
+                      l10n.eventInfo,
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
@@ -191,7 +193,7 @@ class _EventDetailsViewState extends State<EventDetailsView> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Host',
+                              l10n.host,
                               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                     fontSize: 20,
                                     fontWeight: FontWeight.w700,
@@ -229,7 +231,7 @@ class _EventDetailsViewState extends State<EventDetailsView> {
                     else
                       AppSizes.h(32),
                     Text(
-                      'Location',
+                      l10n.location,
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
@@ -261,7 +263,7 @@ class _EventDetailsViewState extends State<EventDetailsView> {
                           Assets.icons.flag.svg(),
                           AppSizes.w(8),
                           Text(
-                            'Report an Issue',
+                            l10n.reportAnIssue,
                             style: Theme.of(context).textTheme.titleSmall?.copyWith(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w400,

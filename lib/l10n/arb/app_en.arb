@@ -647,5 +647,109 @@
   "search": "Search",
   "@search": {
     "description": "Text for the 'Search' button"
+  },
+  "attend": "Attend",
+  "@attend": {
+    "description": "Text for the 'Attend' button"
+  },
+  "moreInfo": "More Info",
+  "@moreInfo": {
+    "description": "Text for the 'More Info' button"
+  },
+  "save" : "Save",
+  "@save": {
+    "description": "Text for the 'Save' button"
+  },
+  "eventInfo": "Event Info",
+  "@eventInfo": {
+    "description": "Text for the 'Event Info' text"
+  },
+  "host" : "Host",
+  "@host": {
+    "description": "Text for the 'Host' text"
+  },
+  "location": "Location",
+  "@location": {
+    "description": "Text for the 'Location' text"
+  },
+  "reportAnIssue": "Report an Issue",
+  "@reportAnIssue": {
+    "description": "Text for the 'Report an Issue' button"
+  },
+  "orderSummary": "Order Summary",
+  "@orderSummary": {
+    "description": "Text for the 'Order Summary' text"
+  },
+  "checkout": "Checkout",
+  "@checkout": {
+    "description": "Text for the 'Checkout' text"
+  },
+  "subTotal": "Subtotal",
+  "@subTotal": {
+    "description": "Text for the 'Subtotal' text"
+  },
+  "fees": "Fees",
+  "@fees": {
+    "description": "Text for the 'Fees' text"
+  },
+  "total": "Total",
+  "@total": {
+    "description": "Text for the 'Total' text"
+  },
+  "iAccept": "I accept the",
+  "@iAccept": {
+    "description": "Text for the 'I accept the' text"
+  },
+  "termsOfService": "TRIBE Terms of Service",
+  "@termsOfService": {
+    "description": "Text for the 'Terms of Service' text"
+  },
+  "pay": "Pay",
+  "@pay": {
+    "description": "Text for the 'Pay' button"
+  },
+  "orPaywithCard": "Or pay with card",
+  "@orPaywithCard": {
+    "description": "Text for the 'Or pay with card' text"
+  },
+  "proceedToPayment": "Proceed to Payment",
+  "@proceedToPayment": {
+    "description": "Text for the 'Proceed to Payment' button"
+  },
+  "orderComplete": "Order Complete",
+  "@orderComplete": {
+    "description": "Text for the 'Order Complete' text"
+  },
+  "orderCompleteDesc1": "Your order has been successfully completed. Below are the details",
+  "@orderCompleteDesc1": {
+    "description": "Description for the 'Order Complete' text"
+  },
+  "orderCompleteDesc2": "A confirmation email has been sent to you. You can also find this information in the Your Events tab.",
+  "@orderCompleteDesc2": {
+    "description": "Description for the 'Order Complete' text"
+  },
+  "gotoYourEvents": "Go to Your Events",
+  "@gotoYourEvents": {
+    "description": "Text for the 'Go to Your Events' button"
+  },
+  "seeAllTickets": "See All Tickets",
+  "@seeAllTickets": {
+    "description": "Text for the 'See All Tickets' text"
+  },
+  "trySearchingForEvents": "Try searching for events",
+  "@trySearchingForEvents": {
+    "description": "Text for the 'Try searching for events' text"
+  },
+  "refresh": "Refresh",
+  "@refresh": {
+    "description": "Text for the 'Refresh' button"
+  },
+  "noNotificationsYet": "No notifications yet",
+  "@noNotificationsYet": {
+    "description": "Text for the 'No notifications yet' text"
+  },
+  "youHaveNoTicketPurchased": "You have not purchased any tickets yet.",
+  "@youHaveNoTicketPurchased": {
+    "description": "Text for the 'You have not purchased any tickets yet.' text"
   }
 }

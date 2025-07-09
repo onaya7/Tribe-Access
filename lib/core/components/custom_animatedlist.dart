@@ -14,7 +14,7 @@ class CustomAnimatedListItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimationConfiguration.staggeredList(
       position: position,
-      duration: const Duration(milliseconds: 300),
+      duration: const Duration(milliseconds: 500),
       child: SlideAnimation(
         verticalOffset: 50,
         child: FadeInAnimation(

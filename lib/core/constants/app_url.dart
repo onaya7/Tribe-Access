@@ -20,12 +20,17 @@ class AppUrl {
   static String getEvent = '/api/v1/events/get-event';
   static String searchEvent = '/api/v1/events/search';
   static String getNotifications = '/api/v1/notification/user';
+  static String getNotificationCount = '/api/v1/notification/user/count';
 
   // YourEvent Endpoints ------------------------------------------------------------
   static String getUserEvents = '/api/v1/events/get-user-events';
   static String getEventDetails = '/api/v1/events/get-event';
-  static String saveEvent = '/api/v1/events/set-user-events';
-  static String unsaveEvent = '/api/v1/events/remove-user-event';
+  static String saveEvent = '/api/v1/events/save-event';
+  static String unsaveEvent = '/api/v1/events/unsave-event';
+  static String getOrderSummary = '/api/v1/order/order-summary';
+  static String purchaseTicket = '/api/v1/payment/purchase-ticket';
+  static String getOrderDetails = '/api/v1/order';
+  static String getUserTickets = '/api/v1/tickets/user';
 
   // Profile Endpoints ------------------------------------------------------------
   static String deletePhoto = '/api/v1/user/delete-user-picture';
