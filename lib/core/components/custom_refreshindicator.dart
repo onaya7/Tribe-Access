@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../constants/app_color.dart';
+import 'package:tribe/core/constants/app_color.dart';
 
 class CustomRefreshIndicator extends StatelessWidget {
   const CustomRefreshIndicator({

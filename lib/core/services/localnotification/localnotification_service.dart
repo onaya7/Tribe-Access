@@ -9,19 +9,20 @@ import 'package:tribe/app/data/models/pushnotification_model.dart';
 import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/constants/env.dart';
 import 'package:tribe/core/constants/keys.dart';
+import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/utils/logger.dart';
-
-import '../../helpers/ui_helpers.dart';
 
 @lazySingleton
 class LocalNotificationServices {
-  static final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+  static final FlutterLocalNotificationsPlugin
+      _flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
   final onClickNotification = BehaviorSubject<String>();
 
   // initialize the local notifications
   Future<void> init() async {
     // initialise the initialization setting for the platorms
-    const initializationSettingsAndroid = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const initializationSettingsAndroid =
+        AndroidInitializationSettings('@mipmap/ic_launcher');
     const initializationSettingsDarwin = DarwinInitializationSettings();
     const initializationSettings = InitializationSettings(
       android: initializationSettingsAndroid,
@@ -31,11 +32,12 @@ class LocalNotificationServices {
     // initialize the plugin
     await _flutterLocalNotificationsPlugin.initialize(initializationSettings,
         onDidReceiveNotificationResponse: onNotificationTap,
-        onDidReceiveBackgroundNotificationResponse: onNotificationTap);
+        onDidReceiveBackgroundNotificationResponse: onNotificationTap,);
 
     // Request permission for receiving push notifications
     await _flutterLocalNotificationsPlugin
-        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+        .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>()
         ?.requestNotificationsPermission();
   }
 
@@ -125,7 +127,6 @@ class LocalNotificationServices {
       importance: Importance.max,
       priority: Priority.high,
       ticker: 'ticker',
-      autoCancel: true,
       timeoutAfter: 30000,
     );
     const iosNotificationDetails = DarwinNotificationDetails(
@@ -133,8 +134,10 @@ class LocalNotificationServices {
       presentBadge: true,
       presentSound: true,
     );
-    final notificationDetails = NotificationDetails(android: androidNotificationDetails, iOS: iosNotificationDetails);
-    const notificationId = 1; // Use a constant ID to ensure only one notification is shown
+    final notificationDetails = NotificationDetails(
+        android: androidNotificationDetails, iOS: iosNotificationDetails,);
+    const notificationId =
+        1; // Use a constant ID to ensure only one notification is shown
 
     await _flutterLocalNotificationsPlugin.show(
       notificationId,
@@ -162,8 +165,10 @@ class LocalNotificationServices {
       priority: Priority.high,
       ticker: 'ticker',
     );
-    final notificationDetails = NotificationDetails(android: androidNotificationDetails);
-    const notificationId = 2; // Use a constant ID to ensure only one notification is shown
+    final notificationDetails =
+        NotificationDetails(android: androidNotificationDetails);
+    const notificationId =
+        2; // Use a constant ID to ensure only one notification is shown
 
     await _flutterLocalNotificationsPlugin.periodicallyShow(
       notificationId,
@@ -178,12 +183,16 @@ class LocalNotificationServices {
 
   // to schedule a local notification
   static Future<void> showScheduleNotification(
-      {required String title, required String body, required String payload, required DateTime scheduledDate}) async {
+      {required String title,
+      required String body,
+      required String payload,
+      required DateTime scheduledDate,}) async {
     final channelId = UiHelpers.generateUniqueId();
     const channelName = 'Schedule Notification';
     const channelDescription = 'This is a schedule notification';
     tz.initializeTimeZones();
-    const notificationId = 3; // Use a constant ID to ensure only one notification is shown
+    const notificationId =
+        3; // Use a constant ID to ensure only one notification is shown
     await _flutterLocalNotificationsPlugin.zonedSchedule(
       notificationId,
       title,
@@ -197,10 +206,9 @@ class LocalNotificationServices {
         importance: Importance.max,
         priority: Priority.high,
         ticker: 'ticker',
-        autoCancel: true,
-      )),
+      ),),
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime,
+      // uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime,
       payload: payload,
       matchDateTimeComponents: DateTimeComponents.dateAndTime,
     );

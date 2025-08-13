@@ -12,7 +12,8 @@ part of 'orderdetails_model.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 OrderDetails _$OrderDetailsFromJson(Map<String, dynamic> json) {
   return _OrderDetails.fromJson(json);
@@ -31,22 +32,29 @@ mixin _$OrderDetails {
   /// Create a copy of OrderDetails
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $OrderDetailsCopyWith<OrderDetails> get copyWith => throw _privateConstructorUsedError;
+  $OrderDetailsCopyWith<OrderDetails> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $OrderDetailsCopyWith<$Res> {
-  factory $OrderDetailsCopyWith(OrderDetails value, $Res Function(OrderDetails) then) =
-      _$OrderDetailsCopyWithImpl<$Res, OrderDetails>;
+  factory $OrderDetailsCopyWith(
+    OrderDetails value,
+    $Res Function(OrderDetails) then,
+  ) = _$OrderDetailsCopyWithImpl<$Res, OrderDetails>;
   @useResult
-  $Res call({@JsonKey(name: 'event') Event? event, @JsonKey(name: 'order') Order? order});
+  $Res call({
+    @JsonKey(name: 'event') Event? event,
+    @JsonKey(name: 'order') Order? order,
+  });
 
   $EventCopyWith<$Res>? get event;
   $OrderCopyWith<$Res>? get order;
 }
 
 /// @nodoc
-class _$OrderDetailsCopyWithImpl<$Res, $Val extends OrderDetails> implements $OrderDetailsCopyWith<$Res> {
+class _$OrderDetailsCopyWithImpl<$Res, $Val extends OrderDetails>
+    implements $OrderDetailsCopyWith<$Res> {
   _$OrderDetailsCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
@@ -58,20 +66,20 @@ class _$OrderDetailsCopyWithImpl<$Res, $Val extends OrderDetails> implements $Or
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? event = freezed,
-    Object? order = freezed,
-  }) {
-    return _then(_value.copyWith(
-      event: freezed == event
-          ? _value.event
-          : event // ignore: cast_nullable_to_non_nullable
-              as Event?,
-      order: freezed == order
-          ? _value.order
-          : order // ignore: cast_nullable_to_non_nullable
-              as Order?,
-    ) as $Val);
+  $Res call({Object? event = freezed, Object? order = freezed}) {
+    return _then(
+      _value.copyWith(
+            event: freezed == event
+                ? _value.event
+                : event // ignore: cast_nullable_to_non_nullable
+                      as Event?,
+            order: freezed == order
+                ? _value.order
+                : order // ignore: cast_nullable_to_non_nullable
+                      as Order?,
+          )
+          as $Val,
+    );
   }
 
   /// Create a copy of OrderDetails
@@ -104,12 +112,18 @@ class _$OrderDetailsCopyWithImpl<$Res, $Val extends OrderDetails> implements $Or
 }
 
 /// @nodoc
-abstract class _$$OrderDetailsImplCopyWith<$Res> implements $OrderDetailsCopyWith<$Res> {
-  factory _$$OrderDetailsImplCopyWith(_$OrderDetailsImpl value, $Res Function(_$OrderDetailsImpl) then) =
-      __$$OrderDetailsImplCopyWithImpl<$Res>;
+abstract class _$$OrderDetailsImplCopyWith<$Res>
+    implements $OrderDetailsCopyWith<$Res> {
+  factory _$$OrderDetailsImplCopyWith(
+    _$OrderDetailsImpl value,
+    $Res Function(_$OrderDetailsImpl) then,
+  ) = __$$OrderDetailsImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({@JsonKey(name: 'event') Event? event, @JsonKey(name: 'order') Order? order});
+  $Res call({
+    @JsonKey(name: 'event') Event? event,
+    @JsonKey(name: 'order') Order? order,
+  });
 
   @override
   $EventCopyWith<$Res>? get event;
@@ -118,38 +132,44 @@ abstract class _$$OrderDetailsImplCopyWith<$Res> implements $OrderDetailsCopyWit
 }
 
 /// @nodoc
-class __$$OrderDetailsImplCopyWithImpl<$Res> extends _$OrderDetailsCopyWithImpl<$Res, _$OrderDetailsImpl>
+class __$$OrderDetailsImplCopyWithImpl<$Res>
+    extends _$OrderDetailsCopyWithImpl<$Res, _$OrderDetailsImpl>
     implements _$$OrderDetailsImplCopyWith<$Res> {
-  __$$OrderDetailsImplCopyWithImpl(_$OrderDetailsImpl _value, $Res Function(_$OrderDetailsImpl) _then)
-      : super(_value, _then);
+  __$$OrderDetailsImplCopyWithImpl(
+    _$OrderDetailsImpl _value,
+    $Res Function(_$OrderDetailsImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of OrderDetails
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? event = freezed,
-    Object? order = freezed,
-  }) {
-    return _then(_$OrderDetailsImpl(
-      event: freezed == event
-          ? _value.event
-          : event // ignore: cast_nullable_to_non_nullable
-              as Event?,
-      order: freezed == order
-          ? _value.order
-          : order // ignore: cast_nullable_to_non_nullable
-              as Order?,
-    ));
+  $Res call({Object? event = freezed, Object? order = freezed}) {
+    return _then(
+      _$OrderDetailsImpl(
+        event: freezed == event
+            ? _value.event
+            : event // ignore: cast_nullable_to_non_nullable
+                  as Event?,
+        order: freezed == order
+            ? _value.order
+            : order // ignore: cast_nullable_to_non_nullable
+                  as Order?,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$OrderDetailsImpl implements _OrderDetails {
-  const _$OrderDetailsImpl({@JsonKey(name: 'event') this.event, @JsonKey(name: 'order') this.order});
+  const _$OrderDetailsImpl({
+    @JsonKey(name: 'event') this.event,
+    @JsonKey(name: 'order') this.order,
+  });
 
-  factory _$OrderDetailsImpl.fromJson(Map<String, dynamic> json) => _$$OrderDetailsImplFromJson(json);
+  factory _$OrderDetailsImpl.fromJson(Map<String, dynamic> json) =>
+      _$$OrderDetailsImplFromJson(json);
 
   @override
   @JsonKey(name: 'event')
@@ -186,17 +206,18 @@ class _$OrderDetailsImpl implements _OrderDetails {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$OrderDetailsImplToJson(
-      this,
-    );
+    return _$$OrderDetailsImplToJson(this);
   }
 }
 
 abstract class _OrderDetails implements OrderDetails {
-  const factory _OrderDetails(
-      {@JsonKey(name: 'event') final Event? event, @JsonKey(name: 'order') final Order? order}) = _$OrderDetailsImpl;
+  const factory _OrderDetails({
+    @JsonKey(name: 'event') final Event? event,
+    @JsonKey(name: 'order') final Order? order,
+  }) = _$OrderDetailsImpl;
 
-  factory _OrderDetails.fromJson(Map<String, dynamic> json) = _$OrderDetailsImpl.fromJson;
+  factory _OrderDetails.fromJson(Map<String, dynamic> json) =
+      _$OrderDetailsImpl.fromJson;
 
   @override
   @JsonKey(name: 'event')
@@ -209,7 +230,8 @@ abstract class _OrderDetails implements OrderDetails {
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$OrderDetailsImplCopyWith<_$OrderDetailsImpl> get copyWith => throw _privateConstructorUsedError;
+  _$$OrderDetailsImplCopyWith<_$OrderDetailsImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 Event _$EventFromJson(Map<String, dynamic> json) {
@@ -238,20 +260,23 @@ mixin _$Event {
 
 /// @nodoc
 abstract class $EventCopyWith<$Res> {
-  factory $EventCopyWith(Event value, $Res Function(Event) then) = _$EventCopyWithImpl<$Res, Event>;
+  factory $EventCopyWith(Event value, $Res Function(Event) then) =
+      _$EventCopyWithImpl<$Res, Event>;
   @useResult
-  $Res call(
-      {@JsonKey(name: 'name') String? name,
-      @JsonKey(name: 'info') String? info,
-      @JsonKey(name: 'timeDate') TimeDate? timeDate,
-      @JsonKey(name: 'address') Address? address});
+  $Res call({
+    @JsonKey(name: 'name') String? name,
+    @JsonKey(name: 'info') String? info,
+    @JsonKey(name: 'timeDate') TimeDate? timeDate,
+    @JsonKey(name: 'address') Address? address,
+  });
 
   $TimeDateCopyWith<$Res>? get timeDate;
   $AddressCopyWith<$Res>? get address;
 }
 
 /// @nodoc
-class _$EventCopyWithImpl<$Res, $Val extends Event> implements $EventCopyWith<$Res> {
+class _$EventCopyWithImpl<$Res, $Val extends Event>
+    implements $EventCopyWith<$Res> {
   _$EventCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
@@ -269,24 +294,27 @@ class _$EventCopyWithImpl<$Res, $Val extends Event> implements $EventCopyWith<$R
     Object? timeDate = freezed,
     Object? address = freezed,
   }) {
-    return _then(_value.copyWith(
-      name: freezed == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String?,
-      info: freezed == info
-          ? _value.info
-          : info // ignore: cast_nullable_to_non_nullable
-              as String?,
-      timeDate: freezed == timeDate
-          ? _value.timeDate
-          : timeDate // ignore: cast_nullable_to_non_nullable
-              as TimeDate?,
-      address: freezed == address
-          ? _value.address
-          : address // ignore: cast_nullable_to_non_nullable
-              as Address?,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            name: freezed == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            info: freezed == info
+                ? _value.info
+                : info // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            timeDate: freezed == timeDate
+                ? _value.timeDate
+                : timeDate // ignore: cast_nullable_to_non_nullable
+                      as TimeDate?,
+            address: freezed == address
+                ? _value.address
+                : address // ignore: cast_nullable_to_non_nullable
+                      as Address?,
+          )
+          as $Val,
+    );
   }
 
   /// Create a copy of Event
@@ -320,14 +348,18 @@ class _$EventCopyWithImpl<$Res, $Val extends Event> implements $EventCopyWith<$R
 
 /// @nodoc
 abstract class _$$EventImplCopyWith<$Res> implements $EventCopyWith<$Res> {
-  factory _$$EventImplCopyWith(_$EventImpl value, $Res Function(_$EventImpl) then) = __$$EventImplCopyWithImpl<$Res>;
+  factory _$$EventImplCopyWith(
+    _$EventImpl value,
+    $Res Function(_$EventImpl) then,
+  ) = __$$EventImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {@JsonKey(name: 'name') String? name,
-      @JsonKey(name: 'info') String? info,
-      @JsonKey(name: 'timeDate') TimeDate? timeDate,
-      @JsonKey(name: 'address') Address? address});
+  $Res call({
+    @JsonKey(name: 'name') String? name,
+    @JsonKey(name: 'info') String? info,
+    @JsonKey(name: 'timeDate') TimeDate? timeDate,
+    @JsonKey(name: 'address') Address? address,
+  });
 
   @override
   $TimeDateCopyWith<$Res>? get timeDate;
@@ -336,9 +368,13 @@ abstract class _$$EventImplCopyWith<$Res> implements $EventCopyWith<$Res> {
 }
 
 /// @nodoc
-class __$$EventImplCopyWithImpl<$Res> extends _$EventCopyWithImpl<$Res, _$EventImpl>
+class __$$EventImplCopyWithImpl<$Res>
+    extends _$EventCopyWithImpl<$Res, _$EventImpl>
     implements _$$EventImplCopyWith<$Res> {
-  __$$EventImplCopyWithImpl(_$EventImpl _value, $Res Function(_$EventImpl) _then) : super(_value, _then);
+  __$$EventImplCopyWithImpl(
+    _$EventImpl _value,
+    $Res Function(_$EventImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of Event
   /// with the given fields replaced by the non-null parameter values.
@@ -350,37 +386,41 @@ class __$$EventImplCopyWithImpl<$Res> extends _$EventCopyWithImpl<$Res, _$EventI
     Object? timeDate = freezed,
     Object? address = freezed,
   }) {
-    return _then(_$EventImpl(
-      name: freezed == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String?,
-      info: freezed == info
-          ? _value.info
-          : info // ignore: cast_nullable_to_non_nullable
-              as String?,
-      timeDate: freezed == timeDate
-          ? _value.timeDate
-          : timeDate // ignore: cast_nullable_to_non_nullable
-              as TimeDate?,
-      address: freezed == address
-          ? _value.address
-          : address // ignore: cast_nullable_to_non_nullable
-              as Address?,
-    ));
+    return _then(
+      _$EventImpl(
+        name: freezed == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        info: freezed == info
+            ? _value.info
+            : info // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        timeDate: freezed == timeDate
+            ? _value.timeDate
+            : timeDate // ignore: cast_nullable_to_non_nullable
+                  as TimeDate?,
+        address: freezed == address
+            ? _value.address
+            : address // ignore: cast_nullable_to_non_nullable
+                  as Address?,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$EventImpl implements _Event {
-  const _$EventImpl(
-      {@JsonKey(name: 'name') this.name,
-      @JsonKey(name: 'info') this.info,
-      @JsonKey(name: 'timeDate') this.timeDate,
-      @JsonKey(name: 'address') this.address});
+  const _$EventImpl({
+    @JsonKey(name: 'name') this.name,
+    @JsonKey(name: 'info') this.info,
+    @JsonKey(name: 'timeDate') this.timeDate,
+    @JsonKey(name: 'address') this.address,
+  });
 
-  factory _$EventImpl.fromJson(Map<String, dynamic> json) => _$$EventImplFromJson(json);
+  factory _$EventImpl.fromJson(Map<String, dynamic> json) =>
+      _$$EventImplFromJson(json);
 
   @override
   @JsonKey(name: 'name')
@@ -407,7 +447,8 @@ class _$EventImpl implements _Event {
             other is _$EventImpl &&
             (identical(other.name, name) || other.name == name) &&
             (identical(other.info, info) || other.info == info) &&
-            (identical(other.timeDate, timeDate) || other.timeDate == timeDate) &&
+            (identical(other.timeDate, timeDate) ||
+                other.timeDate == timeDate) &&
             (identical(other.address, address) || other.address == address));
   }
 
@@ -420,22 +461,22 @@ class _$EventImpl implements _Event {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$EventImplCopyWith<_$EventImpl> get copyWith => __$$EventImplCopyWithImpl<_$EventImpl>(this, _$identity);
+  _$$EventImplCopyWith<_$EventImpl> get copyWith =>
+      __$$EventImplCopyWithImpl<_$EventImpl>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$EventImplToJson(
-      this,
-    );
+    return _$$EventImplToJson(this);
   }
 }
 
 abstract class _Event implements Event {
-  const factory _Event(
-      {@JsonKey(name: 'name') final String? name,
-      @JsonKey(name: 'info') final String? info,
-      @JsonKey(name: 'timeDate') final TimeDate? timeDate,
-      @JsonKey(name: 'address') final Address? address}) = _$EventImpl;
+  const factory _Event({
+    @JsonKey(name: 'name') final String? name,
+    @JsonKey(name: 'info') final String? info,
+    @JsonKey(name: 'timeDate') final TimeDate? timeDate,
+    @JsonKey(name: 'address') final Address? address,
+  }) = _$EventImpl;
 
   factory _Event.fromJson(Map<String, dynamic> json) = _$EventImpl.fromJson;
 
@@ -456,7 +497,8 @@ abstract class _Event implements Event {
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$EventImplCopyWith<_$EventImpl> get copyWith => throw _privateConstructorUsedError;
+  _$$EventImplCopyWith<_$EventImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 Address _$AddressFromJson(Map<String, dynamic> json) {
@@ -485,17 +527,20 @@ mixin _$Address {
 
 /// @nodoc
 abstract class $AddressCopyWith<$Res> {
-  factory $AddressCopyWith(Address value, $Res Function(Address) then) = _$AddressCopyWithImpl<$Res, Address>;
+  factory $AddressCopyWith(Address value, $Res Function(Address) then) =
+      _$AddressCopyWithImpl<$Res, Address>;
   @useResult
-  $Res call(
-      {@JsonKey(name: 'type') String? type,
-      @JsonKey(name: 'coordinates') List<double>? coordinates,
-      @JsonKey(name: 'address') String? address,
-      @JsonKey(name: 'placeName') String? placeName});
+  $Res call({
+    @JsonKey(name: 'type') String? type,
+    @JsonKey(name: 'coordinates') List<double>? coordinates,
+    @JsonKey(name: 'address') String? address,
+    @JsonKey(name: 'placeName') String? placeName,
+  });
 }
 
 /// @nodoc
-class _$AddressCopyWithImpl<$Res, $Val extends Address> implements $AddressCopyWith<$Res> {
+class _$AddressCopyWithImpl<$Res, $Val extends Address>
+    implements $AddressCopyWith<$Res> {
   _$AddressCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
@@ -513,44 +558,54 @@ class _$AddressCopyWithImpl<$Res, $Val extends Address> implements $AddressCopyW
     Object? address = freezed,
     Object? placeName = freezed,
   }) {
-    return _then(_value.copyWith(
-      type: freezed == type
-          ? _value.type
-          : type // ignore: cast_nullable_to_non_nullable
-              as String?,
-      coordinates: freezed == coordinates
-          ? _value.coordinates
-          : coordinates // ignore: cast_nullable_to_non_nullable
-              as List<double>?,
-      address: freezed == address
-          ? _value.address
-          : address // ignore: cast_nullable_to_non_nullable
-              as String?,
-      placeName: freezed == placeName
-          ? _value.placeName
-          : placeName // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            type: freezed == type
+                ? _value.type
+                : type // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            coordinates: freezed == coordinates
+                ? _value.coordinates
+                : coordinates // ignore: cast_nullable_to_non_nullable
+                      as List<double>?,
+            address: freezed == address
+                ? _value.address
+                : address // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            placeName: freezed == placeName
+                ? _value.placeName
+                : placeName // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
   }
 }
 
 /// @nodoc
 abstract class _$$AddressImplCopyWith<$Res> implements $AddressCopyWith<$Res> {
-  factory _$$AddressImplCopyWith(_$AddressImpl value, $Res Function(_$AddressImpl) then) =
-      __$$AddressImplCopyWithImpl<$Res>;
+  factory _$$AddressImplCopyWith(
+    _$AddressImpl value,
+    $Res Function(_$AddressImpl) then,
+  ) = __$$AddressImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {@JsonKey(name: 'type') String? type,
-      @JsonKey(name: 'coordinates') List<double>? coordinates,
-      @JsonKey(name: 'address') String? address,
-      @JsonKey(name: 'placeName') String? placeName});
+  $Res call({
+    @JsonKey(name: 'type') String? type,
+    @JsonKey(name: 'coordinates') List<double>? coordinates,
+    @JsonKey(name: 'address') String? address,
+    @JsonKey(name: 'placeName') String? placeName,
+  });
 }
 
 /// @nodoc
-class __$$AddressImplCopyWithImpl<$Res> extends _$AddressCopyWithImpl<$Res, _$AddressImpl>
+class __$$AddressImplCopyWithImpl<$Res>
+    extends _$AddressCopyWithImpl<$Res, _$AddressImpl>
     implements _$$AddressImplCopyWith<$Res> {
-  __$$AddressImplCopyWithImpl(_$AddressImpl _value, $Res Function(_$AddressImpl) _then) : super(_value, _then);
+  __$$AddressImplCopyWithImpl(
+    _$AddressImpl _value,
+    $Res Function(_$AddressImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of Address
   /// with the given fields replaced by the non-null parameter values.
@@ -562,38 +617,41 @@ class __$$AddressImplCopyWithImpl<$Res> extends _$AddressCopyWithImpl<$Res, _$Ad
     Object? address = freezed,
     Object? placeName = freezed,
   }) {
-    return _then(_$AddressImpl(
-      type: freezed == type
-          ? _value.type
-          : type // ignore: cast_nullable_to_non_nullable
-              as String?,
-      coordinates: freezed == coordinates
-          ? _value._coordinates
-          : coordinates // ignore: cast_nullable_to_non_nullable
-              as List<double>?,
-      address: freezed == address
-          ? _value.address
-          : address // ignore: cast_nullable_to_non_nullable
-              as String?,
-      placeName: freezed == placeName
-          ? _value.placeName
-          : placeName // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ));
+    return _then(
+      _$AddressImpl(
+        type: freezed == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        coordinates: freezed == coordinates
+            ? _value._coordinates
+            : coordinates // ignore: cast_nullable_to_non_nullable
+                  as List<double>?,
+        address: freezed == address
+            ? _value.address
+            : address // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        placeName: freezed == placeName
+            ? _value.placeName
+            : placeName // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$AddressImpl implements _Address {
-  const _$AddressImpl(
-      {@JsonKey(name: 'type') this.type,
-      @JsonKey(name: 'coordinates') final List<double>? coordinates,
-      @JsonKey(name: 'address') this.address,
-      @JsonKey(name: 'placeName') this.placeName})
-      : _coordinates = coordinates;
+  const _$AddressImpl({
+    @JsonKey(name: 'type') this.type,
+    @JsonKey(name: 'coordinates') final List<double>? coordinates,
+    @JsonKey(name: 'address') this.address,
+    @JsonKey(name: 'placeName') this.placeName,
+  }) : _coordinates = coordinates;
 
-  factory _$AddressImpl.fromJson(Map<String, dynamic> json) => _$$AddressImplFromJson(json);
+  factory _$AddressImpl.fromJson(Map<String, dynamic> json) =>
+      _$$AddressImplFromJson(json);
 
   @override
   @JsonKey(name: 'type')
@@ -627,37 +685,46 @@ class _$AddressImpl implements _Address {
         (other.runtimeType == runtimeType &&
             other is _$AddressImpl &&
             (identical(other.type, type) || other.type == type) &&
-            const DeepCollectionEquality().equals(other._coordinates, _coordinates) &&
+            const DeepCollectionEquality().equals(
+              other._coordinates,
+              _coordinates,
+            ) &&
             (identical(other.address, address) || other.address == address) &&
-            (identical(other.placeName, placeName) || other.placeName == placeName));
+            (identical(other.placeName, placeName) ||
+                other.placeName == placeName));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, type, const DeepCollectionEquality().hash(_coordinates), address, placeName);
+  int get hashCode => Object.hash(
+    runtimeType,
+    type,
+    const DeepCollectionEquality().hash(_coordinates),
+    address,
+    placeName,
+  );
 
   /// Create a copy of Address
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$AddressImplCopyWith<_$AddressImpl> get copyWith => __$$AddressImplCopyWithImpl<_$AddressImpl>(this, _$identity);
+  _$$AddressImplCopyWith<_$AddressImpl> get copyWith =>
+      __$$AddressImplCopyWithImpl<_$AddressImpl>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$AddressImplToJson(
-      this,
-    );
+    return _$$AddressImplToJson(this);
   }
 }
 
 abstract class _Address implements Address {
-  const factory _Address(
-      {@JsonKey(name: 'type') final String? type,
-      @JsonKey(name: 'coordinates') final List<double>? coordinates,
-      @JsonKey(name: 'address') final String? address,
-      @JsonKey(name: 'placeName') final String? placeName}) = _$AddressImpl;
+  const factory _Address({
+    @JsonKey(name: 'type') final String? type,
+    @JsonKey(name: 'coordinates') final List<double>? coordinates,
+    @JsonKey(name: 'address') final String? address,
+    @JsonKey(name: 'placeName') final String? placeName,
+  }) = _$AddressImpl;
 
   factory _Address.fromJson(Map<String, dynamic> json) = _$AddressImpl.fromJson;
 
@@ -678,7 +745,8 @@ abstract class _Address implements Address {
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$AddressImplCopyWith<_$AddressImpl> get copyWith => throw _privateConstructorUsedError;
+  _$$AddressImplCopyWith<_$AddressImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 TimeDate _$TimeDateFromJson(Map<String, dynamic> json) {
@@ -698,18 +766,24 @@ mixin _$TimeDate {
   /// Create a copy of TimeDate
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $TimeDateCopyWith<TimeDate> get copyWith => throw _privateConstructorUsedError;
+  $TimeDateCopyWith<TimeDate> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $TimeDateCopyWith<$Res> {
-  factory $TimeDateCopyWith(TimeDate value, $Res Function(TimeDate) then) = _$TimeDateCopyWithImpl<$Res, TimeDate>;
+  factory $TimeDateCopyWith(TimeDate value, $Res Function(TimeDate) then) =
+      _$TimeDateCopyWithImpl<$Res, TimeDate>;
   @useResult
-  $Res call({@JsonKey(name: 'start') DateTime? start, @JsonKey(name: 'end') DateTime? end});
+  $Res call({
+    @JsonKey(name: 'start') DateTime? start,
+    @JsonKey(name: 'end') DateTime? end,
+  });
 }
 
 /// @nodoc
-class _$TimeDateCopyWithImpl<$Res, $Val extends TimeDate> implements $TimeDateCopyWith<$Res> {
+class _$TimeDateCopyWithImpl<$Res, $Val extends TimeDate>
+    implements $TimeDateCopyWith<$Res> {
   _$TimeDateCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
@@ -721,64 +795,77 @@ class _$TimeDateCopyWithImpl<$Res, $Val extends TimeDate> implements $TimeDateCo
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? start = freezed,
-    Object? end = freezed,
-  }) {
-    return _then(_value.copyWith(
-      start: freezed == start
-          ? _value.start
-          : start // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-      end: freezed == end
-          ? _value.end
-          : end // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-    ) as $Val);
+  $Res call({Object? start = freezed, Object? end = freezed}) {
+    return _then(
+      _value.copyWith(
+            start: freezed == start
+                ? _value.start
+                : start // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            end: freezed == end
+                ? _value.end
+                : end // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+          )
+          as $Val,
+    );
   }
 }
 
 /// @nodoc
-abstract class _$$TimeDateImplCopyWith<$Res> implements $TimeDateCopyWith<$Res> {
-  factory _$$TimeDateImplCopyWith(_$TimeDateImpl value, $Res Function(_$TimeDateImpl) then) =
-      __$$TimeDateImplCopyWithImpl<$Res>;
+abstract class _$$TimeDateImplCopyWith<$Res>
+    implements $TimeDateCopyWith<$Res> {
+  factory _$$TimeDateImplCopyWith(
+    _$TimeDateImpl value,
+    $Res Function(_$TimeDateImpl) then,
+  ) = __$$TimeDateImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({@JsonKey(name: 'start') DateTime? start, @JsonKey(name: 'end') DateTime? end});
+  $Res call({
+    @JsonKey(name: 'start') DateTime? start,
+    @JsonKey(name: 'end') DateTime? end,
+  });
 }
 
 /// @nodoc
-class __$$TimeDateImplCopyWithImpl<$Res> extends _$TimeDateCopyWithImpl<$Res, _$TimeDateImpl>
+class __$$TimeDateImplCopyWithImpl<$Res>
+    extends _$TimeDateCopyWithImpl<$Res, _$TimeDateImpl>
     implements _$$TimeDateImplCopyWith<$Res> {
-  __$$TimeDateImplCopyWithImpl(_$TimeDateImpl _value, $Res Function(_$TimeDateImpl) _then) : super(_value, _then);
+  __$$TimeDateImplCopyWithImpl(
+    _$TimeDateImpl _value,
+    $Res Function(_$TimeDateImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of TimeDate
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? start = freezed,
-    Object? end = freezed,
-  }) {
-    return _then(_$TimeDateImpl(
-      start: freezed == start
-          ? _value.start
-          : start // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-      end: freezed == end
-          ? _value.end
-          : end // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-    ));
+  $Res call({Object? start = freezed, Object? end = freezed}) {
+    return _then(
+      _$TimeDateImpl(
+        start: freezed == start
+            ? _value.start
+            : start // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        end: freezed == end
+            ? _value.end
+            : end // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$TimeDateImpl implements _TimeDate {
-  const _$TimeDateImpl({@JsonKey(name: 'start') this.start, @JsonKey(name: 'end') this.end});
+  const _$TimeDateImpl({
+    @JsonKey(name: 'start') this.start,
+    @JsonKey(name: 'end') this.end,
+  });
 
-  factory _$TimeDateImpl.fromJson(Map<String, dynamic> json) => _$$TimeDateImplFromJson(json);
+  factory _$TimeDateImpl.fromJson(Map<String, dynamic> json) =>
+      _$$TimeDateImplFromJson(json);
 
   @override
   @JsonKey(name: 'start')
@@ -815,17 +902,18 @@ class _$TimeDateImpl implements _TimeDate {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$TimeDateImplToJson(
-      this,
-    );
+    return _$$TimeDateImplToJson(this);
   }
 }
 
 abstract class _TimeDate implements TimeDate {
-  const factory _TimeDate({@JsonKey(name: 'start') final DateTime? start, @JsonKey(name: 'end') final DateTime? end}) =
-      _$TimeDateImpl;
+  const factory _TimeDate({
+    @JsonKey(name: 'start') final DateTime? start,
+    @JsonKey(name: 'end') final DateTime? end,
+  }) = _$TimeDateImpl;
 
-  factory _TimeDate.fromJson(Map<String, dynamic> json) = _$TimeDateImpl.fromJson;
+  factory _TimeDate.fromJson(Map<String, dynamic> json) =
+      _$TimeDateImpl.fromJson;
 
   @override
   @JsonKey(name: 'start')
@@ -838,7 +926,8 @@ abstract class _TimeDate implements TimeDate {
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$TimeDateImplCopyWith<_$TimeDateImpl> get copyWith => throw _privateConstructorUsedError;
+  _$$TimeDateImplCopyWith<_$TimeDateImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 Order _$OrderFromJson(Map<String, dynamic> json) {
@@ -869,18 +958,21 @@ mixin _$Order {
 
 /// @nodoc
 abstract class $OrderCopyWith<$Res> {
-  factory $OrderCopyWith(Order value, $Res Function(Order) then) = _$OrderCopyWithImpl<$Res, Order>;
+  factory $OrderCopyWith(Order value, $Res Function(Order) then) =
+      _$OrderCopyWithImpl<$Res, Order>;
   @useResult
-  $Res call(
-      {@JsonKey(name: 'id') String? id,
-      @JsonKey(name: 'purchaseDate') String? purchaseDate,
-      @JsonKey(name: 'tickets') List<Ticket>? tickets,
-      @JsonKey(name: 'totalAmount') int? totalAmount,
-      @JsonKey(name: 'platformFee') int? platformFee});
+  $Res call({
+    @JsonKey(name: 'id') String? id,
+    @JsonKey(name: 'purchaseDate') String? purchaseDate,
+    @JsonKey(name: 'tickets') List<Ticket>? tickets,
+    @JsonKey(name: 'totalAmount') int? totalAmount,
+    @JsonKey(name: 'platformFee') int? platformFee,
+  });
 }
 
 /// @nodoc
-class _$OrderCopyWithImpl<$Res, $Val extends Order> implements $OrderCopyWith<$Res> {
+class _$OrderCopyWithImpl<$Res, $Val extends Order>
+    implements $OrderCopyWith<$Res> {
   _$OrderCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
@@ -899,48 +991,59 @@ class _$OrderCopyWithImpl<$Res, $Val extends Order> implements $OrderCopyWith<$R
     Object? totalAmount = freezed,
     Object? platformFee = freezed,
   }) {
-    return _then(_value.copyWith(
-      id: freezed == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String?,
-      purchaseDate: freezed == purchaseDate
-          ? _value.purchaseDate
-          : purchaseDate // ignore: cast_nullable_to_non_nullable
-              as String?,
-      tickets: freezed == tickets
-          ? _value.tickets
-          : tickets // ignore: cast_nullable_to_non_nullable
-              as List<Ticket>?,
-      totalAmount: freezed == totalAmount
-          ? _value.totalAmount
-          : totalAmount // ignore: cast_nullable_to_non_nullable
-              as int?,
-      platformFee: freezed == platformFee
-          ? _value.platformFee
-          : platformFee // ignore: cast_nullable_to_non_nullable
-              as int?,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            id: freezed == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            purchaseDate: freezed == purchaseDate
+                ? _value.purchaseDate
+                : purchaseDate // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            tickets: freezed == tickets
+                ? _value.tickets
+                : tickets // ignore: cast_nullable_to_non_nullable
+                      as List<Ticket>?,
+            totalAmount: freezed == totalAmount
+                ? _value.totalAmount
+                : totalAmount // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            platformFee: freezed == platformFee
+                ? _value.platformFee
+                : platformFee // ignore: cast_nullable_to_non_nullable
+                      as int?,
+          )
+          as $Val,
+    );
   }
 }
 
 /// @nodoc
 abstract class _$$OrderImplCopyWith<$Res> implements $OrderCopyWith<$Res> {
-  factory _$$OrderImplCopyWith(_$OrderImpl value, $Res Function(_$OrderImpl) then) = __$$OrderImplCopyWithImpl<$Res>;
+  factory _$$OrderImplCopyWith(
+    _$OrderImpl value,
+    $Res Function(_$OrderImpl) then,
+  ) = __$$OrderImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {@JsonKey(name: 'id') String? id,
-      @JsonKey(name: 'purchaseDate') String? purchaseDate,
-      @JsonKey(name: 'tickets') List<Ticket>? tickets,
-      @JsonKey(name: 'totalAmount') int? totalAmount,
-      @JsonKey(name: 'platformFee') int? platformFee});
+  $Res call({
+    @JsonKey(name: 'id') String? id,
+    @JsonKey(name: 'purchaseDate') String? purchaseDate,
+    @JsonKey(name: 'tickets') List<Ticket>? tickets,
+    @JsonKey(name: 'totalAmount') int? totalAmount,
+    @JsonKey(name: 'platformFee') int? platformFee,
+  });
 }
 
 /// @nodoc
-class __$$OrderImplCopyWithImpl<$Res> extends _$OrderCopyWithImpl<$Res, _$OrderImpl>
+class __$$OrderImplCopyWithImpl<$Res>
+    extends _$OrderCopyWithImpl<$Res, _$OrderImpl>
     implements _$$OrderImplCopyWith<$Res> {
-  __$$OrderImplCopyWithImpl(_$OrderImpl _value, $Res Function(_$OrderImpl) _then) : super(_value, _then);
+  __$$OrderImplCopyWithImpl(
+    _$OrderImpl _value,
+    $Res Function(_$OrderImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of Order
   /// with the given fields replaced by the non-null parameter values.
@@ -953,43 +1056,46 @@ class __$$OrderImplCopyWithImpl<$Res> extends _$OrderCopyWithImpl<$Res, _$OrderI
     Object? totalAmount = freezed,
     Object? platformFee = freezed,
   }) {
-    return _then(_$OrderImpl(
-      id: freezed == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String?,
-      purchaseDate: freezed == purchaseDate
-          ? _value.purchaseDate
-          : purchaseDate // ignore: cast_nullable_to_non_nullable
-              as String?,
-      tickets: freezed == tickets
-          ? _value._tickets
-          : tickets // ignore: cast_nullable_to_non_nullable
-              as List<Ticket>?,
-      totalAmount: freezed == totalAmount
-          ? _value.totalAmount
-          : totalAmount // ignore: cast_nullable_to_non_nullable
-              as int?,
-      platformFee: freezed == platformFee
-          ? _value.platformFee
-          : platformFee // ignore: cast_nullable_to_non_nullable
-              as int?,
-    ));
+    return _then(
+      _$OrderImpl(
+        id: freezed == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        purchaseDate: freezed == purchaseDate
+            ? _value.purchaseDate
+            : purchaseDate // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        tickets: freezed == tickets
+            ? _value._tickets
+            : tickets // ignore: cast_nullable_to_non_nullable
+                  as List<Ticket>?,
+        totalAmount: freezed == totalAmount
+            ? _value.totalAmount
+            : totalAmount // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        platformFee: freezed == platformFee
+            ? _value.platformFee
+            : platformFee // ignore: cast_nullable_to_non_nullable
+                  as int?,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$OrderImpl implements _Order {
-  const _$OrderImpl(
-      {@JsonKey(name: 'id') this.id,
-      @JsonKey(name: 'purchaseDate') this.purchaseDate,
-      @JsonKey(name: 'tickets') final List<Ticket>? tickets,
-      @JsonKey(name: 'totalAmount') this.totalAmount,
-      @JsonKey(name: 'platformFee') this.platformFee})
-      : _tickets = tickets;
+  const _$OrderImpl({
+    @JsonKey(name: 'id') this.id,
+    @JsonKey(name: 'purchaseDate') this.purchaseDate,
+    @JsonKey(name: 'tickets') final List<Ticket>? tickets,
+    @JsonKey(name: 'totalAmount') this.totalAmount,
+    @JsonKey(name: 'platformFee') this.platformFee,
+  }) : _tickets = tickets;
 
-  factory _$OrderImpl.fromJson(Map<String, dynamic> json) => _$$OrderImplFromJson(json);
+  factory _$OrderImpl.fromJson(Map<String, dynamic> json) =>
+      _$$OrderImplFromJson(json);
 
   @override
   @JsonKey(name: 'id')
@@ -1026,39 +1132,48 @@ class _$OrderImpl implements _Order {
         (other.runtimeType == runtimeType &&
             other is _$OrderImpl &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.purchaseDate, purchaseDate) || other.purchaseDate == purchaseDate) &&
+            (identical(other.purchaseDate, purchaseDate) ||
+                other.purchaseDate == purchaseDate) &&
             const DeepCollectionEquality().equals(other._tickets, _tickets) &&
-            (identical(other.totalAmount, totalAmount) || other.totalAmount == totalAmount) &&
-            (identical(other.platformFee, platformFee) || other.platformFee == platformFee));
+            (identical(other.totalAmount, totalAmount) ||
+                other.totalAmount == totalAmount) &&
+            (identical(other.platformFee, platformFee) ||
+                other.platformFee == platformFee));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(
-      runtimeType, id, purchaseDate, const DeepCollectionEquality().hash(_tickets), totalAmount, platformFee);
+    runtimeType,
+    id,
+    purchaseDate,
+    const DeepCollectionEquality().hash(_tickets),
+    totalAmount,
+    platformFee,
+  );
 
   /// Create a copy of Order
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$OrderImplCopyWith<_$OrderImpl> get copyWith => __$$OrderImplCopyWithImpl<_$OrderImpl>(this, _$identity);
+  _$$OrderImplCopyWith<_$OrderImpl> get copyWith =>
+      __$$OrderImplCopyWithImpl<_$OrderImpl>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$OrderImplToJson(
-      this,
-    );
+    return _$$OrderImplToJson(this);
   }
 }
 
 abstract class _Order implements Order {
-  const factory _Order(
-      {@JsonKey(name: 'id') final String? id,
-      @JsonKey(name: 'purchaseDate') final String? purchaseDate,
-      @JsonKey(name: 'tickets') final List<Ticket>? tickets,
-      @JsonKey(name: 'totalAmount') final int? totalAmount,
-      @JsonKey(name: 'platformFee') final int? platformFee}) = _$OrderImpl;
+  const factory _Order({
+    @JsonKey(name: 'id') final String? id,
+    @JsonKey(name: 'purchaseDate') final String? purchaseDate,
+    @JsonKey(name: 'tickets') final List<Ticket>? tickets,
+    @JsonKey(name: 'totalAmount') final int? totalAmount,
+    @JsonKey(name: 'platformFee') final int? platformFee,
+  }) = _$OrderImpl;
 
   factory _Order.fromJson(Map<String, dynamic> json) = _$OrderImpl.fromJson;
 
@@ -1082,7 +1197,8 @@ abstract class _Order implements Order {
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$OrderImplCopyWith<_$OrderImpl> get copyWith => throw _privateConstructorUsedError;
+  _$$OrderImplCopyWith<_$OrderImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 Ticket _$TicketFromJson(Map<String, dynamic> json) {
@@ -1109,18 +1225,21 @@ mixin _$Ticket {
 
 /// @nodoc
 abstract class $TicketCopyWith<$Res> {
-  factory $TicketCopyWith(Ticket value, $Res Function(Ticket) then) = _$TicketCopyWithImpl<$Res, Ticket>;
+  factory $TicketCopyWith(Ticket value, $Res Function(Ticket) then) =
+      _$TicketCopyWithImpl<$Res, Ticket>;
   @useResult
-  $Res call(
-      {@JsonKey(name: 'ticketId') TicketId? ticketId,
-      @JsonKey(name: 'quantity') int? quantity,
-      @JsonKey(name: 'price') int? price});
+  $Res call({
+    @JsonKey(name: 'ticketId') TicketId? ticketId,
+    @JsonKey(name: 'quantity') int? quantity,
+    @JsonKey(name: 'price') int? price,
+  });
 
   $TicketIdCopyWith<$Res>? get ticketId;
 }
 
 /// @nodoc
-class _$TicketCopyWithImpl<$Res, $Val extends Ticket> implements $TicketCopyWith<$Res> {
+class _$TicketCopyWithImpl<$Res, $Val extends Ticket>
+    implements $TicketCopyWith<$Res> {
   _$TicketCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
@@ -1137,20 +1256,23 @@ class _$TicketCopyWithImpl<$Res, $Val extends Ticket> implements $TicketCopyWith
     Object? quantity = freezed,
     Object? price = freezed,
   }) {
-    return _then(_value.copyWith(
-      ticketId: freezed == ticketId
-          ? _value.ticketId
-          : ticketId // ignore: cast_nullable_to_non_nullable
-              as TicketId?,
-      quantity: freezed == quantity
-          ? _value.quantity
-          : quantity // ignore: cast_nullable_to_non_nullable
-              as int?,
-      price: freezed == price
-          ? _value.price
-          : price // ignore: cast_nullable_to_non_nullable
-              as int?,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            ticketId: freezed == ticketId
+                ? _value.ticketId
+                : ticketId // ignore: cast_nullable_to_non_nullable
+                      as TicketId?,
+            quantity: freezed == quantity
+                ? _value.quantity
+                : quantity // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            price: freezed == price
+                ? _value.price
+                : price // ignore: cast_nullable_to_non_nullable
+                      as int?,
+          )
+          as $Val,
+    );
   }
 
   /// Create a copy of Ticket
@@ -1170,23 +1292,30 @@ class _$TicketCopyWithImpl<$Res, $Val extends Ticket> implements $TicketCopyWith
 
 /// @nodoc
 abstract class _$$TicketImplCopyWith<$Res> implements $TicketCopyWith<$Res> {
-  factory _$$TicketImplCopyWith(_$TicketImpl value, $Res Function(_$TicketImpl) then) =
-      __$$TicketImplCopyWithImpl<$Res>;
+  factory _$$TicketImplCopyWith(
+    _$TicketImpl value,
+    $Res Function(_$TicketImpl) then,
+  ) = __$$TicketImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {@JsonKey(name: 'ticketId') TicketId? ticketId,
-      @JsonKey(name: 'quantity') int? quantity,
-      @JsonKey(name: 'price') int? price});
+  $Res call({
+    @JsonKey(name: 'ticketId') TicketId? ticketId,
+    @JsonKey(name: 'quantity') int? quantity,
+    @JsonKey(name: 'price') int? price,
+  });
 
   @override
   $TicketIdCopyWith<$Res>? get ticketId;
 }
 
 /// @nodoc
-class __$$TicketImplCopyWithImpl<$Res> extends _$TicketCopyWithImpl<$Res, _$TicketImpl>
+class __$$TicketImplCopyWithImpl<$Res>
+    extends _$TicketCopyWithImpl<$Res, _$TicketImpl>
     implements _$$TicketImplCopyWith<$Res> {
-  __$$TicketImplCopyWithImpl(_$TicketImpl _value, $Res Function(_$TicketImpl) _then) : super(_value, _then);
+  __$$TicketImplCopyWithImpl(
+    _$TicketImpl _value,
+    $Res Function(_$TicketImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of Ticket
   /// with the given fields replaced by the non-null parameter values.
@@ -1197,32 +1326,36 @@ class __$$TicketImplCopyWithImpl<$Res> extends _$TicketCopyWithImpl<$Res, _$Tick
     Object? quantity = freezed,
     Object? price = freezed,
   }) {
-    return _then(_$TicketImpl(
-      ticketId: freezed == ticketId
-          ? _value.ticketId
-          : ticketId // ignore: cast_nullable_to_non_nullable
-              as TicketId?,
-      quantity: freezed == quantity
-          ? _value.quantity
-          : quantity // ignore: cast_nullable_to_non_nullable
-              as int?,
-      price: freezed == price
-          ? _value.price
-          : price // ignore: cast_nullable_to_non_nullable
-              as int?,
-    ));
+    return _then(
+      _$TicketImpl(
+        ticketId: freezed == ticketId
+            ? _value.ticketId
+            : ticketId // ignore: cast_nullable_to_non_nullable
+                  as TicketId?,
+        quantity: freezed == quantity
+            ? _value.quantity
+            : quantity // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        price: freezed == price
+            ? _value.price
+            : price // ignore: cast_nullable_to_non_nullable
+                  as int?,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$TicketImpl implements _Ticket {
-  const _$TicketImpl(
-      {@JsonKey(name: 'ticketId') this.ticketId,
-      @JsonKey(name: 'quantity') this.quantity,
-      @JsonKey(name: 'price') this.price});
+  const _$TicketImpl({
+    @JsonKey(name: 'ticketId') this.ticketId,
+    @JsonKey(name: 'quantity') this.quantity,
+    @JsonKey(name: 'price') this.price,
+  });
 
-  factory _$TicketImpl.fromJson(Map<String, dynamic> json) => _$$TicketImplFromJson(json);
+  factory _$TicketImpl.fromJson(Map<String, dynamic> json) =>
+      _$$TicketImplFromJson(json);
 
   @override
   @JsonKey(name: 'ticketId')
@@ -1244,8 +1377,10 @@ class _$TicketImpl implements _Ticket {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$TicketImpl &&
-            (identical(other.ticketId, ticketId) || other.ticketId == ticketId) &&
-            (identical(other.quantity, quantity) || other.quantity == quantity) &&
+            (identical(other.ticketId, ticketId) ||
+                other.ticketId == ticketId) &&
+            (identical(other.quantity, quantity) ||
+                other.quantity == quantity) &&
             (identical(other.price, price) || other.price == price));
   }
 
@@ -1258,21 +1393,21 @@ class _$TicketImpl implements _Ticket {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$TicketImplCopyWith<_$TicketImpl> get copyWith => __$$TicketImplCopyWithImpl<_$TicketImpl>(this, _$identity);
+  _$$TicketImplCopyWith<_$TicketImpl> get copyWith =>
+      __$$TicketImplCopyWithImpl<_$TicketImpl>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$TicketImplToJson(
-      this,
-    );
+    return _$$TicketImplToJson(this);
   }
 }
 
 abstract class _Ticket implements Ticket {
-  const factory _Ticket(
-      {@JsonKey(name: 'ticketId') final TicketId? ticketId,
-      @JsonKey(name: 'quantity') final int? quantity,
-      @JsonKey(name: 'price') final int? price}) = _$TicketImpl;
+  const factory _Ticket({
+    @JsonKey(name: 'ticketId') final TicketId? ticketId,
+    @JsonKey(name: 'quantity') final int? quantity,
+    @JsonKey(name: 'price') final int? price,
+  }) = _$TicketImpl;
 
   factory _Ticket.fromJson(Map<String, dynamic> json) = _$TicketImpl.fromJson;
 
@@ -1290,7 +1425,8 @@ abstract class _Ticket implements Ticket {
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$TicketImplCopyWith<_$TicketImpl> get copyWith => throw _privateConstructorUsedError;
+  _$$TicketImplCopyWith<_$TicketImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 TicketId _$TicketIdFromJson(Map<String, dynamic> json) {
@@ -1348,39 +1484,43 @@ mixin _$TicketId {
   /// Create a copy of TicketId
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $TicketIdCopyWith<TicketId> get copyWith => throw _privateConstructorUsedError;
+  $TicketIdCopyWith<TicketId> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $TicketIdCopyWith<$Res> {
-  factory $TicketIdCopyWith(TicketId value, $Res Function(TicketId) then) = _$TicketIdCopyWithImpl<$Res, TicketId>;
+  factory $TicketIdCopyWith(TicketId value, $Res Function(TicketId) then) =
+      _$TicketIdCopyWithImpl<$Res, TicketId>;
   @useResult
-  $Res call(
-      {@JsonKey(name: '_id') String? id,
-      @JsonKey(name: 'event') String? event,
-      @JsonKey(name: 'about') String? about,
-      @JsonKey(name: 'name') String? name,
-      @JsonKey(name: 'price') int? price,
-      @JsonKey(name: 'status') String? status,
-      @JsonKey(name: 'limit') int? limit,
-      @JsonKey(name: 'purchaseLimit') int? purchaseLimit,
-      @JsonKey(name: 'sold') int? sold,
-      @JsonKey(name: 'unlimited') bool? unlimited,
-      @JsonKey(name: 'inviteOnly') bool? inviteOnly,
-      @JsonKey(name: 'inviteesMessage') String? inviteesMessage,
-      @JsonKey(name: 'transferFees') bool? transferFees,
-      @JsonKey(name: 'ticketType') String? ticketType,
-      @JsonKey(name: 'perks') String? perks,
-      @JsonKey(name: 'requiresApproval') bool? requiresApproval,
-      @JsonKey(name: 'ticketSchedules') List<dynamic>? ticketSchedules,
-      @JsonKey(name: 'customFields') List<dynamic>? customFields,
-      @JsonKey(name: 'createdAt') DateTime? createdAt,
-      @JsonKey(name: 'updatedAt') DateTime? updatedAt,
-      @JsonKey(name: '__v') int? v});
+  $Res call({
+    @JsonKey(name: '_id') String? id,
+    @JsonKey(name: 'event') String? event,
+    @JsonKey(name: 'about') String? about,
+    @JsonKey(name: 'name') String? name,
+    @JsonKey(name: 'price') int? price,
+    @JsonKey(name: 'status') String? status,
+    @JsonKey(name: 'limit') int? limit,
+    @JsonKey(name: 'purchaseLimit') int? purchaseLimit,
+    @JsonKey(name: 'sold') int? sold,
+    @JsonKey(name: 'unlimited') bool? unlimited,
+    @JsonKey(name: 'inviteOnly') bool? inviteOnly,
+    @JsonKey(name: 'inviteesMessage') String? inviteesMessage,
+    @JsonKey(name: 'transferFees') bool? transferFees,
+    @JsonKey(name: 'ticketType') String? ticketType,
+    @JsonKey(name: 'perks') String? perks,
+    @JsonKey(name: 'requiresApproval') bool? requiresApproval,
+    @JsonKey(name: 'ticketSchedules') List<dynamic>? ticketSchedules,
+    @JsonKey(name: 'customFields') List<dynamic>? customFields,
+    @JsonKey(name: 'createdAt') DateTime? createdAt,
+    @JsonKey(name: 'updatedAt') DateTime? updatedAt,
+    @JsonKey(name: '__v') int? v,
+  });
 }
 
 /// @nodoc
-class _$TicketIdCopyWithImpl<$Res, $Val extends TicketId> implements $TicketIdCopyWith<$Res> {
+class _$TicketIdCopyWithImpl<$Res, $Val extends TicketId>
+    implements $TicketIdCopyWith<$Res> {
   _$TicketIdCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
@@ -1415,129 +1555,140 @@ class _$TicketIdCopyWithImpl<$Res, $Val extends TicketId> implements $TicketIdCo
     Object? updatedAt = freezed,
     Object? v = freezed,
   }) {
-    return _then(_value.copyWith(
-      id: freezed == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String?,
-      event: freezed == event
-          ? _value.event
-          : event // ignore: cast_nullable_to_non_nullable
-              as String?,
-      about: freezed == about
-          ? _value.about
-          : about // ignore: cast_nullable_to_non_nullable
-              as String?,
-      name: freezed == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String?,
-      price: freezed == price
-          ? _value.price
-          : price // ignore: cast_nullable_to_non_nullable
-              as int?,
-      status: freezed == status
-          ? _value.status
-          : status // ignore: cast_nullable_to_non_nullable
-              as String?,
-      limit: freezed == limit
-          ? _value.limit
-          : limit // ignore: cast_nullable_to_non_nullable
-              as int?,
-      purchaseLimit: freezed == purchaseLimit
-          ? _value.purchaseLimit
-          : purchaseLimit // ignore: cast_nullable_to_non_nullable
-              as int?,
-      sold: freezed == sold
-          ? _value.sold
-          : sold // ignore: cast_nullable_to_non_nullable
-              as int?,
-      unlimited: freezed == unlimited
-          ? _value.unlimited
-          : unlimited // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      inviteOnly: freezed == inviteOnly
-          ? _value.inviteOnly
-          : inviteOnly // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      inviteesMessage: freezed == inviteesMessage
-          ? _value.inviteesMessage
-          : inviteesMessage // ignore: cast_nullable_to_non_nullable
-              as String?,
-      transferFees: freezed == transferFees
-          ? _value.transferFees
-          : transferFees // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      ticketType: freezed == ticketType
-          ? _value.ticketType
-          : ticketType // ignore: cast_nullable_to_non_nullable
-              as String?,
-      perks: freezed == perks
-          ? _value.perks
-          : perks // ignore: cast_nullable_to_non_nullable
-              as String?,
-      requiresApproval: freezed == requiresApproval
-          ? _value.requiresApproval
-          : requiresApproval // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      ticketSchedules: freezed == ticketSchedules
-          ? _value.ticketSchedules
-          : ticketSchedules // ignore: cast_nullable_to_non_nullable
-              as List<dynamic>?,
-      customFields: freezed == customFields
-          ? _value.customFields
-          : customFields // ignore: cast_nullable_to_non_nullable
-              as List<dynamic>?,
-      createdAt: freezed == createdAt
-          ? _value.createdAt
-          : createdAt // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-      updatedAt: freezed == updatedAt
-          ? _value.updatedAt
-          : updatedAt // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-      v: freezed == v
-          ? _value.v
-          : v // ignore: cast_nullable_to_non_nullable
-              as int?,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            id: freezed == id
+                ? _value.id
+                : id // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            event: freezed == event
+                ? _value.event
+                : event // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            about: freezed == about
+                ? _value.about
+                : about // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            name: freezed == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            price: freezed == price
+                ? _value.price
+                : price // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            status: freezed == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            limit: freezed == limit
+                ? _value.limit
+                : limit // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            purchaseLimit: freezed == purchaseLimit
+                ? _value.purchaseLimit
+                : purchaseLimit // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            sold: freezed == sold
+                ? _value.sold
+                : sold // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            unlimited: freezed == unlimited
+                ? _value.unlimited
+                : unlimited // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            inviteOnly: freezed == inviteOnly
+                ? _value.inviteOnly
+                : inviteOnly // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            inviteesMessage: freezed == inviteesMessage
+                ? _value.inviteesMessage
+                : inviteesMessage // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            transferFees: freezed == transferFees
+                ? _value.transferFees
+                : transferFees // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            ticketType: freezed == ticketType
+                ? _value.ticketType
+                : ticketType // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            perks: freezed == perks
+                ? _value.perks
+                : perks // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            requiresApproval: freezed == requiresApproval
+                ? _value.requiresApproval
+                : requiresApproval // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            ticketSchedules: freezed == ticketSchedules
+                ? _value.ticketSchedules
+                : ticketSchedules // ignore: cast_nullable_to_non_nullable
+                      as List<dynamic>?,
+            customFields: freezed == customFields
+                ? _value.customFields
+                : customFields // ignore: cast_nullable_to_non_nullable
+                      as List<dynamic>?,
+            createdAt: freezed == createdAt
+                ? _value.createdAt
+                : createdAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            updatedAt: freezed == updatedAt
+                ? _value.updatedAt
+                : updatedAt // ignore: cast_nullable_to_non_nullable
+                      as DateTime?,
+            v: freezed == v
+                ? _value.v
+                : v // ignore: cast_nullable_to_non_nullable
+                      as int?,
+          )
+          as $Val,
+    );
   }
 }
 
 /// @nodoc
-abstract class _$$TicketIdImplCopyWith<$Res> implements $TicketIdCopyWith<$Res> {
-  factory _$$TicketIdImplCopyWith(_$TicketIdImpl value, $Res Function(_$TicketIdImpl) then) =
-      __$$TicketIdImplCopyWithImpl<$Res>;
+abstract class _$$TicketIdImplCopyWith<$Res>
+    implements $TicketIdCopyWith<$Res> {
+  factory _$$TicketIdImplCopyWith(
+    _$TicketIdImpl value,
+    $Res Function(_$TicketIdImpl) then,
+  ) = __$$TicketIdImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {@JsonKey(name: '_id') String? id,
-      @JsonKey(name: 'event') String? event,
-      @JsonKey(name: 'about') String? about,
-      @JsonKey(name: 'name') String? name,
-      @JsonKey(name: 'price') int? price,
-      @JsonKey(name: 'status') String? status,
-      @JsonKey(name: 'limit') int? limit,
-      @JsonKey(name: 'purchaseLimit') int? purchaseLimit,
-      @JsonKey(name: 'sold') int? sold,
-      @JsonKey(name: 'unlimited') bool? unlimited,
-      @JsonKey(name: 'inviteOnly') bool? inviteOnly,
-      @JsonKey(name: 'inviteesMessage') String? inviteesMessage,
-      @JsonKey(name: 'transferFees') bool? transferFees,
-      @JsonKey(name: 'ticketType') String? ticketType,
-      @JsonKey(name: 'perks') String? perks,
-      @JsonKey(name: 'requiresApproval') bool? requiresApproval,
-      @JsonKey(name: 'ticketSchedules') List<dynamic>? ticketSchedules,
-      @JsonKey(name: 'customFields') List<dynamic>? customFields,
-      @JsonKey(name: 'createdAt') DateTime? createdAt,
-      @JsonKey(name: 'updatedAt') DateTime? updatedAt,
-      @JsonKey(name: '__v') int? v});
+  $Res call({
+    @JsonKey(name: '_id') String? id,
+    @JsonKey(name: 'event') String? event,
+    @JsonKey(name: 'about') String? about,
+    @JsonKey(name: 'name') String? name,
+    @JsonKey(name: 'price') int? price,
+    @JsonKey(name: 'status') String? status,
+    @JsonKey(name: 'limit') int? limit,
+    @JsonKey(name: 'purchaseLimit') int? purchaseLimit,
+    @JsonKey(name: 'sold') int? sold,
+    @JsonKey(name: 'unlimited') bool? unlimited,
+    @JsonKey(name: 'inviteOnly') bool? inviteOnly,
+    @JsonKey(name: 'inviteesMessage') String? inviteesMessage,
+    @JsonKey(name: 'transferFees') bool? transferFees,
+    @JsonKey(name: 'ticketType') String? ticketType,
+    @JsonKey(name: 'perks') String? perks,
+    @JsonKey(name: 'requiresApproval') bool? requiresApproval,
+    @JsonKey(name: 'ticketSchedules') List<dynamic>? ticketSchedules,
+    @JsonKey(name: 'customFields') List<dynamic>? customFields,
+    @JsonKey(name: 'createdAt') DateTime? createdAt,
+    @JsonKey(name: 'updatedAt') DateTime? updatedAt,
+    @JsonKey(name: '__v') int? v,
+  });
 }
 
 /// @nodoc
-class __$$TicketIdImplCopyWithImpl<$Res> extends _$TicketIdCopyWithImpl<$Res, _$TicketIdImpl>
+class __$$TicketIdImplCopyWithImpl<$Res>
+    extends _$TicketIdCopyWithImpl<$Res, _$TicketIdImpl>
     implements _$$TicketIdImplCopyWith<$Res> {
-  __$$TicketIdImplCopyWithImpl(_$TicketIdImpl _value, $Res Function(_$TicketIdImpl) _then) : super(_value, _then);
+  __$$TicketIdImplCopyWithImpl(
+    _$TicketIdImpl _value,
+    $Res Function(_$TicketIdImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of TicketId
   /// with the given fields replaced by the non-null parameter values.
@@ -1566,124 +1717,127 @@ class __$$TicketIdImplCopyWithImpl<$Res> extends _$TicketIdCopyWithImpl<$Res, _$
     Object? updatedAt = freezed,
     Object? v = freezed,
   }) {
-    return _then(_$TicketIdImpl(
-      id: freezed == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String?,
-      event: freezed == event
-          ? _value.event
-          : event // ignore: cast_nullable_to_non_nullable
-              as String?,
-      about: freezed == about
-          ? _value.about
-          : about // ignore: cast_nullable_to_non_nullable
-              as String?,
-      name: freezed == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String?,
-      price: freezed == price
-          ? _value.price
-          : price // ignore: cast_nullable_to_non_nullable
-              as int?,
-      status: freezed == status
-          ? _value.status
-          : status // ignore: cast_nullable_to_non_nullable
-              as String?,
-      limit: freezed == limit
-          ? _value.limit
-          : limit // ignore: cast_nullable_to_non_nullable
-              as int?,
-      purchaseLimit: freezed == purchaseLimit
-          ? _value.purchaseLimit
-          : purchaseLimit // ignore: cast_nullable_to_non_nullable
-              as int?,
-      sold: freezed == sold
-          ? _value.sold
-          : sold // ignore: cast_nullable_to_non_nullable
-              as int?,
-      unlimited: freezed == unlimited
-          ? _value.unlimited
-          : unlimited // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      inviteOnly: freezed == inviteOnly
-          ? _value.inviteOnly
-          : inviteOnly // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      inviteesMessage: freezed == inviteesMessage
-          ? _value.inviteesMessage
-          : inviteesMessage // ignore: cast_nullable_to_non_nullable
-              as String?,
-      transferFees: freezed == transferFees
-          ? _value.transferFees
-          : transferFees // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      ticketType: freezed == ticketType
-          ? _value.ticketType
-          : ticketType // ignore: cast_nullable_to_non_nullable
-              as String?,
-      perks: freezed == perks
-          ? _value.perks
-          : perks // ignore: cast_nullable_to_non_nullable
-              as String?,
-      requiresApproval: freezed == requiresApproval
-          ? _value.requiresApproval
-          : requiresApproval // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      ticketSchedules: freezed == ticketSchedules
-          ? _value._ticketSchedules
-          : ticketSchedules // ignore: cast_nullable_to_non_nullable
-              as List<dynamic>?,
-      customFields: freezed == customFields
-          ? _value._customFields
-          : customFields // ignore: cast_nullable_to_non_nullable
-              as List<dynamic>?,
-      createdAt: freezed == createdAt
-          ? _value.createdAt
-          : createdAt // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-      updatedAt: freezed == updatedAt
-          ? _value.updatedAt
-          : updatedAt // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-      v: freezed == v
-          ? _value.v
-          : v // ignore: cast_nullable_to_non_nullable
-              as int?,
-    ));
+    return _then(
+      _$TicketIdImpl(
+        id: freezed == id
+            ? _value.id
+            : id // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        event: freezed == event
+            ? _value.event
+            : event // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        about: freezed == about
+            ? _value.about
+            : about // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        name: freezed == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        price: freezed == price
+            ? _value.price
+            : price // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        status: freezed == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        limit: freezed == limit
+            ? _value.limit
+            : limit // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        purchaseLimit: freezed == purchaseLimit
+            ? _value.purchaseLimit
+            : purchaseLimit // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        sold: freezed == sold
+            ? _value.sold
+            : sold // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        unlimited: freezed == unlimited
+            ? _value.unlimited
+            : unlimited // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        inviteOnly: freezed == inviteOnly
+            ? _value.inviteOnly
+            : inviteOnly // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        inviteesMessage: freezed == inviteesMessage
+            ? _value.inviteesMessage
+            : inviteesMessage // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        transferFees: freezed == transferFees
+            ? _value.transferFees
+            : transferFees // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        ticketType: freezed == ticketType
+            ? _value.ticketType
+            : ticketType // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        perks: freezed == perks
+            ? _value.perks
+            : perks // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        requiresApproval: freezed == requiresApproval
+            ? _value.requiresApproval
+            : requiresApproval // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        ticketSchedules: freezed == ticketSchedules
+            ? _value._ticketSchedules
+            : ticketSchedules // ignore: cast_nullable_to_non_nullable
+                  as List<dynamic>?,
+        customFields: freezed == customFields
+            ? _value._customFields
+            : customFields // ignore: cast_nullable_to_non_nullable
+                  as List<dynamic>?,
+        createdAt: freezed == createdAt
+            ? _value.createdAt
+            : createdAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        updatedAt: freezed == updatedAt
+            ? _value.updatedAt
+            : updatedAt // ignore: cast_nullable_to_non_nullable
+                  as DateTime?,
+        v: freezed == v
+            ? _value.v
+            : v // ignore: cast_nullable_to_non_nullable
+                  as int?,
+      ),
+    );
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$TicketIdImpl implements _TicketId {
-  const _$TicketIdImpl(
-      {@JsonKey(name: '_id') this.id,
-      @JsonKey(name: 'event') this.event,
-      @JsonKey(name: 'about') this.about,
-      @JsonKey(name: 'name') this.name,
-      @JsonKey(name: 'price') this.price,
-      @JsonKey(name: 'status') this.status,
-      @JsonKey(name: 'limit') this.limit,
-      @JsonKey(name: 'purchaseLimit') this.purchaseLimit,
-      @JsonKey(name: 'sold') this.sold,
-      @JsonKey(name: 'unlimited') this.unlimited,
-      @JsonKey(name: 'inviteOnly') this.inviteOnly,
-      @JsonKey(name: 'inviteesMessage') this.inviteesMessage,
-      @JsonKey(name: 'transferFees') this.transferFees,
-      @JsonKey(name: 'ticketType') this.ticketType,
-      @JsonKey(name: 'perks') this.perks,
-      @JsonKey(name: 'requiresApproval') this.requiresApproval,
-      @JsonKey(name: 'ticketSchedules') final List<dynamic>? ticketSchedules,
-      @JsonKey(name: 'customFields') final List<dynamic>? customFields,
-      @JsonKey(name: 'createdAt') this.createdAt,
-      @JsonKey(name: 'updatedAt') this.updatedAt,
-      @JsonKey(name: '__v') this.v})
-      : _ticketSchedules = ticketSchedules,
-        _customFields = customFields;
+  const _$TicketIdImpl({
+    @JsonKey(name: '_id') this.id,
+    @JsonKey(name: 'event') this.event,
+    @JsonKey(name: 'about') this.about,
+    @JsonKey(name: 'name') this.name,
+    @JsonKey(name: 'price') this.price,
+    @JsonKey(name: 'status') this.status,
+    @JsonKey(name: 'limit') this.limit,
+    @JsonKey(name: 'purchaseLimit') this.purchaseLimit,
+    @JsonKey(name: 'sold') this.sold,
+    @JsonKey(name: 'unlimited') this.unlimited,
+    @JsonKey(name: 'inviteOnly') this.inviteOnly,
+    @JsonKey(name: 'inviteesMessage') this.inviteesMessage,
+    @JsonKey(name: 'transferFees') this.transferFees,
+    @JsonKey(name: 'ticketType') this.ticketType,
+    @JsonKey(name: 'perks') this.perks,
+    @JsonKey(name: 'requiresApproval') this.requiresApproval,
+    @JsonKey(name: 'ticketSchedules') final List<dynamic>? ticketSchedules,
+    @JsonKey(name: 'customFields') final List<dynamic>? customFields,
+    @JsonKey(name: 'createdAt') this.createdAt,
+    @JsonKey(name: 'updatedAt') this.updatedAt,
+    @JsonKey(name: '__v') this.v,
+  }) : _ticketSchedules = ticketSchedules,
+       _customFields = customFields;
 
-  factory _$TicketIdImpl.fromJson(Map<String, dynamic> json) => _$$TicketIdImplFromJson(json);
+  factory _$TicketIdImpl.fromJson(Map<String, dynamic> json) =>
+      _$$TicketIdImplFromJson(json);
 
   @override
   @JsonKey(name: '_id')
@@ -1782,48 +1936,63 @@ class _$TicketIdImpl implements _TicketId {
             (identical(other.price, price) || other.price == price) &&
             (identical(other.status, status) || other.status == status) &&
             (identical(other.limit, limit) || other.limit == limit) &&
-            (identical(other.purchaseLimit, purchaseLimit) || other.purchaseLimit == purchaseLimit) &&
+            (identical(other.purchaseLimit, purchaseLimit) ||
+                other.purchaseLimit == purchaseLimit) &&
             (identical(other.sold, sold) || other.sold == sold) &&
-            (identical(other.unlimited, unlimited) || other.unlimited == unlimited) &&
-            (identical(other.inviteOnly, inviteOnly) || other.inviteOnly == inviteOnly) &&
-            (identical(other.inviteesMessage, inviteesMessage) || other.inviteesMessage == inviteesMessage) &&
-            (identical(other.transferFees, transferFees) || other.transferFees == transferFees) &&
-            (identical(other.ticketType, ticketType) || other.ticketType == ticketType) &&
+            (identical(other.unlimited, unlimited) ||
+                other.unlimited == unlimited) &&
+            (identical(other.inviteOnly, inviteOnly) ||
+                other.inviteOnly == inviteOnly) &&
+            (identical(other.inviteesMessage, inviteesMessage) ||
+                other.inviteesMessage == inviteesMessage) &&
+            (identical(other.transferFees, transferFees) ||
+                other.transferFees == transferFees) &&
+            (identical(other.ticketType, ticketType) ||
+                other.ticketType == ticketType) &&
             (identical(other.perks, perks) || other.perks == perks) &&
-            (identical(other.requiresApproval, requiresApproval) || other.requiresApproval == requiresApproval) &&
-            const DeepCollectionEquality().equals(other._ticketSchedules, _ticketSchedules) &&
-            const DeepCollectionEquality().equals(other._customFields, _customFields) &&
-            (identical(other.createdAt, createdAt) || other.createdAt == createdAt) &&
-            (identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt) &&
+            (identical(other.requiresApproval, requiresApproval) ||
+                other.requiresApproval == requiresApproval) &&
+            const DeepCollectionEquality().equals(
+              other._ticketSchedules,
+              _ticketSchedules,
+            ) &&
+            const DeepCollectionEquality().equals(
+              other._customFields,
+              _customFields,
+            ) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt) &&
             (identical(other.v, v) || other.v == v));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hashAll([
-        runtimeType,
-        id,
-        event,
-        about,
-        name,
-        price,
-        status,
-        limit,
-        purchaseLimit,
-        sold,
-        unlimited,
-        inviteOnly,
-        inviteesMessage,
-        transferFees,
-        ticketType,
-        perks,
-        requiresApproval,
-        const DeepCollectionEquality().hash(_ticketSchedules),
-        const DeepCollectionEquality().hash(_customFields),
-        createdAt,
-        updatedAt,
-        v
-      ]);
+    runtimeType,
+    id,
+    event,
+    about,
+    name,
+    price,
+    status,
+    limit,
+    purchaseLimit,
+    sold,
+    unlimited,
+    inviteOnly,
+    inviteesMessage,
+    transferFees,
+    ticketType,
+    perks,
+    requiresApproval,
+    const DeepCollectionEquality().hash(_ticketSchedules),
+    const DeepCollectionEquality().hash(_customFields),
+    createdAt,
+    updatedAt,
+    v,
+  ]);
 
   /// Create a copy of TicketId
   /// with the given fields replaced by the non-null parameter values.
@@ -1835,37 +2004,37 @@ class _$TicketIdImpl implements _TicketId {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$TicketIdImplToJson(
-      this,
-    );
+    return _$$TicketIdImplToJson(this);
   }
 }
 
 abstract class _TicketId implements TicketId {
-  const factory _TicketId(
-      {@JsonKey(name: '_id') final String? id,
-      @JsonKey(name: 'event') final String? event,
-      @JsonKey(name: 'about') final String? about,
-      @JsonKey(name: 'name') final String? name,
-      @JsonKey(name: 'price') final int? price,
-      @JsonKey(name: 'status') final String? status,
-      @JsonKey(name: 'limit') final int? limit,
-      @JsonKey(name: 'purchaseLimit') final int? purchaseLimit,
-      @JsonKey(name: 'sold') final int? sold,
-      @JsonKey(name: 'unlimited') final bool? unlimited,
-      @JsonKey(name: 'inviteOnly') final bool? inviteOnly,
-      @JsonKey(name: 'inviteesMessage') final String? inviteesMessage,
-      @JsonKey(name: 'transferFees') final bool? transferFees,
-      @JsonKey(name: 'ticketType') final String? ticketType,
-      @JsonKey(name: 'perks') final String? perks,
-      @JsonKey(name: 'requiresApproval') final bool? requiresApproval,
-      @JsonKey(name: 'ticketSchedules') final List<dynamic>? ticketSchedules,
-      @JsonKey(name: 'customFields') final List<dynamic>? customFields,
-      @JsonKey(name: 'createdAt') final DateTime? createdAt,
-      @JsonKey(name: 'updatedAt') final DateTime? updatedAt,
-      @JsonKey(name: '__v') final int? v}) = _$TicketIdImpl;
+  const factory _TicketId({
+    @JsonKey(name: '_id') final String? id,
+    @JsonKey(name: 'event') final String? event,
+    @JsonKey(name: 'about') final String? about,
+    @JsonKey(name: 'name') final String? name,
+    @JsonKey(name: 'price') final int? price,
+    @JsonKey(name: 'status') final String? status,
+    @JsonKey(name: 'limit') final int? limit,
+    @JsonKey(name: 'purchaseLimit') final int? purchaseLimit,
+    @JsonKey(name: 'sold') final int? sold,
+    @JsonKey(name: 'unlimited') final bool? unlimited,
+    @JsonKey(name: 'inviteOnly') final bool? inviteOnly,
+    @JsonKey(name: 'inviteesMessage') final String? inviteesMessage,
+    @JsonKey(name: 'transferFees') final bool? transferFees,
+    @JsonKey(name: 'ticketType') final String? ticketType,
+    @JsonKey(name: 'perks') final String? perks,
+    @JsonKey(name: 'requiresApproval') final bool? requiresApproval,
+    @JsonKey(name: 'ticketSchedules') final List<dynamic>? ticketSchedules,
+    @JsonKey(name: 'customFields') final List<dynamic>? customFields,
+    @JsonKey(name: 'createdAt') final DateTime? createdAt,
+    @JsonKey(name: 'updatedAt') final DateTime? updatedAt,
+    @JsonKey(name: '__v') final int? v,
+  }) = _$TicketIdImpl;
 
-  factory _TicketId.fromJson(Map<String, dynamic> json) = _$TicketIdImpl.fromJson;
+  factory _TicketId.fromJson(Map<String, dynamic> json) =
+      _$TicketIdImpl.fromJson;
 
   @override
   @JsonKey(name: '_id')
@@ -1935,5 +2104,6 @@ abstract class _TicketId implements TicketId {
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$TicketIdImplCopyWith<_$TicketIdImpl> get copyWith => throw _privateConstructorUsedError;
+  _$$TicketIdImplCopyWith<_$TicketIdImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }

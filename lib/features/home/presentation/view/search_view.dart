@@ -82,9 +82,7 @@ class _SearchViewState extends State<SearchView> {
               currentFocus: _searchFocusNode,
               prefixIconPath: Assets.icons.search.path,
               hintText: l10n.search,
-              onChanged: (value) {
-                _performLocationSearch(value);
-              },
+              onChanged: _performLocationSearch,
             ),
             AppSizes.h(20),
             BlocConsumer<HomeBloc, HomeState>(
@@ -132,9 +130,9 @@ class _SearchViewState extends State<SearchView> {
                                     children: [
                                       Text(
                                         date,
-                                        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                                              fontWeight: FontWeight.w600,
-                                            ),
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w600),
                                       ),
                                       AppSizes.h(16),
                                       ListView.separated(
@@ -146,11 +144,14 @@ class _SearchViewState extends State<SearchView> {
                                         itemBuilder: (context, index) {
                                           final event = eventList[index];
                                           final showBadge = UiHelpers.shouldShowBadge(
-                                              event.date?.start ?? DateTime.now(), event.date?.end ?? DateTime.now());
+                                            event.date?.start ?? DateTime.now(),
+                                            event.date?.end ?? DateTime.now(),
+                                          );
                                           return EventCard(
-                                            imgUrl: (event.imageUrls != null && event.imageUrls!.isNotEmpty)
-                                                ? event.imageUrls!.first
-                                                : 'https://images.pexels.com/photos/1563356/pexels-photo-1563356.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+                                            imgUrl:
+                                                (event.imageUrls != null && event.imageUrls!.isNotEmpty)
+                                                    ? event.imageUrls!.first
+                                                    : 'https://images.pexels.com/photos/1563356/pexels-photo-1563356.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
                                             title: event.title ?? '',
                                             event: event.location?.placeName ?? '',
                                             venue: event.location?.address ?? '',
@@ -158,8 +159,12 @@ class _SearchViewState extends State<SearchView> {
                                             hostName: event.hostname ?? '',
                                             showBadge: showBadge,
                                             eventTime: UiHelpers.formatEventTime(event.date?.start ?? DateTime.now()),
-                                            onTap: () => UiHelpers.navigateToPage(context, RoutesName.eventDetailsRoute,
-                                                pathParameters: {'eventId': event.id ?? ''}),
+                                            onTap:
+                                                () => UiHelpers.navigateToPage(
+                                                  context,
+                                                  RoutesName.eventDetailsRoute,
+                                                  pathParameters: {'eventId': event.id ?? ''},
+                                                ),
                                           );
                                         },
                                       ),
@@ -169,28 +174,20 @@ class _SearchViewState extends State<SearchView> {
                                 );
                               },
                             ),
-                          )
+                          ),
                       ],
                     ),
                   );
                 } else if (state.status == HomeStatus.getEventWithSearchError) {
                   if (state.errorMessage.startsWith('Please')) {
-                    return Expanded(
-                      child: CustomInternetError(
-                        title: l10n.internetError,
-                      ),
-                    );
+                    return Expanded(child: CustomInternetError(title: l10n.internetError));
                   } else {
-                    return const Expanded(
-                      child: CustomErrorState(),
-                    );
+                    return const Expanded(child: CustomErrorState());
                   }
                 }
                 return Text(
                   l10n.trySearchingForEvents,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
                 );
               },
             ),
@@ -223,9 +220,7 @@ class _SearchViewState extends State<SearchView> {
 }
 
 class Loader extends StatelessWidget {
-  const Loader({
-    super.key,
-  });
+  const Loader({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -233,13 +228,7 @@ class Loader extends StatelessWidget {
       child: SizedBox(
         width: 70,
         height: 60,
-        child: Padding(
-          padding: EdgeInsets.all(10),
-          child: SpinKitThreeBounce(
-            color: AppColor.white,
-            size: 20,
-          ),
-        ),
+        child: Padding(padding: EdgeInsets.all(10), child: SpinKitThreeBounce(color: AppColor.white, size: 20)),
       ),
     );
   }

@@ -3,10 +3,7 @@ import 'package:gap/gap.dart';
 import 'package:shimmer/shimmer.dart';
 
 class HomeEventShimmer extends StatelessWidget {
-  const HomeEventShimmer({
-    this.itemCount = 5,
-    super.key,
-  });
+  const HomeEventShimmer({this.itemCount = 5, super.key});
   final int itemCount;
 
   @override
@@ -17,23 +14,18 @@ class HomeEventShimmer extends StatelessWidget {
       baseColor: Colors.white24,
       highlightColor: Colors.white12,
       child: ListView.separated(
-          separatorBuilder: (_, __) => const Gap(16),
-          shrinkWrap: true,
-          itemCount: itemCount,
-          itemBuilder: (_, __) => Container(
-                padding: const EdgeInsets.all(20),
-                height: 153,
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
-                  color: Colors.white,
-                ),
-                child: Container(
-                  width: double.infinity,
-                  height: 20,
-                  color: Colors.white,
-                ),
-              )),
+        separatorBuilder: (_, __) => const Gap(16),
+        shrinkWrap: true,
+        itemCount: itemCount,
+        itemBuilder:
+            (_, __) => Container(
+              padding: const EdgeInsets.all(20),
+              height: 153,
+              width: double.infinity,
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), color: Colors.white),
+              child: Container(width: double.infinity, height: 20, color: Colors.white),
+            ),
+      ),
     );
   }
 }

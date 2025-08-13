@@ -7,9 +7,7 @@ import 'package:tribe/features/yourevent/data/models/orderdetails_model.dart';
 import 'package:tribe/features/yourevent/domain/repositories/yourevent_repository.dart';
 
 class GetOrderDetailsParams extends Equatable {
-  const GetOrderDetailsParams({
-    required this.paymentId,
-  });
+  const GetOrderDetailsParams({required this.paymentId});
   final String paymentId;
 
   @override
@@ -18,15 +16,11 @@ class GetOrderDetailsParams extends Equatable {
 
 @lazySingleton
 class GetOrderDetailsUsecase extends UseCase<OrderDetails, GetOrderDetailsParams> {
-  GetOrderDetailsUsecase({
-    required this.repository,
-  });
+  GetOrderDetailsUsecase({required this.repository});
   final YourEventRepository repository;
 
   @override
   Future<Either<Failure, OrderDetails>> call(GetOrderDetailsParams params) {
-    return repository.getOrderDetails(
-      paymentId: params.paymentId,
-    );
+    return repository.getOrderDetails(paymentId: params.paymentId);
   }
 }

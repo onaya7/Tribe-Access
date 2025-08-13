@@ -2,11 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:tribe/core/constants/app_color.dart';
 
 class PageIndicator extends StatelessWidget {
-  const PageIndicator({
-    required this.itemCount,
-    required this.currentIndex,
-    super.key,
-  });
+  const PageIndicator({required this.itemCount, required this.currentIndex, super.key});
   final int itemCount;
   final int currentIndex;
 

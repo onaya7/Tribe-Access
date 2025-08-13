@@ -26,12 +26,10 @@ class CustomCheckboxState extends State<CustomCheckbox> {
         height: 20,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(2),
-          shape: BoxShape.rectangle,
           border: Border.all(
               color: widget.value
                   ? (Theme.of(context).brightness == Brightness.dark ? Colors.black : Colors.white)
-                  : (Theme.of(context).brightness == Brightness.dark ? Colors.white : Colors.black),
-              width: 1),
+                  : (Theme.of(context).brightness == Brightness.dark ? Colors.white : Colors.black),),
           color: widget.value
               ? Theme.of(context).brightness == Brightness.dark
                   ? Colors.white

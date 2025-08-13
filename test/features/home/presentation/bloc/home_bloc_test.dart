@@ -6,6 +6,7 @@ import 'package:tribe/core/usecase/usecase.dart';
 import 'package:tribe/features/home/data/models/event_model.dart';
 import 'package:tribe/features/home/data/models/notification_model.dart';
 import 'package:tribe/features/home/domain/usecases/geteventbyid_usecase.dart';
+import 'package:tribe/features/home/domain/usecases/geteventsbyfilter_usecase.dart';
 import 'package:tribe/features/home/domain/usecases/geteventwithdates_usecase.dart';
 import 'package:tribe/features/home/domain/usecases/geteventwithlimit_usecase.dart';
 import 'package:tribe/features/home/domain/usecases/geteventwithsearch_usecase.dart';
@@ -29,6 +30,8 @@ class MockGetNotificationsUsecase extends Mock implements GetNotificationsUsecas
 
 class MockGetNotificationCountUsecase extends Mock implements GetNotificationCountUsecase {}
 
+class MockGetEventsByFilterUsecase extends Mock implements GetEventsByFilterUsecase {}
+
 void main() {
   late HomeBloc homeBloc;
   late MockGetEventWithLimitUsecase mockGetEventWithLimitUsecase;
@@ -38,6 +41,7 @@ void main() {
   late MockGetEventByIdUsecase mockGetEventByIdUsecase;
   late MockGetNotificationsUsecase mockGetNotificationsUsecase;
   late MockGetNotificationCountUsecase mockGetNotificationCountUsecase;
+  late MockGetEventsByFilterUsecase mockGetEventsByFilterUsecase;
 
   setUp(() {
     mockGetEventWithLimitUsecase = MockGetEventWithLimitUsecase();
@@ -47,6 +51,7 @@ void main() {
     mockGetEventByIdUsecase = MockGetEventByIdUsecase();
     mockGetNotificationsUsecase = MockGetNotificationsUsecase();
     mockGetNotificationCountUsecase = MockGetNotificationCountUsecase();
+    mockGetEventsByFilterUsecase = MockGetEventsByFilterUsecase();
 
     homeBloc = HomeBloc(
       getEventWithLimitUsecase: mockGetEventWithLimitUsecase,
@@ -56,6 +61,7 @@ void main() {
       getEventByIdUsecase: mockGetEventByIdUsecase,
       getNotificationsUsecase: mockGetNotificationsUsecase,
       getNotificationCountUsecase: mockGetNotificationCountUsecase,
+      getEventsByFilterUsecase: mockGetEventsByFilterUsecase,
     );
   });
 
@@ -69,8 +75,9 @@ void main() {
     });
 
     test('emit [getEventWithLimitLoading, getEventWithLimitSuccess] when GetEventWithLimitEvent is added', () async {
-      when(() => mockGetEventWithLimitUsecase(const GetEventWithLimitParams(page: '1', limit: '10')))
-          .thenAnswer((_) async => const Right(EventModel()));
+      when(
+        () => mockGetEventWithLimitUsecase(const GetEventWithLimitParams(page: '1', limit: '10')),
+      ).thenAnswer((_) async => const Right(EventModel()));
 
       homeBloc.add(const GetEventWithLimitEvent(page: '1', limit: '10'));
 
@@ -84,8 +91,9 @@ void main() {
     });
 
     test('emit [getEventWithLimitError] when GetEventWithLimitEvent fails', () async {
-      when(() => mockGetEventWithLimitUsecase(const GetEventWithLimitParams(page: '1', limit: '10')))
-          .thenAnswer((_) async => const Left(Failure.serverError('Server Failure')));
+      when(
+        () => mockGetEventWithLimitUsecase(const GetEventWithLimitParams(page: '1', limit: '10')),
+      ).thenAnswer((_) async => const Left(Failure.serverError('Server Failure')));
 
       homeBloc.add(const GetEventWithLimitEvent(page: '1', limit: '10'));
 
@@ -99,12 +107,15 @@ void main() {
     });
 
     test('emit [getEventWithDatesLoading, getEventWithDatesSuccess] when GetEventWithDatesEvent is added', () async {
-      when(() => mockGetEventWithDatesUsecase(
-              GetEventWithDatesParams(startDate: DateTime.parse('2023-01-01'), endDate: DateTime.parse('2023-12-31'))))
-          .thenAnswer((_) async => const Right(EventModel()));
+      when(
+        () => mockGetEventWithDatesUsecase(
+          GetEventWithDatesParams(startDate: DateTime.parse('2023-01-01'), endDate: DateTime.parse('2023-12-31')),
+        ),
+      ).thenAnswer((_) async => const Right(EventModel()));
 
-      homeBloc
-          .add(GetEventWithDatesEvent(startDate: DateTime.parse('2023-01-01'), endDate: DateTime.parse('2023-12-31')));
+      homeBloc.add(
+        GetEventWithDatesEvent(startDate: DateTime.parse('2023-01-01'), endDate: DateTime.parse('2023-12-31')),
+      );
 
       await expectLater(
         homeBloc.stream,
@@ -133,8 +144,9 @@ void main() {
     // });
 
     test('emit [getEventWithTagLoading, getEventWithTagSuccess] when GetEventWithTagEvent is added', () async {
-      when(() => mockGetEventWithTagUsecase(const GetEventWithTagParams(tag: 'Music')))
-          .thenAnswer((_) async => const Right(EventModel()));
+      when(
+        () => mockGetEventWithTagUsecase(const GetEventWithTagParams(tag: 'Music')),
+      ).thenAnswer((_) async => const Right(EventModel()));
 
       homeBloc.add(const GetEventWithTagEvent(tag: 'Music'));
 
@@ -148,8 +160,9 @@ void main() {
     });
 
     test('emit [getEventWithTagError] when GetEventWithTagEvent fails', () async {
-      when(() => mockGetEventWithTagUsecase(const GetEventWithTagParams(tag: 'Music')))
-          .thenAnswer((_) async => const Left(Failure.serverError('Server Failure')));
+      when(
+        () => mockGetEventWithTagUsecase(const GetEventWithTagParams(tag: 'Music')),
+      ).thenAnswer((_) async => const Left(Failure.serverError('Server Failure')));
 
       homeBloc.add(const GetEventWithTagEvent(tag: 'Music'));
 
@@ -163,9 +176,9 @@ void main() {
     });
 
     test('emit [getEventWithSearchLoading, getEventWithSearchSuccess] when GetEventWithSearchEvent is added', () async {
-      when(() =>
-              mockGetEventWithSearchUsecase(const GetEventWithSearchParams(search: 'Concert', page: '1', limit: '10')))
-          .thenAnswer((_) async => const Right(EventModel()));
+      when(
+        () => mockGetEventWithSearchUsecase(const GetEventWithSearchParams(search: 'Concert', page: '1', limit: '10')),
+      ).thenAnswer((_) async => const Right(EventModel()));
 
       homeBloc.add(const GetEventWithSearchEvent(search: 'Concert', page: '1', limit: '10'));
 
@@ -179,9 +192,9 @@ void main() {
     });
 
     test('emit [getEventWithSearchError] when GetEventWithSearchEvent fails', () async {
-      when(() =>
-              mockGetEventWithSearchUsecase(const GetEventWithSearchParams(search: 'Concert', page: '1', limit: '10')))
-          .thenAnswer((_) async => const Left(Failure.serverError('Server Failure')));
+      when(
+        () => mockGetEventWithSearchUsecase(const GetEventWithSearchParams(search: 'Concert', page: '1', limit: '10')),
+      ).thenAnswer((_) async => const Left(Failure.serverError('Server Failure')));
 
       homeBloc.add(const GetEventWithSearchEvent(search: 'Concert', page: '1', limit: '10'));
 
@@ -195,8 +208,9 @@ void main() {
     });
 
     test('emit [getEventByIdLoading, getEventByIdSuccess] when GetEventByIdEvent is added', () async {
-      when(() => mockGetEventByIdUsecase(const GetEventByIdParams(id: '1')))
-          .thenAnswer((_) async => const Right(Event()));
+      when(
+        () => mockGetEventByIdUsecase(const GetEventByIdParams(id: '1')),
+      ).thenAnswer((_) async => const Right(Event()));
 
       homeBloc.add(const GetEventByIdEvent(id: '1'));
 
@@ -210,8 +224,9 @@ void main() {
     });
 
     test('emit [getEventByIdError] when GetEventByIdEvent fails', () async {
-      when(() => mockGetEventByIdUsecase(const GetEventByIdParams(id: '1')))
-          .thenAnswer((_) async => const Left(Failure.serverError('Server Failure')));
+      when(
+        () => mockGetEventByIdUsecase(const GetEventByIdParams(id: '1')),
+      ).thenAnswer((_) async => const Left(Failure.serverError('Server Failure')));
 
       homeBloc.add(const GetEventByIdEvent(id: '1'));
 
@@ -225,8 +240,9 @@ void main() {
     });
 
     test('emit [getNotificationsLoading, getNotificationsSuccess] when GetNotificationsEvent is added', () async {
-      when(() => mockGetNotificationsUsecase(const GetNotificationsParams(page: 1)))
-          .thenAnswer((_) async => const Right(NotificationData()));
+      when(
+        () => mockGetNotificationsUsecase(const GetNotificationsParams(page: 1)),
+      ).thenAnswer((_) async => const Right(NotificationData()));
 
       homeBloc.add(const GetNotificationsEvent(page: 1));
 
@@ -240,8 +256,9 @@ void main() {
     });
 
     test('emit [getNotificationsError] when GetNotificationsEvent fails', () async {
-      when(() => mockGetNotificationsUsecase(const GetNotificationsParams(page: 1)))
-          .thenAnswer((_) async => const Left(Failure.serverError('Server Failure')));
+      when(
+        () => mockGetNotificationsUsecase(const GetNotificationsParams(page: 1)),
+      ).thenAnswer((_) async => const Left(Failure.serverError('Server Failure')));
 
       homeBloc.add(const GetNotificationsEvent(page: 1));
 
@@ -254,24 +271,27 @@ void main() {
       );
     });
 
-    test('emit [getNotificationCountLoading, getNotificationCountSuccess] when GetNotificationCountEvent is added',
-        () async {
-      when(() => mockGetNotificationCountUsecase(NoParams())).thenAnswer((_) async => const Right(5));
+    test(
+      'emit [getNotificationCountLoading, getNotificationCountSuccess] when GetNotificationCountEvent is added',
+      () async {
+        when(() => mockGetNotificationCountUsecase(NoParams())).thenAnswer((_) async => const Right(5));
 
-      homeBloc.add(const GetNotificationCountEvent());
+        homeBloc.add(const GetNotificationCountEvent());
 
-      await expectLater(
-        homeBloc.stream,
-        emitsInOrder([
-          const HomeState(status: HomeStatus.getNotificationCountLoading),
-          const HomeState(status: HomeStatus.getNotificationCountSuccess, notificationCount: 5),
-        ]),
-      );
-    });
+        await expectLater(
+          homeBloc.stream,
+          emitsInOrder([
+            const HomeState(status: HomeStatus.getNotificationCountLoading),
+            const HomeState(status: HomeStatus.getNotificationCountSuccess, notificationCount: 5),
+          ]),
+        );
+      },
+    );
 
     test('emit [getNotificationCountError] when GetNotificationCountEvent fails', () async {
-      when(() => mockGetNotificationCountUsecase(NoParams()))
-          .thenAnswer((_) async => const Left(Failure.serverError('Server Failure')));
+      when(
+        () => mockGetNotificationCountUsecase(NoParams()),
+      ).thenAnswer((_) async => const Left(Failure.serverError('Server Failure')));
 
       homeBloc.add(const GetNotificationCountEvent());
 

@@ -25,9 +25,7 @@ class SignUpView extends StatefulWidget {
 
 class _SignUpViewState extends State<SignUpView> {
   final TextEditingController _fullNameController = TextEditingController();
-  final TextEditingController _phoneController = TextEditingController(
-    text: '+1',
-  );
+  final TextEditingController _phoneController = TextEditingController(text: '+1');
   final TextEditingController _codeController = TextEditingController();
   final TextEditingController _birthdayController = TextEditingController();
   final TextEditingController _aboutController = TextEditingController();
@@ -64,13 +62,17 @@ class _SignUpViewState extends State<SignUpView> {
   void checkValidity() {
     final l10n = context.l10n;
     setState(() {
-      _fullNameCompleted = _fullNameController.text.isNotEmpty &&
+      _fullNameCompleted =
+          _fullNameController.text.isNotEmpty &&
           Validators.validateField(l10n.fullName, _fullNameController.text) == null;
-      _phoneCompleted = _phoneController.text.isNotEmpty &&
+      _phoneCompleted =
+          _phoneController.text.isNotEmpty &&
           Validators.validateField(l10n.phoneNumberHint, _phoneController.text) == null;
-      _codeCompleted = _codeController.text.isNotEmpty &&
+      _codeCompleted =
+          _codeController.text.isNotEmpty &&
           Validators.validateField(l10n.enter6DigitCode, _codeController.text) == null;
-      _birthdayCompleted = _birthdayController.text.isNotEmpty &&
+      _birthdayCompleted =
+          _birthdayController.text.isNotEmpty &&
           Validators.validateField(l10n.birthday, _birthdayController.text) == null;
       _aboutCompleted =
           _aboutController.text.isNotEmpty && Validators.validateField(l10n.about, _aboutController.text) == null;
@@ -82,26 +84,11 @@ class _SignUpViewState extends State<SignUpView> {
     final l10n = context.l10n;
 
     final details = <Map<String, String>>[
-      {
-        'title': l10n.fullNameHint,
-        'description': l10n.fullNameDesc,
-      },
-      {
-        'title': l10n.phoneNumberHint,
-        'description': l10n.phoneNumberDesc,
-      },
-      {
-        'title': l10n.enterCode,
-        'description': l10n.enterCodePhoneDesc(_phoneController.text),
-      },
-      {
-        'title': l10n.birthdayHint,
-        'description': l10n.birthdayDesc,
-      },
-      {
-        'title': l10n.aboutHint,
-        'description': l10n.aboutDesc,
-      },
+      {'title': l10n.fullNameHint, 'description': l10n.fullNameDesc},
+      {'title': l10n.phoneNumberHint, 'description': l10n.phoneNumberDesc},
+      {'title': l10n.enterCode, 'description': l10n.enterCodePhoneDesc(_phoneController.text)},
+      {'title': l10n.birthdayHint, 'description': l10n.birthdayDesc},
+      {'title': l10n.aboutHint, 'description': l10n.aboutDesc},
     ];
 
     return CustomScaffold(
@@ -111,12 +98,9 @@ class _SignUpViewState extends State<SignUpView> {
             Navigator.of(context).pop();
           } else {
             final previousIndex = _position - 1;
-            _pageController
-                .previousPage(
-              duration: const Duration(milliseconds: 200),
-              curve: Curves.easeInOut,
-            )
-                .then((_) {
+            _pageController.previousPage(duration: const Duration(milliseconds: 200), curve: Curves.easeInOut).then((
+              _,
+            ) {
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 focusFieldBasedOnPosition(previousIndex);
               });
@@ -135,24 +119,22 @@ class _SignUpViewState extends State<SignUpView> {
             } else {
               UiHelpers.showToast(context, 'error', state.errorMessage);
               // UiHelpers.showToast(context, 'error', l10n.toastPhoneError);
+              UiHelpers.showToast(context, 'error', state.errorMessage);
+              // UiHelpers.showToast(context, 'error', l10n.toastPhoneError);
             }
           } else if (state.status == AuthStatus.updateUserPhoneSuccess) {
-            _pageController.nextPage(
-              duration: const Duration(milliseconds: 200),
-              curve: Curves.easeInOut,
-            );
+            _pageController.nextPage(duration: const Duration(milliseconds: 200), curve: Curves.easeInOut);
           } else if (state.status == AuthStatus.verifyPhoneError) {
             if (state.errorMessage.startsWith('Please')) {
               UiHelpers.showToast(context, 'error', l10n.internetError);
             } else {
               UiHelpers.showToast(context, 'error', state.errorMessage);
               // UiHelpers.showToast(context, 'error', l10n.verifyPhoneError);
+              UiHelpers.showToast(context, 'error', state.errorMessage);
+              // UiHelpers.showToast(context, 'error', l10n.verifyPhoneError);
             }
           } else if (state.status == AuthStatus.verifyPhoneSuccess) {
-            _pageController.nextPage(
-              duration: const Duration(milliseconds: 200),
-              curve: Curves.easeInOut,
-            );
+            _pageController.nextPage(duration: const Duration(milliseconds: 200), curve: Curves.easeInOut);
           } else if (state.status == AuthStatus.saveUserSuccess) {
             UiHelpers.navigateToPage(context, RoutesName.topicRoute);
           }
@@ -172,10 +154,7 @@ class _SignUpViewState extends State<SignUpView> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
-                            Text(
-                              details[index]['title']!,
-                              style: Theme.of(context).textTheme.headlineMedium,
-                            ),
+                            Text(details[index]['title']!, style: Theme.of(context).textTheme.headlineMedium),
                             const Gap(4),
                             Text(
                               details[index]['description']!,
@@ -188,40 +167,27 @@ class _SignUpViewState extends State<SignUpView> {
                                 currentFocus: _fullNameFocusNode,
                                 labelText: l10n.fullName,
                                 keyboardType: TextInputType.emailAddress,
-                                validator: (value) => Validators.validateField(
-                                  l10n.fullName,
-                                  value,
-                                ),
+                                validator: (value) => Validators.validateField(l10n.fullName, value),
                                 onChanged: (p0) => checkValidity(),
                               )
                             else if (_position == 1)
                               CustomInputField(
                                 controller: _phoneController,
                                 currentFocus: _phoneFocusNode,
-                                inputFormatters: [
-                                  LengthLimitingTextInputFormatter(14),
-                                ],
+                                inputFormatters: [LengthLimitingTextInputFormatter(14)],
                                 labelText: l10n.phoneNumberHint,
                                 prefixIconPath: Assets.icons.phone.path,
                                 keyboardType: TextInputType.phone,
-                                validator: (value) => Validators.validateField(
-                                  l10n.phoneNumberHint,
-                                  value,
-                                ),
+                                validator: (value) => Validators.validateField(l10n.phoneNumberHint, value),
                                 onChanged: (p0) => checkValidity(),
                               )
                             else if (_position == 2)
                               CustomInputField(
                                 controller: _codeController,
                                 currentFocus: _codeFocusNode,
-                                inputFormatters: [
-                                  LengthLimitingTextInputFormatter(6),
-                                ],
+                                inputFormatters: [LengthLimitingTextInputFormatter(6)],
                                 labelText: l10n.enter6DigitCode,
-                                validator: (value) => Validators.validateField(
-                                  value,
-                                  'Code',
-                                ),
+                                validator: (value) => Validators.validateField(value, 'Code'),
                                 onChanged: (p0) => checkValidity(),
                               )
                             else if (_position == 3)
@@ -241,10 +207,7 @@ class _SignUpViewState extends State<SignUpView> {
                                   currentFocus: _birthdayFocusNode,
                                   labelText: l10n.birthday,
                                   keyboardType: TextInputType.datetime,
-                                  validator: (value) => Validators.validateField(
-                                    l10n.birthday,
-                                    value,
-                                  ),
+                                  validator: (value) => Validators.validateField(l10n.birthday, value),
                                   onChanged: (p0) => checkValidity(),
                                 ),
                               )
@@ -253,10 +216,7 @@ class _SignUpViewState extends State<SignUpView> {
                                 controller: _aboutController,
                                 currentFocus: _aboutFocusNode,
                                 labelText: l10n.about,
-                                validator: (value) => Validators.validateField(
-                                  l10n.about,
-                                  value,
-                                ),
+                                validator: (value) => Validators.validateField(l10n.about, value),
                                 onChanged: (p0) => checkValidity(),
                               ),
                           ],
@@ -272,30 +232,25 @@ class _SignUpViewState extends State<SignUpView> {
                 ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(15, 0, 15, 0),
-                  child: PageIndicator(
-                    itemCount: details.length,
-                    currentIndex: _position,
-                  ),
+                  child: PageIndicator(itemCount: details.length, currentIndex: _position),
                 ),
                 Padding(
-                  padding: const EdgeInsets.only(
-                    left: 15,
-                    right: 15,
-                    top: 12,
-                    bottom: 20,
-                  ),
+                  padding: const EdgeInsets.only(left: 15, right: 15, top: 12, bottom: 20),
                   child: SizedBox(
                     width: double.infinity,
                     child: CustomButton(
                       text: _position == details.length - 1 ? l10n.submit : l10n.next,
-                      textColor: _isNextEnabled()
-                          ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
-                          : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.gray9),
-                      backgroundColor: _isNextEnabled()
-                          ? (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white)
-                          : (Theme.of(context).brightness == Brightness.light ? AppColor.gray5 : AppColor.gray12),
+                      textColor:
+                          _isNextEnabled()
+                              ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
+                              : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.gray9),
+                      backgroundColor:
+                          _isNextEnabled()
+                              ? (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white)
+                              : (Theme.of(context).brightness == Brightness.light ? AppColor.gray5 : AppColor.gray12),
                       onPressed: _handleButtonPress,
-                      isLoading: state.status == AuthStatus.updateUserPhoneLoading ||
+                      isLoading:
+                          state.status == AuthStatus.updateUserPhoneLoading ||
                           state.status == AuthStatus.verifyPhoneLoading ||
                           state.status == AuthStatus.updateUserLoading,
                     ),
@@ -314,29 +269,19 @@ class _SignUpViewState extends State<SignUpView> {
     switch (_position) {
       case 0:
         if (_fullNameCompleted) {
-          _pageController.nextPage(
-            duration: const Duration(milliseconds: 200),
-            curve: Curves.easeInOut,
-          );
+          _pageController.nextPage(duration: const Duration(milliseconds: 200), curve: Curves.easeInOut);
         }
       case 1:
         if (_phoneCompleted) {
-          BlocProvider.of<AuthBloc>(context).add(
-            UpdateUserPhoneEvent(phone: _phoneController.text),
-          );
+          BlocProvider.of<AuthBloc>(context).add(UpdateUserPhoneEvent(phone: _phoneController.text));
         }
       case 2:
         if (_codeCompleted) {
-          BlocProvider.of<AuthBloc>(context).add(
-            VerifyPhoneEvent(token: _codeController.text),
-          );
+          BlocProvider.of<AuthBloc>(context).add(VerifyPhoneEvent(token: _codeController.text));
         }
       case 3:
         if (_birthdayCompleted) {
-          _pageController.nextPage(
-            duration: const Duration(milliseconds: 200),
-            curve: Curves.easeInOut,
-          );
+          _pageController.nextPage(duration: const Duration(milliseconds: 200), curve: Curves.easeInOut);
         }
       case 4:
         if (_aboutCompleted) {

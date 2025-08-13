@@ -5,9 +5,8 @@ import 'package:tribe/core/components/custom_emptystate.dart';
 import 'package:tribe/core/components/custom_scaffold.dart';
 import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/features/yourevent/data/models/paidticket_model.dart';
+import 'package:tribe/features/yourevent/presentation/widget/ticketcard.dart';
 import 'package:tribe/l10n/l10n.dart';
-
-import '../widget/ticketcard.dart';
 
 class AllticketsView extends StatelessWidget {
   const AllticketsView({required this.cards, super.key});
@@ -24,12 +23,7 @@ class AllticketsView extends StatelessWidget {
         child: Column(
           children: [
             if (cards.isEmpty)
-              Expanded(
-                child: CustomEmptyState(
-                  icon: Icons.confirmation_num,
-                  title: l10n.youHaveNoTicketPurchased,
-                ),
-              )
+              Expanded(child: CustomEmptyState(icon: Icons.confirmation_num, title: l10n.youHaveNoTicketPurchased))
             else
               Expanded(
                 child: ListView.separated(
@@ -39,15 +33,12 @@ class AllticketsView extends StatelessWidget {
                   itemBuilder: (context, index) {
                     final card = cards[index];
                     return CustomAnimatedListItem(
-                        position: index,
-                        child: TicketCard(
-                          card: card,
-                          index: index,
-                          showAll: true,
-                        ));
+                      position: index,
+                      child: TicketCard(card: card, index: index, showAll: true),
+                    );
                   },
                 ),
-              )
+              ),
           ],
         ),
       ),

@@ -17,20 +17,12 @@ import 'package:tribe/utils/internet_safe_runner.dart';
 import 'package:tribe/utils/logger.dart';
 
 abstract class AuthRemoteDatasource {
-  Future<bool> register({
-    required String email,
-  });
+  Future<bool> register({required String email});
 
-  Future<AuthModel> verifyEmail({
-    required String token,
-  });
-  Future<bool> updateUserPhone({
-    required String phone,
-  });
+  Future<AuthModel> verifyEmail({required String token});
+  Future<bool> updateUserPhone({required String phone});
 
-  Future<bool> verifyPhone({
-    required String token,
-  });
+  Future<bool> verifyPhone({required String token});
 
   Future<bool> updateUser({
     required String name,
@@ -45,10 +37,7 @@ abstract class AuthRemoteDatasource {
   Future<bool> logout();
 }
 
-final PrettyDioLogger _prettyDioLogger = PrettyDioLogger(
-  requestHeader: true,
-  requestBody: true,
-);
+final PrettyDioLogger _prettyDioLogger = PrettyDioLogger(requestHeader: true, requestBody: true);
 
 final RetryInterceptor _retryInterceptor = RetryInterceptor(
   dio: Dio(),
@@ -73,10 +62,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
   }) : super() {
     dio.interceptors.add(_prettyDioLogger);
     dio.interceptors.add(_retryInterceptor);
-    client = ApiClient(
-      dio,
-      baseUrl: AppUrl.baseUrl,
-    );
+    client = ApiClient(dio, baseUrl: AppUrl.baseUrl);
     internetSafeRunner = InternetSafeRunner(networkInfo);
   }
   final NetworkInfo networkInfo;
@@ -90,18 +76,14 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
   final LocationService locationService;
 
   @override
-  Future<bool> register({
-    required String email,
-  }) {
+  Future<bool> register({required String email}) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
         final locale = await localDataStorage.getUserDetails();
         final result = await client.postRequest(
           language: locale.languagePreference ?? 'en',
           path: AppUrl.register,
-          body: {
-            'email': email,
-          },
+          body: {'email': email},
         );
         return result.response.statusCode == HttpStatus.ok;
       },
@@ -109,9 +91,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
   }
 
   @override
-  Future<AuthModel> verifyEmail({
-    required String token,
-  }) {
+  Future<AuthModel> verifyEmail({required String token}) {
     return internetSafeRunner<AuthModel>(
       safeCallback: () async {
         final fcmToken = await firebaseMessagingService.getToken();
@@ -127,8 +107,8 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
             'fcmToken': fcmToken,
             'location': {
               'type': 'Point',
-              'coordinates': [longitude, latitude]
-            }
+              'coordinates': [longitude, latitude],
+            },
           },
         );
         final data = result.response.data['data'] as Map<String, dynamic>;
@@ -138,9 +118,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
   }
 
   @override
-  Future<bool> updateUserPhone({
-    required String phone,
-  }) {
+  Future<bool> updateUserPhone({required String phone}) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
         final locale = await localDataStorage.getUserDetails();
@@ -150,9 +128,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
           language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
           path: AppUrl.updateUserPhone,
-          body: {
-            'phone': phone,
-          },
+          body: {'phone': phone},
         );
         return result.response.statusCode == HttpStatus.ok;
       },
@@ -160,9 +136,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
   }
 
   @override
-  Future<bool> verifyPhone({
-    required String token,
-  }) {
+  Future<bool> verifyPhone({required String token}) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
         final locale = await localDataStorage.getUserDetails();
@@ -172,9 +146,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
           language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
           path: AppUrl.verifyPhone,
-          body: {
-            'token': token,
-          },
+          body: {'token': token},
         );
         return result.response.statusCode == HttpStatus.ok;
       },
@@ -197,12 +169,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
           language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
           path: AppUrl.updateUser,
-          body: {
-            'name': name,
-            'dateOfBirth': dateOfBirth,
-            'bio': bio,
-            'interests': interests,
-          },
+          body: {'name': name, 'dateOfBirth': dateOfBirth, 'bio': bio, 'interests': interests},
         );
         return result.response.statusCode == HttpStatus.ok;
       },
@@ -218,21 +185,21 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
         final latitude = position?.latitude ?? 0;
         final longitude = position?.longitude ?? 0;
         final locale = await localDataStorage.getUserDetails();
-        final user = await googleSignIn.signIn();
+        final user = await googleSignIn.authenticate();
         final result = await client.postRequest(
           language: locale.languagePreference ?? 'en',
           path: AppUrl.oauth,
           body: {
             'type': 'google',
-            'email': user?.email,
-            'googleId': user?.id,
-            'name': user?.displayName,
-            'picture': user?.photoUrl,
+            'email': user.email,
+            'googleId': user.id,
+            'name': user.displayName,
+            'picture': user.photoUrl,
             'fcmToken': fcmToken,
             'location': {
               'type': 'Point',
-              'coordinates': [longitude, latitude]
-            }
+              'coordinates': [longitude, latitude],
+            },
           },
         );
         final data = result.response.data['data'] as Map<String, dynamic>;
@@ -260,9 +227,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
             scopes: [AppleIDAuthorizationScopes.email, AppleIDAuthorizationScopes.fullName],
             webAuthenticationOptions: WebAuthenticationOptions(
               clientId: 'com.tribe.org.tribe-service',
-              redirectUri: Uri.parse(
-                'https://www.wetribe.io/api/v1/user/callbacks/sign_in_with_apple',
-              ),
+              redirectUri: Uri.parse('https://www.wetribe.io/api/v1/user/callbacks/sign_in_with_apple'),
             ),
           );
         } else {
@@ -281,8 +246,8 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
             'fcmToken': fcmToken,
             'location': {
               'type': 'Point',
-              'coordinates': [longitude, latitude]
-            }
+              'coordinates': [longitude, latitude],
+            },
           },
         );
         final data = result.response.data['data'] as Map<String, dynamic>;

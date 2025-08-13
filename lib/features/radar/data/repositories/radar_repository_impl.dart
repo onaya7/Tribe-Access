@@ -2,6 +2,8 @@ import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 import 'package:tribe/core/error/failure.dart';
 import 'package:tribe/core/local_data/local_data_storage.dart';
+import 'package:tribe/core/shared/data/mappers/filter_location_mapper.dart';
+import 'package:tribe/core/shared/domain/entities/filter_location.dart';
 import 'package:tribe/features/home/data/models/event_model.dart';
 import 'package:tribe/features/radar/data/datasources/radar_remote_datasource.dart';
 import 'package:tribe/features/radar/domain/repositories/radar_repository.dart';
@@ -9,10 +11,7 @@ import 'package:tribe/utils/either_safe_runner.dart';
 
 @LazySingleton(as: RadarRepository)
 class RadarRepositoryImpl implements RadarRepository {
-  const RadarRepositoryImpl({
-    required this.datasource,
-    required this.localDataStorage,
-  });
+  const RadarRepositoryImpl({required this.datasource, required this.localDataStorage});
   final RadarRemoteDatasource datasource;
 
   final LocalDataStorage localDataStorage;
@@ -36,13 +35,31 @@ class RadarRepositoryImpl implements RadarRepository {
   }
 
   @override
-  Future<Either<Failure, Event>> getEventById({
-    required String id,
-  }) {
+  Future<Either<Failure, Event>> getEventById({required String id}) {
     return EitherSafeRunner()<Event>(
       safeCallback: () async {
-        final result = await datasource.getEventById(
-          id: id,
+        final result = await datasource.getEventById(id: id);
+        return result;
+      },
+    );
+  }
+
+  @override
+  Future<Either<Failure, EventModel>> getEventsByFilter({
+    required String date,
+    required FilterLocation location,
+    required double priceRangeMax,
+    required double searchRadiusKm,
+    double priceRangeMin = 0.0,
+  }) {
+    return EitherSafeRunner()<EventModel>(
+      safeCallback: () async {
+        final result = await datasource.getEventsByFilter(
+          date: date,
+          location: FilterLocationMapper.toModel(location),
+          priceRangeMax: priceRangeMax,
+          searchRadiusKm: searchRadiusKm,
+          priceRangeMin: priceRangeMin,
         );
         return result;
       },

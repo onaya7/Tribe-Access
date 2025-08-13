@@ -752,5 +752,33 @@
     "youHaveNoTicketPurchased": "まだチケットを購入していません。",
     "@youHaveNoTicketPurchased": {
       "description": "「まだチケットを購入していません。」のテキスト"
+    },
+    "dateText": "日付",
+    "@dateText": {
+      "description": "「日付」フィールドのテキスト"
+    },
+    "locationText": "場所",
+    "@locationText": {
+      "description": "「場所」フィールドのテキスト"
+    },
+    "priceRangeText": "価格帯",
+    "@priceRangeText": {
+      "description": "「価格帯」フィールドのテキスト"
+    },
+    "nearMeText": "近くの",
+    "@nearMeText": {
+      "description": "「近くの」フィールドのテキスト"
+    },
+    "customText": "カスタム",
+    "@customText": {
+      "description": "「カスタム」フィールドのテキスト"
+    },
+    "searchRadiusText": "検索範囲",
+    "@searchRadiusText": {
+      "description": "「検索範囲」フィールドのテキスト"
+    },
+    "applyFiltersText": "フィルターを適用",
+    "@applyFiltersText": {
+      "description": "「フィルターを適用」ボタンのテキスト"
     }
 }

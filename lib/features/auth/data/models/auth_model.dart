@@ -4,7 +4,7 @@ part 'auth_model.freezed.dart';
 part 'auth_model.g.dart';
 
 @freezed
-class AuthModel with _$AuthModel {
+abstract class AuthModel with _$AuthModel {
   const factory AuthModel({
     @JsonKey(name: 'user') User? user,
     @JsonKey(name: 'userPreference') UserPreference? userPreference,
@@ -15,7 +15,7 @@ class AuthModel with _$AuthModel {
 }
 
 @freezed
-class User with _$User {
+abstract class User with _$User {
   const factory User({
     @JsonKey(name: '_id') String? id,
     @JsonKey(name: 'name') String? name,
@@ -39,16 +39,15 @@ class User with _$User {
 }
 
 @freezed
-class UserPreferenceModel with _$UserPreferenceModel {
-  const factory UserPreferenceModel({
-    @JsonKey(name: 'userPreference') UserPreference? userPreference,
-  }) = _UserPreferenceModel;
+abstract class UserPreferenceModel with _$UserPreferenceModel {
+  const factory UserPreferenceModel({@JsonKey(name: 'userPreference') UserPreference? userPreference}) =
+      _UserPreferenceModel;
 
   factory UserPreferenceModel.fromJson(Map<String, dynamic> json) => _$UserPreferenceModelFromJson(json);
 }
 
 @freezed
-class UserPreference with _$UserPreference {
+abstract class UserPreference with _$UserPreference {
   const factory UserPreference({
     @JsonKey(name: 'notificationPreferences') NotificationPreferences? notificationPreferences,
     @JsonKey(name: '_id') String? id,
@@ -64,7 +63,7 @@ class UserPreference with _$UserPreference {
 }
 
 @freezed
-class NotificationPreferences with _$NotificationPreferences {
+abstract class NotificationPreferences with _$NotificationPreferences {
   const factory NotificationPreferences({
     @JsonKey(name: 'newEventsNearYou') bool? newEventsNearYou,
     @JsonKey(name: 'eventsBasedOnInterest') bool? eventsBasedOnInterest,

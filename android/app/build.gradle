@@ -33,12 +33,13 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace "com.tribe.org.tribe"
-    compileSdkVersion 34
+    compileSdkVersion 35
     ndkVersion flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
+        coreLibraryDesugaringEnabled true
     }
 
     kotlinOptions {
@@ -56,7 +57,7 @@ android {
         // You can update the following values to match your application needs.
         // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
         minSdkVersion 23
-        targetSdkVersion 34
+        targetSdkVersion 35
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
     }
@@ -83,10 +84,10 @@ android {
                 storePassword keystoreProperties['storePassword']
             }
             debug {
-                keyAlias keystoreProperties['keyAlias']
-                keyPassword keystoreProperties['keyPassword']
-                storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
-                storePassword keystoreProperties['storePassword']
+                // keyAlias keystoreProperties['keyAlias']
+                // keyPassword keystoreProperties['keyPassword']
+                // storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
+                // storePassword keystoreProperties['storePassword']
             }
         }
     }
@@ -128,4 +129,5 @@ flutter {
 
 dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.20"
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
 }

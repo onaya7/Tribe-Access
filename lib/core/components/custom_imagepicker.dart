@@ -11,7 +11,11 @@ import 'package:tribe/utils/logger.dart';
 class CustomImagePicker {
   final picker = ImagePicker();
 
-  Future<dynamic> pickImage(BuildContext context, ImageSource source, dynamic Function(File) onImagePicked) async {
+  Future<dynamic> pickImage(
+    BuildContext context,
+    ImageSource source,
+    dynamic Function(File) onImagePicked,
+  ) async {
     final pickedFile = await picker.pickImage(source: source);
 
     if (pickedFile != null) {
@@ -21,17 +25,22 @@ class CustomImagePicker {
     }
   }
 
-  Future<dynamic> showOptions(BuildContext context, dynamic Function(File) onImagePicked) async {
+  Future<dynamic> showOptions(
+    BuildContext context,
+    dynamic Function(File) onImagePicked,
+  ) async {
     final l10n = context.l10n;
 
-    await showModalBottomSheet(
+    await showModalBottomSheet<dynamic>(
       context: context,
       builder: (BuildContext context) {
         return Container(
           width: MediaQuery.of(context).size.width,
           height: 220,
           decoration: BoxDecoration(
-            color: Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black11,
+            color: Theme.of(context).brightness == Brightness.light
+                ? AppColor.white
+                : AppColor.black11,
             borderRadius: const BorderRadius.only(
               topLeft: Radius.circular(24),
               topRight: Radius.circular(24),
@@ -53,7 +62,7 @@ class CustomImagePicker {
                     IconButton(
                       onPressed: () => UiHelpers.popPage(context),
                       icon: const Icon(Icons.cancel),
-                    )
+                    ),
                   ],
                 ),
               ),
@@ -70,11 +79,12 @@ class CustomImagePicker {
                 child: Container(
                   padding: const EdgeInsets.fromLTRB(20, 13, 20, 13),
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
                     children: <Widget>[
                       Icon(
                         Icons.phone_iphone_rounded,
-                        color: Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white,
+                        color: Theme.of(context).brightness == Brightness.light
+                            ? AppColor.black
+                            : AppColor.white,
                       ),
                       const SizedBox(
                         width: 16,
@@ -83,7 +93,10 @@ class CustomImagePicker {
                         l10n.fromdevice,
                         style: TextStyle(
                           fontWeight: FontWeight.w400,
-                          color: Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white,
+                          color:
+                              Theme.of(context).brightness == Brightness.light
+                                  ? AppColor.black
+                                  : AppColor.white,
                         ),
                       ),
                     ],
@@ -103,11 +116,12 @@ class CustomImagePicker {
                 child: Container(
                   padding: const EdgeInsets.fromLTRB(20, 13, 20, 13),
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
                     children: <Widget>[
                       Icon(
                         Icons.camera_alt_rounded,
-                        color: Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white,
+                        color: Theme.of(context).brightness == Brightness.light
+                            ? AppColor.black
+                            : AppColor.white,
                       ),
                       const SizedBox(
                         width: 16,
@@ -116,7 +130,10 @@ class CustomImagePicker {
                         l10n.opencamera,
                         style: TextStyle(
                           fontWeight: FontWeight.w400,
-                          color: Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white,
+                          color:
+                              Theme.of(context).brightness == Brightness.light
+                                  ? AppColor.black
+                                  : AppColor.white,
                           letterSpacing: -0.30,
                           height: 0,
                         ),

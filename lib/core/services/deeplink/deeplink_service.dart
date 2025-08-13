@@ -44,7 +44,6 @@ class DeepLinkService {
         // UiHelpers.navigateToPage(context, RoutesName.profileRoute, pathParameters: {'userId': userId});
         default:
           _handleUnknownLink(context, uri);
-          break;
       }
     } else {
       // Handle other route patterns
@@ -60,7 +59,6 @@ class DeepLinkService {
           }
         default:
           _handleUnknownLink(context, uri);
-          break;
       }
     }
   }

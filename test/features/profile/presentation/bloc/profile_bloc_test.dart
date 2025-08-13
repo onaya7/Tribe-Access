@@ -95,7 +95,7 @@ void main() {
         updateSharePrivateDataUsecase: mockUpdateSharePrivateDataUsecase,
         getUserUsecase: mockGetUserUsecase,
         deleteUserUsecase: mockDeleteUserUsecase,
-        localDataStorage: mockLocalStorage);
+        localDataStorage: mockLocalStorage,);
   });
 
   tearDown(() {
@@ -168,7 +168,7 @@ void main() {
 
     test('emit [updateUserLoading, updateUserSuccess] when UpdateUserEvent is added', () async {
       when(() => mockUpdateUserProfileUsecase(
-              const UpdateUserProfileParams(name: 'John Doe', dateOfBirth: '01-01-2000', bio: 'Hello, World!')))
+              const UpdateUserProfileParams(name: 'John Doe', dateOfBirth: '01-01-2000', bio: 'Hello, World!'),),)
           .thenAnswer((_) async => const Right(true));
 
       profileBloc.add(const UpdateUserEvent(name: 'John Doe', dateOfBirth: '01-01-2000', bio: 'Hello, World!'));
@@ -184,7 +184,7 @@ void main() {
 
     test('emit [updateUserError] when UpdateUserEvent fails', () async {
       when(() => mockUpdateUserProfileUsecase(
-              const UpdateUserProfileParams(name: 'John Doe', dateOfBirth: '01-01-2000', bio: 'Hello, World!')))
+              const UpdateUserProfileParams(name: 'John Doe', dateOfBirth: '01-01-2000', bio: 'Hello, World!'),),)
           .thenAnswer((_) async => const Left(Failure.serverError('Server Failure')));
 
       profileBloc.add(const UpdateUserEvent(name: 'John Doe', dateOfBirth: '01-01-2000', bio: 'Hello, World!'));
@@ -353,7 +353,7 @@ void main() {
         'emit [updateNotificationPreferenceLoading, updateNotificationPreferenceSuccess] when UpdateNotificationPreferenceEvent is added',
         () async {
       when(() => mockUpdateNotificationPreferenceUsecase(
-              const UpdateNotificationPreferenceParams(preferenceName: 'email', value: true)))
+              const UpdateNotificationPreferenceParams(preferenceName: 'email', value: true),),)
           .thenAnswer((_) async => const Right(true));
 
       profileBloc.add(const UpdateNotificationPreferenceEvent(preferenceName: 'email', value: true));
@@ -369,7 +369,7 @@ void main() {
 
     test('emit [updateNotificationPreferenceError] when UpdateNotificationPreferenceEvent fails', () async {
       when(() => mockUpdateNotificationPreferenceUsecase(
-              const UpdateNotificationPreferenceParams(preferenceName: 'email', value: true)))
+              const UpdateNotificationPreferenceParams(preferenceName: 'email', value: true),),)
           .thenAnswer((_) async => const Left(Failure.serverError('Server Failure')));
 
       profileBloc.add(const UpdateNotificationPreferenceEvent(preferenceName: 'email', value: true));

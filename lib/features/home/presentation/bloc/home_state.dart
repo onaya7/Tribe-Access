@@ -35,6 +35,7 @@ class HomeState with _$HomeState {
     EventModel? happenNowEventModel,
     EventModel? tagsEventModel,
     EventModel? searchModel,
+    // EventModel? filteredEventsModel,
     Event? event,
     NotificationData? notifications,
     @Default(0) int notificationCount,

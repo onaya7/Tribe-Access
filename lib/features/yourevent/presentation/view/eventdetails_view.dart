@@ -13,6 +13,7 @@ import 'package:tribe/core/components/custom_scaffold.dart';
 import 'package:tribe/core/components/customloading.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
+import 'package:tribe/core/helpers/map_helpers.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/features/home/presentation/widget/homeimagewrapper.dart';
 import 'package:tribe/features/yourevent/presentation/bloc/yourevent_bloc.dart';
@@ -66,26 +67,19 @@ class _EventDetailsViewState extends State<EventDetailsView> {
         },
         builder: (context, state) {
           if (state.status == YourEventStatus.getEventDetailsLoading) {
-            return const CustomLoading(
-              title: '',
-              subtitile: '',
-            );
+            return const CustomLoading(title: '', subtitile: '');
           } else if (state.status == YourEventStatus.getEventDetailsError) {
             if (state.errorMessage.startsWith('Please')) {
               UiHelpers.showToast(context, 'error', l10n.internetError);
             } else {
               if (state.errorMessage.startsWith('Please')) {
-                return CustomInternetError(
-                  title: l10n.internetError,
-                  useBtn: true,
-                  onPressed: () => getEventDetails(),
-                );
+                return CustomInternetError(title: l10n.internetError, useBtn: true, onPressed: getEventDetails);
               } else {
                 return CustomErrorState(
                   title: 'Error getting event details',
                   subtitile: 'Please try again',
                   useBtn: true,
-                  onPressed: () => getEventDetails(),
+                  onPressed: getEventDetails,
                 );
               }
             }
@@ -94,10 +88,9 @@ class _EventDetailsViewState extends State<EventDetailsView> {
             onRefresh: () async {
               getEventDetails();
               try {
-                await context
-                    .read<YoureventBloc>()
-                    .stream
-                    .firstWhere((state) => state.status == YourEventStatus.getEventDetailsSuccess);
+                await context.read<YoureventBloc>().stream.firstWhere(
+                  (state) => state.status == YourEventStatus.getEventDetailsSuccess,
+                );
               } catch (e) {
                 logger.e(e);
               }
@@ -130,7 +123,8 @@ class _EventDetailsViewState extends State<EventDetailsView> {
                             onPressed: () => isEventSaved
                                 ? context.read<YoureventBloc>().add(UnSaveEvent(eventId: widget.eventId))
                                 : context.read<YoureventBloc>().add(SaveEvent(eventId: widget.eventId)),
-                            isLoading: state.status == YourEventStatus.saveEventLoading ||
+                            isLoading:
+                                state.status == YourEventStatus.saveEventLoading ||
                                 state.status == YourEventStatus.unSaveEventLoading,
                           ),
                         ),
@@ -153,9 +147,10 @@ class _EventDetailsViewState extends State<EventDetailsView> {
                         ),
                         AppSizes.w(10),
                         CustomRipple(
-                          onTap: () => UiHelpers.onShareWithResult(context,
-                              uri: 'https://wetribe.io/app/event/${widget.eventId}'),
-                          color: AppColor.white,
+                          onTap: () => UiHelpers.onShareWithResult(
+                            context,
+                            uri: 'https://wetribe.io/app/event/${widget.eventId}',
+                          ),
                           borderRadius: 100,
                           child: Container(
                             height: 36,
@@ -173,18 +168,16 @@ class _EventDetailsViewState extends State<EventDetailsView> {
                     AppSizes.h(32),
                     Text(
                       l10n.eventInfo,
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w700,
-                          ),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.titleLarge?.copyWith(fontSize: 20, fontWeight: FontWeight.w700),
                     ),
                     AppSizes.h(16),
                     Text(
                       state.eventDetails?.event?.description ?? '',
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w400,
-                          ),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.titleSmall?.copyWith(fontSize: 14, fontWeight: FontWeight.w400),
                     ),
                     if (state.eventDetails?.event?.isExternalEvent == false)
                       Padding(
@@ -194,10 +187,9 @@ class _EventDetailsViewState extends State<EventDetailsView> {
                           children: [
                             Text(
                               l10n.host,
-                              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w700,
-                                  ),
+                              style: Theme.of(
+                                context,
+                              ).textTheme.titleLarge?.copyWith(fontSize: 20, fontWeight: FontWeight.w700),
                             ),
                             AppSizes.h(20),
                             Container(
@@ -205,7 +197,7 @@ class _EventDetailsViewState extends State<EventDetailsView> {
                               decoration: BoxDecoration(
                                 color: AppColor.borderColor,
                                 borderRadius: BorderRadius.circular(16),
-                                border: Border.all(color: AppColor.grey100, width: 1),
+                                border: Border.all(color: AppColor.grey100),
                               ),
                               child: Row(
                                 children: [
@@ -217,10 +209,9 @@ class _EventDetailsViewState extends State<EventDetailsView> {
                                   AppSizes.w(8),
                                   Text(
                                     state.eventDetails?.event?.hostname ?? '',
-                                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w700,
-                                        ),
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.titleSmall?.copyWith(fontSize: 14, fontWeight: FontWeight.w700),
                                   ),
                                 ],
                               ),
@@ -232,27 +223,34 @@ class _EventDetailsViewState extends State<EventDetailsView> {
                       AppSizes.h(32),
                     Text(
                       l10n.location,
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w700,
-                          ),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.titleLarge?.copyWith(fontSize: 20, fontWeight: FontWeight.w700),
                     ),
                     AppSizes.h(16),
                     Text(
                       state.eventDetails?.event?.location?.address ?? '',
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w400,
-                          ),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.titleSmall?.copyWith(fontSize: 14, fontWeight: FontWeight.w400),
                     ),
                     AppSizes.h(12),
-                    HomeImageWrapper(
-                      imageUrl: UiHelpers.mapSnapshotUrl(
-                        state.eventDetails?.event?.location?.coordinates?.first ?? 0.0,
-                        state.eventDetails?.event?.location?.coordinates?.last ?? 0.0,
+                    InkWell(
+                      onTap: () {
+                        MapHelpers.navigateWithMapLauncher(
+                          destLat: state.eventDetails?.event?.location?.coordinates?.first ?? 0,
+                          destLng: state.eventDetails?.event?.location?.coordinates?.last ?? 0.0,
+                          title: state.eventDetails?.event?.title ?? '',
+                        );
+                      },
+                      child: HomeImageWrapper(
+                        imageUrl: UiHelpers.mapSnapshotUrl(
+                          state.eventDetails?.event?.location?.coordinates?.first ?? 0.0,
+                          state.eventDetails?.event?.location?.coordinates?.last ?? 0.0,
+                        ),
+                        width: double.infinity,
+                        height: 200,
                       ),
-                      width: double.infinity,
-                      height: 200,
                     ),
                     AppSizes.h(28),
                     GestureDetector(
@@ -264,10 +262,9 @@ class _EventDetailsViewState extends State<EventDetailsView> {
                           AppSizes.w(8),
                           Text(
                             l10n.reportAnIssue,
-                            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w400,
-                                ),
+                            style: Theme.of(
+                              context,
+                            ).textTheme.titleSmall?.copyWith(fontSize: 14, fontWeight: FontWeight.w400),
                           ),
                         ],
                       ),
@@ -287,7 +284,7 @@ class _EventDetailsViewState extends State<EventDetailsView> {
                   width: double.infinity,
                   height: 36,
                   child: CustomButton(
-                    text: 'You\'re Going!',
+                    text: "You're Going!",
                     hasLeadingIcon: true,
                     leadingIconPath: Assets.icons.checkCircled.path,
                     textColor: AppColor.gray12,

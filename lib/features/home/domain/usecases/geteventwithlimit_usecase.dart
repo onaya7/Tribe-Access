@@ -7,10 +7,7 @@ import 'package:tribe/features/home/data/models/event_model.dart';
 import 'package:tribe/features/home/domain/repositories/home_repository.dart';
 
 class GetEventWithLimitParams extends Equatable {
-  const GetEventWithLimitParams({
-    required this.page,
-    required this.limit,
-  });
+  const GetEventWithLimitParams({required this.page, required this.limit});
   final String page;
   final String limit;
 
@@ -20,16 +17,11 @@ class GetEventWithLimitParams extends Equatable {
 
 @lazySingleton
 class GetEventWithLimitUsecase extends UseCase<EventModel, GetEventWithLimitParams> {
-  GetEventWithLimitUsecase({
-    required this.repository,
-  });
+  GetEventWithLimitUsecase({required this.repository});
   final HomeRepository repository;
 
   @override
   Future<Either<Failure, EventModel>> call(GetEventWithLimitParams params) {
-    return repository.getEventWithLimit(
-      page: params.page,
-      limit: params.limit,
-    );
+    return repository.getEventWithLimit(page: params.page, limit: params.limit);
   }
 }

@@ -7,9 +7,7 @@ import 'package:tribe/features/auth/domain/repositories/auth_repository.dart';
 
 @lazySingleton
 class AppleAuthUsecase extends UseCase<AuthModel, NoParams> {
-  AppleAuthUsecase({
-    required this.repository,
-  });
+  AppleAuthUsecase({required this.repository});
   final AuthRepository repository;
 
   @override

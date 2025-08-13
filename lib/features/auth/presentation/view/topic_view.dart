@@ -50,9 +50,7 @@ class _TopicViewState extends State<TopicView> {
     final l10n = context.l10n;
 
     return CustomScaffold(
-      appBar: CustomAppBar(
-        onPressed: () => Navigator.of(context).pop(),
-      ),
+      appBar: CustomAppBar(onPressed: () => Navigator.of(context).pop()),
       body: BlocConsumer<AuthBloc, AuthState>(
         listener: (context, state) {
           if (state.status == AuthStatus.updateUserError) {
@@ -75,16 +73,11 @@ class _TopicViewState extends State<TopicView> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          l10n.interestsTitle,
-                          style: Theme.of(context).textTheme.headlineMedium,
-                        ),
+                        Text(l10n.interestsTitle, style: Theme.of(context).textTheme.headlineMedium),
                         const Gap(4),
                         Text(
                           l10n.interestsDesc,
-                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                color: AppColor.gray9,
-                              ),
+                          style: Theme.of(context).textTheme.titleMedium?.copyWith(color: AppColor.gray9),
                         ),
                         Expanded(
                           child: GridView.builder(
@@ -102,9 +95,7 @@ class _TopicViewState extends State<TopicView> {
                                 onTap: () {
                                   setState(() {
                                     if (activities[index].selected) {
-                                      selectedActivities.removeWhere(
-                                        (item) => item.name == activities[index].name,
-                                      );
+                                      selectedActivities.removeWhere((item) => item.name == activities[index].name);
                                       activities[index].selected = false;
                                     } else {
                                       selectedActivities.add(activities[index]);
@@ -121,23 +112,20 @@ class _TopicViewState extends State<TopicView> {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.only(
-                    left: 15,
-                    right: 15,
-                    top: 12,
-                    bottom: 20,
-                  ),
+                  padding: const EdgeInsets.only(left: 15, right: 15, top: 12, bottom: 20),
                   child: SizedBox(
                     width: double.infinity,
                     child: CustomButton(
                       text: '${selectedActivities.length}/${activities.length} ${l10n.selected}',
-                      textColor: selectedActivities.length >= 3
-                          ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
-                          : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.gray9),
-                      backgroundColor: selectedActivities.length >= 3
-                          ? (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white)
-                          : (Theme.of(context).brightness == Brightness.light ? AppColor.gray5 : AppColor.gray12),
-                      onPressed: selectedActivities.length >= 3 ? () => _handleButtonPress() : null,
+                      textColor:
+                          selectedActivities.length >= 3
+                              ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
+                              : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.gray9),
+                      backgroundColor:
+                          selectedActivities.length >= 3
+                              ? (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white)
+                              : (Theme.of(context).brightness == Brightness.light ? AppColor.gray5 : AppColor.gray12),
+                      onPressed: selectedActivities.length >= 3 ? _handleButtonPress : null,
                       isLoading: state.status == AuthStatus.updateUserLoading,
                     ),
                   ),
@@ -153,13 +141,8 @@ class _TopicViewState extends State<TopicView> {
   void _handleButtonPress() {
     final interests = selectedActivities.map((activity) => activity.name).toList();
     final state = context.read<AuthBloc>().state;
-    BlocProvider.of<AuthBloc>(context).add(
-      UpdateUserEvent(
-        name: state.name,
-        dateOfBirth: state.dateOfBirth,
-        bio: state.bio,
-        interests: interests,
-      ),
-    );
+    BlocProvider.of<AuthBloc>(
+      context,
+    ).add(UpdateUserEvent(name: state.name, dateOfBirth: state.dateOfBirth, bio: state.bio, interests: interests));
   }
 }

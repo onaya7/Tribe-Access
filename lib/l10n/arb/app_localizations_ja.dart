@@ -1,4 +1,8 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
 
 /// The translations for Japanese (`ja`).
 class AppLocalizationsJa extends AppLocalizations {
@@ -396,16 +400,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get updateSharePrivateDataSuccess => 'データプライバシー設定が正常に更新されました';
 
   @override
-  String get accountDeletionHeader1 => '退会いただくのは残念です！ アカウントを削除すると、次のすべての個人データがシステムから完全に削除されます:';
+  String get accountDeletionHeader1 =>
+      '退会いただくのは残念です！ アカウントを削除すると、次のすべての個人データがシステムから完全に削除されます:';
 
   @override
-  String get accountDeletionDetails => '• あなたのプロファイル情報\n• イベント履歴とRSVP\n• 保存された設定と設定\n• 保存された支払い情報（存在する場合）';
+  String get accountDeletionDetails =>
+      '• あなたのプロファイル情報\n• イベント履歴とRSVP\n• 保存された設定と設定\n• 保存された支払い情報（存在する場合）';
 
   @override
   String get accountDeletionHeader2 => 'アカウントが削除されると:';
 
   @override
-  String get accountDeletionDetails2 => '• イベント履歴や保存された設定にアクセスできなくなります。\n• 予定されていたイベント登録はすべてキャンセルされます。\n• このアクションは取り消し不可能です。 アプリを再度使用するには新しいアカウントを作成する必要があります。';
+  String get accountDeletionDetails2 =>
+      '• イベント履歴や保存された設定にアクセスできなくなります。\n• 予定されていたイベント登録はすべてキャンセルされます。\n• このアクションは取り消し不可能です。 アプリを再度使用するには新しいアカウントを作成する必要があります。';
 
   @override
   String get accountDeletionHeader3 => '本当にアカウントを削除しますか？';
@@ -552,4 +559,25 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get youHaveNoTicketPurchased => 'まだチケットを購入していません。';
+
+  @override
+  String get dateText => '日付';
+
+  @override
+  String get locationText => '場所';
+
+  @override
+  String get priceRangeText => '価格帯';
+
+  @override
+  String get nearMeText => '近くの';
+
+  @override
+  String get customText => 'カスタム';
+
+  @override
+  String get searchRadiusText => '検索範囲';
+
+  @override
+  String get applyFiltersText => 'フィルターを適用';
 }

@@ -2,13 +2,10 @@ import 'package:flip_card_swiper/flip_card_swiper.dart';
 import 'package:flutter/material.dart';
 import 'package:tribe/features/yourevent/data/models/paidticket_model.dart';
 
-import 'ticketcard.dart';
+import 'package:tribe/features/yourevent/presentation/widget/ticketcard.dart';
 
 class AppleWalletWidget extends StatelessWidget {
-  const AppleWalletWidget({
-    required this.cards,
-    super.key,
-  });
+  const AppleWalletWidget({required this.cards, super.key});
 
   final List<PaidTicket> cards;
 
@@ -22,7 +19,6 @@ class AppleWalletWidget extends StatelessWidget {
       onCardCollectionAnimationComplete: (value) {
         // Triggered when card collection animation finishes
       },
-      topCardOffsetStart: 0,
       topCardOffsetEnd: -40,
       secondCardOffsetStart: -40,
       secondCardOffsetEnd: 1,

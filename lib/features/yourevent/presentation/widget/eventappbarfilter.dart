@@ -1,16 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_vibrate/flutter_vibrate.dart';
+import 'package:flutter/services.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
-import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/l10n/l10n.dart';
 
 class EventAppBarFilter extends StatefulWidget {
-  const EventAppBarFilter({
-    required this.selectedIndex,
-    required this.onChange,
-    super.key,
-  });
+  const EventAppBarFilter({required this.selectedIndex, required this.onChange, super.key});
   final int selectedIndex;
   final void Function(int) onChange;
 
@@ -27,34 +22,32 @@ class _EventAppBarFilterState extends State<EventAppBarFilter> {
       child: SizedBox(
         height: 38,
         child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            shrinkWrap: true,
-            itemCount: filters.length,
-            separatorBuilder: (context, index) => AppSizes.w(8),
-            itemBuilder: (context, index) {
-              final isSelected = index == widget.selectedIndex;
-              return GestureDetector(
-                onTap: () {
-                  UiHelpers.hapticFeedback(FeedbackType.medium);
-                  widget.onChange(index);
-                },
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  curve: Curves.easeInOut,
-                  decoration: BoxDecoration(
-                    color: isSelected ? AppColor.black : AppColor.borderColor,
-                    borderRadius: BorderRadius.circular(100),
-                    border: Border.all(color: AppColor.grey100, width: 1),
-                  ),
-                  alignment: Alignment.center,
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: Text(
-                    filters[index],
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(),
-                  ),
+          scrollDirection: Axis.horizontal,
+          shrinkWrap: true,
+          itemCount: filters.length,
+          separatorBuilder: (context, index) => AppSizes.w(8),
+          itemBuilder: (context, index) {
+            final isSelected = index == widget.selectedIndex;
+            return GestureDetector(
+              onTap: () {
+                HapticFeedback.mediumImpact();
+                widget.onChange(index);
+              },
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                curve: Curves.easeInOut,
+                decoration: BoxDecoration(
+                  color: isSelected ? AppColor.black : AppColor.borderColor,
+                  borderRadius: BorderRadius.circular(100),
+                  border: Border.all(color: AppColor.grey100),
                 ),
-              );
-            }),
+                alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Text(filters[index], style: Theme.of(context).textTheme.labelLarge?.copyWith()),
+              ),
+            );
+          },
+        ),
       ),
     );
   }

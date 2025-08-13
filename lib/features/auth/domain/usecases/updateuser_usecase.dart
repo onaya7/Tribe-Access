@@ -6,12 +6,7 @@ import 'package:tribe/core/usecase/usecase.dart';
 import 'package:tribe/features/auth/domain/repositories/auth_repository.dart';
 
 class UpdateUserParams extends Equatable {
-  const UpdateUserParams({
-    required this.name,
-    required this.dateOfBirth,
-    required this.bio,
-    required this.interests,
-  });
+  const UpdateUserParams({required this.name, required this.dateOfBirth, required this.bio, required this.interests});
   final String name;
   final String dateOfBirth;
   final String bio;
@@ -23,9 +18,7 @@ class UpdateUserParams extends Equatable {
 
 @lazySingleton
 class UpdateUserUsecase extends UseCase<bool, UpdateUserParams> {
-  UpdateUserUsecase({
-    required this.repository,
-  });
+  UpdateUserUsecase({required this.repository});
   final AuthRepository repository;
 
   @override

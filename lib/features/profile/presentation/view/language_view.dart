@@ -30,12 +30,7 @@ class _LanguageViewState extends State<LanguageView> {
   @override
   void initState() {
     super.initState();
-    details = [
-      CheckboxRowModel(
-        title: 'Loading...',
-        isChecked: false,
-      ),
-    ];
+    details = [CheckboxRowModel(title: 'Loading...', isChecked: false)];
     selectedLanguage = '';
   }
 
@@ -55,12 +50,7 @@ class _LanguageViewState extends State<LanguageView> {
     logger.i('useSystemlanguage: $useSystemlanguage');
 
     setState(() {
-      details = [
-        CheckboxRowModel(
-          title: l10n.usesystemlang,
-          isChecked: useSystemlanguage,
-        ),
-      ];
+      details = [CheckboxRowModel(title: l10n.usesystemlang, isChecked: useSystemlanguage)];
 
       selectedLanguage = convertIsoToLang(languagePreference ?? 'en');
       logger.d('Selected Language: $selectedLanguage');
@@ -76,11 +66,7 @@ class _LanguageViewState extends State<LanguageView> {
 
   Future<void> saveLanguagePreference() async {
     final languagePreference = convertLangtoIso(selectedLanguage);
-    context.read<ProfileBloc>().add(
-          ProfileEvent.updateLanguagePreference(
-            languagePreference: languagePreference,
-          ),
-        );
+    context.read<ProfileBloc>().add(ProfileEvent.updateLanguagePreference(languagePreference: languagePreference));
   }
 
   @override
@@ -104,10 +90,7 @@ class _LanguageViewState extends State<LanguageView> {
         builder: (context, state) {
           if (state.status == ProfileStatus.updateLanguagePreferenceLoading ||
               state.status == ProfileStatus.getUserLoading) {
-            return CustomLoading(
-              title: l10n.savingYourPreferences,
-              subtitile: l10n.pleaseWait,
-            );
+            return CustomLoading(title: l10n.savingYourPreferences, subtitile: l10n.pleaseWait);
           }
           return SingleChildScrollView(
             child: Padding(
@@ -156,32 +139,25 @@ class _LanguageViewState extends State<LanguageView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          l10n.selectlang,
-          style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
-        ),
+        Text(l10n.selectlang, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
         AppSizes.h(10),
         CustomRipple(
           color: Colors.transparent,
-          onTap: () => LanguageBottomSheet.show(context, (selected) {
-            setState(() {
-              selectedLanguage = selected;
-            });
-            saveLanguagePreference();
-          }),
+          onTap:
+              () => LanguageBottomSheet.show(context, (selected) {
+                setState(() {
+                  selectedLanguage = selected;
+                });
+                saveLanguagePreference();
+              }),
           child: Row(
             children: [
               Text(
                 selectedLanguage,
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w500,
-                    ),
+                style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w500),
               ),
               AppSizes.w(10),
-              Icon(
-                Icons.keyboard_arrow_down,
-                color: Theme.of(context).iconTheme.color,
-              ),
+              Icon(Icons.keyboard_arrow_down, color: Theme.of(context).iconTheme.color),
             ],
           ),
         ),

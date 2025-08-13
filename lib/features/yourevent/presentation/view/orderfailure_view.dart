@@ -13,17 +13,12 @@ class OrderFailureView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomScaffold(
-      appBar: const CustomAppBar(
-        useLeading: false,
-      ),
+      appBar: const CustomAppBar(useLeading: false),
       body: Padding(
         padding: const EdgeInsets.fromLTRB(15, 10, 15, 30),
         child: Column(
           children: [
-            Assets.icons.alerttriangle.svg(
-              width: 32,
-              height: 32,
-            ),
+            Assets.icons.alerttriangle.svg(width: 32, height: 32),
             AppSizes.h(12),
             Text(
               'Error Occurred',

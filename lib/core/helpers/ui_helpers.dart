@@ -5,7 +5,6 @@ import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_vibrate/flutter_vibrate.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -31,22 +30,10 @@ class UiHelpers {
     };
 
     final statusToIcon = {
-      'success': Icon(
-        Icons.check_circle_outline,
-        color: AppColor.green9,
-      ),
-      'error': Icon(
-        Icons.error_outline,
-        color: AppColor.red9,
-      ),
-      'info': Icon(
-        Icons.info_outline,
-        color: AppColor.blue9,
-      ),
-      'warning': Icon(
-        Icons.warning_amber_outlined,
-        color: AppColor.yellow9,
-      ),
+      'success': Icon(Icons.check_circle_outline, color: AppColor.green9),
+      'error': Icon(Icons.error_outline, color: AppColor.red9),
+      'info': Icon(Icons.info_outline, color: AppColor.blue9),
+      'warning': Icon(Icons.warning_amber_outlined, color: AppColor.yellow9),
     };
 
     final toastType = statusToToastType[status];
@@ -79,27 +66,15 @@ class UiHelpers {
   static void showToast(BuildContext context, String status, String message) {
     final contexts = Keys.navigatorKey.currentContext ?? context;
     if (status == 'error') {
-      hapticFeedback(FeedbackType.error);
+      HapticFeedback.heavyImpact();
     } else {
-      hapticFeedback(FeedbackType.success);
+      HapticFeedback.lightImpact();
     }
     final statusToIcon = {
-      'success': Icon(
-        Icons.check_circle,
-        color: AppColor.green9,
-      ),
-      'error': Icon(
-        Icons.error,
-        color: AppColor.red10,
-      ),
-      'info': Icon(
-        Icons.info,
-        color: AppColor.blue9,
-      ),
-      'warning': Icon(
-        Icons.warning,
-        color: AppColor.yellow9,
-      ),
+      'success': Icon(Icons.check_circle, color: AppColor.green9),
+      'error': Icon(Icons.error, color: AppColor.red10),
+      'info': Icon(Icons.info, color: AppColor.blue9),
+      'warning': Icon(Icons.warning, color: AppColor.yellow9),
     };
     ScaffoldMessenger.of(contexts).showSnackBar(
       SnackBar(
@@ -112,7 +87,7 @@ class UiHelpers {
             borderRadius: BorderRadius.circular(10),
             boxShadow: [
               BoxShadow(
-                color: AppColor.black.withOpacity(0.1),
+                color: AppColor.black.withValues(alpha: 0.1),
                 blurRadius: 10,
                 offset: const Offset(0, 2),
               ),
@@ -170,14 +145,15 @@ class UiHelpers {
   //CloseKeyboard --------------------------------------------------------------
 
   static void closeKeyboard(BuildContext context) {
-    if (FocusScope.of(context).hasPrimaryFocus || FocusScope.of(context).hasFocus) {
+    if (FocusScope.of(context).hasPrimaryFocus ||
+        FocusScope.of(context).hasFocus) {
       FocusScope.of(context).unfocus();
     }
   }
 
   //Navigator helper functions -------------------------------------------------
   // Navigate to a page
-  static dynamic navigateToPage(
+  static Future<T?> navigateToPage<T extends Object?>(
     BuildContext context,
     String routeName, {
     Map<String, String>? pathParameters,
@@ -187,7 +163,7 @@ class UiHelpers {
     logger.i(
       ':::::::::::::::::::::::::::Navigating to $routeName::::::::::::::::::::',
     );
-    context.pushNamed(
+    return context.pushNamed(
       routeName,
       pathParameters: pathParameters ?? {},
       queryParameters: queryParameters ?? {},
@@ -205,7 +181,7 @@ class UiHelpers {
     BuildContext context,
     String routeName, {
     Map<String, String>? pathParameters,
-    Map<String, String>? queryParameters,
+    Map<String, dynamic>? queryParameters,
     Object? extra,
   }) {
     logger.i(
@@ -224,7 +200,7 @@ class UiHelpers {
     BuildContext context,
     String routeName, {
     Map<String, String>? pathParameters,
-    Map<String, String>? queryParameters,
+    Map<String, dynamic>? queryParameters,
     Object? extra,
   }) {
     logger.i(
@@ -249,18 +225,15 @@ class UiHelpers {
     logger.i(
       ':::::::::::::::::::::::::::Going to $routeName::::::::::::::::::::',
     );
-    context.go(
-      routeName,
-      extra: extra,
-    );
+    context.go(routeName, extra: extra);
   }
 
-//isDarkMode -------------------------------------------------------------------
+  //isDarkMode -------------------------------------------------------------------
   static bool isDarkMode(BuildContext context) {
     return Theme.of(context).brightness == Brightness.dark;
   }
 
-//Shift focus functions --------------------------------------------------------
+  //Shift focus functions --------------------------------------------------------
   static void shiftFocus(
     BuildContext context,
     FocusNode? currentFocus,
@@ -304,22 +277,22 @@ class UiHelpers {
     if (name.isEmpty) {
       return name;
     }
-    return name.split(' ').map((word) {
-      final firstLetter = word.isNotEmpty ? word[0].toUpperCase() : '';
-      final remainingLetters = word.length > 1 ? word.substring(1).toLowerCase() : '';
-      return firstLetter + remainingLetters;
-    }).join(' ');
+    return name
+        .split(' ')
+        .map((word) {
+          final firstLetter = word.isNotEmpty ? word[0].toUpperCase() : '';
+          final remainingLetters = word.length > 1
+              ? word.substring(1).toLowerCase()
+              : '';
+          return firstLetter + remainingLetters;
+        })
+        .join(' ');
   }
 
   // Generate unique Id --------------------------------------------------------
   static String generateUniqueId() {
     const uuid = Uuid();
     return uuid.v1();
-  }
-
-  //Haptic Feedback  -----------------------------------------------------------
-  static void hapticFeedback(FeedbackType type) {
-    Vibrate.feedback(type);
   }
 
   static String checkTheMimeType(File path) {
@@ -405,30 +378,23 @@ class UiHelpers {
       for (var i = 0; i < imagePaths.length; i++) {
         files.add(XFile(imagePaths[i], name: imageNames[i]));
       }
-      shareResult = await Share.shareXFiles(
-        files,
-        text: text,
-        subject: subject,
+      shareResult = await SharePlus.instance.share(
+        ShareParams(files: files, text: text, subject: subject),
       );
     } else if (uri != null && uri.isNotEmpty) {
-      shareResult = await Share.shareUri(
-        Uri.parse(uri),
+      shareResult = await SharePlus.instance.share(
+        ShareParams(uri: Uri.parse(uri)),
       );
     } else {
-      shareResult = await Share.share(
-        text ?? 'Hello World',
-        subject: subject,
+      shareResult = await SharePlus.instance.share(
+        ShareParams(text: text, subject: subject),
       );
     }
     if (shareResult == ShareResult.unavailable) {
       logger.e('Share failed: ShareResult.unavailable');
     } else {
       if (shareResult.status == ShareResultStatus.success) {
-        UiHelpers.showToast(
-          context,
-          'success',
-          'Copied to clipboard',
-        );
+        UiHelpers.showToast(context, 'success', 'Copied to clipboard');
         logger.i('Share successful: $shareResult');
       }
     }
@@ -442,7 +408,9 @@ class UiHelpers {
         if (Platform.isIOS) {
           return CupertinoAlertDialog(
             title: const Text('Location Permission'),
-            content: const Text('This app needs location permission to work properly.'),
+            content: const Text(
+              'This app needs location permission to work properly.',
+            ),
             actions: <Widget>[
               CupertinoDialogAction(
                 onPressed: () {
@@ -450,10 +418,7 @@ class UiHelpers {
                 },
                 child: const Text(
                   'Close app',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
-                  ),
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
                 ),
               ),
               CupertinoDialogAction(
@@ -463,10 +428,7 @@ class UiHelpers {
                 },
                 child: const Text(
                   'Open Settings',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
-                  ),
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
                 ),
               ),
             ],
@@ -474,7 +436,9 @@ class UiHelpers {
         } else {
           return AlertDialog(
             title: const Text('Location Permission'),
-            content: const Text('This app needs location permission to work properly.'),
+            content: const Text(
+              'This app needs location permission to work properly.',
+            ),
             actions: <Widget>[
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -482,7 +446,9 @@ class UiHelpers {
                   Flexible(
                     child: TextButton(
                       onPressed: () {
-                        SystemChannels.platform.invokeMethod('SystemNavigator.pop');
+                        SystemChannels.platform.invokeMethod(
+                          'SystemNavigator.pop',
+                        );
                       },
                       child: const Text(
                         'Close app',
@@ -518,7 +484,8 @@ class UiHelpers {
   }
 
   static String mapSnapshotUrl(double lat, double long) {
-    final mapSnapshotUrl = 'https://maps.googleapis.com/maps/api/staticmap'
+    final mapSnapshotUrl =
+        'https://maps.googleapis.com/maps/api/staticmap'
         '?center=$lat,$long'
         '&zoom=14'
         '&size=400x400'

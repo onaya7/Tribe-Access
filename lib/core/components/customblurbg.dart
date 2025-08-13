@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 class CustomBlurBg extends StatelessWidget {
   const CustomBlurBg({
     required this.child,
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
   final Widget child;
 
   @override

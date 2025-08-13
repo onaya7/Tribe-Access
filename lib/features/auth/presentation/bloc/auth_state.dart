@@ -30,7 +30,7 @@ enum AuthStatus {
 }
 
 @freezed
-class AuthState with _$AuthState {
+abstract class AuthState with _$AuthState {
   const factory AuthState({
     @Default(AuthStatus.initial) AuthStatus status,
     @Default('') String name,

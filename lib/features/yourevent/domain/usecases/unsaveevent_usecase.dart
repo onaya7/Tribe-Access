@@ -6,9 +6,7 @@ import 'package:tribe/core/usecase/usecase.dart';
 import 'package:tribe/features/yourevent/domain/repositories/yourevent_repository.dart';
 
 class UnSaveEventParams extends Equatable {
-  const UnSaveEventParams({
-    required this.eventId,
-  });
+  const UnSaveEventParams({required this.eventId});
   final String eventId;
 
   @override
@@ -17,15 +15,11 @@ class UnSaveEventParams extends Equatable {
 
 @lazySingleton
 class UnSaveEventUsecase extends UseCase<bool, UnSaveEventParams> {
-  UnSaveEventUsecase({
-    required this.repository,
-  });
+  UnSaveEventUsecase({required this.repository});
   final YourEventRepository repository;
 
   @override
   Future<Either<Failure, bool>> call(UnSaveEventParams params) {
-    return repository.unsaveEvent(
-      eventId: params.eventId,
-    );
+    return repository.unsaveEvent(eventId: params.eventId);
   }
 }

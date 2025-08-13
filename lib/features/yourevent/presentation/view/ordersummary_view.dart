@@ -98,11 +98,7 @@ class _OrderSummaryViewState extends State<OrderSummaryView> {
             return const CustomLoading(title: '', subtitile: '');
           } else if (state.status == YourEventStatus.getOrderSummaryError) {
             if (state.errorMessage.startsWith('Please')) {
-              return CustomInternetError(
-                title: l10n.internetError,
-                useBtn: true,
-                onPressed: getOrderSummary,
-              );
+              return CustomInternetError(title: l10n.internetError, useBtn: true, onPressed: getOrderSummary);
             }
             return CustomErrorState(
               title: state.errorMessage,
@@ -166,7 +162,8 @@ class _OrderSummaryViewState extends State<OrderSummaryView> {
                   subtotal: state.orderSummary?.subtotal,
                   fees: state.orderSummary?.fees,
                   total: state.orderSummary?.total,
-                  isLoading: state.status == YourEventStatus.incrementTicketLoading ||
+                  isLoading:
+                      state.status == YourEventStatus.incrementTicketLoading ||
                       state.status == YourEventStatus.decrementTicketLoading,
                 ),
                 AppSizes.h(36),
@@ -184,18 +181,17 @@ class _OrderSummaryViewState extends State<OrderSummaryView> {
                     Text.rich(
                       TextSpan(
                         text: '${l10n.iAccept} ',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                            ),
+                        style: Theme.of(
+                          context,
+                        ).textTheme.bodyMedium?.copyWith(fontSize: 14, fontWeight: FontWeight.w600),
                         children: [
                           TextSpan(
                             text: l10n.termsOfService,
                             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600,
-                                  decoration: TextDecoration.underline,
-                                ),
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              decoration: TextDecoration.underline,
+                            ),
                           ),
                         ],
                       ),
@@ -228,10 +224,9 @@ class _OrderSummaryViewState extends State<OrderSummaryView> {
                                 AppSizes.w(8),
                                 Text(
                                   l10n.orPaywithCard,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyMedium
-                                      ?.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
+                                  style: Theme.of(
+                                    context,
+                                  ).textTheme.bodyMedium?.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
                                 ),
                                 AppSizes.w(8),
                                 const Expanded(child: CustomDivider(height: 2, color: AppColor.white)),
@@ -297,27 +292,23 @@ class _OrderSummaryViewState extends State<OrderSummaryView> {
     if (acceptTerms && proceedToPayment) {
       if (type == PaymentType.applePay) {
         context.read<YoureventBloc>().add(
-              PurchaseTicketApple(
-                ticketQuantities: getTicketQuantitiesMap(context.read<YoureventBloc>().state),
-                type: type,
-              ),
-            );
+          PurchaseTicketApple(
+            ticketQuantities: getTicketQuantitiesMap(context.read<YoureventBloc>().state),
+            type: type,
+          ),
+        );
       } else if (type == PaymentType.card) {
         if (_cardDetails != null && _cardDetails!.complete) {
           context.read<YoureventBloc>().add(
-                PurchaseTicketCard(
-                  ticketQuantities: getTicketQuantitiesMap(context.read<YoureventBloc>().state),
-                  type: type,
-                ),
-              );
+            PurchaseTicketCard(
+              ticketQuantities: getTicketQuantitiesMap(context.read<YoureventBloc>().state),
+              type: type,
+            ),
+          );
         }
       }
     } else {
-      UiHelpers.showToast(
-        context,
-        'error',
-        'Please accept the Terms of Service.',
-      );
+      UiHelpers.showToast(context, 'error', 'Please accept the Terms of Service.');
     }
   }
 
@@ -328,11 +319,7 @@ class _OrderSummaryViewState extends State<OrderSummaryView> {
           proceedToPayment = true;
         });
       } else {
-        UiHelpers.showToast(
-          context,
-          'error',
-          'Please accept the Terms of Service.',
-        );
+        UiHelpers.showToast(context, 'error', 'Please accept the Terms of Service.');
       }
     } else {
       UiHelpers.showToast(
@@ -353,10 +340,7 @@ class _OrderSummaryViewState extends State<OrderSummaryView> {
     ticketMap.forEach((ticketId, quantity) {
       updatedMap[ticketId] = quantity;
     });
-    context.read<YoureventBloc>().add(IncrementTicket(
-          eventId: eventId,
-          ticketQuantities: updatedMap,
-        ));
+    context.read<YoureventBloc>().add(IncrementTicket(eventId: eventId, ticketQuantities: updatedMap));
   }
 
   void decrementTicketQuantity(String eventId, Map<String, int> ticketMap) {
@@ -365,10 +349,7 @@ class _OrderSummaryViewState extends State<OrderSummaryView> {
     ticketMap.forEach((ticketId, quantity) {
       updatedMap[ticketId] = quantity;
     });
-    context.read<YoureventBloc>().add(DecrementTicket(
-          eventId: eventId,
-          ticketQuantities: updatedMap,
-        ));
+    context.read<YoureventBloc>().add(DecrementTicket(eventId: eventId, ticketQuantities: updatedMap));
   }
 
   Map<String, int> getTicketQuantitiesMap(YourEventState state) {

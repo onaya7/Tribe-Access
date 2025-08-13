@@ -54,9 +54,7 @@ class _UpdateEmailViewState extends State<UpdateEmailView> {
               UiHelpers.showToast(context, 'error', l10n.updateuseremailerror);
             }
           } else if (state.status == ProfileStatus.updateUserEmailSuccess) {
-            context.read<ProfileBloc>().add(ProfileEvent.saveEmailPhone(
-                  email: _textController.text,
-                ));
+            context.read<ProfileBloc>().add(ProfileEvent.saveEmailPhone(email: _textController.text));
             UiHelpers.navigateToPage(context, RoutesName.verifyEmailRoute);
           }
         },
@@ -66,16 +64,11 @@ class _UpdateEmailViewState extends State<UpdateEmailView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  l10n.updateemailaddress,
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
+                Text(l10n.updateemailaddress, style: Theme.of(context).textTheme.headlineMedium),
                 AppSizes.h(4),
                 Text(
                   l10n.updateemailaddressdesc,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: AppColor.gray9,
-                      ),
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(color: AppColor.gray9),
                 ),
                 AppSizes.h(20),
                 Expanded(
@@ -89,9 +82,9 @@ class _UpdateEmailViewState extends State<UpdateEmailView> {
                           labelText: l10n.updateemaillabelhint,
                           prefixIconPath: Assets.icons.mail.path,
                           keyboardType: TextInputType.emailAddress,
-                          validator: (value) => Validators.validateEmail(value),
+                          validator: Validators.validateEmail,
                           onChanged: (p0) => checkValidity(),
-                        )
+                        ),
                       ],
                     ),
                   ),
@@ -100,16 +93,18 @@ class _UpdateEmailViewState extends State<UpdateEmailView> {
                   width: double.infinity,
                   child: CustomButton(
                     text: l10n.confirm,
-                    textColor: _formCompleted
-                        ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
-                        : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.gray9),
-                    backgroundColor: _formCompleted
-                        ? (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white)
-                        : (Theme.of(context).brightness == Brightness.light ? AppColor.gray5 : AppColor.gray12),
-                    onPressed: _formCompleted ? () => onPressed() : null,
+                    textColor:
+                        _formCompleted
+                            ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
+                            : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.gray9),
+                    backgroundColor:
+                        _formCompleted
+                            ? (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white)
+                            : (Theme.of(context).brightness == Brightness.light ? AppColor.gray5 : AppColor.gray12),
+                    onPressed: _formCompleted ? onPressed : null,
                     isLoading: state.status == ProfileStatus.updateUserEmailLoading,
                   ),
-                )
+                ),
               ],
             ),
           );
@@ -125,8 +120,6 @@ class _UpdateEmailViewState extends State<UpdateEmailView> {
   }
 
   void onPressed() {
-    context.read<ProfileBloc>().add(ProfileEvent.updateUserEmail(
-          email: _textController.text,
-        ));
+    context.read<ProfileBloc>().add(ProfileEvent.updateUserEmail(email: _textController.text));
   }
 }

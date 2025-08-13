@@ -8,9 +8,7 @@ import 'package:tribe/core/usecase/usecase.dart';
 import 'package:tribe/features/profile/domain/repositories/profile_repository.dart';
 
 class UpdateUserPhotoParams extends Equatable {
-  const UpdateUserPhotoParams({
-    required this.photoUrl,
-  });
+  const UpdateUserPhotoParams({required this.photoUrl});
   final File photoUrl;
 
   @override
@@ -19,15 +17,11 @@ class UpdateUserPhotoParams extends Equatable {
 
 @lazySingleton
 class UpdateUserPhotoUsecase extends UseCase<bool, UpdateUserPhotoParams> {
-  UpdateUserPhotoUsecase({
-    required this.repository,
-  });
+  UpdateUserPhotoUsecase({required this.repository});
   final ProfileRepository repository;
 
   @override
   Future<Either<Failure, bool>> call(UpdateUserPhotoParams params) {
-    return repository.updateUserPhoto(
-      photoUrl: params.photoUrl,
-    );
+    return repository.updateUserPhoto(photoUrl: params.photoUrl);
   }
 }

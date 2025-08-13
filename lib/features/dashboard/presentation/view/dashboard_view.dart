@@ -39,8 +39,14 @@ class _DashboardViewState extends State<DashboardView> {
     context.read<HomeBloc>().add(const GetEventWithLimitEvent(page: '1', limit: '10'));
     context.read<YoureventBloc>().add(const GetUserEvent(status: 'all'));
     // context.read<HomeBloc>().add(const GetNotificationsEvent());
+    // context.read<HomeBloc>().add(const GetNotificationsEvent());
   }
 
+  // void _goToTab(DashboardTab tabItem) {
+  //   setState(() {
+  //     _currentTab = tabItem;
+  //   });
+  // }
   // void _goToTab(DashboardTab tabItem) {
   //   setState(() {
   //     _currentTab = tabItem;
@@ -56,16 +62,12 @@ class _DashboardViewState extends State<DashboardView> {
   Widget build(BuildContext context) {
     return CustomScaffold(
       body: AnimatedSwitcher(
-          duration: const Duration(milliseconds: 500),
-          child: IndexedStack(
-            index: DashboardTab.values.indexOf(_currentTab),
-            children: const [
-              Home(),
-              Radar(),
-              YourEvents(),
-              Profile(),
-            ],
-          )),
+        duration: const Duration(milliseconds: 500),
+        child: IndexedStack(
+          index: DashboardTab.values.indexOf(_currentTab),
+          children: const [Home(), Radar(), YourEvents(), Profile()],
+        ),
+      ),
       // bottomNavigationBar: AnimatedSwitcher(
       //   duration: const Duration(milliseconds: 500),
       //   transitionBuilder: (Widget child, Animation<double> animation) {

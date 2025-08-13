@@ -31,348 +31,319 @@ part 'profile_state.dart';
 @lazySingleton
 class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   ProfileBloc({
-    required this.deletePhotoUsecase,
-    required this.updateUserPhotoUsecase,
-    required this.updateUserUsecase,
-    required this.updateUserEmailUsecase,
-    required this.verifyUserEmailUsecase,
-    required this.updateUserPhoneUsecase,
-    required this.verifyUserPhoneUsecase,
-    required this.updateUserInterestsUsecase,
-    required this.updateNotificationPreferenceUsecase,
-    required this.updateLanguagePreferenceUsecase,
-    required this.updateSharePrivateDataUsecase,
-    required this.getUserUsecase,
-    required this.deleteUserUsecase,
-    required this.localDataStorage,
-  }) : super(const ProfileState()) {
-    on<DeletePhotoEvent>(deletePhoto);
-    on<UpdateUserPhotoEvent>(updateUserPhoto);
-    on<UpdateUserEvent>(updateUser);
-    on<UpdateUserEmailEvent>(updateUserEmail);
-    on<VerifyUserEmailEvent>(verifyUserEmail);
-    on<UpdateUserPhoneEvent>(updateUserPhone);
-    on<VerifyUserPhoneEvent>(verifyUserPhone);
-    on<UpdateUserInterestsEvent>(updateUserInterests);
-    on<UpdateNotificationPreferenceEvent>(updateNotificationPreference);
-    on<UpdateLanguagePreferenceEvent>(updateLanguagePreference);
-    on<UpdateSharePrivateDataEvent>(updateSharePrivateData);
-    on<GetUserEvent>(getUser);
-    on<DeleteUserEvent>(deleteUser);
-    on<SaveUserEvent>(saveUser);
-    on<SaveEmailPhoneEvent>(saveEmailPhone);
-    on<SetLocaleEvent>(setLocale);
+    required DeletePhotoUsecase deletePhotoUsecase,
+    required UpdateUserPhotoUsecase updateUserPhotoUsecase,
+    required UpdateUserProfileUsecase updateUserUsecase,
+    required UpdateUserEmailUsecase updateUserEmailUsecase,
+    required VerifyUserEmailUsecase verifyUserEmailUsecase,
+    required UpdateUserPhoneUsecase updateUserPhoneUsecase,
+    required VerifyUserPhoneUsecase verifyUserPhoneUsecase,
+    required UpdateUserInterestsUsecase updateUserInterestsUsecase,
+    required UpdateNotificationPreferenceUsecase updateNotificationPreferenceUsecase,
+    required UpdateLanguagePreferenceUsecase updateLanguagePreferenceUsecase,
+    required UpdateSharePrivateDataUsecase updateSharePrivateDataUsecase,
+    required GetUserUsecase getUserUsecase,
+    required DeleteUserUsecase deleteUserUsecase,
+    required LocalDataStorage localDataStorage,
+  }) : _localDataStorage = localDataStorage,
+       _deleteUserUsecase = deleteUserUsecase,
+       _getUserUsecase = getUserUsecase,
+       _updateSharePrivateDataUsecase = updateSharePrivateDataUsecase,
+       _updateLanguagePreferenceUsecase = updateLanguagePreferenceUsecase,
+       _updateNotificationPreferenceUsecase = updateNotificationPreferenceUsecase,
+       _updateUserInterestsUsecase = updateUserInterestsUsecase,
+       _verifyUserPhoneUsecase = verifyUserPhoneUsecase,
+       _updateUserPhoneUsecase = updateUserPhoneUsecase,
+       _verifyUserEmailUsecase = verifyUserEmailUsecase,
+       _updateUserEmailUsecase = updateUserEmailUsecase,
+       _updateUserUsecase = updateUserUsecase,
+       _updateUserPhotoUsecase = updateUserPhotoUsecase,
+       _deletePhotoUsecase = deletePhotoUsecase,
+       super(const ProfileState()) {
+    on<DeletePhotoEvent>(_deletePhoto);
+    on<UpdateUserPhotoEvent>(_updateUserPhoto);
+    on<UpdateUserEvent>(_updateUser);
+    on<UpdateUserEmailEvent>(_updateUserEmail);
+    on<VerifyUserEmailEvent>(_verifyUserEmail);
+    on<UpdateUserPhoneEvent>(_updateUserPhone);
+    on<VerifyUserPhoneEvent>(_verifyUserPhone);
+    on<UpdateUserInterestsEvent>(_updateUserInterests);
+    on<UpdateNotificationPreferenceEvent>(_updateNotificationPreference);
+    on<UpdateLanguagePreferenceEvent>(_updateLanguagePreference);
+    on<UpdateSharePrivateDataEvent>(_updateSharePrivateData);
+    on<GetUserEvent>(_getUser);
+    on<DeleteUserEvent>(_deleteUser);
+    on<SaveUserEvent>(_saveUser);
+    on<SaveEmailPhoneEvent>(_saveEmailPhone);
+    on<SetLocaleEvent>(_setLocale);
   }
 
-  final DeletePhotoUsecase deletePhotoUsecase;
-  final UpdateUserPhotoUsecase updateUserPhotoUsecase;
-  final UpdateUserProfileUsecase updateUserUsecase;
-  final UpdateUserEmailUsecase updateUserEmailUsecase;
-  final VerifyUserEmailUsecase verifyUserEmailUsecase;
-  final UpdateUserPhoneUsecase updateUserPhoneUsecase;
-  final VerifyUserPhoneUsecase verifyUserPhoneUsecase;
-  final UpdateUserInterestsUsecase updateUserInterestsUsecase;
-  final UpdateNotificationPreferenceUsecase updateNotificationPreferenceUsecase;
-  final UpdateLanguagePreferenceUsecase updateLanguagePreferenceUsecase;
-  final UpdateSharePrivateDataUsecase updateSharePrivateDataUsecase;
-  final GetUserUsecase getUserUsecase;
-  final DeleteUserUsecase deleteUserUsecase;
-  final LocalDataStorage localDataStorage;
+  final DeletePhotoUsecase _deletePhotoUsecase;
+
+  final UpdateUserPhotoUsecase _updateUserPhotoUsecase;
+
+  final UpdateUserProfileUsecase _updateUserUsecase;
+
+  final UpdateUserEmailUsecase _updateUserEmailUsecase;
+
+  final VerifyUserEmailUsecase _verifyUserEmailUsecase;
+
+  final UpdateUserPhoneUsecase _updateUserPhoneUsecase;
+
+  final VerifyUserPhoneUsecase _verifyUserPhoneUsecase;
+
+  final UpdateUserInterestsUsecase _updateUserInterestsUsecase;
+
+  final UpdateNotificationPreferenceUsecase _updateNotificationPreferenceUsecase;
+
+  final UpdateLanguagePreferenceUsecase _updateLanguagePreferenceUsecase;
+
+  final UpdateSharePrivateDataUsecase _updateSharePrivateDataUsecase;
+
+  final GetUserUsecase _getUserUsecase;
+
+  final DeleteUserUsecase _deleteUserUsecase;
+
+  final LocalDataStorage _localDataStorage;
 
   // This method is called when the DeletePhotoEvent is dispatched
-  FutureOr<void> deletePhoto(DeletePhotoEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> _deletePhoto(DeletePhotoEvent event, Emitter<ProfileState> emit) async {
     emit(state.copyWith(status: ProfileStatus.deletePhotoLoading));
-    final result = await deletePhotoUsecase(NoParams());
+    final result = await _deletePhotoUsecase(NoParams());
     result.fold(
       (failure) {
-        emit(state.copyWith(
-          status: ProfileStatus.deletePhotoError,
-          errorMessage: ConvertFailureToString()(failure),
-        ));
+        emit(state.copyWith(status: ProfileStatus.deletePhotoError, errorMessage: ConvertFailureToString()(failure)));
       },
       (success) {
-        emit(state.copyWith(
-          status: ProfileStatus.deletePhotoSuccess,
-        ));
+        emit(state.copyWith(status: ProfileStatus.deletePhotoSuccess));
       },
     );
   }
 
   // This method is called when the UpdateUserPhotoEvent is dispatched
-  FutureOr<void> updateUserPhoto(UpdateUserPhotoEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> _updateUserPhoto(UpdateUserPhotoEvent event, Emitter<ProfileState> emit) async {
     emit(state.copyWith(status: ProfileStatus.updateUserPhotoLoading));
-    final result = await updateUserPhotoUsecase(UpdateUserPhotoParams(
-      photoUrl: event.photoUrl,
-    ));
+    final result = await _updateUserPhotoUsecase(UpdateUserPhotoParams(photoUrl: event.photoUrl));
     result.fold(
       (failure) {
-        emit(state.copyWith(
-          status: ProfileStatus.updateUserPhotoError,
-          errorMessage: ConvertFailureToString()(failure),
-        ));
+        emit(
+          state.copyWith(status: ProfileStatus.updateUserPhotoError, errorMessage: ConvertFailureToString()(failure)),
+        );
       },
       (success) {
-        emit(state.copyWith(
-          status: ProfileStatus.updateUserPhotoSuccess,
-        ));
+        emit(state.copyWith(status: ProfileStatus.updateUserPhotoSuccess));
       },
     );
   }
 
   // This method is called when the UpdateUserEvent is dispatched
-  FutureOr<void> updateUser(UpdateUserEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> _updateUser(UpdateUserEvent event, Emitter<ProfileState> emit) async {
     emit(state.copyWith(status: ProfileStatus.updateUserLoading));
-    final result = await updateUserUsecase(UpdateUserProfileParams(
-      name: event.name,
-      dateOfBirth: event.dateOfBirth,
-      bio: event.bio,
-    ));
+    final result = await _updateUserUsecase(
+      UpdateUserProfileParams(name: event.name, dateOfBirth: event.dateOfBirth, bio: event.bio),
+    );
     result.fold(
       (failure) {
-        emit(state.copyWith(
-          status: ProfileStatus.updateUserError,
-          errorMessage: ConvertFailureToString()(failure),
-        ));
+        emit(state.copyWith(status: ProfileStatus.updateUserError, errorMessage: ConvertFailureToString()(failure)));
       },
       (success) {
-        emit(state.copyWith(
-          status: ProfileStatus.updateUserSuccess,
-        ));
+        emit(state.copyWith(status: ProfileStatus.updateUserSuccess));
       },
     );
   }
 
   // This method is called when the UpdateUserEmailEvent is dispatched
-  FutureOr<void> updateUserEmail(UpdateUserEmailEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> _updateUserEmail(UpdateUserEmailEvent event, Emitter<ProfileState> emit) async {
     emit(state.copyWith(status: ProfileStatus.updateUserEmailLoading));
-    final result = await updateUserEmailUsecase(UpdateUserEmailParams(
-      email: event.email,
-    ));
+    final result = await _updateUserEmailUsecase(UpdateUserEmailParams(email: event.email));
     result.fold(
       (failure) {
-        emit(state.copyWith(
-          status: ProfileStatus.updateUserEmailError,
-          errorMessage: ConvertFailureToString()(failure),
-        ));
+        emit(
+          state.copyWith(status: ProfileStatus.updateUserEmailError, errorMessage: ConvertFailureToString()(failure)),
+        );
       },
       (success) {
-        emit(state.copyWith(
-          status: ProfileStatus.updateUserEmailSuccess,
-        ));
+        emit(state.copyWith(status: ProfileStatus.updateUserEmailSuccess));
       },
     );
   }
 
   // This method is called when the VerifyUserEmailEvent is dispatched
-  FutureOr<void> verifyUserEmail(VerifyUserEmailEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> _verifyUserEmail(VerifyUserEmailEvent event, Emitter<ProfileState> emit) async {
     emit(state.copyWith(status: ProfileStatus.verifyUserEmailLoading));
-    final result = await verifyUserEmailUsecase(VerifyUserEmailParams(
-      token: event.token,
-    ));
+    final result = await _verifyUserEmailUsecase(VerifyUserEmailParams(token: event.token));
     result.fold(
       (failure) {
-        emit(state.copyWith(
-          status: ProfileStatus.verifyUserEmailError,
-          errorMessage: ConvertFailureToString()(failure),
-        ));
+        emit(
+          state.copyWith(status: ProfileStatus.verifyUserEmailError, errorMessage: ConvertFailureToString()(failure)),
+        );
       },
       (success) {
-        emit(state.copyWith(
-          status: ProfileStatus.verifyUserEmailSuccess,
-        ));
+        emit(state.copyWith(status: ProfileStatus.verifyUserEmailSuccess));
       },
     );
   }
 
   // This method is called when the UpdateUserPhoneEvent is dispatched
-  FutureOr<void> updateUserPhone(UpdateUserPhoneEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> _updateUserPhone(UpdateUserPhoneEvent event, Emitter<ProfileState> emit) async {
     emit(state.copyWith(status: ProfileStatus.updateUserPhoneLoading));
-    final result = await updateUserPhoneUsecase(UpdateUserPhoneParams(
-      phone: event.phone,
-    ));
+    final result = await _updateUserPhoneUsecase(UpdateUserPhoneParams(phone: event.phone));
     result.fold(
       (failure) {
-        emit(state.copyWith(
-          status: ProfileStatus.updateUserPhoneError,
-          errorMessage: ConvertFailureToString()(failure),
-        ));
+        emit(
+          state.copyWith(status: ProfileStatus.updateUserPhoneError, errorMessage: ConvertFailureToString()(failure)),
+        );
       },
       (success) {
-        emit(state.copyWith(
-          status: ProfileStatus.updateUserPhoneSuccess,
-        ));
+        emit(state.copyWith(status: ProfileStatus.updateUserPhoneSuccess));
       },
     );
   }
 
   // This method is called when the VerifyUserPhoneEvent is dispatched
-  FutureOr<void> verifyUserPhone(VerifyUserPhoneEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> _verifyUserPhone(VerifyUserPhoneEvent event, Emitter<ProfileState> emit) async {
     emit(state.copyWith(status: ProfileStatus.verifyUserPhoneLoading));
-    final result = await verifyUserPhoneUsecase(VerifyUserPhoneParams(
-      token: event.token,
-    ));
+    final result = await _verifyUserPhoneUsecase(VerifyUserPhoneParams(token: event.token));
     result.fold(
       (failure) {
-        emit(state.copyWith(
-          status: ProfileStatus.verifyUserPhoneError,
-          errorMessage: ConvertFailureToString()(failure),
-        ));
+        emit(
+          state.copyWith(status: ProfileStatus.verifyUserPhoneError, errorMessage: ConvertFailureToString()(failure)),
+        );
       },
       (success) {
-        emit(state.copyWith(
-          status: ProfileStatus.verifyUserPhoneSuccess,
-        ));
+        emit(state.copyWith(status: ProfileStatus.verifyUserPhoneSuccess));
       },
     );
   }
 
   // This method is called when the UpdateUserInterestsEvent is dispatched
-  FutureOr<void> updateUserInterests(UpdateUserInterestsEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> _updateUserInterests(UpdateUserInterestsEvent event, Emitter<ProfileState> emit) async {
     emit(state.copyWith(status: ProfileStatus.updateUserInterestsLoading));
-    final result = await updateUserInterestsUsecase(UpdateUserInterestsParams(
-      interests: event.interests,
-    ));
+    final result = await _updateUserInterestsUsecase(UpdateUserInterestsParams(interests: event.interests));
     result.fold(
       (failure) {
-        emit(state.copyWith(
-          status: ProfileStatus.updateUserInterestsError,
-          errorMessage: ConvertFailureToString()(failure),
-        ));
+        emit(
+          state.copyWith(
+            status: ProfileStatus.updateUserInterestsError,
+            errorMessage: ConvertFailureToString()(failure),
+          ),
+        );
       },
       (success) {
-        emit(state.copyWith(
-          status: ProfileStatus.updateUserInterestsSuccess,
-        ));
+        emit(state.copyWith(status: ProfileStatus.updateUserInterestsSuccess));
       },
     );
   }
 
   // This method is called when the UpdateNotificationPreferenceEvent is dispatched
-  FutureOr<void> updateNotificationPreference(
-      UpdateNotificationPreferenceEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> _updateNotificationPreference(
+    UpdateNotificationPreferenceEvent event,
+    Emitter<ProfileState> emit,
+  ) async {
     emit(state.copyWith(status: ProfileStatus.updateNotificationPreferenceLoading));
-    final result = await updateNotificationPreferenceUsecase(UpdateNotificationPreferenceParams(
-      preferenceName: event.preferenceName,
-      value: event.value,
-    ));
+    final result = await _updateNotificationPreferenceUsecase(
+      UpdateNotificationPreferenceParams(preferenceName: event.preferenceName, value: event.value),
+    );
     result.fold(
       (failure) {
-        emit(state.copyWith(
-          status: ProfileStatus.updateNotificationPreferenceError,
-          errorMessage: ConvertFailureToString()(failure),
-        ));
+        emit(
+          state.copyWith(
+            status: ProfileStatus.updateNotificationPreferenceError,
+            errorMessage: ConvertFailureToString()(failure),
+          ),
+        );
       },
       (success) {
-        emit(state.copyWith(
-          status: ProfileStatus.updateNotificationPreferenceSuccess,
-        ));
+        emit(state.copyWith(status: ProfileStatus.updateNotificationPreferenceSuccess));
       },
     );
   }
 
   // This method is called when the UpdateLanguagePreferenceEvent is dispatched
-  FutureOr<void> updateLanguagePreference(UpdateLanguagePreferenceEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> _updateLanguagePreference(UpdateLanguagePreferenceEvent event, Emitter<ProfileState> emit) async {
     emit(state.copyWith(status: ProfileStatus.updateLanguagePreferenceLoading));
-    final result = await updateLanguagePreferenceUsecase(UpdateLanguagePreferenceParams(
-      languagePreference: event.languagePreference,
-    ));
+    final result = await _updateLanguagePreferenceUsecase(
+      UpdateLanguagePreferenceParams(languagePreference: event.languagePreference),
+    );
     result.fold(
       (failure) {
-        emit(state.copyWith(
-          status: ProfileStatus.updateLanguagePreferenceError,
-          errorMessage: ConvertFailureToString()(failure),
-        ));
+        emit(
+          state.copyWith(
+            status: ProfileStatus.updateLanguagePreferenceError,
+            errorMessage: ConvertFailureToString()(failure),
+          ),
+        );
       },
       (success) {
-        emit(state.copyWith(
-          status: ProfileStatus.updateLanguagePreferenceSuccess,
-        ));
+        emit(state.copyWith(status: ProfileStatus.updateLanguagePreferenceSuccess));
       },
     );
   }
 
   // This method is called when the UpdateSharePrivateDataEvent is dispatched
-  FutureOr<void> updateSharePrivateData(UpdateSharePrivateDataEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> _updateSharePrivateData(UpdateSharePrivateDataEvent event, Emitter<ProfileState> emit) async {
     emit(state.copyWith(status: ProfileStatus.updateSharePrivateDataLoading));
-    final result = await updateSharePrivateDataUsecase(UpdateSharePrivateDataParams(
-      sharePrivateData: event.sharePrivateData,
-    ));
+    final result = await _updateSharePrivateDataUsecase(
+      UpdateSharePrivateDataParams(sharePrivateData: event.sharePrivateData),
+    );
     result.fold(
       (failure) {
-        emit(state.copyWith(
-          status: ProfileStatus.updateSharePrivateDataError,
-          errorMessage: ConvertFailureToString()(failure),
-        ));
+        emit(
+          state.copyWith(
+            status: ProfileStatus.updateSharePrivateDataError,
+            errorMessage: ConvertFailureToString()(failure),
+          ),
+        );
       },
       (success) {
-        emit(state.copyWith(
-          status: ProfileStatus.updateSharePrivateDataSuccess,
-        ));
+        emit(state.copyWith(status: ProfileStatus.updateSharePrivateDataSuccess));
       },
     );
   }
 
   // This method is called when the GetUserEvent is dispatched
-  FutureOr<void> getUser(GetUserEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> _getUser(GetUserEvent event, Emitter<ProfileState> emit) async {
     emit(state.copyWith(status: ProfileStatus.getUserLoading));
-    final result = await getUserUsecase(NoParams());
-    final updatedUser = await localDataStorage.getUserDetails();
+    final result = await _getUserUsecase(NoParams());
+    final updatedUser = await _localDataStorage.getUserDetails();
     result.fold(
       (failure) {
-        emit(state.copyWith(
-          status: ProfileStatus.getUserError,
-          errorMessage: ConvertFailureToString()(failure),
-        ));
+        emit(state.copyWith(status: ProfileStatus.getUserError, errorMessage: ConvertFailureToString()(failure)));
       },
       (user) {
-        emit(state.copyWith(
-          status: ProfileStatus.getUserSuccess,
-          user: updatedUser,
-        ));
+        emit(state.copyWith(status: ProfileStatus.getUserSuccess, user: updatedUser));
       },
     );
   }
 
   // This method is called when the DeleteUserEvent is dispatched
-  FutureOr<void> deleteUser(DeleteUserEvent event, Emitter<ProfileState> emit) async {
+  FutureOr<void> _deleteUser(DeleteUserEvent event, Emitter<ProfileState> emit) async {
     emit(state.copyWith(status: ProfileStatus.deleteUserLoading));
-    final result = await deleteUserUsecase(NoParams());
-    await localDataStorage.clear();
+    final result = await _deleteUserUsecase(NoParams());
+    await _localDataStorage.clear();
     result.fold(
       (failure) {
-        emit(state.copyWith(
-          status: ProfileStatus.deleteUserError,
-          errorMessage: ConvertFailureToString()(failure),
-        ));
+        emit(state.copyWith(status: ProfileStatus.deleteUserError, errorMessage: ConvertFailureToString()(failure)));
       },
       (success) {
-        emit(state.copyWith(
-          status: ProfileStatus.deleteUserSuccess,
-        ));
+        emit(state.copyWith(status: ProfileStatus.deleteUserSuccess));
       },
     );
   }
 
   // This method is called when the SaveUserEvent is dispatched
-  FutureOr<void> saveUser(SaveUserEvent event, Emitter<ProfileState> emit) async {
-    final user = await localDataStorage.getUserDetails();
-    emit(state.copyWith(
-      status: ProfileStatus.saveUser,
-      user: user,
-    ));
+  FutureOr<void> _saveUser(SaveUserEvent event, Emitter<ProfileState> emit) async {
+    final user = await _localDataStorage.getUserDetails();
+    emit(state.copyWith(status: ProfileStatus.saveUser, user: user));
   }
 
   // This method is called when the SaveEmailPhoneEvent is dispatched
-  FutureOr<void> saveEmailPhone(SaveEmailPhoneEvent event, Emitter<ProfileState> emit) async {
-    emit(state.copyWith(
-      status: ProfileStatus.saveEmailPhone,
-      email: event.email ?? '',
-      phone: event.phone ?? '',
-    ));
+  FutureOr<void> _saveEmailPhone(SaveEmailPhoneEvent event, Emitter<ProfileState> emit) async {
+    emit(state.copyWith(status: ProfileStatus.saveEmailPhone, email: event.email ?? '', phone: event.phone ?? ''));
   }
 
   // This method is called when the SetLocaleEvent is dispatched
-  FutureOr<void> setLocale(SetLocaleEvent event, Emitter<ProfileState> emit) {
+  FutureOr<void> _setLocale(SetLocaleEvent event, Emitter<ProfileState> emit) {
     Locale? locale;
     if (state.user.useSystemlanguage == false) {
       logger.d('Language: ${state.user.languagePreference}');
@@ -380,9 +351,6 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     } else {
       locale = null;
     }
-    emit(state.copyWith(
-      status: ProfileStatus.setLocaleSuccess,
-      locale: locale,
-    ));
+    emit(state.copyWith(status: ProfileStatus.setLocaleSuccess, locale: locale));
   }
 }

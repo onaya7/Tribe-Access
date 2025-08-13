@@ -5,10 +5,7 @@ import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/gen/assets.gen.dart';
 
 class NotificationIcon extends StatelessWidget {
-  const NotificationIcon({
-    this.hasNotification = false,
-    super.key,
-  });
+  const NotificationIcon({this.hasNotification = false, super.key});
   final bool hasNotification;
 
   @override
@@ -21,7 +18,7 @@ class NotificationIcon extends StatelessWidget {
             decoration: BoxDecoration(
               color: AppColor.black,
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppColor.grey100, width: 1),
+              border: Border.all(color: AppColor.grey100),
             ),
             padding: const EdgeInsets.all(10),
             child: Assets.icons.alarm.svg(),
@@ -33,10 +30,7 @@ class NotificationIcon extends StatelessWidget {
               child: Container(
                 height: 10,
                 width: 10,
-                decoration: BoxDecoration(
-                  color: AppColor.redDark11,
-                  borderRadius: BorderRadius.circular(100),
-                ),
+                decoration: BoxDecoration(color: AppColor.redDark11, borderRadius: BorderRadius.circular(100)),
               ),
             ),
         ],

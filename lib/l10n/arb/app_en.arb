@@ -751,5 +751,33 @@
   "youHaveNoTicketPurchased": "You have not purchased any tickets yet.",
   "@youHaveNoTicketPurchased": {
     "description": "Text for the 'You have not purchased any tickets yet.' text"
+  },
+  "dateText":"Date",
+  "@dateText":{
+    "description":"Text name for 'Date' "
+  },
+  "locationText":"Location",
+  "@locationText":{
+    "description":"Text name for 'Location' "
+  },
+  "priceRangeText":"Price Range",
+  "@priceRangeText":{
+    "description":"Text name for 'Price Range'"
+  },
+  "nearMeText":"Near me",
+  "@nearMeText":{
+    "description":"Text name for 'Near me'"
+  },
+  "customText":"Custom",
+  "@customText":{
+    "description":"Text name for 'Custom'"
+  },
+  "searchRadiusText":"Search Radius",
+  "@searchRadiusText":{
+    "description":"Text  for 'Search Radius'"
+  },
+  "applyFiltersText":"Apply Filters",
+  "@applyFiltersText":{
+    "description":"Text  for 'Apply Filters'"
   }
 }

@@ -7,11 +7,7 @@ import 'package:tribe/features/home/data/models/event_model.dart';
 import 'package:tribe/features/home/domain/repositories/home_repository.dart';
 
 class GetEventWithSearchParams extends Equatable {
-  const GetEventWithSearchParams({
-    required this.search,
-    required this.page,
-    required this.limit,
-  });
+  const GetEventWithSearchParams({required this.search, required this.page, required this.limit});
   final String search;
   final String page;
   final String limit;
@@ -22,17 +18,11 @@ class GetEventWithSearchParams extends Equatable {
 
 @lazySingleton
 class GetEventWithSearchUsecase extends UseCase<EventModel, GetEventWithSearchParams> {
-  GetEventWithSearchUsecase({
-    required this.repository,
-  });
+  GetEventWithSearchUsecase({required this.repository});
   final HomeRepository repository;
 
   @override
   Future<Either<Failure, EventModel>> call(GetEventWithSearchParams params) {
-    return repository.getEventWithSearch(
-      search: params.search,
-      page: params.page,
-      limit: params.limit,
-    );
+    return repository.getEventWithSearch(search: params.search, page: params.page, limit: params.limit);
   }
 }

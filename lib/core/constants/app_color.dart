@@ -17,7 +17,7 @@ class AppColor {
   static const Color outline = Color(0xFF938F99);
 
   static const Color borderColor = Color.fromRGBO(28, 28, 31, 0.76);
-  static Color borderColor2 = gray10.withOpacity(0.5);
+  static Color borderColor2 = gray10.withValues(alpha: 0.5);
 
   // White colors
   static Color white1 = RadixColors.whiteA.step1;

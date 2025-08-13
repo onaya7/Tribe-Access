@@ -15,9 +15,7 @@ import 'package:tribe/l10n/l10n.dart';
 import 'package:tribe/utils/logger.dart';
 
 class HappenNow extends StatefulWidget {
-  const HappenNow({
-    super.key,
-  });
+  const HappenNow({super.key});
 
   @override
   State<HappenNow> createState() => _HappenNowState();
@@ -64,20 +62,12 @@ class _HappenNowState extends State<HappenNow> {
         if (state.status == HomeStatus.getEventWithDatesLoading && !_isLoadingMore) {
           return const EventShimmer();
         } else if (state.happenNowEventModel?.events?.isEmpty ?? true) {
-          return CustomEmptyState(title: l10n.noEventRightNow, useBtn: true, onPressed: () => _retry());
+          return CustomEmptyState(title: l10n.noEventRightNow, useBtn: true, onPressed: _retry);
         } else if (state.status == HomeStatus.getEventWithDatesError) {
           if (state.errorMessage.startsWith('Please')) {
-            return CustomInternetError(
-              title: l10n.internetError,
-              useBtn: true,
-              onPressed: () => _retry(),
-            );
+            return CustomInternetError(title: l10n.internetError, useBtn: true, onPressed: _retry);
           } else {
-            return CustomErrorState(
-              title: l10n.getEventError,
-              useBtn: true,
-              onPressed: () => _retry(),
-            );
+            return CustomErrorState(title: l10n.getEventError, useBtn: true, onPressed: _retry);
           }
         }
         return CustomRefreshIndicator(
@@ -85,15 +75,11 @@ class _HappenNowState extends State<HappenNow> {
             _limit = 10;
             _hasMorePages = true;
             context.read<HomeBloc>().add(
-                  GetEventWithDatesEvent(
-                    startDate: DateTime.now(),
-                    endDate: DateTime.now().add(const Duration(days: 1)),
-                  ),
-                );
-            await context
-                .read<HomeBloc>()
-                .stream
-                .firstWhere((state) => state.status == HomeStatus.getEventWithDatesSuccess);
+              GetEventWithDatesEvent(startDate: DateTime.now(), endDate: DateTime.now().add(const Duration(days: 1))),
+            );
+            await context.read<HomeBloc>().stream.firstWhere(
+              (state) => state.status == HomeStatus.getEventWithDatesSuccess,
+            );
           },
           child: NotificationListener<ScrollNotification>(
             onNotification: (notification) {
@@ -113,10 +99,7 @@ class _HappenNowState extends State<HappenNow> {
                       height: 60,
                       child: Padding(
                         padding: EdgeInsets.all(10),
-                        child: SpinKitThreeBounce(
-                          color: AppColor.white,
-                          size: 20,
-                        ),
+                        child: SpinKitThreeBounce(color: AppColor.white, size: 20),
                       ),
                     ),
                   );
@@ -156,20 +139,14 @@ class _HappenNowState extends State<HappenNow> {
         _limit += 10;
       });
       context.read<HomeBloc>().add(
-            GetEventWithDatesEvent(
-              startDate: DateTime.now(),
-              endDate: DateTime.now().add(const Duration(days: 1)),
-            ),
-          );
+        GetEventWithDatesEvent(startDate: DateTime.now(), endDate: DateTime.now().add(const Duration(days: 1))),
+      );
     }
   }
 
   void _retry() {
     context.read<HomeBloc>().add(
-          GetEventWithDatesEvent(
-            startDate: DateTime.now(),
-            endDate: DateTime.now().add(const Duration(days: 1)),
-          ),
-        );
+      GetEventWithDatesEvent(startDate: DateTime.now(), endDate: DateTime.now().add(const Duration(days: 1))),
+    );
   }
 }

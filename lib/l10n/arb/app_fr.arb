@@ -753,6 +753,33 @@
     "youHaveNoTicketPurchased": "Vous n'avez pas encore acheté de billets.",
     "@youHaveNoTicketPurchased": {
       "description": "Texte pour 'Vous n'avez pas encore acheté de billets.'"
+    },
+    "dateText": "Date",
+    "@dateText": {
+      "description": "Texte pour le champ 'Date'"
+    },
+    "locationText": "Lieu",
+    "@locationText": {
+      "description": "Texte pour le champ 'Lieu'"
+    },
+    "priceRangeText": "Fourchette de prix",
+    "@priceRangeText": {
+      "description": "Texte pour le champ 'Fourchette de prix'"
+    },
+    "nearMeText": "Près de moi",
+    "@nearMeText": {
+      "description": "Texte pour le champ 'Près de moi'"
+    },
+    "customText": "Personnalisé",
+    "@customText": {
+      "description": "Texte pour le champ 'Personnalisé'"
+    },
+    "searchRadiusText": "Rayon de recherche",
+    "@searchRadiusText": {
+      "description": "Texte pour le champ 'Rayon de recherche'"
+    },
+    "applyFiltersText": "Appliquer les filtres",
+    "@applyFiltersText": {
+      "description": "Texte pour le bouton 'Appliquer les filtres'"
     }
-
 }

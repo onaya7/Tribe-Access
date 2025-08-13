@@ -21,15 +21,13 @@ class _YourEventAppBarState extends State<YourEventAppBar> {
     final l10n = context.l10n;
 
     return Padding(
-      padding: const EdgeInsets.only(left: 16, right: 0, bottom: 16),
+      padding: const EdgeInsets.only(left: 16, bottom: 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             l10n.yourEvents,
-            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
+            style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w600),
           ),
           AppSizes.h(16),
           Row(

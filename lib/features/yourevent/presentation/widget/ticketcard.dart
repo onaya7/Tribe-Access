@@ -7,12 +7,7 @@ import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/features/yourevent/data/models/paidticket_model.dart';
 
 class TicketCard extends StatelessWidget {
-  const TicketCard({
-    required this.card,
-    required this.index,
-    this.showAll = false,
-    super.key,
-  });
+  const TicketCard({required this.card, required this.index, this.showAll = false, super.key});
 
   final PaidTicket card;
   final int index;
@@ -32,11 +27,7 @@ class TicketCard extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        const LinearGradient(
-          colors: [Colors.teal, Colors.cyan],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        const LinearGradient(colors: [Colors.teal, Colors.cyan], begin: Alignment.topLeft, end: Alignment.bottomRight),
         const LinearGradient(
           colors: [Colors.green, Colors.lightGreen],
           begin: Alignment.topLeft,
@@ -60,13 +51,7 @@ class TicketCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.2),
-            blurRadius: 8,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.2), blurRadius: 8, offset: const Offset(0, 4))],
         gradient: gradients[index % gradients.length],
       ),
       alignment: Alignment.center,
@@ -79,41 +64,22 @@ class TicketCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   card.ticketId?.name ?? '',
-                  style: const TextStyle(
-                    fontSize: 20,
-                    color: AppColor.white,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: const TextStyle(fontSize: 20, color: AppColor.white, fontWeight: FontWeight.w700),
                 ),
               ),
               AppSizes.w(8),
               Text(
                 UiHelpers.formatDateTime(card.eventId?.date?.start ?? DateTime.now()),
-                style: const TextStyle(
-                  fontSize: 14,
-                  color: AppColor.white,
-                  fontWeight: FontWeight.w400,
-                ),
+                style: const TextStyle(fontSize: 14, color: AppColor.white, fontWeight: FontWeight.w400),
               ),
             ],
           ),
           AppSizes.h(12),
-          const Text(
-            'Ticket Type',
-            style: TextStyle(
-              fontSize: 14,
-              color: AppColor.white,
-              fontWeight: FontWeight.w400,
-            ),
-          ),
+          const Text('Ticket Type', style: TextStyle(fontSize: 14, color: AppColor.white, fontWeight: FontWeight.w400)),
           AppSizes.h(2),
           Text(
             card.ticketId?.ticketType ?? '',
-            style: const TextStyle(
-              fontSize: 14,
-              color: AppColor.white,
-              fontWeight: FontWeight.w700,
-            ),
+            style: const TextStyle(fontSize: 14, color: AppColor.white, fontWeight: FontWeight.w700),
           ),
           if (showAll)
             Column(
@@ -122,20 +88,12 @@ class TicketCard extends StatelessWidget {
                 AppSizes.h(12),
                 const Text(
                   'Address',
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: AppColor.white,
-                    fontWeight: FontWeight.w400,
-                  ),
+                  style: TextStyle(fontSize: 14, color: AppColor.white, fontWeight: FontWeight.w400),
                 ),
                 AppSizes.h(2),
                 Text(
                   card.eventId?.location?.address ?? '',
-                  style: const TextStyle(
-                    fontSize: 14,
-                    color: AppColor.white,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: const TextStyle(fontSize: 14, color: AppColor.white, fontWeight: FontWeight.w700),
                 ),
                 AppSizes.h(12),
                 SizedBox(
@@ -145,11 +103,12 @@ class TicketCard extends StatelessWidget {
                     text: 'More Info',
                     textColor: AppColor.black,
                     backgroundColor: AppColor.white,
-                    onPressed: () => UiHelpers.navigateToPage(
-                      context,
-                      RoutesName.eventDetailsRoute,
-                      pathParameters: {'eventId': card.eventId?.id ?? ''},
-                    ),
+                    onPressed:
+                        () => UiHelpers.navigateToPage(
+                          context,
+                          RoutesName.eventDetailsRoute,
+                          pathParameters: {'eventId': card.eventId?.id ?? ''},
+                        ),
                   ),
                 ),
               ],

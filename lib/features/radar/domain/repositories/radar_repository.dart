@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:tribe/core/error/failure.dart';
+import 'package:tribe/core/shared/domain/entities/filter_location.dart';
 import 'package:tribe/features/home/data/models/event_model.dart';
 
 abstract class RadarRepository {
@@ -9,7 +10,13 @@ abstract class RadarRepository {
     required String radius,
   });
 
-  Future<Either<Failure, Event>> getEventById({
-    required String id,
+  Future<Either<Failure, Event>> getEventById({required String id});
+
+  Future<Either<Failure, EventModel>> getEventsByFilter({
+    required String date,
+    required FilterLocation location,
+    required double priceRangeMax,
+    required double searchRadiusKm,
+    double priceRangeMin = 0.0,
   });
 }

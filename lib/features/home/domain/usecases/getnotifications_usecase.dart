@@ -7,9 +7,7 @@ import 'package:tribe/features/home/data/models/notification_model.dart';
 import 'package:tribe/features/home/domain/repositories/home_repository.dart';
 
 class GetNotificationsParams extends Equatable {
-  const GetNotificationsParams({
-    required this.page,
-  });
+  const GetNotificationsParams({required this.page});
   final int page;
 
   @override
@@ -18,9 +16,7 @@ class GetNotificationsParams extends Equatable {
 
 @lazySingleton
 class GetNotificationsUsecase extends UseCase<NotificationData, GetNotificationsParams> {
-  GetNotificationsUsecase({
-    required this.repository,
-  });
+  GetNotificationsUsecase({required this.repository});
   final HomeRepository repository;
 
   @override

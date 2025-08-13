@@ -6,9 +6,7 @@ import 'package:tribe/features/home/domain/repositories/home_repository.dart';
 
 @lazySingleton
 class GetNotificationCountUsecase extends UseCase<int, NoParams> {
-  GetNotificationCountUsecase({
-    required this.repository,
-  });
+  GetNotificationCountUsecase({required this.repository});
   final HomeRepository repository;
 
   @override

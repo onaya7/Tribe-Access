@@ -26,41 +26,24 @@ class _NotificationsViewState extends State<NotificationsView> {
     final user = context.watch<ProfileBloc>().state.user;
     final l10n = context.l10n;
     details = [
-      CheckboxModel(
-        title: l10n.neweventnearyou,
-        isChecked: user.newEventsNearYou ?? false,
-        key: 'newEventsNearYou',
-      ),
+      CheckboxModel(title: l10n.neweventnearyou, isChecked: user.newEventsNearYou ?? false, key: 'newEventsNearYou'),
       CheckboxModel(
         title: l10n.eventsbasedonyourinterests,
         isChecked: user.eventsBasedOnInterest ?? false,
         key: 'eventsBasedOnInterest',
       ),
-      CheckboxModel(
-        title: l10n.remainderforattendingevents,
-        isChecked: user.reminders ?? false,
-        key: 'reminders',
-      ),
+      CheckboxModel(title: l10n.remainderforattendingevents, isChecked: user.reminders ?? false, key: 'reminders'),
       CheckboxModel(
         title: l10n.exclusiveoffersdiscounts,
         isChecked: user.offersDiscounts ?? false,
         key: 'offersDiscounts',
       ),
-      CheckboxModel(
-        title: l10n.appupdatesannouncement,
-        isChecked: user.appUpdates ?? false,
-        key: 'appUpdates',
-      ),
+      CheckboxModel(title: l10n.appupdatesannouncement, isChecked: user.appUpdates ?? false, key: 'appUpdates'),
     ];
   }
 
   void _updateNotificationPreference(String key, bool value) {
-    context.read<ProfileBloc>().add(
-          ProfileEvent.updateNotificationPreference(
-            preferenceName: key,
-            value: value,
-          ),
-        );
+    context.read<ProfileBloc>().add(ProfileEvent.updateNotificationPreference(preferenceName: key, value: value));
   }
 
   @override
@@ -86,10 +69,7 @@ class _NotificationsViewState extends State<NotificationsView> {
         builder: (context, state) {
           if (state.status == ProfileStatus.updateNotificationPreferenceLoading ||
               state.status == ProfileStatus.getUserLoading) {
-            return const CustomLoading(
-              title: 'Saving your preferences',
-              subtitile: 'Please wait...',
-            );
+            return const CustomLoading(title: 'Saving your preferences', subtitile: 'Please wait...');
           }
           return SingleChildScrollView(
             child: Column(
@@ -113,10 +93,7 @@ class _NotificationsViewState extends State<NotificationsView> {
                             title: details[index].title,
                             isChecked: details[index].isChecked,
                             onChanged: (bool? value) {
-                              _updateNotificationPreference(
-                                details[index].key,
-                                value ?? false,
-                              );
+                              _updateNotificationPreference(details[index].key, value ?? false);
                             },
                           );
                         },

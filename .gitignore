@@ -121,3 +121,10 @@ app.*.map.json
 .prd.env
 
 .qodo
+
+*.freezed.dart
+*.g.dart
+*.gen.dart
+*.mocks.dart
+**/*.config.dart
+*.lock

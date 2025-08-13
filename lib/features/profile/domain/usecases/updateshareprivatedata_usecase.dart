@@ -6,9 +6,7 @@ import 'package:tribe/core/usecase/usecase.dart';
 import 'package:tribe/features/profile/domain/repositories/profile_repository.dart';
 
 class UpdateSharePrivateDataParams extends Equatable {
-  const UpdateSharePrivateDataParams({
-    required this.sharePrivateData,
-  });
+  const UpdateSharePrivateDataParams({required this.sharePrivateData});
   final bool sharePrivateData;
 
   @override
@@ -17,15 +15,11 @@ class UpdateSharePrivateDataParams extends Equatable {
 
 @lazySingleton
 class UpdateSharePrivateDataUsecase extends UseCase<bool, UpdateSharePrivateDataParams> {
-  UpdateSharePrivateDataUsecase({
-    required this.repository,
-  });
+  UpdateSharePrivateDataUsecase({required this.repository});
   final ProfileRepository repository;
 
   @override
   Future<Either<Failure, bool>> call(UpdateSharePrivateDataParams params) {
-    return repository.updateSharePrivateData(
-      sharePrivateData: params.sharePrivateData,
-    );
+    return repository.updateSharePrivateData(sharePrivateData: params.sharePrivateData);
   }
 }

@@ -22,7 +22,8 @@ class AppException implements Exception {
       case DioExceptionType.connectionError:
         errorMessage = 'Connection error occurred.';
       case DioExceptionType.unknown:
-        if (dioError.message != null && dioError.message!.contains('SocketException')) {
+        if (dioError.message != null &&
+            dioError.message!.contains('SocketException')) {
           errorMessage = 'No Internet connection.';
         } else {
           errorMessage = 'Unexpected error occurred.';
@@ -47,7 +48,8 @@ class AppException implements Exception {
       case 423:
         return response.data?['message'] ?? 'Locked resource.';
       case 404:
-        return response.data?['message'] ?? 'The requested resource does not exist.';
+        return response.data?['message'] ??
+            'The requested resource does not exist.';
       case 500:
         return 'Internal server error.';
       default:

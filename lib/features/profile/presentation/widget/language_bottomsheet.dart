@@ -9,7 +9,7 @@ class LanguageBottomSheet {
   const LanguageBottomSheet._();
 
   static void show(BuildContext context, void Function(String) onSave) {
-    showModalBottomSheet(
+    showModalBottomSheet<String>(
       context: context,
       isScrollControlled: true,
       builder: (BuildContext context) {
@@ -35,34 +35,13 @@ class _BottomSheetState extends State<BottomSheet> {
     super.didChangeDependencies();
     // final l10n = context.l10n;
     details = [
-      LangModel(
-        title: 'English',
-        isChecked: true,
-      ),
-      LangModel(
-        title: 'Spanish',
-        isChecked: false,
-      ),
-      LangModel(
-        title: 'French',
-        isChecked: false,
-      ),
-      LangModel(
-        title: 'Japanese',
-        isChecked: false,
-      ),
-      LangModel(
-        title: 'Portuguese',
-        isChecked: false,
-      ),
-      LangModel(
-        title: 'Punjabi',
-        isChecked: false,
-      ),
-      LangModel(
-        title: 'Chinese',
-        isChecked: false,
-      ),
+      LangModel(title: 'English', isChecked: true),
+      LangModel(title: 'Spanish', isChecked: false),
+      LangModel(title: 'French', isChecked: false),
+      LangModel(title: 'Japanese', isChecked: false),
+      LangModel(title: 'Portuguese', isChecked: false),
+      LangModel(title: 'Punjabi', isChecked: false),
+      LangModel(title: 'Chinese', isChecked: false),
     ];
   }
 
@@ -73,10 +52,7 @@ class _BottomSheetState extends State<BottomSheet> {
       padding: const EdgeInsets.fromLTRB(20, 30, 20, 25),
       decoration: const BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(20),
-          topRight: Radius.circular(20),
-        ),
+        borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20)),
       ),
       child: Column(
         children: [
@@ -118,7 +94,7 @@ class _BottomSheetState extends State<BottomSheet> {
               text: l10n.savechanges,
               textColor: AppColor.white,
               backgroundColor: AppColor.black,
-              onPressed: () => onSaveChanges(),
+              onPressed: onSaveChanges,
             ),
           ),
         ],
@@ -142,10 +118,7 @@ class _BottomSheetState extends State<BottomSheet> {
 //   }
 //   Navigator.pop(context);
 class LangModel {
-  LangModel({
-    required this.title,
-    required this.isChecked,
-  });
+  LangModel({required this.title, required this.isChecked});
   String title;
   bool isChecked;
 }

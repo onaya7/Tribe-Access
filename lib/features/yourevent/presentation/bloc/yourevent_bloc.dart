@@ -28,239 +28,210 @@ part 'yourevent_state.dart';
 @lazySingleton
 class YoureventBloc extends Bloc<YourEvent, YourEventState> {
   YoureventBloc({
-    required this.getUserEventUsecase,
-    required this.getEventDetailsUsecase,
-    required this.saveEventUsecase,
-    required this.unSaveEventUsecase,
-    required this.getOrderSummaryUsecase,
-    required this.updateOrderSummaryUsecase,
-    required this.purchaseTicketUsecase,
-    required this.getOrderDetailsUsecase,
-    required this.getUserTicketsUsecase,
-  }) : super(const YourEventState()) {
-    on<GetUserEvent>(getUserEvent);
-    on<GetEventDetails>(getEventDetails);
-    on<SaveEvent>(saveEvent);
-    on<UnSaveEvent>(unSaveEvent);
-    on<GetOrderSummary>(getOrderSummary);
-    on<IncrementTicket>(incrementTicket);
-    on<DecrementTicket>(decrementTicket);
-    on<PurchaseTicketApple>(purchaseTicketApple);
-    on<PurchaseTicketCard>(purchaseTicketCard);
-    on<GetOrderDetails>(getOrderDetails);
-    on<GetUserTickets>(getUserTickets);
+    required GetUserEventUsecase getUserEventUsecase,
+    required GetEventDetailsUsecase getEventDetailsUsecase,
+    required SaveEventUsecase saveEventUsecase,
+    required UnSaveEventUsecase unSaveEventUsecase,
+    required GetOrderSummaryUsecase getOrderSummaryUsecase,
+    required UpdateOrderSummaryUsecase updateOrderSummaryUsecase,
+    required PurchaseTicketUsecase purchaseTicketUsecase,
+    required GetOrderDetailsUsecase getOrderDetailsUsecase,
+    required GetUserTicketsUsecase getUserTicketsUsecase,
+  }) : _getUserTicketsUsecase = getUserTicketsUsecase,
+       _getOrderDetailsUsecase = getOrderDetailsUsecase,
+       _purchaseTicketUsecase = purchaseTicketUsecase,
+       _updateOrderSummaryUsecase = updateOrderSummaryUsecase,
+       _getOrderSummaryUsecase = getOrderSummaryUsecase,
+       _unSaveEventUsecase = unSaveEventUsecase,
+       _saveEventUsecase = saveEventUsecase,
+       _getEventDetailsUsecase = getEventDetailsUsecase,
+       _getUserEventUsecase = getUserEventUsecase,
+       super(const YourEventState()) {
+    on<GetUserEvent>(_getUserEvent);
+    on<GetEventDetails>(_getEventDetails);
+    on<SaveEvent>(_saveEvent);
+    on<UnSaveEvent>(_unSaveEvent);
+    on<GetOrderSummary>(_getOrderSummary);
+    on<IncrementTicket>(_incrementTicket);
+    on<DecrementTicket>(_decrementTicket);
+    on<PurchaseTicketApple>(_purchaseTicketApple);
+    on<PurchaseTicketCard>(_purchaseTicketCard);
+    on<GetOrderDetails>(_getOrderDetails);
+    on<GetUserTickets>(_getUserTickets);
   }
 
-  final GetUserEventUsecase getUserEventUsecase;
-  final GetEventDetailsUsecase getEventDetailsUsecase;
-  final SaveEventUsecase saveEventUsecase;
-  final UnSaveEventUsecase unSaveEventUsecase;
-  final GetOrderSummaryUsecase getOrderSummaryUsecase;
-  final UpdateOrderSummaryUsecase updateOrderSummaryUsecase;
-  final PurchaseTicketUsecase purchaseTicketUsecase;
-  final GetOrderDetailsUsecase getOrderDetailsUsecase;
-  final GetUserTicketsUsecase getUserTicketsUsecase;
+  final GetUserEventUsecase _getUserEventUsecase;
+
+  final GetEventDetailsUsecase _getEventDetailsUsecase;
+
+  final SaveEventUsecase _saveEventUsecase;
+
+  final UnSaveEventUsecase _unSaveEventUsecase;
+
+  final GetOrderSummaryUsecase _getOrderSummaryUsecase;
+
+  final UpdateOrderSummaryUsecase _updateOrderSummaryUsecase;
+
+  final PurchaseTicketUsecase _purchaseTicketUsecase;
+
+  final GetOrderDetailsUsecase _getOrderDetailsUsecase;
+
+  final GetUserTicketsUsecase _getUserTicketsUsecase;
 
   // This method is called when the GetUserEvent is dispatched
-  FutureOr<void> getUserEvent(GetUserEvent event, Emitter<YourEventState> emit) async {
+  FutureOr<void> _getUserEvent(GetUserEvent event, Emitter<YourEventState> emit) async {
     emit(state.copyWith(status: YourEventStatus.getUserEventLoading));
-    final result = await getUserEventUsecase(
-      GetUserEventParams(
-        status: event.status,
-      ),
-    );
+    final result = await _getUserEventUsecase(GetUserEventParams(status: event.status));
     result.fold(
-      (failure) => emit(state.copyWith(
-        status: YourEventStatus.getUserEventError,
-        errorMessage: ConvertFailureToString()(failure),
-      )),
+      (failure) => emit(
+        state.copyWith(status: YourEventStatus.getUserEventError, errorMessage: ConvertFailureToString()(failure)),
+      ),
       (userEventModel) =>
           emit(state.copyWith(status: YourEventStatus.getUserEventSuccess, userEventModel: userEventModel)),
     );
   }
 
   // This method is called when the GetEventDetails is dispatched
-  FutureOr<void> getEventDetails(GetEventDetails event, Emitter<YourEventState> emit) async {
+  FutureOr<void> _getEventDetails(GetEventDetails event, Emitter<YourEventState> emit) async {
     emit(state.copyWith(status: YourEventStatus.getEventDetailsLoading));
-    final result = await getEventDetailsUsecase(
-      GetEventDetailsParams(
-        eventId: event.eventId,
-      ),
-    );
+    final result = await _getEventDetailsUsecase(GetEventDetailsParams(eventId: event.eventId));
     result.fold(
-      (failure) => emit(state.copyWith(
-        status: YourEventStatus.getEventDetailsError,
-        errorMessage: ConvertFailureToString()(failure),
-      )),
+      (failure) => emit(
+        state.copyWith(status: YourEventStatus.getEventDetailsError, errorMessage: ConvertFailureToString()(failure)),
+      ),
       (eventModel) => emit(state.copyWith(status: YourEventStatus.getEventDetailsSuccess, eventDetails: eventModel)),
     );
   }
 
   // This method is called when the SaveEvent is dispatched
-  FutureOr<void> saveEvent(SaveEvent event, Emitter<YourEventState> emit) async {
+  FutureOr<void> _saveEvent(SaveEvent event, Emitter<YourEventState> emit) async {
     emit(state.copyWith(status: YourEventStatus.saveEventLoading));
-    final result = await saveEventUsecase(
-      SaveEventParams(
-        eventId: event.eventId,
-      ),
-    );
+    final result = await _saveEventUsecase(SaveEventParams(eventId: event.eventId));
     result.fold(
-      (failure) => emit(state.copyWith(
-        status: YourEventStatus.saveEventError,
-        errorMessage: ConvertFailureToString()(failure),
-      )),
+      (failure) =>
+          emit(state.copyWith(status: YourEventStatus.saveEventError, errorMessage: ConvertFailureToString()(failure))),
       (eventModel) => emit(state.copyWith(status: YourEventStatus.saveEventSuccess)),
     );
   }
 
   // This method is called when the UnSaveEvent is dispatched
-  FutureOr<void> unSaveEvent(UnSaveEvent event, Emitter<YourEventState> emit) async {
+  FutureOr<void> _unSaveEvent(UnSaveEvent event, Emitter<YourEventState> emit) async {
     emit(state.copyWith(status: YourEventStatus.unSaveEventLoading));
-    final result = await unSaveEventUsecase(
-      UnSaveEventParams(
-        eventId: event.eventId,
-      ),
-    );
+    final result = await _unSaveEventUsecase(UnSaveEventParams(eventId: event.eventId));
     result.fold(
-      (failure) => emit(state.copyWith(
-        status: YourEventStatus.unSaveEventError,
-        errorMessage: ConvertFailureToString()(failure),
-      )),
+      (failure) => emit(
+        state.copyWith(status: YourEventStatus.unSaveEventError, errorMessage: ConvertFailureToString()(failure)),
+      ),
       (eventModel) => emit(state.copyWith(status: YourEventStatus.unSaveEventSuccess)),
     );
   }
 
   // This method is called when the GetOrderSummary is dispatched
-  FutureOr<void> getOrderSummary(GetOrderSummary event, Emitter<YourEventState> emit) async {
+  FutureOr<void> _getOrderSummary(GetOrderSummary event, Emitter<YourEventState> emit) async {
     emit(state.copyWith(status: YourEventStatus.getOrderSummaryLoading));
-    final result = await getOrderSummaryUsecase(
-      GetOrderSummaryParams(
-        eventId: event.eventId,
-      ),
-    );
+    final result = await _getOrderSummaryUsecase(GetOrderSummaryParams(eventId: event.eventId));
     result.fold(
-      (failure) => emit(state.copyWith(
-        status: YourEventStatus.getOrderSummaryError,
-        errorMessage: ConvertFailureToString()(failure),
-      )),
+      (failure) => emit(
+        state.copyWith(status: YourEventStatus.getOrderSummaryError, errorMessage: ConvertFailureToString()(failure)),
+      ),
       (orderSummaryModel) =>
           emit(state.copyWith(status: YourEventStatus.getOrderSummarySuccess, orderSummary: orderSummaryModel)),
     );
   }
 
   // This method is called when the IncrementTicket is dispatched
-  FutureOr<void> incrementTicket(IncrementTicket event, Emitter<YourEventState> emit) async {
+  FutureOr<void> _incrementTicket(IncrementTicket event, Emitter<YourEventState> emit) async {
     emit(state.copyWith(status: YourEventStatus.incrementTicketLoading));
 
-    final result = await updateOrderSummaryUsecase(
-      UpdateOrderSummaryParams(
-        eventId: event.eventId,
-        ticketQuantities: event.ticketQuantities,
-      ),
+    final result = await _updateOrderSummaryUsecase(
+      UpdateOrderSummaryParams(eventId: event.eventId, ticketQuantities: event.ticketQuantities),
     );
     result.fold(
-      (failure) => emit(state.copyWith(
-        status: YourEventStatus.incrementTicketError,
-        errorMessage: ConvertFailureToString()(failure),
-      )),
+      (failure) => emit(
+        state.copyWith(status: YourEventStatus.incrementTicketError, errorMessage: ConvertFailureToString()(failure)),
+      ),
       (orderSummaryModel) =>
           emit(state.copyWith(status: YourEventStatus.incrementTicketSuccess, orderSummary: orderSummaryModel)),
     );
   }
 
   // This method is called when the DecrementTicket is dispatched
-  FutureOr<void> decrementTicket(DecrementTicket event, Emitter<YourEventState> emit) async {
+  FutureOr<void> _decrementTicket(DecrementTicket event, Emitter<YourEventState> emit) async {
     emit(state.copyWith(status: YourEventStatus.decrementTicketLoading));
 
-    final result = await updateOrderSummaryUsecase(
-      UpdateOrderSummaryParams(
-        eventId: event.eventId,
-        ticketQuantities: event.ticketQuantities,
-      ),
+    final result = await _updateOrderSummaryUsecase(
+      UpdateOrderSummaryParams(eventId: event.eventId, ticketQuantities: event.ticketQuantities),
     );
     result.fold(
-      (failure) => emit(state.copyWith(
-        status: YourEventStatus.decrementTicketError,
-        errorMessage: ConvertFailureToString()(failure),
-      )),
+      (failure) => emit(
+        state.copyWith(status: YourEventStatus.decrementTicketError, errorMessage: ConvertFailureToString()(failure)),
+      ),
       (orderSummaryModel) =>
           emit(state.copyWith(status: YourEventStatus.decrementTicketSuccess, orderSummary: orderSummaryModel)),
     );
   }
 
   // This method is called when the PurchaseTicketApple is dispatched
-  FutureOr<void> purchaseTicketApple(PurchaseTicketApple event, Emitter<YourEventState> emit) async {
+  FutureOr<void> _purchaseTicketApple(PurchaseTicketApple event, Emitter<YourEventState> emit) async {
     emit(state.copyWith(status: YourEventStatus.purchaseTicketAppleLoading));
 
-    final result = await purchaseTicketUsecase(
-      PurchaseTicketParams(
-        ticketQuantities: event.ticketQuantities,
-        type: PaymentType.applePay,
-      ),
+    final result = await _purchaseTicketUsecase(
+      PurchaseTicketParams(ticketQuantities: event.ticketQuantities, type: PaymentType.applePay),
     );
     result.fold(
-      (failure) => emit(state.copyWith(
-        status: YourEventStatus.purchaseTicketAppleError,
-        errorMessage: ConvertFailureToString()(failure),
-      )),
-      (paymentModel) => emit(state.copyWith(
-        status: YourEventStatus.purchaseTicketAppleSuccess,
-        paymentModel: paymentModel,
-      )),
+      (failure) => emit(
+        state.copyWith(
+          status: YourEventStatus.purchaseTicketAppleError,
+          errorMessage: ConvertFailureToString()(failure),
+        ),
+      ),
+      (paymentModel) =>
+          emit(state.copyWith(status: YourEventStatus.purchaseTicketAppleSuccess, paymentModel: paymentModel)),
     );
   }
 
   // This method is called when the PurchaseTicketCard is dispatched
-  FutureOr<void> purchaseTicketCard(PurchaseTicketCard event, Emitter<YourEventState> emit) async {
+  FutureOr<void> _purchaseTicketCard(PurchaseTicketCard event, Emitter<YourEventState> emit) async {
     emit(state.copyWith(status: YourEventStatus.purchaseTicketCardLoading));
 
-    final result = await purchaseTicketUsecase(
-      PurchaseTicketParams(
-        ticketQuantities: event.ticketQuantities,
-        type: PaymentType.card,
-      ),
+    final result = await _purchaseTicketUsecase(
+      PurchaseTicketParams(ticketQuantities: event.ticketQuantities, type: PaymentType.card),
     );
     result.fold(
-      (failure) => emit(state.copyWith(
-        status: YourEventStatus.purchaseTicketCardError,
-        errorMessage: ConvertFailureToString()(failure),
-      )),
-      (paymentModel) => emit(state.copyWith(
-        status: YourEventStatus.purchaseTicketCardSuccess,
-        paymentModel: paymentModel,
-      )),
+      (failure) => emit(
+        state.copyWith(
+          status: YourEventStatus.purchaseTicketCardError,
+          errorMessage: ConvertFailureToString()(failure),
+        ),
+      ),
+      (paymentModel) =>
+          emit(state.copyWith(status: YourEventStatus.purchaseTicketCardSuccess, paymentModel: paymentModel)),
     );
   }
 
   // This method is called when the GetOrderDetails is dispatched
-  FutureOr<void> getOrderDetails(GetOrderDetails event, Emitter<YourEventState> emit) async {
+  FutureOr<void> _getOrderDetails(GetOrderDetails event, Emitter<YourEventState> emit) async {
     emit(state.copyWith(status: YourEventStatus.getOrderDetailsLoading));
 
-    final result = await getOrderDetailsUsecase(
-      GetOrderDetailsParams(
-        paymentId: event.paymentId,
-      ),
-    );
+    final result = await _getOrderDetailsUsecase(GetOrderDetailsParams(paymentId: event.paymentId));
     result.fold(
-      (failure) => emit(state.copyWith(
-        status: YourEventStatus.getOrderDetailsError,
-        errorMessage: ConvertFailureToString()(failure),
-      )),
+      (failure) => emit(
+        state.copyWith(status: YourEventStatus.getOrderDetailsError, errorMessage: ConvertFailureToString()(failure)),
+      ),
       (orderDetails) =>
           emit(state.copyWith(status: YourEventStatus.getOrderDetailsSuccess, orderDetails: orderDetails)),
     );
   }
 
   // This method is called when the GetUserTickets is dispatched
-  FutureOr<void> getUserTickets(GetUserTickets event, Emitter<YourEventState> emit) async {
+  FutureOr<void> _getUserTickets(GetUserTickets event, Emitter<YourEventState> emit) async {
     emit(state.copyWith(status: YourEventStatus.getUserTicketsLoading));
 
-    final result = await getUserTicketsUsecase(NoParams());
+    final result = await _getUserTicketsUsecase(NoParams());
     result.fold(
-      (failure) => emit(state.copyWith(
-        status: YourEventStatus.getUserTicketsError,
-        errorMessage: ConvertFailureToString()(failure),
-      )),
+      (failure) => emit(
+        state.copyWith(status: YourEventStatus.getUserTicketsError, errorMessage: ConvertFailureToString()(failure)),
+      ),
       (paidTickets) => emit(state.copyWith(status: YourEventStatus.getUserTicketsSuccess, paidTickets: paidTickets)),
     );
   }

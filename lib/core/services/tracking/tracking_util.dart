@@ -20,7 +20,7 @@ class TrackingUtils {
     final userId = user.id.toString();
     await sl<FirebaseAnalyticsService>().logAppOpen(
       event: AnalyticsEvents.appOpen,
-      userId: userId.toString(),
+      userId: userId,
       email: user.email ?? 'N/A',
     );
     logger.i('App Opened by User: $userId, Email: ${user.email ?? 'N/A'}');

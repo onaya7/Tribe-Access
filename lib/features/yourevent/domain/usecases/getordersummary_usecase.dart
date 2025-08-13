@@ -7,9 +7,7 @@ import 'package:tribe/features/yourevent/data/models/ordersummary_model.dart';
 import 'package:tribe/features/yourevent/domain/repositories/yourevent_repository.dart';
 
 class GetOrderSummaryParams extends Equatable {
-  const GetOrderSummaryParams({
-    required this.eventId,
-  });
+  const GetOrderSummaryParams({required this.eventId});
   final String eventId;
 
   @override
@@ -18,15 +16,11 @@ class GetOrderSummaryParams extends Equatable {
 
 @lazySingleton
 class GetOrderSummaryUsecase extends UseCase<OrderSummaryModel, GetOrderSummaryParams> {
-  GetOrderSummaryUsecase({
-    required this.repository,
-  });
+  GetOrderSummaryUsecase({required this.repository});
   final YourEventRepository repository;
 
   @override
   Future<Either<Failure, OrderSummaryModel>> call(GetOrderSummaryParams params) {
-    return repository.getOrderSummary(
-      eventId: params.eventId,
-    );
+    return repository.getOrderSummary(eventId: params.eventId);
   }
 }

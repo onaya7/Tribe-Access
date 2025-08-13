@@ -23,53 +23,56 @@ part 'auth_state.dart';
 @lazySingleton
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   AuthBloc({
-    required this.registerUsecase,
-    required this.verifyemailUsecase,
-    required this.updateUserPhoneUsecase,
-    required this.verifyphoneUsecase,
-    required this.updateUserUsecase,
-    required this.googleAuthUsecase,
-    required this.appleAuthUsecase,
-    required this.logoutUsecase,
-  }) : super(const AuthState()) {
-    on<RegisterEvent>(registerEvent);
-    on<VerifyEmailEvent>(verifyEmailEvent);
-    on<UpdateUserPhoneEvent>(updateUserPhoneEvent);
-    on<VerifyPhoneEvent>(verifyphoneEvent);
-    on<UpdateUserEvent>(updateUserEvent);
-    on<SaveUserEvent>(saveUserEvent);
-    on<GoogleAuthEvent>(googleAuthEvent);
-    on<AppleAuthEvent>(appleAuthEvent);
-    on<LogoutEvent>(logoutEvent);
+    required RegisterUsecase registerUsecase,
+    required VerifyemailUsecase verifyemailUsecase,
+    required UpdateUserPhoneUsecase updateUserPhoneUsecase,
+    required VerifyphoneUsecase verifyphoneUsecase,
+    required UpdateUserUsecase updateUserUsecase,
+    required GoogleAuthUsecase googleAuthUsecase,
+    required AppleAuthUsecase appleAuthUsecase,
+    required LogoutUsecase logoutUsecase,
+  }) : _registerUsecase = registerUsecase,
+       _verifyemailUsecase = verifyemailUsecase,
+       _updateUserPhoneUsecase = updateUserPhoneUsecase,
+       _verifyphoneUsecase = verifyphoneUsecase,
+       _updateUserUsecase = updateUserUsecase,
+       _googleAuthUsecase = googleAuthUsecase,
+       _appleAuthUsecase = appleAuthUsecase,
+       _logoutUsecase = logoutUsecase,
+       super(const AuthState()) {
+    on<RegisterEvent>(_registerEvent);
+    on<VerifyEmailEvent>(_verifyEmailEvent);
+    on<UpdateUserPhoneEvent>(_updateUserPhoneEvent);
+    on<VerifyPhoneEvent>(_verifyphoneEvent);
+    on<UpdateUserEvent>(_updateUserEvent);
+    on<SaveUserEvent>(_saveUserEvent);
+    on<GoogleAuthEvent>(_googleAuthEvent);
+    on<AppleAuthEvent>(_appleAuthEvent);
+    on<LogoutEvent>(_logoutEvent);
   }
-  final RegisterUsecase registerUsecase;
-  final VerifyemailUsecase verifyemailUsecase;
-  final UpdateUserPhoneUsecase updateUserPhoneUsecase;
-  final VerifyphoneUsecase verifyphoneUsecase;
-  final UpdateUserUsecase updateUserUsecase;
-  final GoogleAuthUsecase googleAuthUsecase;
-  final AppleAuthUsecase appleAuthUsecase;
-  final LogoutUsecase logoutUsecase;
+  final RegisterUsecase _registerUsecase;
+
+  final VerifyemailUsecase _verifyemailUsecase;
+
+  final UpdateUserPhoneUsecase _updateUserPhoneUsecase;
+
+  final VerifyphoneUsecase _verifyphoneUsecase;
+
+  final UpdateUserUsecase _updateUserUsecase;
+
+  final GoogleAuthUsecase _googleAuthUsecase;
+
+  final AppleAuthUsecase _appleAuthUsecase;
+
+  final LogoutUsecase _logoutUsecase;
 
   // This method is called when the RegisterEvent is dispatched
-  FutureOr<void> registerEvent(
-    RegisterEvent event,
-    Emitter<AuthState> emit,
-  ) async {
+  FutureOr<void> _registerEvent(RegisterEvent event, Emitter<AuthState> emit) async {
     emit(state.copyWith(status: AuthStatus.registerLoading));
-    final result = await registerUsecase(
-      RegisterParams(
-        email: event.email,
-      ),
-    );
+    final result = await _registerUsecase(RegisterParams(email: event.email));
     result.fold(
       (failure) {
-        emit(
-          state.copyWith(
-            status: AuthStatus.registerError,
-            errorMessage: ConvertFailureToString()(failure),
-          ),
-        );
+        emit(state.copyWith(status: AuthStatus.registerError, errorMessage: ConvertFailureToString()(failure)));
       },
       (success) {
         emit(state.copyWith(status: AuthStatus.registerSuccess));
@@ -78,24 +81,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   // This method is called when the VerifyEmailEvent is dispatched
-  FutureOr<void> verifyEmailEvent(
-    VerifyEmailEvent event,
-    Emitter<AuthState> emit,
-  ) async {
+  FutureOr<void> _verifyEmailEvent(VerifyEmailEvent event, Emitter<AuthState> emit) async {
     emit(state.copyWith(status: AuthStatus.verifyEmailLoading));
-    final result = await verifyemailUsecase(
-      VerifyEmailParams(
-        token: event.token,
-      ),
-    );
+    final result = await _verifyemailUsecase(VerifyEmailParams(token: event.token));
     result.fold(
       (failure) {
-        emit(
-          state.copyWith(
-            status: AuthStatus.verifyEmailError,
-            errorMessage: ConvertFailureToString()(failure),
-          ),
-        );
+        emit(state.copyWith(status: AuthStatus.verifyEmailError, errorMessage: ConvertFailureToString()(failure)));
       },
       (authModel) {
         emit(state.copyWith(status: AuthStatus.verifyEmailSuccess, authModel: authModel));
@@ -104,24 +95,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   // This method is called when the UpdateUserPhoneEvent is dispatched
-  FutureOr<void> updateUserPhoneEvent(
-    UpdateUserPhoneEvent event,
-    Emitter<AuthState> emit,
-  ) async {
+  FutureOr<void> _updateUserPhoneEvent(UpdateUserPhoneEvent event, Emitter<AuthState> emit) async {
     emit(state.copyWith(status: AuthStatus.updateUserPhoneLoading));
-    final result = await updateUserPhoneUsecase(
-      UpdateUserPhoneParams(
-        phone: event.phone,
-      ),
-    );
+    final result = await _updateUserPhoneUsecase(UpdateUserPhoneParams(phone: event.phone));
     result.fold(
       (failure) {
-        emit(
-          state.copyWith(
-            status: AuthStatus.updateUserPhoneError,
-            errorMessage: ConvertFailureToString()(failure),
-          ),
-        );
+        emit(state.copyWith(status: AuthStatus.updateUserPhoneError, errorMessage: ConvertFailureToString()(failure)));
       },
       (success) {
         emit(state.copyWith(status: AuthStatus.updateUserPhoneSuccess));
@@ -130,24 +109,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   // This method is called when the VerifyPhoneEvent is dispatched
-  FutureOr<void> verifyphoneEvent(
-    VerifyPhoneEvent event,
-    Emitter<AuthState> emit,
-  ) async {
+  FutureOr<void> _verifyphoneEvent(VerifyPhoneEvent event, Emitter<AuthState> emit) async {
     emit(state.copyWith(status: AuthStatus.verifyPhoneLoading));
-    final result = await verifyphoneUsecase(
-      VerifyphoneParams(
-        token: event.token,
-      ),
-    );
+    final result = await _verifyphoneUsecase(VerifyphoneParams(token: event.token));
     result.fold(
       (failure) {
-        emit(
-          state.copyWith(
-            status: AuthStatus.verifyPhoneError,
-            errorMessage: ConvertFailureToString()(failure),
-          ),
-        );
+        emit(state.copyWith(status: AuthStatus.verifyPhoneError, errorMessage: ConvertFailureToString()(failure)));
       },
       (success) {
         emit(state.copyWith(status: AuthStatus.verifyPhoneSuccess));
@@ -156,27 +123,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   // This method is called when the UpdateUserEvent is dispatched
-  FutureOr<void> updateUserEvent(
-    UpdateUserEvent event,
-    Emitter<AuthState> emit,
-  ) async {
+  FutureOr<void> _updateUserEvent(UpdateUserEvent event, Emitter<AuthState> emit) async {
     emit(state.copyWith(status: AuthStatus.updateUserLoading));
-    final result = await updateUserUsecase(
-      UpdateUserParams(
-        name: event.name,
-        dateOfBirth: event.dateOfBirth,
-        bio: event.bio,
-        interests: event.interests,
-      ),
+    final result = await _updateUserUsecase(
+      UpdateUserParams(name: event.name, dateOfBirth: event.dateOfBirth, bio: event.bio, interests: event.interests),
     );
     result.fold(
       (failure) {
-        emit(
-          state.copyWith(
-            status: AuthStatus.updateUserError,
-            errorMessage: ConvertFailureToString()(failure),
-          ),
-        );
+        emit(state.copyWith(status: AuthStatus.updateUserError, errorMessage: ConvertFailureToString()(failure)));
       },
       (success) {
         emit(state.copyWith(status: AuthStatus.updateUserSuccess));
@@ -184,8 +138,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     );
   }
 
-// This method is called when the SaveUserEvent is dispatched
-  FutureOr<void> saveUserEvent(SaveUserEvent event, Emitter<AuthState> emit) {
+  // This method is called when the SaveUserEvent is dispatched
+  FutureOr<void> _saveUserEvent(SaveUserEvent event, Emitter<AuthState> emit) {
     emit(
       state.copyWith(
         name: event.name,
@@ -197,65 +151,44 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   // This method is called when the GoogleAuthEvent is dispatched
-  FutureOr<void> googleAuthEvent(GoogleAuthEvent event, Emitter<AuthState> emit) async {
+  FutureOr<void> _googleAuthEvent(GoogleAuthEvent event, Emitter<AuthState> emit) async {
     emit(state.copyWith(status: AuthStatus.googleAuthLoading));
 
-    final result = await googleAuthUsecase(NoParams());
+    final result = await _googleAuthUsecase(NoParams());
 
     result.fold(
       (failure) {
-        emit(
-          state.copyWith(
-            status: AuthStatus.googleAuthError,
-            errorMessage: ConvertFailureToString()(failure),
-          ),
-        );
+        emit(state.copyWith(status: AuthStatus.googleAuthError, errorMessage: ConvertFailureToString()(failure)));
       },
       (authModel) {
-        emit(state.copyWith(
-          status: AuthStatus.googleAuthSuccess,
-          authModel: authModel,
-        ));
+        emit(state.copyWith(status: AuthStatus.googleAuthSuccess, authModel: authModel));
       },
     );
   }
 
   // This method is called when the AppleAuthEvent is dispatched
-  FutureOr<void> appleAuthEvent(AppleAuthEvent event, Emitter<AuthState> emit) async {
+  FutureOr<void> _appleAuthEvent(AppleAuthEvent event, Emitter<AuthState> emit) async {
     emit(state.copyWith(status: AuthStatus.appleAuthLoading));
 
-    final result = await appleAuthUsecase(NoParams());
+    final result = await _appleAuthUsecase(NoParams());
 
     result.fold(
       (failure) {
-        emit(
-          state.copyWith(
-            status: AuthStatus.appleAuthError,
-            errorMessage: ConvertFailureToString()(failure),
-          ),
-        );
+        emit(state.copyWith(status: AuthStatus.appleAuthError, errorMessage: ConvertFailureToString()(failure)));
       },
       (authModel) {
-        emit(state.copyWith(
-          status: AuthStatus.appleAuthSuccess,
-          authModel: authModel,
-        ));
+        emit(state.copyWith(status: AuthStatus.appleAuthSuccess, authModel: authModel));
       },
     );
   }
 
   // This method is called when the LogoutEvent is dispatched
-  FutureOr<void> logoutEvent(LogoutEvent event, Emitter<AuthState> emit) async {
+  FutureOr<void> _logoutEvent(LogoutEvent event, Emitter<AuthState> emit) async {
     emit(state.copyWith(status: AuthStatus.logoutLoading));
-    final result = await logoutUsecase(NoParams());
+    final result = await _logoutUsecase(NoParams());
     result.fold(
       (failure) {
-        emit(
-          state.copyWith(
-            status: AuthStatus.logoutError,
-            errorMessage: ConvertFailureToString()(failure),
-          ),
-        );
+        emit(state.copyWith(status: AuthStatus.logoutError, errorMessage: ConvertFailureToString()(failure)));
       },
       (success) {
         emit(state.copyWith(status: AuthStatus.logoutSuccess));

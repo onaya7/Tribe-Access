@@ -7,9 +7,7 @@ import 'package:tribe/features/auth/domain/repositories/auth_repository.dart';
 
 @lazySingleton
 class GoogleAuthUsecase extends UseCase<AuthModel, NoParams> {
-  GoogleAuthUsecase({
-    required this.repository,
-  });
+  GoogleAuthUsecase({required this.repository});
   final AuthRepository repository;
 
   @override

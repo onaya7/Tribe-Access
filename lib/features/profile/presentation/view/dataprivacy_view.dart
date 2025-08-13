@@ -25,12 +25,7 @@ class _DataPrivacyViewState extends State<DataPrivacyView> {
     super.didChangeDependencies();
     final user = context.watch<ProfileBloc>().state.user;
     final l10n = context.l10n;
-    details = [
-      DataPrivacyModel(
-        title: l10n.shareanonymizeddata,
-        isChecked: user.sharePrivateData ?? false,
-      ),
-    ];
+    details = [DataPrivacyModel(title: l10n.shareanonymizeddata, isChecked: user.sharePrivateData ?? false)];
 
     blockedAccounts = [
       BlockedAccountModel(title: 'Jane Doe'),
@@ -41,11 +36,7 @@ class _DataPrivacyViewState extends State<DataPrivacyView> {
   }
 
   void _updateDataPrivacy(String key, bool value) {
-    context.read<ProfileBloc>().add(
-          ProfileEvent.updateSharePrivateData(
-            sharePrivateData: value,
-          ),
-        );
+    context.read<ProfileBloc>().add(ProfileEvent.updateSharePrivateData(sharePrivateData: value));
   }
 
   @override
@@ -69,10 +60,7 @@ class _DataPrivacyViewState extends State<DataPrivacyView> {
         builder: (context, state) {
           if (state.status == ProfileStatus.updateSharePrivateDataLoading ||
               state.status == ProfileStatus.getUserLoading) {
-            return CustomLoading(
-              title: l10n.savingYourPreferences,
-              subtitile: l10n.pleaseWait,
-            );
+            return CustomLoading(title: l10n.savingYourPreferences, subtitile: l10n.pleaseWait);
           }
           return SingleChildScrollView(
             child: Container(

@@ -44,17 +44,13 @@ class _OrderCompletedViewState extends State<OrderCompletedView> {
             return const CustomLoading(title: '', subtitile: '');
           } else if (state.status == YourEventStatus.getOrderDetailsError) {
             if (state.errorMessage.startsWith('Please')) {
-              return CustomInternetError(
-                title: l10n.internetError,
-                useBtn: true,
-                onPressed: () => getOrderDetails(),
-              );
+              return CustomInternetError(title: l10n.internetError, useBtn: true, onPressed: getOrderDetails);
             }
             return CustomErrorState(
               title: 'Error getting order details',
               subtitile: 'Please try again',
               useBtn: true,
-              onPressed: () => getOrderDetails(),
+              onPressed: getOrderDetails,
             );
           }
           final eventName = state.orderDetails?.event?.name ?? 'N/A';
@@ -63,7 +59,8 @@ class _OrderCompletedViewState extends State<OrderCompletedView> {
           final eventAddress = state.orderDetails?.event?.address?.address ?? 'N/A';
           final orderId = state.orderDetails?.order?.id ?? 'N/A';
           final purchaseDate = state.orderDetails?.order?.purchaseDate ?? 'N/A';
-          final itemPurchased = state.orderDetails?.order?.tickets
+          final itemPurchased =
+              state.orderDetails?.order?.tickets
                   ?.map((item) => '${item.ticketId?.name} - ${item.price?.toCurrency()} x ${item.quantity}')
                   .join(', ') ??
               'N/A';
@@ -72,10 +69,7 @@ class _OrderCompletedViewState extends State<OrderCompletedView> {
             padding: const EdgeInsets.fromLTRB(15, 10, 15, 30),
             child: Column(
               children: [
-                Assets.icons.checkCircle.svg(
-                  width: 32,
-                  height: 32,
-                ),
+                Assets.icons.checkCircle.svg(width: 32, height: 32),
                 AppSizes.h(12),
                 Text(
                   l10n.orderComplete,
@@ -89,15 +83,17 @@ class _OrderCompletedViewState extends State<OrderCompletedView> {
                       Text(
                         l10n.orderCompleteDesc1,
                         textAlign: TextAlign.center,
-                        style:
-                            Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
+                        style: Theme.of(
+                          context,
+                        ).textTheme.bodyMedium?.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
                       ),
                       AppSizes.h(12),
                       Text(
                         l10n.orderCompleteDesc2,
                         textAlign: TextAlign.center,
-                        style:
-                            Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
+                        style: Theme.of(
+                          context,
+                        ).textTheme.bodyMedium?.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
                       ),
                     ],
                   ),
@@ -120,14 +116,15 @@ class _OrderCompletedViewState extends State<OrderCompletedView> {
                 SizedBox(
                   width: double.infinity,
                   child: CustomButton(
-                      text: l10n.gotoYourEvents,
-                      textColor: AppColor.black,
-                      backgroundColor: AppColor.white,
-                      onPressed: () {
-                        UiHelpers.goToPage(context, RoutesPath.yourEventsTab);
-                        context.read<YoureventBloc>().add(const GetUserEvent(status: 'all'));
-                        context.read<YoureventBloc>().add(const GetUserTickets());
-                      }),
+                    text: l10n.gotoYourEvents,
+                    textColor: AppColor.black,
+                    backgroundColor: AppColor.white,
+                    onPressed: () {
+                      UiHelpers.goToPage(context, RoutesPath.yourEventsTab);
+                      context.read<YoureventBloc>().add(const GetUserEvent(status: 'all'));
+                      context.read<YoureventBloc>().add(const GetUserTickets());
+                    },
+                  ),
                 ),
               ],
             ),

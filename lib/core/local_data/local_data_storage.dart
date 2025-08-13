@@ -1,4 +1,4 @@
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:hive_ce/hive.dart';
 import 'package:injectable/injectable.dart';
 import 'package:tribe/core/local_data/model/devicedetails_model.dart';
 import 'package:tribe/features/auth/data/models/user_model.dart';
@@ -28,9 +28,7 @@ abstract class LocalDataStorage {
 
 @LazySingleton(as: LocalDataStorage)
 class LocalDataStorageImpl implements LocalDataStorage {
-  LocalDataStorageImpl(
-    this.box,
-  );
+  LocalDataStorageImpl(this.box);
   final Box<dynamic> box;
   final _deviceDetails = 'deviceDetails';
   final _isLoggedIn = 'isLoggedIn';
@@ -38,9 +36,7 @@ class LocalDataStorageImpl implements LocalDataStorage {
   final _userDetails = 'userDetails';
 
   @override
-  Future<void> setDeviceDetails({
-    required DeviceDetailsModel value,
-  }) async {
+  Future<void> setDeviceDetails({required DeviceDetailsModel value}) async {
     try {
       await box.put(_deviceDetails, value);
     } catch (e) {
@@ -54,7 +50,7 @@ class LocalDataStorageImpl implements LocalDataStorage {
       return await box.get(_deviceDetails) as DeviceDetailsModel;
     } catch (e) {
       logger.e('Error getting device details: $e');
-      return DeviceDetailsModel();
+      return const DeviceDetailsModel();
     }
   }
 
@@ -97,9 +93,7 @@ class LocalDataStorageImpl implements LocalDataStorage {
   }
 
   @override
-  Future<void> setUserDetails({
-    required UserModel value,
-  }) async {
+  Future<void> setUserDetails({required UserModel value}) async {
     try {
       await box.put(_userDetails, value);
     } catch (e) {

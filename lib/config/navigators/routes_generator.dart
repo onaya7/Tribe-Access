@@ -4,7 +4,9 @@ import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/config/navigators/routes_path.dart';
 import 'package:tribe/config/navigators/undefined_route.dart';
 import 'package:tribe/core/components/custom_navigationbar.dart';
+import 'package:tribe/core/components/filter_screen.dart';
 import 'package:tribe/core/constants/keys.dart';
+import 'package:tribe/core/shared/domain/entities/filter_location.dart';
 import 'package:tribe/features/auth/presentation/view/onboarding_view.dart';
 import 'package:tribe/features/auth/presentation/view/sigin_view.dart';
 import 'package:tribe/features/auth/presentation/view/signup_view.dart';
@@ -192,7 +194,8 @@ class RoutesGenerator {
       // Tribe Bottom Navigation Routes
       _buildMainNavigationRoutes(),
     ],
-    errorPageBuilder: (context, state) => const MaterialPage(child: UndefinedRoute()),
+    errorPageBuilder: (context, state) =>
+        const MaterialPage(child: UndefinedRoute()),
   );
 
   // Tribe Bottom Navigation Route ------------------------------------------------
@@ -215,7 +218,6 @@ class RoutesGenerator {
               builder: (context, state) {
                 return const Home();
               },
-              routes: const [],
             ),
           ],
         ),
@@ -227,7 +229,33 @@ class RoutesGenerator {
               path: RoutesPath.radarTab,
               name: RoutesName.radarTab,
               builder: (context, state) => const Radar(),
-              routes: const [],
+              routes: [
+                GoRoute(
+                  path: RoutesPath.radarFilterRoute,
+                  name: RoutesName.radarFilterRoute,
+                  builder: (context, state) {
+                    return FilterScreen(
+                      location: state.extra! as FilterLocation,
+                      date: state.uri.queryParameters['date'] ?? '',
+                      priceRangeMin:
+                          double.tryParse(
+                            state.uri.queryParameters['priceRangeMin'] ?? '0',
+                          ) ??
+                          0.0,
+                      priceRangeMax:
+                          double.tryParse(
+                            state.uri.queryParameters['priceRangeMax'] ?? '0',
+                          ) ??
+                          0.0,
+                      searchRadiusKm:
+                          double.tryParse(
+                            state.uri.queryParameters['searchRadiusKm'] ?? '0',
+                          ) ??
+                          0.0,
+                    );
+                  },
+                ),
+              ],
             ),
           ],
         ),
@@ -241,15 +269,14 @@ class RoutesGenerator {
               builder: (context, state) => const YourEvents(),
               routes: [
                 GoRoute(
-                    path: RoutesPath.allTicketsRoute,
-                    name: RoutesName.allTicketsRoute,
-                    builder: (context, state) {
-                      final extra = state.extra as Map<String, dynamic>? ?? {};
-                      final data = extra['data'] as List<PaidTicket>? ?? [];
-                      return AllticketsView(
-                        cards: data,
-                      );
-                    }),
+                  path: RoutesPath.allTicketsRoute,
+                  name: RoutesName.allTicketsRoute,
+                  builder: (context, state) {
+                    final extra = state.extra as Map<String, dynamic>? ?? {};
+                    final data = extra['data'] as List<PaidTicket>? ?? [];
+                    return AllticketsView(cards: data);
+                  },
+                ),
               ],
             ),
           ],
@@ -282,11 +309,9 @@ class RoutesGenerator {
 
   /// Determines whether to hide the bottom navigation based on the current route
   static bool _shouldHideBottomNavigation(GoRouterState state) {
-    const hideNavRoutePrefixes = [
-      '/hnotificationsView',
-    ];
+    const hideNavRoutePrefixes = ['/hnotificationsView'];
 
     final currentPath = state.uri.toString();
-    return hideNavRoutePrefixes.any((prefix) => currentPath.startsWith(prefix));
+    return hideNavRoutePrefixes.any(currentPath.startsWith);
   }
 }

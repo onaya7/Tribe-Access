@@ -6,11 +6,7 @@ import 'package:tribe/features/home/presentation/widget/imagelistindicator.dart'
 import 'package:tribe/gen/assets.gen.dart';
 
 class EventDetailsCard extends StatefulWidget {
-  const EventDetailsCard({
-    required this.imageUrls,
-    required this.eventName,
-    super.key,
-  });
+  const EventDetailsCard({required this.imageUrls, required this.eventName, super.key});
 
   final List<String> imageUrls;
 
@@ -38,30 +34,19 @@ class EventDetailsCardState extends State<EventDetailsCard> {
 
   void _nextImage() {
     if (_currentIndex < widget.imageUrls.length - 1) {
-      _pageController.nextPage(
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-      );
+      _pageController.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
     }
   }
 
   void _previousImage() {
     if (_currentIndex > 0) {
-      _pageController.previousPage(
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-      );
+      _pageController.previousPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        _buildImageCard(),
-        _buildEventCardDetails(context),
-      ],
-    );
+    return Stack(children: [_buildImageCard(), _buildEventCardDetails(context)]);
   }
 
   Widget _buildImageCard() {
@@ -71,7 +56,7 @@ class EventDetailsCardState extends State<EventDetailsCard> {
       height: 484,
       width: double.infinity,
       decoration: BoxDecoration(
-        // border: Border.all(color: AppColor.gray10.withOpacity(0.5), width: 1.5),
+        // border: Border.all(color: AppColor.gray10.withValues(alpha:0.5), width: 1.5),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Stack(
@@ -97,10 +82,7 @@ class EventDetailsCardState extends State<EventDetailsCard> {
             right: 0,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(19),
-              child: Assets.images.gradientTop.image(
-                height: 350,
-                fit: BoxFit.cover,
-              ),
+              child: Assets.images.gradientTop.image(height: 350, fit: BoxFit.cover),
             ),
           ),
           Positioned(
@@ -109,10 +91,7 @@ class EventDetailsCardState extends State<EventDetailsCard> {
             right: 0,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(19),
-              child: Assets.images.gradientBottom.image(
-                height: 355,
-                fit: BoxFit.cover,
-              ),
+              child: Assets.images.gradientBottom.image(height: 355, fit: BoxFit.cover),
             ),
           ),
         ],
@@ -131,10 +110,7 @@ class EventDetailsCardState extends State<EventDetailsCard> {
       },
       child: Container(
         height: 484,
-        decoration: BoxDecoration(
-          color: Colors.transparent,
-          borderRadius: BorderRadius.circular(20),
-        ),
+        decoration: BoxDecoration(color: Colors.transparent, borderRadius: BorderRadius.circular(20)),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -145,41 +121,27 @@ class EventDetailsCardState extends State<EventDetailsCard> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   CustomRipple(
-                    onTap: () => _previousImage(),
+                    onTap: _previousImage,
                     borderRadius: 100,
                     color: AppColor.black,
                     child: Container(
                       height: 35,
                       width: 35,
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: Colors.transparent,
-                        borderRadius: BorderRadius.circular(100),
-                      ),
-                      child: const Icon(
-                        Icons.chevron_left,
-                        color: Colors.white,
-                        size: 25,
-                      ),
+                      decoration: BoxDecoration(color: Colors.transparent, borderRadius: BorderRadius.circular(100)),
+                      child: const Icon(Icons.chevron_left, color: Colors.white, size: 25),
                     ),
                   ),
                   CustomRipple(
-                    onTap: () => _nextImage(),
+                    onTap: _nextImage,
                     borderRadius: 100,
                     color: AppColor.black,
                     child: Container(
                       height: 35,
                       width: 35,
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: Colors.transparent,
-                        borderRadius: BorderRadius.circular(100),
-                      ),
-                      child: const Icon(
-                        Icons.chevron_right,
-                        color: Colors.white,
-                        size: 25,
-                      ),
+                      decoration: BoxDecoration(color: Colors.transparent, borderRadius: BorderRadius.circular(100)),
+                      child: const Icon(Icons.chevron_right, color: Colors.white, size: 25),
                     ),
                   ),
                 ],
@@ -205,16 +167,15 @@ class EventDetailsCardState extends State<EventDetailsCard> {
                         ),
                       Text(
                         widget.eventName,
-                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                              fontSize: 24,
-                              fontWeight: FontWeight.w700,
-                            ),
+                        style: Theme.of(
+                          context,
+                        ).textTheme.titleLarge?.copyWith(fontSize: 24, fontWeight: FontWeight.w700),
                       ),
                     ],
                   ),
                 ),
               ],
-            )
+            ),
           ],
         ),
       ),

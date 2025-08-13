@@ -7,9 +7,7 @@ import 'package:tribe/features/auth/data/models/auth_model.dart';
 import 'package:tribe/features/auth/domain/repositories/auth_repository.dart';
 
 class VerifyEmailParams extends Equatable {
-  const VerifyEmailParams({
-    required this.token,
-  });
+  const VerifyEmailParams({required this.token});
   final String token;
 
   @override
@@ -18,15 +16,11 @@ class VerifyEmailParams extends Equatable {
 
 @lazySingleton
 class VerifyemailUsecase extends UseCase<AuthModel, VerifyEmailParams> {
-  VerifyemailUsecase({
-    required this.repository,
-  });
+  VerifyemailUsecase({required this.repository});
   final AuthRepository repository;
 
   @override
   Future<Either<Failure, AuthModel>> call(VerifyEmailParams params) {
-    return repository.verifyEmail(
-      token: params.token,
-    );
+    return repository.verifyEmail(token: params.token);
   }
 }

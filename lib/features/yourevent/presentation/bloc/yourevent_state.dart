@@ -38,7 +38,7 @@ enum YourEventStatus {
 }
 
 @freezed
-class YourEventState with _$YourEventState {
+abstract class YourEventState with _$YourEventState {
   const factory YourEventState({
     @Default(YourEventStatus.initial) YourEventStatus status,
     @Default('') String errorMessage,

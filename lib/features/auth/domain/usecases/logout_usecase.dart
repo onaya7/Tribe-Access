@@ -6,9 +6,7 @@ import 'package:tribe/features/auth/domain/repositories/auth_repository.dart';
 
 @lazySingleton
 class LogoutUsecase extends UseCase<bool, NoParams> {
-  LogoutUsecase({
-    required this.repository,
-  });
+  LogoutUsecase({required this.repository});
   final AuthRepository repository;
 
   @override

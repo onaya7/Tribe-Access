@@ -7,9 +7,7 @@ import 'package:tribe/features/yourevent/data/models/userevent_model.dart';
 import 'package:tribe/features/yourevent/domain/repositories/yourevent_repository.dart';
 
 class GetEventDetailsParams extends Equatable {
-  const GetEventDetailsParams({
-    required this.eventId,
-  });
+  const GetEventDetailsParams({required this.eventId});
   final String eventId;
 
   @override
@@ -18,15 +16,11 @@ class GetEventDetailsParams extends Equatable {
 
 @lazySingleton
 class GetEventDetailsUsecase extends UseCase<UserEventModel, GetEventDetailsParams> {
-  GetEventDetailsUsecase({
-    required this.repository,
-  });
+  GetEventDetailsUsecase({required this.repository});
   final YourEventRepository repository;
 
   @override
   Future<Either<Failure, UserEventModel>> call(GetEventDetailsParams params) {
-    return repository.getEventDetails(
-      eventId: params.eventId,
-    );
+    return repository.getEventDetails(eventId: params.eventId);
   }
 }

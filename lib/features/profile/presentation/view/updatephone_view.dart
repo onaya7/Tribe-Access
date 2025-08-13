@@ -54,9 +54,7 @@ class _UpdatePhoneViewState extends State<UpdatePhoneView> {
               UiHelpers.showToast(context, 'error', l10n.updateuserphoneerror);
             }
           } else if (state.status == ProfileStatus.updateUserPhoneSuccess) {
-            context.read<ProfileBloc>().add(ProfileEvent.saveEmailPhone(
-                  phone: _textController.text,
-                ));
+            context.read<ProfileBloc>().add(ProfileEvent.saveEmailPhone(phone: _textController.text));
             UiHelpers.navigateToPage(context, RoutesName.verifyPhoneRoute);
           }
         },
@@ -66,16 +64,11 @@ class _UpdatePhoneViewState extends State<UpdatePhoneView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  l10n.updatephonenumber,
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
+                Text(l10n.updatephonenumber, style: Theme.of(context).textTheme.headlineMedium),
                 AppSizes.h(4),
                 Text(
                   l10n.updatephonenumberdesc,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: AppColor.gray9,
-                      ),
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(color: AppColor.gray9),
                 ),
                 AppSizes.h(20),
                 Expanded(
@@ -89,12 +82,9 @@ class _UpdatePhoneViewState extends State<UpdatePhoneView> {
                           labelText: l10n.updatephonenumberlabelhint,
                           prefixIconPath: Assets.icons.phone.path,
                           keyboardType: TextInputType.phone,
-                          validator: (value) => Validators.validateField(
-                            l10n.phoneNumberHint,
-                            value,
-                          ),
+                          validator: (value) => Validators.validateField(l10n.phoneNumberHint, value),
                           onChanged: (p0) => checkValidity(),
-                        )
+                        ),
                       ],
                     ),
                   ),
@@ -103,16 +93,18 @@ class _UpdatePhoneViewState extends State<UpdatePhoneView> {
                   width: double.infinity,
                   child: CustomButton(
                     text: 'Confirm',
-                    textColor: _formCompleted
-                        ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
-                        : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.gray9),
-                    backgroundColor: _formCompleted
-                        ? (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white)
-                        : (Theme.of(context).brightness == Brightness.light ? AppColor.gray5 : AppColor.gray12),
-                    onPressed: _formCompleted ? () => onPressed() : null,
+                    textColor:
+                        _formCompleted
+                            ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
+                            : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.gray9),
+                    backgroundColor:
+                        _formCompleted
+                            ? (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white)
+                            : (Theme.of(context).brightness == Brightness.light ? AppColor.gray5 : AppColor.gray12),
+                    onPressed: _formCompleted ? onPressed : null,
                     isLoading: state.status == ProfileStatus.updateUserPhoneLoading,
                   ),
-                )
+                ),
               ],
             ),
           );
@@ -124,18 +116,13 @@ class _UpdatePhoneViewState extends State<UpdatePhoneView> {
   void checkValidity() {
     setState(() {
       final l10n = context.l10n;
-      _formCompleted = _textController.text.isNotEmpty &&
-          Validators.validateField(
-                l10n.phoneNumberHint,
-                _textController.text,
-              ) ==
-              null;
+      _formCompleted =
+          _textController.text.isNotEmpty &&
+          Validators.validateField(l10n.phoneNumberHint, _textController.text) == null;
     });
   }
 
   void onPressed() {
-    context.read<ProfileBloc>().add(ProfileEvent.updateUserPhone(
-          phone: _textController.text,
-        ));
+    context.read<ProfileBloc>().add(ProfileEvent.updateUserPhone(phone: _textController.text));
   }
 }

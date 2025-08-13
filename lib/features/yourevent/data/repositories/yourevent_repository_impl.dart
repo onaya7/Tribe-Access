@@ -14,78 +14,55 @@ import 'package:tribe/utils/either_safe_runner.dart';
 
 @LazySingleton(as: YourEventRepository)
 class YourEventRepositoryImpl implements YourEventRepository {
-  const YourEventRepositoryImpl({
-    required this.datasource,
-    required this.localDataStorage,
-  });
+  const YourEventRepositoryImpl({required this.datasource, required this.localDataStorage});
   final YourEventRemoteDatasource datasource;
   final LocalDataStorage localDataStorage;
 
   @override
-  Future<Either<Failure, List<UserEventModel>>> getUserEvent({
-    required String status,
-  }) {
+  Future<Either<Failure, List<UserEventModel>>> getUserEvent({required String status}) {
     return EitherSafeRunner()<List<UserEventModel>>(
       safeCallback: () async {
-        final result = await datasource.getUserEvent(
-          status: status,
-        );
+        final result = await datasource.getUserEvent(status: status);
         return result;
       },
     );
   }
 
   @override
-  Future<Either<Failure, UserEventModel>> getEventDetails({
-    required String eventId,
-  }) {
+  Future<Either<Failure, UserEventModel>> getEventDetails({required String eventId}) {
     return EitherSafeRunner()<UserEventModel>(
       safeCallback: () async {
-        final result = await datasource.getEventDetails(
-          eventId: eventId,
-        );
+        final result = await datasource.getEventDetails(eventId: eventId);
         return result;
       },
     );
   }
 
   @override
-  Future<Either<Failure, bool>> saveEvent({
-    required String eventId,
-  }) {
+  Future<Either<Failure, bool>> saveEvent({required String eventId}) {
     return EitherSafeRunner()<bool>(
       safeCallback: () async {
-        final result = await datasource.saveEvent(
-          eventId: eventId,
-        );
+        final result = await datasource.saveEvent(eventId: eventId);
         return result;
       },
     );
   }
 
   @override
-  Future<Either<Failure, bool>> unsaveEvent({
-    required String eventId,
-  }) {
+  Future<Either<Failure, bool>> unsaveEvent({required String eventId}) {
     return EitherSafeRunner()<bool>(
       safeCallback: () async {
-        final result = await datasource.unsaveEvent(
-          eventId: eventId,
-        );
+        final result = await datasource.unsaveEvent(eventId: eventId);
         return result;
       },
     );
   }
 
   @override
-  Future<Either<Failure, OrderSummaryModel>> getOrderSummary({
-    required String eventId,
-  }) {
+  Future<Either<Failure, OrderSummaryModel>> getOrderSummary({required String eventId}) {
     return EitherSafeRunner()<OrderSummaryModel>(
       safeCallback: () async {
-        final result = await datasource.getOrderSummary(
-          eventId: eventId,
-        );
+        final result = await datasource.getOrderSummary(eventId: eventId);
         return result;
       },
     );
@@ -98,10 +75,7 @@ class YourEventRepositoryImpl implements YourEventRepository {
   }) {
     return EitherSafeRunner()<OrderSummaryModel>(
       safeCallback: () async {
-        final result = await datasource.updateOrderSummary(
-          eventId: eventId,
-          ticketQuantities: ticketQuantities,
-        );
+        final result = await datasource.updateOrderSummary(eventId: eventId, ticketQuantities: ticketQuantities);
         return result;
       },
     );
@@ -114,24 +88,17 @@ class YourEventRepositoryImpl implements YourEventRepository {
   }) {
     return EitherSafeRunner()<PaymentModel>(
       safeCallback: () async {
-        final result = await datasource.purchaseTicket(
-          ticketQuantities: ticketQuantities,
-          type: type,
-        );
+        final result = await datasource.purchaseTicket(ticketQuantities: ticketQuantities, type: type);
         return result;
       },
     );
   }
 
   @override
-  Future<Either<Failure, OrderDetails>> getOrderDetails({
-    required String paymentId,
-  }) {
+  Future<Either<Failure, OrderDetails>> getOrderDetails({required String paymentId}) {
     return EitherSafeRunner()<OrderDetails>(
       safeCallback: () async {
-        final result = await datasource.getOrderDetails(
-          paymentId: paymentId,
-        );
+        final result = await datasource.getOrderDetails(paymentId: paymentId);
         return result;
       },
     );

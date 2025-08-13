@@ -12,11 +12,13 @@ import 'package:tribe/core/injections/injection.dart';
 import 'package:tribe/core/services/deeplink/deeplink_service.dart';
 import 'package:tribe/core/services/force_update_service/cubit/force_update_cubit.dart';
 import 'package:tribe/core/services/push/pushnotification_service.dart';
+import 'package:tribe/core/shared/domain/entities/filter_location.dart';
 import 'package:tribe/features/home/presentation/bloc/home_bloc.dart';
 import 'package:tribe/features/home/presentation/widget/concerts.dart';
 import 'package:tribe/features/home/presentation/widget/djs.dart';
 import 'package:tribe/features/home/presentation/widget/explore.dart';
 import 'package:tribe/features/home/presentation/widget/happennow.dart';
+import 'package:tribe/features/home/presentation/widget/home_filter_button.dart';
 import 'package:tribe/features/home/presentation/widget/homeappbarfilter.dart';
 import 'package:tribe/features/home/presentation/widget/notificationicon.dart';
 import 'package:tribe/features/home/presentation/widget/searchinputfield.dart';
@@ -49,6 +51,12 @@ class _HomeState extends State<Home> {
     });
     sl<DeepLinkService>().init();
     sl<PushNotificationService>().init();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<HomeBloc>().add(const GetEventWithLimitEvent(page: '1', limit: '10'));
+      context.read<HomeBloc>().add(const GetNotificationCountEvent());
+    });
+    sl<DeepLinkService>().init();
+    sl<PushNotificationService>().init();
   }
 
   @override
@@ -70,7 +78,7 @@ class _HomeState extends State<Home> {
             context: context,
             isRequired: false,
             message:
-                'New features and improvements await! We\'ve enhanced Tribe with better performance, new events and ticketing options, and fixed several bugs. Update now for the best experience.',
+                "New features and improvements await! We've enhanced Tribe with better performance, new events and ticketing options, and fixed several bugs. Update now for the best experience.",
           ),
           required: () => CustomUpgradeAlert.show(
             context: context,
@@ -85,10 +93,7 @@ class _HomeState extends State<Home> {
           children: [
             Container(
               decoration: BoxDecoration(
-                image: DecorationImage(
-                  image: Assets.images.backgroundGlow.image().image,
-                  fit: BoxFit.cover,
-                ),
+                image: DecorationImage(image: Assets.images.backgroundGlow.image().image, fit: BoxFit.cover),
               ),
             ),
             NestedScrollView(
@@ -99,34 +104,38 @@ class _HomeState extends State<Home> {
                   SliverAppBar(
                     floating: true,
                     snap: true,
-                    pinned: false,
                     backgroundColor: Colors.transparent,
                     flexibleSpace: FlexibleSpaceBar(
-                      background: CustomBlurBg(
-                        child: Container(
-                          color: Colors.transparent,
-                        ),
-                      ),
+                      background: CustomBlurBg(child: Container(color: Colors.transparent)),
                     ),
                     bottom: PreferredSize(
                       preferredSize: const Size.fromHeight(0),
                       child: Padding(
-                        padding: const EdgeInsets.only(left: 10, right: 0, bottom: 10),
+                        padding: const EdgeInsets.only(left: 10, bottom: 10),
                         child: Row(
                           children: [
                             BlocBuilder<HomeBloc, HomeState>(
                               builder: (context, state) {
                                 final count = state.notificationCount;
-                                return NotificationIcon(
-                                  hasNotification: count > 0,
+                                return NotificationIcon(hasNotification: count > 0);
+                              },
+                            ),
+                            AppSizes.w(8),
+                            HomeFilterButton(
+                              onFilterCallBack: (filterValues) {
+                                context.read<HomeBloc>().add(
+                                  HomeEvent.getEventsByFilter(
+                                    date: filterValues['date'] as String,
+                                    location: filterValues['location'] as FilterLocation,
+                                    priceRangeMax: filterValues['priceRangeMax'] as double,
+                                    priceRangeMin: filterValues['priceRangeMin'] as double,
+                                    searchRadiusKm: filterValues['searchRadiusKm'] as double,
+                                  ),
                                 );
                               },
                             ),
                             AppSizes.w(8),
-                            HomeAppBarFilter(
-                              selectedIndex: _selectedIndex,
-                              onChange: _onItemTapped,
-                            ),
+                            HomeAppBarFilter(selectedIndex: _selectedIndex, onChange: _onItemTapped),
                           ],
                         ),
                       ),
@@ -139,12 +148,7 @@ class _HomeState extends State<Home> {
                 child: CustomPageTransformer(
                   pageController: _pageController,
                   onPageChanged: _onPageChanged,
-                  children: const <Widget>[
-                    Explore(),
-                    HappenNow(),
-                    Djs(),
-                    Concerts(),
-                  ],
+                  children: const <Widget>[Explore(), HappenNow(), Djs(), Concerts()],
                 ),
               ),
             ),
@@ -154,10 +158,7 @@ class _HomeState extends State<Home> {
           duration: const Duration(milliseconds: 500),
           transitionBuilder: (Widget child, Animation<double> animation) {
             return SlideTransition(
-              position: Tween<Offset>(
-                begin: const Offset(0, 1),
-                end: Offset.zero,
-              ).animate(animation),
+              position: Tween<Offset>(begin: const Offset(0, 1), end: Offset.zero).animate(animation),
               child: child,
             );
           },
@@ -175,9 +176,7 @@ class _HomeState extends State<Home> {
                     ),
                   ),
                 )
-              : SizedBox.shrink(
-                  key: ValueKey<bool>(_showFab),
-                ),
+              : SizedBox.shrink(key: ValueKey<bool>(_showFab)),
         ),
       ),
     );
@@ -206,33 +205,18 @@ class _HomeState extends State<Home> {
   }
 
   void _onItemTapped(int index) {
-    _pageController.animateToPage(
-      index,
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeInOut,
-    );
+    _pageController.animateToPage(index, duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
     switch (index) {
       case 0:
         context.read<HomeBloc>().add(const GetEventWithLimitEvent(page: '1', limit: '10'));
       case 1:
         context.read<HomeBloc>().add(
-              GetEventWithDatesEvent(
-                startDate: DateTime.now(),
-                endDate: DateTime.now().add(const Duration(days: 1)),
-              ),
-            );
+          GetEventWithDatesEvent(startDate: DateTime.now(), endDate: DateTime.now().add(const Duration(days: 1))),
+        );
       case 2:
-        context.read<HomeBloc>().add(
-              const GetEventWithTagEvent(
-                tag: 'DJs',
-              ),
-            );
+        context.read<HomeBloc>().add(const GetEventWithTagEvent(tag: 'DJs'));
       case 3:
-        context.read<HomeBloc>().add(
-              const GetEventWithTagEvent(
-                tag: 'Concerts',
-              ),
-            );
+        context.read<HomeBloc>().add(const GetEventWithTagEvent(tag: 'Concerts'));
       default:
         break;
     }

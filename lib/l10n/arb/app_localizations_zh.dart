@@ -1,4 +1,8 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
 
 /// The translations for Chinese (`zh`).
 class AppLocalizationsZh extends AppLocalizations {
@@ -396,16 +400,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get updateSharePrivateDataSuccess => '数据隐私偏好更新成功';
 
   @override
-  String get accountDeletionHeader1 => '很遗憾看到您离开！通过删除您的账户，您将永久删除我们系统中的所有个人数据，包括：';
+  String get accountDeletionHeader1 =>
+      '很遗憾看到您离开！通过删除您的账户，您将永久删除我们系统中的所有个人数据，包括：';
 
   @override
-  String get accountDeletionDetails => '• 您的个人资料\n• 活动历史和RSVPs\n• 保存的偏好和设置\n• 任何存储的付款信息（如果存储）';
+  String get accountDeletionDetails =>
+      '• 您的个人资料\n• 活动历史和RSVPs\n• 保存的偏好和设置\n• 任何存储的付款信息（如果存储）';
 
   @override
   String get accountDeletionHeader2 => '一旦您的账户被删除：';
 
   @override
-  String get accountDeletionDetails2 => '• 您将无法访问您的活动历史或保存的偏好。\n• 任何即将到来的活动注册都将被取消。\n• 此操作是不可逆转的。您需要创建新账户才能再次使用应用。';
+  String get accountDeletionDetails2 =>
+      '• 您将无法访问您的活动历史或保存的偏好。\n• 任何即将到来的活动注册都将被取消。\n• 此操作是不可逆转的。您需要创建新账户才能再次使用应用。';
 
   @override
   String get accountDeletionHeader3 => '您确定要删除您的账户吗？';
@@ -552,4 +559,25 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get youHaveNoTicketPurchased => '您尚未购买任何票券。';
+
+  @override
+  String get dateText => '日期';
+
+  @override
+  String get locationText => '位置';
+
+  @override
+  String get priceRangeText => '价格范围';
+
+  @override
+  String get nearMeText => '在我附近';
+
+  @override
+  String get customText => '自定义';
+
+  @override
+  String get searchRadiusText => '搜索半径';
+
+  @override
+  String get applyFiltersText => '应用筛选';
 }

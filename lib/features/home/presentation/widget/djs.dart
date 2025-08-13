@@ -15,9 +15,7 @@ import 'package:tribe/l10n/l10n.dart';
 import 'package:tribe/utils/logger.dart';
 
 class Djs extends StatefulWidget {
-  const Djs({
-    super.key,
-  });
+  const Djs({super.key});
 
   @override
   State<Djs> createState() => _DjsState();
@@ -64,35 +62,22 @@ class _DjsState extends State<Djs> {
         if (state.status == HomeStatus.getEventWithTagLoading && !_isLoadingMore) {
           return const EventShimmer();
         } else if (state.tagsEventModel?.events?.isEmpty ?? true) {
-          return CustomEmptyState(title: l10n.noEventRightNow, useBtn: true, onPressed: () => _retry());
+          return CustomEmptyState(title: l10n.noEventRightNow, useBtn: true, onPressed: _retry);
         } else if (state.status == HomeStatus.getEventWithTagError) {
           if (state.errorMessage.startsWith('Please')) {
-            return CustomInternetError(
-              title: l10n.internetError,
-              useBtn: true,
-              onPressed: () => _retry(),
-            );
+            return CustomInternetError(title: l10n.internetError, useBtn: true, onPressed: _retry);
           } else {
-            return CustomErrorState(
-              title: l10n.getEventError,
-              useBtn: true,
-              onPressed: () => _retry(),
-            );
+            return CustomErrorState(title: l10n.getEventError, useBtn: true, onPressed: _retry);
           }
         }
         return CustomRefreshIndicator(
           onRefresh: () async {
             _limit = 10;
             _hasMorePages = true;
-            context.read<HomeBloc>().add(
-                  const GetEventWithTagEvent(
-                    tag: 'DJs',
-                  ),
-                );
-            await context
-                .read<HomeBloc>()
-                .stream
-                .firstWhere((state) => state.status == HomeStatus.getEventWithTagSuccess);
+            context.read<HomeBloc>().add(const GetEventWithTagEvent(tag: 'DJs'));
+            await context.read<HomeBloc>().stream.firstWhere(
+              (state) => state.status == HomeStatus.getEventWithTagSuccess,
+            );
           },
           child: NotificationListener<ScrollNotification>(
             onNotification: (notification) {
@@ -112,10 +97,7 @@ class _DjsState extends State<Djs> {
                       height: 60,
                       child: Padding(
                         padding: EdgeInsets.all(10),
-                        child: SpinKitThreeBounce(
-                          color: AppColor.white,
-                          size: 20,
-                        ),
+                        child: SpinKitThreeBounce(color: AppColor.white, size: 20),
                       ),
                     ),
                   );
@@ -154,19 +136,11 @@ class _DjsState extends State<Djs> {
         _isLoadingMore = true;
         _limit += 10;
       });
-      context.read<HomeBloc>().add(
-            const GetEventWithTagEvent(
-              tag: 'DJs',
-            ),
-          );
+      context.read<HomeBloc>().add(const GetEventWithTagEvent(tag: 'DJs'));
     }
   }
 
   void _retry() {
-    context.read<HomeBloc>().add(
-          const GetEventWithTagEvent(
-            tag: 'DJs',
-          ),
-        );
+    context.read<HomeBloc>().add(const GetEventWithTagEvent(tag: 'DJs'));
   }
 }

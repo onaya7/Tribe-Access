@@ -12,7 +12,8 @@ part of 'payment_model.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 PaymentModel _$PaymentModelFromJson(Map<String, dynamic> json) {
   return _PaymentModel.fromJson(json);
@@ -29,19 +30,23 @@ mixin _$PaymentModel {
   /// Create a copy of PaymentModel
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $PaymentModelCopyWith<PaymentModel> get copyWith => throw _privateConstructorUsedError;
+  $PaymentModelCopyWith<PaymentModel> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $PaymentModelCopyWith<$Res> {
-  factory $PaymentModelCopyWith(PaymentModel value, $Res Function(PaymentModel) then) =
-      _$PaymentModelCopyWithImpl<$Res, PaymentModel>;
+  factory $PaymentModelCopyWith(
+    PaymentModel value,
+    $Res Function(PaymentModel) then,
+  ) = _$PaymentModelCopyWithImpl<$Res, PaymentModel>;
   @useResult
   $Res call({bool? status, String? paymentId});
 }
 
 /// @nodoc
-class _$PaymentModelCopyWithImpl<$Res, $Val extends PaymentModel> implements $PaymentModelCopyWith<$Res> {
+class _$PaymentModelCopyWithImpl<$Res, $Val extends PaymentModel>
+    implements $PaymentModelCopyWith<$Res> {
   _$PaymentModelCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
@@ -53,56 +58,61 @@ class _$PaymentModelCopyWithImpl<$Res, $Val extends PaymentModel> implements $Pa
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? status = freezed,
-    Object? paymentId = freezed,
-  }) {
-    return _then(_value.copyWith(
-      status: freezed == status
-          ? _value.status
-          : status // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      paymentId: freezed == paymentId
-          ? _value.paymentId
-          : paymentId // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ) as $Val);
+  $Res call({Object? status = freezed, Object? paymentId = freezed}) {
+    return _then(
+      _value.copyWith(
+            status: freezed == status
+                ? _value.status
+                : status // ignore: cast_nullable_to_non_nullable
+                      as bool?,
+            paymentId: freezed == paymentId
+                ? _value.paymentId
+                : paymentId // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
   }
 }
 
 /// @nodoc
-abstract class _$$PaymentModelImplCopyWith<$Res> implements $PaymentModelCopyWith<$Res> {
-  factory _$$PaymentModelImplCopyWith(_$PaymentModelImpl value, $Res Function(_$PaymentModelImpl) then) =
-      __$$PaymentModelImplCopyWithImpl<$Res>;
+abstract class _$$PaymentModelImplCopyWith<$Res>
+    implements $PaymentModelCopyWith<$Res> {
+  factory _$$PaymentModelImplCopyWith(
+    _$PaymentModelImpl value,
+    $Res Function(_$PaymentModelImpl) then,
+  ) = __$$PaymentModelImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({bool? status, String? paymentId});
 }
 
 /// @nodoc
-class __$$PaymentModelImplCopyWithImpl<$Res> extends _$PaymentModelCopyWithImpl<$Res, _$PaymentModelImpl>
+class __$$PaymentModelImplCopyWithImpl<$Res>
+    extends _$PaymentModelCopyWithImpl<$Res, _$PaymentModelImpl>
     implements _$$PaymentModelImplCopyWith<$Res> {
-  __$$PaymentModelImplCopyWithImpl(_$PaymentModelImpl _value, $Res Function(_$PaymentModelImpl) _then)
-      : super(_value, _then);
+  __$$PaymentModelImplCopyWithImpl(
+    _$PaymentModelImpl _value,
+    $Res Function(_$PaymentModelImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of PaymentModel
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? status = freezed,
-    Object? paymentId = freezed,
-  }) {
-    return _then(_$PaymentModelImpl(
-      status: freezed == status
-          ? _value.status
-          : status // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      paymentId: freezed == paymentId
-          ? _value.paymentId
-          : paymentId // ignore: cast_nullable_to_non_nullable
-              as String?,
-    ));
+  $Res call({Object? status = freezed, Object? paymentId = freezed}) {
+    return _then(
+      _$PaymentModelImpl(
+        status: freezed == status
+            ? _value.status
+            : status // ignore: cast_nullable_to_non_nullable
+                  as bool?,
+        paymentId: freezed == paymentId
+            ? _value.paymentId
+            : paymentId // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
   }
 }
 
@@ -111,7 +121,8 @@ class __$$PaymentModelImplCopyWithImpl<$Res> extends _$PaymentModelCopyWithImpl<
 class _$PaymentModelImpl implements _PaymentModel {
   const _$PaymentModelImpl({this.status, this.paymentId});
 
-  factory _$PaymentModelImpl.fromJson(Map<String, dynamic> json) => _$$PaymentModelImplFromJson(json);
+  factory _$PaymentModelImpl.fromJson(Map<String, dynamic> json) =>
+      _$$PaymentModelImplFromJson(json);
 
   @override
   final bool? status;
@@ -129,7 +140,8 @@ class _$PaymentModelImpl implements _PaymentModel {
         (other.runtimeType == runtimeType &&
             other is _$PaymentModelImpl &&
             (identical(other.status, status) || other.status == status) &&
-            (identical(other.paymentId, paymentId) || other.paymentId == paymentId));
+            (identical(other.paymentId, paymentId) ||
+                other.paymentId == paymentId));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -146,16 +158,16 @@ class _$PaymentModelImpl implements _PaymentModel {
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$PaymentModelImplToJson(
-      this,
-    );
+    return _$$PaymentModelImplToJson(this);
   }
 }
 
 abstract class _PaymentModel implements PaymentModel {
-  const factory _PaymentModel({final bool? status, final String? paymentId}) = _$PaymentModelImpl;
+  const factory _PaymentModel({final bool? status, final String? paymentId}) =
+      _$PaymentModelImpl;
 
-  factory _PaymentModel.fromJson(Map<String, dynamic> json) = _$PaymentModelImpl.fromJson;
+  factory _PaymentModel.fromJson(Map<String, dynamic> json) =
+      _$PaymentModelImpl.fromJson;
 
   @override
   bool? get status;
@@ -166,5 +178,6 @@ abstract class _PaymentModel implements PaymentModel {
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$PaymentModelImplCopyWith<_$PaymentModelImpl> get copyWith => throw _privateConstructorUsedError;
+  _$$PaymentModelImplCopyWith<_$PaymentModelImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }

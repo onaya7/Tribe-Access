@@ -16,7 +16,7 @@ class CustomUpgradeAlert {
     //     ? 'https://apps.apple.com/us/app/oja-now/id6444134665'
     //     : 'https://play.google.com/store/apps/details?id=com.ojanow.app.oja&pcampaignid=web_share';
     const storeUrl = 'https://www.google.com';
-    showDialog(
+    showDialog<dynamic>(
       context: context,
       barrierDismissible: !isRequired,
       builder: (context) {

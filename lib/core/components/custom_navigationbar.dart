@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:flutter_vibrate/flutter_vibrate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tribe/config/navigators/routes_path.dart';
 import 'package:tribe/core/components/custom_ripple.dart';
 import 'package:tribe/core/constants/app_color.dart';
-import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/gen/assets.gen.dart';
 import 'package:tribe/l10n/l10n.dart';
 
@@ -21,7 +20,7 @@ class CustomNavigationBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body:  navigationShell,
+      body: navigationShell,
       bottomNavigationBar: showBottomNavigation
           ? _oldNavBar(context)
           : const SizedBox.shrink(),
@@ -42,10 +41,7 @@ class CustomNavigationBar extends StatelessWidget {
         context.go(rootRoute);
       }
     } else {
-      navigationShell.goBranch(
-        index,
-        initialLocation: false,
-      );
+      navigationShell.goBranch(index);
     }
   }
 
@@ -55,16 +51,20 @@ class CustomNavigationBar extends StatelessWidget {
         margin: const EdgeInsets.only(top: 10),
         height: 58,
         decoration: BoxDecoration(
-          color: Theme.of(context).brightness == Brightness.dark ? AppColor.black : AppColor.white,
+          color: Theme.of(context).brightness == Brightness.dark
+              ? AppColor.black
+              : AppColor.white,
           boxShadow: [
             BoxShadow(
               color: Theme.of(context).brightness == Brightness.dark
-                  ? AppColor.black.withOpacity(0.1)
-                  : AppColor.black.withOpacity(0.1),
+                  ? AppColor.black.withValues(alpha: 0.1)
+                  : AppColor.black.withValues(alpha: 0.1),
               spreadRadius: 1,
-              blurRadius: Theme.of(context).brightness == Brightness.dark ? 5 : 10,
+              blurRadius: Theme.of(context).brightness == Brightness.dark
+                  ? 5
+                  : 10,
               offset: const Offset(0, -5),
-            )
+            ),
           ],
         ),
         child: Row(
@@ -84,7 +84,7 @@ class CustomNavigationBar extends StatelessWidget {
           borderRadius: 100,
           color: Colors.transparent,
           onTap: () {
-            UiHelpers.hapticFeedback(FeedbackType.medium);
+            HapticFeedback.mediumImpact();
             _goBranch(context, index);
           },
           child: AnimatedContainer(
@@ -100,15 +100,17 @@ class CustomNavigationBar extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   SvgPicture.asset(
-                    isSelected ? getselectedIconForIndex(index) : getIconForIndex(index),
+                    isSelected
+                        ? getselectedIconForIndex(index)
+                        : getIconForIndex(index),
                     colorFilter: ColorFilter.mode(
                       isSelected
                           ? Theme.of(context).brightness == Brightness.dark
-                              ? AppColor.white
-                              : AppColor.black
+                                ? AppColor.white
+                                : AppColor.black
                           : Theme.of(context).brightness == Brightness.dark
-                              ? AppColor.gray9
-                              : AppColor.gray9,
+                          ? AppColor.gray9
+                          : AppColor.gray9,
                       BlendMode.srcIn,
                     ),
                   ),
@@ -127,11 +129,11 @@ class CustomNavigationBar extends StatelessWidget {
                   style: TextStyle(
                     color: isSelected
                         ? Theme.of(context).brightness == Brightness.dark
-                            ? AppColor.white
-                            : AppColor.black
+                              ? AppColor.white
+                              : AppColor.black
                         : Theme.of(context).brightness == Brightness.dark
-                            ? AppColor.black
-                            : AppColor.white,
+                        ? AppColor.black
+                        : AppColor.white,
                     overflow: TextOverflow.ellipsis,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,

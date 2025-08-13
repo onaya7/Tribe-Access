@@ -1,4 +1,8 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
 
 /// The translations for Spanish Castilian (`es`).
 class AppLocalizationsEs extends AppLocalizations {
@@ -17,16 +21,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get continueWithGoogle => 'Continuar con Google';
 
   @override
-  String get termsAndPrivacy => 'Al tocar Continuar, aceptas nuestros Términos y Política de Privacidad';
+  String get termsAndPrivacy =>
+      'Al tocar Continuar, aceptas nuestros Términos y Política de Privacidad';
 
   @override
-  String get googleAuthError => 'Ocurrió un error durante la autenticación con Google.';
+  String get googleAuthError =>
+      'Ocurrió un error durante la autenticación con Google.';
 
   @override
   String get googleAuthSuccess => 'La autenticación de Google fue exitosa.';
 
   @override
-  String get appleAuthError => 'Ocurrió un error durante la autenticación con Apple.';
+  String get appleAuthError =>
+      'Ocurrió un error durante la autenticación con Apple.';
 
   @override
   String get appleAuthSuccess => 'La autenticación de Apple fue exitosa.';
@@ -35,7 +42,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get enterCode => 'Introducir código';
 
   @override
-  String get signInDescription => 'Inicia sesión o regístrate con tu correo electrónico.';
+  String get signInDescription =>
+      'Inicia sesión o regístrate con tu correo electrónico.';
 
   @override
   String enterCodeDescription(String email) {
@@ -99,7 +107,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get aboutHint => 'Cuéntale a la gente sobre ti';
 
   @override
-  String get aboutDesc => 'Un texto amistoso aquí que explica por qué necesitamos esta información';
+  String get aboutDesc =>
+      'Un texto amistoso aquí que explica por qué necesitamos esta información';
 
   @override
   String get nextButton => 'Siguiente';
@@ -114,7 +123,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get toastPhoneError => 'Error al actualizar el número de teléfono.';
 
   @override
-  String get toastPhoneSuccess => 'Número de teléfono actualizado exitosamente.';
+  String get toastPhoneSuccess =>
+      'Número de teléfono actualizado exitosamente.';
 
   @override
   String get verifyPhoneError => 'Error al verificar el teléfono.';
@@ -123,13 +133,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get verifyPhoneSuccess => 'Teléfono verificado exitosamente.';
 
   @override
-  String get verifyEmailError => 'Error al verificar: código de correo electrónico inválido.';
+  String get verifyEmailError =>
+      'Error al verificar: código de correo electrónico inválido.';
 
   @override
   String get registerUserError => 'Ocurrió un error al registrar al usuario.';
 
   @override
-  String get saveUserSuccess => 'Información del usuario guardada exitosamente.';
+  String get saveUserSuccess =>
+      'Información del usuario guardada exitosamente.';
 
   @override
   String get navigateToTopics => 'Navegando a los temas...';
@@ -138,7 +150,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get interestsTitle => 'Una última cosa...\n¿Qué te interesa?';
 
   @override
-  String get interestsDesc => 'Selecciona al menos 3 temas que te interesen, ¡así podremos recomendarte los mejores eventos!';
+  String get interestsDesc =>
+      'Selecciona al menos 3 temas que te interesen, ¡así podremos recomendarte los mejores eventos!';
 
   @override
   String get updateIntrestErrror => 'Error al actualizar los intereses.';
@@ -206,7 +219,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get eventsbasedonyourinterests => 'Eventos basados en tus intereses';
 
   @override
-  String get remainderforattendingevents => 'Recordatorios para asistir a eventos';
+  String get remainderforattendingevents =>
+      'Recordatorios para asistir a eventos';
 
   @override
   String get exclusiveoffersdiscounts => 'Ofertas exclusivas y descuentos';
@@ -233,7 +247,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get dataprivacy => 'Datos y Privacidad';
 
   @override
-  String get shareanonymizeddata => 'Compartir Datos Anonimizados para Análisis';
+  String get shareanonymizeddata =>
+      'Compartir Datos Anonimizados para Análisis';
 
   @override
   String get blockedaccounts => 'Cuentas Bloqueadas';
@@ -308,16 +323,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get savingchanges => 'Guardando Cambios';
 
   @override
-  String get updateuserphotoerror => 'Error al actualizar la foto del usuario, por favor intente nuevamente.';
+  String get updateuserphotoerror =>
+      'Error al actualizar la foto del usuario, por favor intente nuevamente.';
 
   @override
-  String get deleteuserphotoerror => 'Error al eliminar la foto del usuario, por favor intente nuevamente.';
+  String get deleteuserphotoerror =>
+      'Error al eliminar la foto del usuario, por favor intente nuevamente.';
 
   @override
-  String get updateuserphotosuccess => 'Foto del usuario actualizada con éxito.';
+  String get updateuserphotosuccess =>
+      'Foto del usuario actualizada con éxito.';
 
   @override
-  String get updateusererror => 'Error al actualizar el usuario, por favor intente nuevamente.';
+  String get updateusererror =>
+      'Error al actualizar el usuario, por favor intente nuevamente.';
 
   @override
   String get updateusersuccess => 'Usuario actualizado con éxito.';
@@ -335,19 +354,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String get updateemailaddress => 'Actualizar Dirección de Correo Electrónico';
 
   @override
-  String get updateemailaddressdesc => 'Ingrese su nueva dirección de correo electrónico. Le enviaremos un código de verificación.';
+  String get updateemailaddressdesc =>
+      'Ingrese su nueva dirección de correo electrónico. Le enviaremos un código de verificación.';
 
   @override
-  String get updateemaillabelhint => 'Ingrese nueva dirección de correo electrónico';
+  String get updateemaillabelhint =>
+      'Ingrese nueva dirección de correo electrónico';
 
   @override
   String get confirm => 'Confirmar';
 
   @override
-  String get updateuseremailerror => 'Error al actualizar la dirección de correo electrónico, por favor intente nuevamente.';
+  String get updateuseremailerror =>
+      'Error al actualizar la dirección de correo electrónico, por favor intente nuevamente.';
 
   @override
-  String get verifyemailaddress => 'Verificar tu dirección de correo electrónico';
+  String get verifyemailaddress =>
+      'Verificar tu dirección de correo electrónico';
 
   @override
   String verifyemailaddressdesc(String email) {
@@ -358,13 +381,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get updatephonenumber => 'Actualizar número de teléfono';
 
   @override
-  String get updatephonenumberdesc => 'Ingrese su nuevo número de teléfono. Le enviaremos un código de verificación.';
+  String get updatephonenumberdesc =>
+      'Ingrese su nuevo número de teléfono. Le enviaremos un código de verificación.';
 
   @override
   String get updatephonenumberlabelhint => 'Ingrese nuevo número de teléfono';
 
   @override
-  String get updateuserphoneerror => 'Error al actualizar el número de teléfono, por favor intente nuevamente.';
+  String get updateuserphoneerror =>
+      'Error al actualizar el número de teléfono, por favor intente nuevamente.';
 
   @override
   String get verifyphonenumber => 'Verificar tu número de teléfono';
@@ -375,13 +400,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get verifyphoneerror => 'Error al verificar el número de teléfono, código inválido.';
+  String get verifyphoneerror =>
+      'Error al verificar el número de teléfono, código inválido.';
 
   @override
-  String get updateLanguagePreferenceError => 'Error al actualizar la preferencia de idioma.';
+  String get updateLanguagePreferenceError =>
+      'Error al actualizar la preferencia de idioma.';
 
   @override
-  String get updateLanguagePreferenceSuccess => 'Preferencia de idioma actualizada con éxito.';
+  String get updateLanguagePreferenceSuccess =>
+      'Preferencia de idioma actualizada con éxito.';
 
   @override
   String get savingYourPreferences => 'Guardando tus preferencias';
@@ -390,25 +418,31 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pleaseWait => 'Por favor espera ...';
 
   @override
-  String get updateSharePrivateDataError => 'Error al actualizar las preferencias de privacidad de datos';
+  String get updateSharePrivateDataError =>
+      'Error al actualizar las preferencias de privacidad de datos';
 
   @override
-  String get updateSharePrivateDataSuccess => 'Preferencias de privacidad de datos actualizadas con éxito';
+  String get updateSharePrivateDataSuccess =>
+      'Preferencias de privacidad de datos actualizadas con éxito';
 
   @override
-  String get accountDeletionHeader1 => '¡Lamentamos verte ir! Al eliminar tu cuenta, eliminarás permanentemente todos tus datos personales de nuestro sistema, incluyendo:';
+  String get accountDeletionHeader1 =>
+      '¡Lamentamos verte ir! Al eliminar tu cuenta, eliminarás permanentemente todos tus datos personales de nuestro sistema, incluyendo:';
 
   @override
-  String get accountDeletionDetails => '• Tu información de perfil\n• Historial de eventos y RSVPs\n• Preferencias y configuraciones guardadas\n• Cualquier información de pago (si está almacenada)';
+  String get accountDeletionDetails =>
+      '• Tu información de perfil\n• Historial de eventos y RSVPs\n• Preferencias y configuraciones guardadas\n• Cualquier información de pago (si está almacenada)';
 
   @override
   String get accountDeletionHeader2 => 'Una vez que tu cuenta sea eliminada:';
 
   @override
-  String get accountDeletionDetails2 => '• Ya no tendrás acceso a tu historial de eventos o preferencias guardadas.\n• Cualquier registro de eventos futuros será cancelado.\n• Esta acción es irreversible. Necesitarás crear una nueva cuenta para usar la aplicación nuevamente.';
+  String get accountDeletionDetails2 =>
+      '• Ya no tendrás acceso a tu historial de eventos o preferencias guardadas.\n• Cualquier registro de eventos futuros será cancelado.\n• Esta acción es irreversible. Necesitarás crear una nueva cuenta para usar la aplicación nuevamente.';
 
   @override
-  String get accountDeletionHeader3 => '¿Estás seguro de que deseas eliminar tu cuenta?';
+  String get accountDeletionHeader3 =>
+      '¿Estás seguro de que deseas eliminar tu cuenta?';
 
   @override
   String get continuebtn => 'Continuar';
@@ -419,7 +453,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get deleteAccountError => 'Error al eliminar la cuenta, por favor intente nuevamente.';
+  String get deleteAccountError =>
+      'Error al eliminar la cuenta, por favor intente nuevamente.';
 
   @override
   String get deleteMyAccount => 'ELIMINAR MI CUENTA';
@@ -530,10 +565,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderComplete => 'Pedido Completado';
 
   @override
-  String get orderCompleteDesc1 => 'Tu pedido se ha completado con éxito. A continuación se muestran los detalles';
+  String get orderCompleteDesc1 =>
+      'Tu pedido se ha completado con éxito. A continuación se muestran los detalles';
 
   @override
-  String get orderCompleteDesc2 => 'Se te ha enviado un correo de confirmación. También puedes encontrar esta información en la pestaña Tus Eventos.';
+  String get orderCompleteDesc2 =>
+      'Se te ha enviado un correo de confirmación. También puedes encontrar esta información en la pestaña Tus Eventos.';
 
   @override
   String get gotoYourEvents => 'Ir a Tus Eventos';
@@ -552,4 +589,25 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get youHaveNoTicketPurchased => 'No has comprado ningún boleto aún.';
+
+  @override
+  String get dateText => 'Fecha';
+
+  @override
+  String get locationText => 'Ubicación';
+
+  @override
+  String get priceRangeText => 'Rango de precios';
+
+  @override
+  String get nearMeText => 'Cerca de mí';
+
+  @override
+  String get customText => 'Personalizado';
+
+  @override
+  String get searchRadiusText => 'Radio de búsqueda';
+
+  @override
+  String get applyFiltersText => 'Aplicar filtros';
 }

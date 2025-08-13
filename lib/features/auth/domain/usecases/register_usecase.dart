@@ -6,9 +6,7 @@ import 'package:tribe/core/usecase/usecase.dart';
 import 'package:tribe/features/auth/domain/repositories/auth_repository.dart';
 
 class RegisterParams extends Equatable {
-  const RegisterParams({
-    required this.email,
-  });
+  const RegisterParams({required this.email});
   final String email;
 
   @override
@@ -17,15 +15,11 @@ class RegisterParams extends Equatable {
 
 @lazySingleton
 class RegisterUsecase extends UseCase<bool, RegisterParams> {
-  RegisterUsecase({
-    required this.repository,
-  });
+  RegisterUsecase({required this.repository});
   final AuthRepository repository;
 
   @override
   Future<Either<Failure, bool>> call(RegisterParams params) {
-    return repository.register(
-      email: params.email,
-    );
+    return repository.register(email: params.email);
   }
 }

@@ -751,5 +751,33 @@
   "youHaveNoTicketPurchased": "ਤੁਸੀਂ ਅਜੇ ਕੋਈ ਟਿਕਟ ਨਹੀਂ ਖਰੀਦੇ ਹਨ।",
   "@youHaveNoTicketPurchased": {
     "description": "'ਤੁਸੀਂ ਅਜੇ ਕੋਈ ਟਿਕਟ ਨਹੀਂ ਖਰੀਦੇ ਹਨ।' ਪਾਠ ਲਈ ਪਾਠ"
+  },
+  "dateText": "ਮਿਤੀ",
+  "@dateText": {
+    "description": "ਮਿਤੀ ਫੀਲਡ ਲਈ ਟੈਕਸਟ"
+  },
+  "locationText": "ਸਥਾਨ",
+  "@locationText": {
+    "description": "ਸਥਾਨ ਫੀਲਡ ਲਈ ਟੈਕਸਟ"
+  },
+  "priceRangeText": "ਕੀਮਤ ਰੇਂਜ",
+  "@priceRangeText": {
+    "description": "ਕੀਮਤ ਰੇਂਜ ਫੀਲਡ ਲਈ ਟੈਕਸਟ"
+  },
+  "nearMeText": "ਮੇਰੇ ਨੇੜੇ",
+  "@nearMeText": {
+    "description": "ਮੇਰੇ ਨੇੜੇ ਫੀਲਡ ਲਈ ਟੈਕਸਟ"
+  },
+  "customText": "ਕਸਟਮ",
+  "@customText": {
+    "description": "ਕਸਟਮ ਫੀਲਡ ਲਈ ਟੈਕਸਟ"
+  },
+  "searchRadiusText": "ਖੋਜ ਦੀ ਰੇਂਜ",
+  "@searchRadiusText": {
+    "description": "ਖੋਜ ਦੀ ਰੇਂਜ ਫੀਲਡ ਲਈ ਟੈਕਸਟ"
+  },
+  "applyFiltersText": "ਫਿਲਟਰ ਲਾਗੂ ਕਰੋ",
+  "@applyFiltersText": {
+    "description": "ਫਿਲਟਰ ਲਾਗੂ ਕਰੋ ਬਟਨ ਲਈ ਟੈਕਸਟ"
   }
 }

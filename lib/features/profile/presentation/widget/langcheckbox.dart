@@ -1,11 +1,7 @@
 import 'package:flutter/material.dart';
 
 class LangCheckbox extends StatefulWidget {
-  const LangCheckbox({
-    required this.value,
-    required this.onChanged,
-    super.key,
-  });
+  const LangCheckbox({required this.value, required this.onChanged, super.key});
   final bool value;
   final ValueChanged<bool?> onChanged;
 
@@ -26,20 +22,10 @@ class LangCheckboxState extends State<LangCheckbox> {
         height: 20,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(2),
-          shape: BoxShape.rectangle,
-          border: Border.all(
-            color: widget.value ? Colors.black : Colors.grey,
-            width: 1.5,
-          ),
+          border: Border.all(color: widget.value ? Colors.black : Colors.grey, width: 1.5),
           color: widget.value ? Colors.black : Colors.transparent,
         ),
-        child: widget.value
-            ? const Icon(
-                Icons.check,
-                size: 16,
-                color: Colors.white,
-              )
-            : null,
+        child: widget.value ? const Icon(Icons.check, size: 16, color: Colors.white) : null,
       ),
     );
   }

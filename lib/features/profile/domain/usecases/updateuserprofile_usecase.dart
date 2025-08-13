@@ -6,11 +6,7 @@ import 'package:tribe/core/usecase/usecase.dart';
 import 'package:tribe/features/profile/domain/repositories/profile_repository.dart';
 
 class UpdateUserProfileParams extends Equatable {
-  const UpdateUserProfileParams({
-    required this.name,
-    required this.bio,
-    required this.dateOfBirth,
-  });
+  const UpdateUserProfileParams({required this.name, required this.bio, required this.dateOfBirth});
   final String name;
   final String bio;
   final String dateOfBirth;
@@ -21,17 +17,11 @@ class UpdateUserProfileParams extends Equatable {
 
 @lazySingleton
 class UpdateUserProfileUsecase extends UseCase<bool, UpdateUserProfileParams> {
-  UpdateUserProfileUsecase({
-    required this.repository,
-  });
+  UpdateUserProfileUsecase({required this.repository});
   final ProfileRepository repository;
 
   @override
   Future<Either<Failure, bool>> call(UpdateUserProfileParams params) {
-    return repository.updateUser(
-      name: params.name,
-      bio: params.bio,
-      dateOfBirth: params.dateOfBirth,
-    );
+    return repository.updateUser(name: params.name, bio: params.bio, dateOfBirth: params.dateOfBirth);
   }
 }

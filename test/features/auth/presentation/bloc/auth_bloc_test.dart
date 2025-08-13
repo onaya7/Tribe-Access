@@ -227,7 +227,7 @@ void main() {
             dateOfBirth: '01-01-2000',
             bio: 'Hello, World!',
             interests: ['Coding', 'Testing'],
-          ))).thenAnswer((_) async => const Right(true));
+          ),),).thenAnswer((_) async => const Right(true));
 
       // Act: Add the UpdateUserEvent to the BLoC
       authBloc.add(const UpdateUserEvent(
@@ -235,7 +235,7 @@ void main() {
         dateOfBirth: '01-01-2000',
         bio: 'Hello, World!',
         interests: ['Coding', 'Testing'],
-      ));
+      ),);
 
       // Assert: Expect the correct sequence of states
       await expectLater(
@@ -254,7 +254,7 @@ void main() {
             dateOfBirth: '01-01-2000',
             bio: 'Hello, World!',
             interests: ['Coding', 'Testing'],
-          ))).thenAnswer((_) async => const Left(Failure.serverError('Invalid Data')));
+          ),),).thenAnswer((_) async => const Left(Failure.serverError('Invalid Data')));
 
       // Act: Add the UpdateUserEvent to the BLoC
       authBloc.add(const UpdateUserEvent(
@@ -262,7 +262,7 @@ void main() {
         dateOfBirth: '01-01-2000',
         bio: 'Hello, World!',
         interests: ['Coding', 'Testing'],
-      ));
+      ),);
 
       // Assert: Expect the error state after loading state
       await expectLater(

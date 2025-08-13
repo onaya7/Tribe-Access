@@ -36,9 +36,7 @@ class EventCard extends StatelessWidget {
         height: 153,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-            color: AppColor.borderColor2,
-          ),
+          border: Border.all(color: AppColor.borderColor2),
         ),
         child: Row(
           children: [
@@ -56,34 +54,30 @@ class EventCard extends StatelessWidget {
                         Text(
                           title,
                           style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                overflow: TextOverflow.ellipsis,
-                                fontSize: 18,
-                                fontWeight: FontWeight.w600,
-                              ),
+                            overflow: TextOverflow.ellipsis,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                         AppSizes.h(8),
                         Text(
                           '$event/$venue',
                           style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                overflow: TextOverflow.ellipsis,
-                                fontWeight: FontWeight.w400,
-                              ),
+                            overflow: TextOverflow.ellipsis,
+                            fontWeight: FontWeight.w400,
+                          ),
                         ),
                         AppSizes.h(8),
                         Row(
                           children: [
-                            CustomCircularAvatar(
-                              imageUrl: hostImgUrl,
-                              radius: 12.5,
-                              iconSize: 10,
-                            ),
+                            CustomCircularAvatar(imageUrl: hostImgUrl, radius: 12.5, iconSize: 10),
                             AppSizes.w(8),
                             Text(
                               hostName,
                               style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                    overflow: TextOverflow.ellipsis,
-                                    fontWeight: FontWeight.w400,
-                                  ),
+                                overflow: TextOverflow.ellipsis,
+                                fontWeight: FontWeight.w400,
+                              ),
                             ),
                           ],
                         ),
@@ -102,9 +96,7 @@ class EventCard extends StatelessWidget {
                               topLeft: Radius.circular(10),
                               bottomRight: Radius.circular(10),
                             ),
-                            border: Border.all(
-                              color: AppColor.greenDark8,
-                            ),
+                            border: Border.all(color: AppColor.greenDark8),
                           ),
                           child: Row(
                             children: [
@@ -112,16 +104,15 @@ class EventCard extends StatelessWidget {
                               AppSizes.w(8),
                               Text(
                                 eventTime,
-                                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                      color: AppColor.white,
-                                      fontWeight: FontWeight.w600,
-                                    ),
+                                style: Theme.of(
+                                  context,
+                                ).textTheme.titleSmall?.copyWith(color: AppColor.white, fontWeight: FontWeight.w600),
                               ),
                             ],
                           ),
-                        )
+                        ),
                       ],
-                    )
+                    ),
                 ],
               ),
             ),

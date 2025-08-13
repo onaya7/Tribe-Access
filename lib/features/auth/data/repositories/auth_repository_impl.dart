@@ -10,23 +10,16 @@ import 'package:tribe/utils/either_safe_runner.dart';
 
 @LazySingleton(as: AuthRepository)
 class AuthRepositoryImpl implements AuthRepository {
-  const AuthRepositoryImpl({
-    required this.datasource,
-    required this.localDataStorage,
-  });
+  const AuthRepositoryImpl({required this.datasource, required this.localDataStorage});
   final AuthRemoteDatasource datasource;
 
   final LocalDataStorage localDataStorage;
 
   @override
-  Future<Either<Failure, bool>> register({
-    required String email,
-  }) {
+  Future<Either<Failure, bool>> register({required String email}) {
     return EitherSafeRunner()<bool>(
       safeCallback: () async {
-        final result = await datasource.register(
-          email: email,
-        );
+        final result = await datasource.register(email: email);
 
         return result;
       },
@@ -34,14 +27,10 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<Either<Failure, AuthModel>> verifyEmail({
-    required String token,
-  }) {
+  Future<Either<Failure, AuthModel>> verifyEmail({required String token}) {
     return EitherSafeRunner()<AuthModel>(
       safeCallback: () async {
-        final result = await datasource.verifyEmail(
-          token: token,
-        );
+        final result = await datasource.verifyEmail(token: token);
         final user = await localDataStorage.getUserDetails();
         final userModel = UserModel(
           id: result.user?.id,
@@ -72,6 +61,11 @@ class AuthRepositoryImpl implements AuthRepository {
         } else {
           await localDataStorage.setIsLoggedIn(value: false);
         }
+        if ((user.phoneVerified ?? false) && (user.emailVerified ?? false)) {
+          await localDataStorage.setIsLoggedIn(value: true);
+        } else {
+          await localDataStorage.setIsLoggedIn(value: false);
+        }
         await localDataStorage.setUserDetails(value: userModel);
         await localDataStorage.setAccessToken(value: result.authToken ?? '');
         return result;
@@ -80,28 +74,20 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<Either<Failure, bool>> updateUserPhone({
-    required String phone,
-  }) {
+  Future<Either<Failure, bool>> updateUserPhone({required String phone}) {
     return EitherSafeRunner()<bool>(
       safeCallback: () async {
-        final result = await datasource.updateUserPhone(
-          phone: phone,
-        );
+        final result = await datasource.updateUserPhone(phone: phone);
         return result;
       },
     );
   }
 
   @override
-  Future<Either<Failure, bool>> verifyPhone({
-    required String token,
-  }) {
+  Future<Either<Failure, bool>> verifyPhone({required String token}) {
     return EitherSafeRunner()<bool>(
       safeCallback: () async {
-        final result = await datasource.verifyPhone(
-          token: token,
-        );
+        final result = await datasource.verifyPhone(token: token);
 
         return result;
       },
@@ -163,6 +149,11 @@ class AuthRepositoryImpl implements AuthRepository {
         } else {
           await localDataStorage.setIsLoggedIn(value: false);
         }
+        if ((user.phoneVerified ?? false) && (user.emailVerified ?? false)) {
+          await localDataStorage.setIsLoggedIn(value: true);
+        } else {
+          await localDataStorage.setIsLoggedIn(value: false);
+        }
         await localDataStorage.setUserDetails(value: userModel);
         await localDataStorage.setAccessToken(value: result.authToken ?? '');
         return result;
@@ -200,6 +191,11 @@ class AuthRepositoryImpl implements AuthRepository {
           sharePrivateData: result.userPreference?.sharePrivateData,
           useSystemlanguage: user.useSystemlanguage,
         );
+        if ((user.phoneVerified ?? false) && (user.emailVerified ?? false)) {
+          await localDataStorage.setIsLoggedIn(value: true);
+        } else {
+          await localDataStorage.setIsLoggedIn(value: false);
+        }
         if ((user.phoneVerified ?? false) && (user.emailVerified ?? false)) {
           await localDataStorage.setIsLoggedIn(value: true);
         } else {

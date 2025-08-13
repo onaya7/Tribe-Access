@@ -7,11 +7,7 @@ import 'package:tribe/features/home/data/models/event_model.dart';
 import 'package:tribe/features/radar/domain/repositories/radar_repository.dart';
 
 class GetEventWithCoordinateParams extends Equatable {
-  const GetEventWithCoordinateParams({
-    required this.longitude,
-    required this.latitude,
-    required this.radius,
-  });
+  const GetEventWithCoordinateParams({required this.longitude, required this.latitude, required this.radius});
   final String longitude;
   final String latitude;
   final String radius;
@@ -22,9 +18,7 @@ class GetEventWithCoordinateParams extends Equatable {
 
 @lazySingleton
 class GetEventWithCoordinateUsecase extends UseCase<EventModel, GetEventWithCoordinateParams> {
-  GetEventWithCoordinateUsecase({
-    required this.repository,
-  });
+  GetEventWithCoordinateUsecase({required this.repository});
   final RadarRepository repository;
 
   @override

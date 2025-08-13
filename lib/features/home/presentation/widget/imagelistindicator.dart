@@ -2,11 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:tribe/core/constants/app_color.dart';
 
 class ImageListIndicator extends StatelessWidget {
-  const ImageListIndicator({
-    required this.itemCount,
-    required this.currentIndex,
-    super.key,
-  });
+  const ImageListIndicator({required this.itemCount, required this.currentIndex, super.key});
 
   final int itemCount;
   final int currentIndex;

@@ -7,9 +7,7 @@ import 'package:tribe/features/yourevent/domain/repositories/yourevent_repositor
 
 @lazySingleton
 class GetUserTicketsUsecase extends UseCase<List<PaidTicket>, NoParams> {
-  GetUserTicketsUsecase({
-    required this.repository,
-  });
+  GetUserTicketsUsecase({required this.repository});
   final YourEventRepository repository;
 
   @override

@@ -13,26 +13,30 @@ part 'app_state.dart';
 
 @lazySingleton
 class AppBloc extends Bloc<AppEvent, AppState> {
-  AppBloc({
-    required this.saveDeviceUsecase,
-  }) : super(const AppState()) {
-    on<SaveDeviceDataEvent>(saveDeviceDataEvent);
+  AppBloc({required SaveDeviceUsecase saveDeviceUsecase})
+    : _saveDeviceUsecase = saveDeviceUsecase,
+      super(const AppState()) {
+    on<SaveDeviceDataEvent>(_saveDeviceDataEvent);
   }
 
-  final SaveDeviceUsecase saveDeviceUsecase;
+  final SaveDeviceUsecase _saveDeviceUsecase;
 
   // This method is called when the SaveDeviceData is dispatched
-  FutureOr<void> saveDeviceDataEvent(SaveDeviceDataEvent event, Emitter<AppState> emit) async {
+  FutureOr<void> _saveDeviceDataEvent(
+    SaveDeviceDataEvent event,
+    Emitter<AppState> emit,
+  ) async {
     emit(state.copyWith(status: AppStatus.saveDeviceDataLoading));
-    final result = await saveDeviceUsecase(NoParams());
+    final result = await _saveDeviceUsecase(NoParams());
     result.fold(
-      (failure) => emit(state.copyWith(
-        status: AppStatus.saveDeviceDataError,
-        errorMessage: ConvertFailureToString()(failure),
-      )),
-      (userEventModel) => emit(state.copyWith(
-        status: AppStatus.saveDeviceDataSuccess,
-      )),
+      (failure) => emit(
+        state.copyWith(
+          status: AppStatus.saveDeviceDataError,
+          errorMessage: ConvertFailureToString()(failure),
+        ),
+      ),
+      (userEventModel) =>
+          emit(state.copyWith(status: AppStatus.saveDeviceDataSuccess)),
     );
   }
 }

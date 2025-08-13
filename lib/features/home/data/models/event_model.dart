@@ -51,10 +51,7 @@ class Event with _$Event {
 
 @freezed
 class Date with _$Date {
-  const factory Date({
-    @JsonKey(name: 'start') DateTime? start,
-    @JsonKey(name: 'end') DateTime? end,
-  }) = _Date;
+  const factory Date({@JsonKey(name: 'start') DateTime? start, @JsonKey(name: 'end') DateTime? end}) = _Date;
 
   factory Date.fromJson(Map<String, dynamic> json) => _$DateFromJson(json);
 }
@@ -73,9 +70,7 @@ class Location with _$Location {
 
 @freezed
 class PaymentProvider with _$PaymentProvider {
-  const factory PaymentProvider({
-    @JsonKey(name: 'type') String? type,
-  }) = _PaymentProvider;
+  const factory PaymentProvider({@JsonKey(name: 'type') String? type}) = _PaymentProvider;
 
   factory PaymentProvider.fromJson(Map<String, dynamic> json) => _$PaymentProviderFromJson(json);
 }

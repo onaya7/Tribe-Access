@@ -7,9 +7,7 @@ import 'package:tribe/features/profile/domain/repositories/profile_repository.da
 
 @lazySingleton
 class GetUserUsecase extends UseCase<AuthModel, NoParams> {
-  GetUserUsecase({
-    required this.repository,
-  });
+  GetUserUsecase({required this.repository});
   final ProfileRepository repository;
 
   @override

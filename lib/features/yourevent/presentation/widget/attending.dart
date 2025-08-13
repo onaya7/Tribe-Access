@@ -26,38 +26,24 @@ class Attending extends StatelessWidget {
           return const YourEventShimmer();
         } else if (state.status == YourEventStatus.getUserEventError) {
           if (state.errorMessage.startsWith('Please')) {
-            return CustomInternetError(
-              title: l10n.internetError,
-              useBtn: true,
-              onPressed: () => getEvents(context),
-            );
+            return CustomInternetError(title: l10n.internetError, useBtn: true, onPressed: () => getEvents(context));
           } else {
-            return CustomErrorState(
-              title: l10n.getEventError,
-              useBtn: true,
-              onPressed: () => getEvents(context),
-            );
+            return CustomErrorState(title: l10n.getEventError, useBtn: true, onPressed: () => getEvents(context));
           }
         }
         final groupedEvents = _groupEventsByDate(state.userEventModel ?? []);
         return Column(
           children: [
             if (groupedEvents.isEmpty)
-              Expanded(
-                child: CustomEmptyState(
-                  title: l10n.noEvent,
-                  useBtn: true,
-                  onPressed: () => getEvents(context),
-                ),
-              )
+              Expanded(child: CustomEmptyState(title: l10n.noEvent, useBtn: true, onPressed: () => getEvents(context)))
             else
               Expanded(
                 child: CustomRefreshIndicator(
                   onRefresh: () async {
                     getEvents(context);
                     await context.read<YoureventBloc>().stream.firstWhere(
-                          (YourEventState state) => state.status == YourEventStatus.getUserEventSuccess,
-                        );
+                      (YourEventState state) => state.status == YourEventStatus.getUserEventSuccess,
+                    );
                   },
                   child: ListView.builder(
                     padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
@@ -73,9 +59,7 @@ class Attending extends StatelessWidget {
                           children: [
                             Text(
                               date,
-                              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                                    fontWeight: FontWeight.w600,
-                                  ),
+                              style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w600),
                             ),
                             AppSizes.h(16),
                             ListView.separated(
@@ -87,7 +71,9 @@ class Attending extends StatelessWidget {
                               itemBuilder: (context, index) {
                                 final event = eventList[index].event;
                                 final showBadge = UiHelpers.shouldShowBadge(
-                                    event?.date?.start ?? DateTime.now(), event?.date?.end ?? DateTime.now());
+                                  event?.date?.start ?? DateTime.now(),
+                                  event?.date?.end ?? DateTime.now(),
+                                );
                                 return EventCard(
                                   imgUrl: event?.imageUrls?.firstOrNull ?? '',
                                   title: event?.title ?? '',
@@ -97,8 +83,12 @@ class Attending extends StatelessWidget {
                                   hostName: event?.hostname ?? '',
                                   showBadge: showBadge,
                                   eventTime: UiHelpers.formatEventTime(event?.date?.start ?? DateTime.now()),
-                                  onTap: () => UiHelpers.navigateToPage(context, RoutesName.eventDetailsRoute,
-                                      pathParameters: {'eventId': event?.id ?? ''}),
+                                  onTap:
+                                      () => UiHelpers.navigateToPage(
+                                        context,
+                                        RoutesName.eventDetailsRoute,
+                                        pathParameters: {'eventId': event?.id ?? ''},
+                                      ),
                                 );
                               },
                             ),

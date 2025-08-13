@@ -64,16 +64,11 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  l10n.verifyemailaddress,
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
+                Text(l10n.verifyemailaddress, style: Theme.of(context).textTheme.headlineMedium),
                 AppSizes.h(4),
                 Text(
                   l10n.verifyemailaddressdesc(state.email),
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: AppColor.gray9,
-                      ),
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(color: AppColor.gray9),
                 ),
                 AppSizes.h(20),
                 Expanded(
@@ -84,17 +79,12 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
                         CustomInputField(
                           controller: _textController,
                           currentFocus: _focusNode,
-                          inputFormatters: [
-                            LengthLimitingTextInputFormatter(6),
-                          ],
+                          inputFormatters: [LengthLimitingTextInputFormatter(6)],
                           labelText: l10n.enter6DigitCode,
                           keyboardType: TextInputType.emailAddress,
-                          validator: (value) => Validators.validateField(
-                            'Code',
-                            value,
-                          ),
+                          validator: (value) => Validators.validateField('Code', value),
                           onChanged: (p0) => checkValidity(),
-                        )
+                        ),
                       ],
                     ),
                   ),
@@ -103,16 +93,18 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
                   width: double.infinity,
                   child: CustomButton(
                     text: l10n.confirm,
-                    textColor: _formCompleted
-                        ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
-                        : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.gray9),
-                    backgroundColor: _formCompleted
-                        ? (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white)
-                        : (Theme.of(context).brightness == Brightness.light ? AppColor.gray5 : AppColor.gray12),
-                    onPressed: _formCompleted ? () => onPressed() : null,
+                    textColor:
+                        _formCompleted
+                            ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
+                            : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.gray9),
+                    backgroundColor:
+                        _formCompleted
+                            ? (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white)
+                            : (Theme.of(context).brightness == Brightness.light ? AppColor.gray5 : AppColor.gray12),
+                    onPressed: _formCompleted ? onPressed : null,
                     isLoading: state.status == ProfileStatus.verifyUserEmailLoading,
                   ),
-                )
+                ),
               ],
             ),
           );
@@ -129,8 +121,6 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
   }
 
   void onPressed() {
-    context.read<ProfileBloc>().add(ProfileEvent.verifyUserEmail(
-          token: _textController.text,
-        ));
+    context.read<ProfileBloc>().add(ProfileEvent.verifyUserEmail(token: _textController.text));
   }
 }

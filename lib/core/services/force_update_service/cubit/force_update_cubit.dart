@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
@@ -12,10 +11,11 @@ part 'force_update_state.dart';
 
 @lazySingleton
 class ForceUpdateCubit extends Cubit<ForceUpdateState> {
-  ForceUpdateCubit(this.remoteConfig) : super(const ForceUpdateState.initial()) {
+  ForceUpdateCubit(this._remoteConfig)
+    : super(const ForceUpdateState.initial()) {
     getVersionsAndCompare();
   }
-  final TribeFirebaseRemoteConfig remoteConfig;
+  final TribeFirebaseRemoteConfig _remoteConfig;
 
   Future<void> getVersionsAndCompare() async {
     // Get app version
@@ -24,18 +24,18 @@ class ForceUpdateCubit extends Cubit<ForceUpdateState> {
 
     // Getting remote config values
     final requiredMinVersion = _getExtendedVersionNumber(
-      remoteConfig.getRequiredMinimumVersion(),
+      _remoteConfig.getRequiredMinimumVersion(),
     );
 
     final recommendedMinVersion = _getExtendedVersionNumber(
-      remoteConfig.getRecommendedMinimumVersion(),
+      _remoteConfig.getRecommendedMinimumVersion(),
     );
 
     if (appVersion < requiredMinVersion) {
-      await _trackAppUpdate(remoteConfig.getRequiredMinimumVersion());
+      await _trackAppUpdate(_remoteConfig.getRequiredMinimumVersion());
       emit(const ForceUpdateState.required());
     } else if (appVersion < recommendedMinVersion) {
-      await _trackAppUpdate(remoteConfig.getRecommendedMinimumVersion());
+      await _trackAppUpdate(_remoteConfig.getRecommendedMinimumVersion());
       emit(const ForceUpdateState.recommended());
     } else {
       logger.i('App is up to date');
@@ -59,7 +59,7 @@ class ForceUpdateCubit extends Cubit<ForceUpdateState> {
         logger.i('No app update to track');
       }
     } catch (e) {
-      debugPrint('Error tracking app update: $e');
+      logger.d('Error tracking app update: $e');
     }
   }
 
@@ -82,6 +82,8 @@ class ForceUpdateCubit extends Cubit<ForceUpdateState> {
       numericVersionCells.add(0);
     }
 
-    return numericVersionCells[0] * 100000 + numericVersionCells[1] * 1000 + numericVersionCells[2];
+    return numericVersionCells[0] * 100000 +
+        numericVersionCells[1] * 1000 +
+        numericVersionCells[2];
   }
 }

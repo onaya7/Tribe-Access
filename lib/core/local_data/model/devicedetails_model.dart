@@ -1,33 +1,20 @@
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:hive_ce/hive.dart';
 
+part 'devicedetails_model.freezed.dart';
 part 'devicedetails_model.g.dart';
 
+@freezed
 @HiveType(typeId: 0)
-class DeviceDetailsModel {
-  DeviceDetailsModel({
-    this.osVersion,
-    this.deviceName,
-    this.deviceType,
-    this.versionCode,
-    this.notificationToken,
-    this.phoneId,
-    this.buildNumber,
-    this.deviceToken,
-  });
-  @HiveField(0)
-  final String? osVersion;
-  @HiveField(1)
-  final String? deviceName;
-  @HiveField(2)
-  final String? deviceType;
-  @HiveField(3)
-  final String? versionCode;
-  @HiveField(4)
-  final String? notificationToken;
-  @HiveField(5)
-  final String? phoneId;
-  @HiveField(6)
-  final String? buildNumber;
-  @HiveField(7)
-  final String? deviceToken;
+abstract class DeviceDetailsModel with _$DeviceDetailsModel {
+  const factory DeviceDetailsModel({
+    @HiveField(0) String? osVersion,
+    @HiveField(1) String? deviceName,
+    @HiveField(2) String? deviceType,
+    @HiveField(3) String? versionCode,
+    @HiveField(4) String? notificationToken,
+    @HiveField(5) String? phoneId,
+    @HiveField(6) String? buildNumber,
+    @HiveField(7) String? deviceToken,
+  }) = _DeviceDetailsModel;
 }

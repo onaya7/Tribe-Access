@@ -3,11 +3,7 @@ import 'package:tribe/core/components/custom_ripple.dart';
 import 'package:tribe/core/constants/app_color.dart';
 
 class ProfileBtn extends StatelessWidget {
-  const ProfileBtn({
-    required this.title,
-    required this.onTap,
-    super.key,
-  });
+  const ProfileBtn({required this.title, required this.onTap, super.key});
   final String title;
 
   final void Function()? onTap;
@@ -24,14 +20,10 @@ class ProfileBtn extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            width: 1,
             color: Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.grey100,
           ),
         ),
-        child: Text(
-          title,
-          style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w500),
-        ),
+        child: Text(title, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w500)),
       ),
     );
   }

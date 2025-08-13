@@ -3,12 +3,7 @@ import 'package:tribe/core/components/custom_ripple.dart';
 import 'package:tribe/core/constants/app_color.dart';
 
 class LangCheckboxRow extends StatelessWidget {
-  const LangCheckboxRow({
-    required this.title,
-    required this.isChecked,
-    required this.onChanged,
-    super.key,
-  });
+  const LangCheckboxRow({required this.title, required this.isChecked, required this.onChanged, super.key});
 
   final String title;
   final bool isChecked;
@@ -31,14 +26,7 @@ class LangCheckboxRow extends StatelessWidget {
             //   onChanged: onChanged,
             // ),
             // AppSizes.w(10),
-            Text(
-              title,
-              style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-                color: AppColor.black,
-              ),
-            ),
+            Text(title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: AppColor.black)),
           ],
         ),
       ),

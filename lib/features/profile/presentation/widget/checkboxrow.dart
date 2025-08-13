@@ -2,12 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:tribe/core/components/custom_checkbox.dart';
 
 class CheckboxRow extends StatelessWidget {
-  const CheckboxRow({
-    required this.title,
-    required this.isChecked,
-    required this.onChanged,
-    Key? key,
-  }) : super(key: key);
+  const CheckboxRow({required this.title, required this.isChecked, required this.onChanged, super.key});
 
   final String title;
   final bool isChecked;
@@ -20,14 +15,8 @@ class CheckboxRow extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            title,
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w500),
-          ),
-          CustomCheckbox(
-            value: isChecked,
-            onChanged: onChanged,
-          ),
+          Text(title, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w500)),
+          CustomCheckbox(value: isChecked, onChanged: onChanged),
         ],
       ),
     );

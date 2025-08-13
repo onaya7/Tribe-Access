@@ -6,9 +6,7 @@ import 'package:tribe/core/usecase/usecase.dart';
 import 'package:tribe/features/auth/domain/repositories/auth_repository.dart';
 
 class UpdateUserPhoneParams extends Equatable {
-  const UpdateUserPhoneParams({
-    required this.phone,
-  });
+  const UpdateUserPhoneParams({required this.phone});
   final String phone;
 
   @override
@@ -17,17 +15,11 @@ class UpdateUserPhoneParams extends Equatable {
 
 @lazySingleton
 class UpdateUserPhoneUsecase extends UseCase<bool, UpdateUserPhoneParams> {
-  UpdateUserPhoneUsecase({
-    required this.repository,
-  });
+  UpdateUserPhoneUsecase({required this.repository});
   final AuthRepository repository;
 
   @override
-  Future<Either<Failure, bool>> call(
-    UpdateUserPhoneParams params,
-  ) {
-    return repository.updateUserPhone(
-      phone: params.phone,
-    );
+  Future<Either<Failure, bool>> call(UpdateUserPhoneParams params) {
+    return repository.updateUserPhone(phone: params.phone);
   }
 }

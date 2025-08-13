@@ -21,52 +21,25 @@ class Profile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final preferencesInterests = [
-      {
-        'title': l10n.preferredinterests,
-        'icon': Icons.favorite_border_outlined,
-      },
-      {
-        'title': l10n.notifications,
-        'icon': Icons.notifications_none_outlined,
-      },
-      {
-        'title': l10n.language,
-        'icon': Icons.language_outlined,
-      },
+      {'title': l10n.preferredinterests, 'icon': Icons.favorite_border_outlined},
+      {'title': l10n.notifications, 'icon': Icons.notifications_none_outlined},
+      {'title': l10n.language, 'icon': Icons.language_outlined},
     ];
 
     final accountSettings = [
-      {
-        'title': l10n.dataprivacysettings,
-        'icon': Icons.lock_outline,
-      },
-      {
-        'title': l10n.accountdeletion,
-        'icon': Icons.delete_outline,
-      },
+      {'title': l10n.dataprivacysettings, 'icon': Icons.lock_outline},
+      {'title': l10n.accountdeletion, 'icon': Icons.delete_outline},
     ];
 
     final legalPolicies = [
-      {
-        'title': l10n.termsofservice,
-        'icon': Icons.article_outlined,
-      },
-      {
-        'title': l10n.privacypolicy,
-        'icon': Icons.privacy_tip_outlined,
-      },
+      {'title': l10n.termsofservice, 'icon': Icons.article_outlined},
+      {'title': l10n.privacypolicy, 'icon': Icons.privacy_tip_outlined},
     ];
 
-    final logout = {
-      'title': l10n.logout,
-      'icon': Icons.logout,
-    };
+    final logout = {'title': l10n.logout, 'icon': Icons.logout};
 
     return CustomScaffold(
-      appBar: const CustomAppBar(
-        useLeading: false,
-        height: 25,
-      ),
+      appBar: const CustomAppBar(useLeading: false, height: 25),
       body: BlocConsumer<AuthBloc, AuthState>(
         listener: (context, state) {
           if (state.status == AuthStatus.logoutError) {
@@ -78,9 +51,7 @@ class Profile extends StatelessWidget {
         },
         builder: (context, state) {
           if (state.status == AuthStatus.logoutLoading) {
-            return const CustomLoading(
-              title: 'Logging out...',
-            );
+            return const CustomLoading(title: 'Logging out...');
           }
           return SingleChildScrollView(
             child: Column(
@@ -102,9 +73,7 @@ class Profile extends StatelessWidget {
                             },
                             child: Hero(
                               tag: state.user.picture ?? '',
-                              child: CustomCircularAvatar(
-                                imageUrl: state.user.picture ?? '',
-                              ),
+                              child: CustomCircularAvatar(imageUrl: state.user.picture ?? ''),
                             ),
                           ),
                           AppSizes.w(16),
@@ -113,10 +82,9 @@ class Profile extends StatelessWidget {
                             children: [
                               Text(
                                 UiHelpers.capitalizeFirstLetter(state.user.name ?? ''),
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .titleLarge
-                                    ?.copyWith(fontSize: 22, fontWeight: FontWeight.w700),
+                                style: Theme.of(
+                                  context,
+                                ).textTheme.titleLarge?.copyWith(fontSize: 22, fontWeight: FontWeight.w700),
                               ),
                               AppSizes.h(8),
                               ProfileBtn(
@@ -124,15 +92,13 @@ class Profile extends StatelessWidget {
                                 onTap: () => UiHelpers.navigateToPage(context, RoutesName.editProfileRoute),
                               ),
                             ],
-                          )
+                          ),
                         ],
                       ),
                     );
                   },
                 ),
-                ProfileHeader(
-                  title: l10n.preference,
-                ),
+                ProfileHeader(title: l10n.preference),
                 ListView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
@@ -145,9 +111,7 @@ class Profile extends StatelessWidget {
                     );
                   },
                 ),
-                ProfileHeader(
-                  title: l10n.accountsettings,
-                ),
+                ProfileHeader(title: l10n.accountsettings),
                 ListView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
@@ -160,9 +124,7 @@ class Profile extends StatelessWidget {
                     );
                   },
                 ),
-                ProfileHeader(
-                  title: l10n.legalpolicies,
-                ),
+                ProfileHeader(title: l10n.legalpolicies),
                 ListView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
@@ -180,7 +142,7 @@ class Profile extends StatelessWidget {
                   title: logout['title']! as String,
                   onTap: () => context.read<AuthBloc>().add(const AuthEvent.logout()),
                   removeSuffix: true,
-                )
+                ),
               ],
             ),
           );

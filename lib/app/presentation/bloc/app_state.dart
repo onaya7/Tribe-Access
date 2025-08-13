@@ -5,11 +5,10 @@ enum AppStatus {
   saveDeviceDataLoading,
   saveDeviceDataSuccess,
   saveDeviceDataError,
- 
 }
 
 @freezed
-class AppState with _$AppState {
+abstract class AppState with _$AppState {
   const factory AppState({
     @Default(AppStatus.initial) AppStatus status,
     @Default('') String errorMessage,

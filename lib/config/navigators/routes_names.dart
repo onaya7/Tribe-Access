@@ -30,6 +30,11 @@ class RoutesName {
   static const String hnotificationsRoute = 'hnotificationsView';
   static const String searchRoute = 'searchView';
 
+  // Radar
+  static const String radarRoute = 'radarView';
+  static const String radarSearchRoute = 'radarSearchView';
+  static const String radarFilterRoute = 'radarFilterView';
+
   // Your Events
   static const String yourEventsRoute = 'yourEventsView';
   static const String eventDetailsRoute = 'eventDetailsView';

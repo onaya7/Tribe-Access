@@ -17,57 +17,31 @@ import 'package:tribe/utils/logger.dart';
 abstract class ProfileRemoteDatasource {
   Future<bool> deletePhoto();
 
-  Future<bool> updateUserPhoto({
-    required File photoUrl,
-  });
+  Future<bool> updateUserPhoto({required File photoUrl});
 
-  Future<bool> updateUser({
-    required String name,
-    required String bio,
-    required String dateOfBirth,
-  });
+  Future<bool> updateUser({required String name, required String bio, required String dateOfBirth});
 
-  Future<bool> updateUserEmail({
-    required String email,
-  });
+  Future<bool> updateUserEmail({required String email});
 
-  Future<bool> verifyUserEmail({
-    required String token,
-  });
+  Future<bool> verifyUserEmail({required String token});
 
-  Future<bool> updateUserPhone({
-    required String phone,
-  });
+  Future<bool> updateUserPhone({required String phone});
 
-  Future<bool> verifyUserPhone({
-    required String token,
-  });
+  Future<bool> verifyUserPhone({required String token});
 
-  Future<bool> updateUserInterests({
-    required List<String> interests,
-  });
+  Future<bool> updateUserInterests({required List<String> interests});
 
-  Future<bool> updateNotificationPreference({
-    required String preferenceName,
-    required bool value,
-  });
+  Future<bool> updateNotificationPreference({required String preferenceName, required bool value});
 
-  Future<bool> updateLanguagePreference({
-    required String languagePreference,
-  });
+  Future<bool> updateLanguagePreference({required String languagePreference});
 
-  Future<bool> updateSharePrivateData({
-    required bool sharePrivateData,
-  });
+  Future<bool> updateSharePrivateData({required bool sharePrivateData});
 
   Future<AuthModel> getUser();
   Future<bool> deleteUser();
 }
 
-final PrettyDioLogger _prettyDioLogger = PrettyDioLogger(
-  requestHeader: true,
-  requestBody: true,
-);
+final PrettyDioLogger _prettyDioLogger = PrettyDioLogger(requestHeader: true, requestBody: true);
 
 final RetryInterceptor _retryInterceptor = RetryInterceptor(
   dio: Dio(),
@@ -90,10 +64,7 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
     dio.interceptors.add(_prettyDioLogger);
     dio.interceptors.add(_retryInterceptor);
 
-    client = ApiClient(
-      dio,
-      baseUrl: AppUrl.baseUrl,
-    );
+    client = ApiClient(dio, baseUrl: AppUrl.baseUrl);
     internetSafeRunner = InternetSafeRunner(networkInfo);
   }
   final NetworkInfo networkInfo;
@@ -109,20 +80,14 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
       safeCallback: () async {
         final userToken = await localDataStorage.getAccessToken();
         final query = <String, dynamic>{};
-        final result = await client.deleteRequest(
-          token: 'Bearer $userToken',
-          path: AppUrl.deletePhoto,
-          query: query,
-        );
+        final result = await client.deleteRequest(token: 'Bearer $userToken', path: AppUrl.deletePhoto, query: query);
         return result.response.statusCode == HttpStatus.ok;
       },
     );
   }
 
   @override
-  Future<bool> updateUserPhoto({
-    required File photoUrl,
-  }) {
+  Future<bool> updateUserPhoto({required File photoUrl}) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
         final locale = await localDataStorage.getUserDetails();
@@ -131,14 +96,9 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
         final userToken = await localDataStorage.getAccessToken();
         final mimeType = UiHelpers.checkTheMimeType(photoUrl);
         logger.d(mimeType);
-        final photo = MultipartFileRecreatable.fromFileSync(
-          photoUrl.path,
-          contentType: DioMediaType.parse(mimeType),
-        );
+        final photo = await MultipartFile.fromFile(photoUrl.path, contentType: DioMediaType.parse(mimeType));
         logger.d(photo);
-        final body = FormData.fromMap({
-          'picture': photo,
-        });
+        final body = FormData.fromMap({'picture': photo});
         final result = await client.putRequest(
           language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
@@ -151,20 +111,12 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
   }
 
   @override
-  Future<bool> updateUser({
-    required String name,
-    required String bio,
-    required String dateOfBirth,
-  }) {
+  Future<bool> updateUser({required String name, required String bio, required String dateOfBirth}) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
         final locale = await localDataStorage.getUserDetails();
         final userToken = await localDataStorage.getAccessToken();
-        final body = {
-          'name': name,
-          'bio': bio,
-          'dateOfBirth': dateOfBirth,
-        };
+        final body = {'name': name, 'bio': bio, 'dateOfBirth': dateOfBirth};
         final result = await client.putRequest(
           language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
@@ -177,16 +129,12 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
   }
 
   @override
-  Future<bool> updateUserEmail({
-    required String email,
-  }) {
+  Future<bool> updateUserEmail({required String email}) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
         final locale = await localDataStorage.getUserDetails();
         final userToken = await localDataStorage.getAccessToken();
-        final body = {
-          'email': email,
-        };
+        final body = {'email': email};
         final result = await client.putRequest(
           language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
@@ -199,16 +147,12 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
   }
 
   @override
-  Future<bool> verifyUserEmail({
-    required String token,
-  }) {
+  Future<bool> verifyUserEmail({required String token}) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
         final locale = await localDataStorage.getUserDetails();
         final userToken = await localDataStorage.getAccessToken();
-        final body = {
-          'token': token,
-        };
+        final body = {'token': token};
         final result = await client.postRequest(
           language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
@@ -221,16 +165,12 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
   }
 
   @override
-  Future<bool> updateUserPhone({
-    required String phone,
-  }) {
+  Future<bool> updateUserPhone({required String phone}) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
         final locale = await localDataStorage.getUserDetails();
         final userToken = await localDataStorage.getAccessToken();
-        final body = {
-          'phone ': phone,
-        };
+        final body = {'phone ': phone};
         final result = await client.postRequest(
           language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
@@ -243,16 +183,12 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
   }
 
   @override
-  Future<bool> verifyUserPhone({
-    required String token,
-  }) {
+  Future<bool> verifyUserPhone({required String token}) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
         final locale = await localDataStorage.getUserDetails();
         final userToken = await localDataStorage.getAccessToken();
-        final body = {
-          'token': token,
-        };
+        final body = {'token': token};
         final result = await client.postRequest(
           language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
@@ -265,16 +201,12 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
   }
 
   @override
-  Future<bool> updateUserInterests({
-    required List<String> interests,
-  }) {
+  Future<bool> updateUserInterests({required List<String> interests}) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
         final locale = await localDataStorage.getUserDetails();
         final userToken = await localDataStorage.getAccessToken();
-        final body = {
-          'interests': interests,
-        };
+        final body = {'interests': interests};
         final result = await client.putRequest(
           language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
@@ -287,10 +219,7 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
   }
 
   @override
-  Future<bool> updateNotificationPreference({
-    required String preferenceName,
-    required bool value,
-  }) {
+  Future<bool> updateNotificationPreference({required String preferenceName, required bool value}) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
         final locale = await localDataStorage.getUserDetails();
@@ -308,16 +237,12 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
   }
 
   @override
-  Future<bool> updateLanguagePreference({
-    required String languagePreference,
-  }) {
+  Future<bool> updateLanguagePreference({required String languagePreference}) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
         final locale = await localDataStorage.getUserDetails();
         final userToken = await localDataStorage.getAccessToken();
-        final body = {
-          'languagePreference': languagePreference,
-        };
+        final body = {'languagePreference': languagePreference};
         final result = await client.putRequest(
           language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
@@ -330,16 +255,12 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
   }
 
   @override
-  Future<bool> updateSharePrivateData({
-    required bool sharePrivateData,
-  }) {
+  Future<bool> updateSharePrivateData({required bool sharePrivateData}) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
         final locale = await localDataStorage.getUserDetails();
         final userToken = await localDataStorage.getAccessToken();
-        final body = {
-          'sharePrivateData': sharePrivateData,
-        };
+        final body = {'sharePrivateData': sharePrivateData};
         final result = await client.putRequest(
           language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
@@ -357,11 +278,7 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
       safeCallback: () async {
         final userToken = await localDataStorage.getAccessToken();
         const query = <String, dynamic>{};
-        final result = await client.getRequest(
-          token: 'Bearer $userToken',
-          path: AppUrl.getUser,
-          query: query,
-        );
+        final result = await client.getRequest(token: 'Bearer $userToken', path: AppUrl.getUser, query: query);
         final data = result.response.data['data'] as Map<String, dynamic>;
         return AuthModel.fromJson(data);
       },
@@ -374,11 +291,7 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
       safeCallback: () async {
         final userToken = await localDataStorage.getAccessToken();
         final query = <String, dynamic>{};
-        final result = await client.deleteRequest(
-          token: ' Bearer $userToken',
-          path: AppUrl.deleteUser,
-          query: query,
-        );
+        final result = await client.deleteRequest(token: ' Bearer $userToken', path: AppUrl.deleteUser, query: query);
         return result.response.statusCode == HttpStatus.ok;
       },
     );

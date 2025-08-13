@@ -75,12 +75,7 @@ class SplashView extends StatelessWidget {
                     child: SizedBox(
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
-                        children: <Widget>[
-                          Assets.images.appSplashanimation.image(
-                            width: 200,
-                            height: 200,
-                          )
-                        ],
+                        children: <Widget>[Assets.images.appSplashanimation.image(width: 300, height: 300)],
                       ),
                     ),
                   ),
@@ -89,12 +84,10 @@ class SplashView extends StatelessWidget {
                   height: 20,
                   width: 20,
                   child: CircularProgressIndicator.adaptive(
-                    valueColor: AlwaysStoppedAnimation<Color>(
-                      AppColor.white,
-                    ),
+                    valueColor: AlwaysStoppedAnimation<Color>(AppColor.white),
                     strokeWidth: 2.5,
                   ),
-                )
+                ),
               ],
             ),
           ),

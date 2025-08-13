@@ -9,7 +9,7 @@ import 'package:tribe/core/services/force_update_service/cubit/force_update_cubi
 import 'package:tribe/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:tribe/features/home/presentation/bloc/home_bloc.dart';
 import 'package:tribe/features/profile/presentation/bloc/profile_bloc.dart';
-import 'package:tribe/features/radar/presentation/bloc/radar_bloc.dart';
+import 'package:tribe/features/radar/presentation/bloc/radarbloc/radar_bloc.dart';
 import 'package:tribe/features/yourevent/presentation/bloc/yourevent_bloc.dart';
 import 'package:tribe/l10n/arb/app_localizations.dart';
 import 'package:tribe/utils/logger.dart';
@@ -21,20 +21,13 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<AuthBloc>(
-          create: (context) => sl<AuthBloc>(),
-        ),
-        BlocProvider<HomeBloc>(
-          create: (context) => sl<HomeBloc>(),
-        ),
-        BlocProvider<RadarBloc>(
-          create: (context) => sl<RadarBloc>(),
-        ),
-        BlocProvider<YoureventBloc>(
-          create: (context) => sl<YoureventBloc>(),
-        ),
-        BlocProvider<ProfileBloc>(
-          create: (context) => sl<ProfileBloc>(),
+        BlocProvider<AuthBloc>(create: (context) => sl<AuthBloc>()),
+        BlocProvider<HomeBloc>(create: (context) => sl<HomeBloc>()),
+        BlocProvider<RadarBloc>(create: (context) => sl<RadarBloc>()),
+        BlocProvider<YoureventBloc>(create: (context) => sl<YoureventBloc>()),
+        BlocProvider<ProfileBloc>(create: (context) => sl<ProfileBloc>()),
+        BlocProvider<ForceUpdateCubit>(
+          create: (context) => sl<ForceUpdateCubit>(),
         ),
          BlocProvider<ForceUpdateCubit>(
           create: (context) => sl<ForceUpdateCubit>(),

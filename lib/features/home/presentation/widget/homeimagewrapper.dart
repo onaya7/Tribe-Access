@@ -32,7 +32,7 @@ class HomeImageWrapper extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withValues(alpha: 0.1),
             spreadRadius: 5,
             blurRadius: 7,
             offset: const Offset(0, 3),
@@ -41,36 +41,31 @@ class HomeImageWrapper extends StatelessWidget {
       ),
       child: CachedNetworkImage(
         imageUrl: imageUrl,
-        imageBuilder: (context, imageProvider) => Container(
-            width: width,
-            height: height,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              image: DecorationImage(
-                image: imageProvider,
-                fit: BoxFit.cover,
+        imageBuilder:
+            (context, imageProvider) => Container(
+              width: width,
+              height: height,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(20),
+                image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
               ),
-            )),
-        placeholder: (context, url) => Shimmer.fromColors(
-          baseColor: Colors.black45,
-          highlightColor: Colors.black12,
-          child: Container(
-            width: width,
-            height: height,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              color: backgroundColor,
             ),
-          ),
-        ),
-        errorWidget: (context, url, error) => Container(
-          width: width,
-          height: height,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            color: AppColor.gray10,
-          ),
-        ),
+        placeholder:
+            (context, url) => Shimmer.fromColors(
+              baseColor: Colors.black45,
+              highlightColor: Colors.black12,
+              child: Container(
+                width: width,
+                height: height,
+                decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), color: backgroundColor),
+              ),
+            ),
+        errorWidget:
+            (context, url, error) => Container(
+              width: width,
+              height: height,
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), color: AppColor.gray10),
+            ),
       ),
     );
   }

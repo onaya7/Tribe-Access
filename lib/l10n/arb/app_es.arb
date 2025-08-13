@@ -647,6 +647,138 @@
   "search": "Buscar",
   "@search": {
     "description": "Texto para el botón 'Buscar'"
+  },
+  "attend": "Asistir",
+  "@attend": {
+    "description": "Texto para el botón 'Asistir'"
+  },
+  "moreInfo": "Más Información",
+  "@moreInfo": {
+    "description": "Texto para el botón 'Más Información'"
+  },
+  "save": "Guardar",
+  "@save": {
+    "description": "Texto para el botón 'Guardar'"
+  },
+  "eventInfo": "Información del Evento",
+  "@eventInfo": {
+    "description": "Texto para 'Información del Evento'"
+  },
+  "host": "Anfitrión",
+  "@host": {
+    "description": "Texto para 'Anfitrión'"
+  },
+  "location": "Ubicación",
+  "@location": {
+    "description": "Texto para 'Ubicación'"
+  },
+  "reportAnIssue": "Reportar un Problema",
+  "@reportAnIssue": {
+    "description": "Texto para el botón 'Reportar un Problema'"
+  },
+  "orderSummary": "Resumen del Pedido",
+  "@orderSummary": {
+    "description": "Texto para 'Resumen del Pedido'"
+  },
+  "checkout": "Pago",
+  "@checkout": {
+    "description": "Texto para 'Pago'"
+  },
+  "subTotal": "Subtotal",
+  "@subTotal": {
+    "description": "Texto para 'Subtotal'"
+  },
+  "fees": "Tarifas",
+  "@fees": {
+    "description": "Texto para 'Tarifas'"
+  },
+  "total": "Total",
+  "@total": {
+    "description": "Texto para 'Total'"
+  },
+  "iAccept": "Acepto los",
+  "@iAccept": {
+    "description": "Texto para 'Acepto los'"
+  },
+  "termsOfService": "Términos de Servicio de TRIBE",
+  "@termsOfService": {
+    "description": "Texto para 'Términos de Servicio'"
+  },
+  "pay": "Pagar",
+  "@pay": {
+    "description": "Texto para el botón 'Pagar'"
+  },
+  "orPaywithCard": "O pagar con tarjeta",
+  "@orPaywithCard": {
+    "description": "Texto para 'O pagar con tarjeta'"
+  },
+  "proceedToPayment": "Proceder al Pago",
+  "@proceedToPayment": {
+    "description": "Texto para el botón 'Proceder al Pago'"
+  },
+  "orderComplete": "Pedido Completado",
+  "@orderComplete": {
+    "description": "Texto para 'Pedido Completado'"
+  },
+  "orderCompleteDesc1": "Tu pedido se ha completado con éxito. A continuación se muestran los detalles",
+  "@orderCompleteDesc1": {
+    "description": "Descripción para 'Pedido Completado'"
+  },
+  "orderCompleteDesc2": "Se te ha enviado un correo de confirmación. También puedes encontrar esta información en la pestaña Tus Eventos.",
+  "@orderCompleteDesc2": {
+    "description": "Descripción para 'Pedido Completado'"
+  },
+  "gotoYourEvents": "Ir a Tus Eventos",
+  "@gotoYourEvents": {
+    "description": "Texto para el botón 'Ir a Tus Eventos'"
+  },
+  "seeAllTickets": "Ver Todos los Boletos",
+  "@seeAllTickets": {
+    "description": "Texto para 'Ver Todos los Boletos'"
+  },
+  "trySearchingForEvents": "Intenta buscar eventos",
+  "@trySearchingForEvents": {
+    "description": "Texto para 'Intenta buscar eventos'"
+  },
+  "refresh": "Actualizar",
+  "@refresh": {
+    "description": "Texto para el botón 'Actualizar'"
+  },
+  "noNotificationsYet": "No hay notificaciones aún",
+  "@noNotificationsYet": {
+    "description": "Texto para 'No hay notificaciones aún'"
+  },
+  "youHaveNoTicketPurchased": "No has comprado ningún boleto aún.",
+  "@youHaveNoTicketPurchased": {
+    "description": "Texto para 'No has comprado ningún boleto aún.'"
+  },
+  "dateText": "Fecha",
+  "@dateText": {
+    "description": "Texto para el campo 'Fecha'"
+  },
+  "locationText": "Ubicación",
+  "@locationText": {
+    "description": "Texto para el campo 'Ubicación'"
+  },
+  "priceRangeText": "Rango de precios",
+  "@priceRangeText": {
+    "description": "Texto para el campo 'Rango de precios'"
+  },
+  "nearMeText": "Cerca de mí",
+  "@nearMeText": {
+    "description": "Texto para el campo 'Cerca de mí'"
+  },
+  "customText": "Personalizado",
+  "@customText": {
+    "description": "Texto para el campo 'Personalizado'"
+  },
+  "searchRadiusText": "Radio de búsqueda",
+  "@searchRadiusText": {
+    "description": "Texto para el campo 'Radio de búsqueda'"
+  },
+  "applyFiltersText": "Aplicar filtros",
+  "@applyFiltersText": {
+    "description": "Texto para el botón 'Aplicar filtros'"
   }
   ,
     "attend": "Asistir",

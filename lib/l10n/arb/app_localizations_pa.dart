@@ -1,11 +1,16 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
 
 /// The translations for Panjabi Punjabi (`pa`).
 class AppLocalizationsPa extends AppLocalizations {
   AppLocalizationsPa([String locale = 'pa']) : super(locale);
 
   @override
-  String get onboardingTitle => 'ਦੋਸਤਾਂ ਨਾਲ ਹੈਂਗਆਊਟ ਕਰੋ, ਆਪਣੇ ਸ਼ਹਿਰ ਨੂੰ ਮੁੜ ਖੋਜੋ।';
+  String get onboardingTitle =>
+      'ਦੋਸਤਾਂ ਨਾਲ ਹੈਂਗਆਊਟ ਕਰੋ, ਆਪਣੇ ਸ਼ਹਿਰ ਨੂੰ ਮੁੜ ਖੋਜੋ।';
 
   @override
   String get continueWithEmail => 'ਈਮੇਲ ਨਾਲ ਜਾਰੀ ਰੱਖੋ';
@@ -17,7 +22,8 @@ class AppLocalizationsPa extends AppLocalizations {
   String get continueWithGoogle => 'ਗੂਗਲ ਨਾਲ ਜਾਰੀ ਰੱਖੋ';
 
   @override
-  String get termsAndPrivacy => 'ਜਾਰੀ ਕਰਨ ਨਾਲ, ਤੁਸੀਂ ਸਾਡੀਆਂ ਸ਼ਰਤਾਂ ਅਤੇ ਪ੍ਰਾਈਵੇਸੀ ਪਾਲਿਸੀ ਨਾਲ ਸਹਿਮਤ ਹੋ ਜਾਂਦੇ ਹੋ';
+  String get termsAndPrivacy =>
+      'ਜਾਰੀ ਕਰਨ ਨਾਲ, ਤੁਸੀਂ ਸਾਡੀਆਂ ਸ਼ਰਤਾਂ ਅਤੇ ਪ੍ਰਾਈਵੇਸੀ ਪਾਲਿਸੀ ਨਾਲ ਸਹਿਮਤ ਹੋ ਜਾਂਦੇ ਹੋ';
 
   @override
   String get googleAuthError => 'ਗੂਗਲ ਪ੍ਰਮਾਣਿਕਤਾ ਦੌਰਾਨ ਇੱਕ ਗਲਤੀ ਹੋਈ।';
@@ -99,7 +105,8 @@ class AppLocalizationsPa extends AppLocalizations {
   String get aboutHint => 'ਲੋਕਾਂ ਨੂੰ ਆਪਣੇ ਬਾਰੇ ਦੱਸੋ';
 
   @override
-  String get aboutDesc => 'ਇੱਥੇ ਇੱਕ ਦੋਸਤਾਨਾ ਪਾਠ ਹੈ ਜੋ ਸਮਝਾਉਂਦਾ ਹੈ ਕਿ ਸਾਨੂੰ ਇਹ ਜਾਣਕਾਰੀ ਕਿਉਂ ਚਾਹੀਦੀ ਹੈ';
+  String get aboutDesc =>
+      'ਇੱਥੇ ਇੱਕ ਦੋਸਤਾਨਾ ਪਾਠ ਹੈ ਜੋ ਸਮਝਾਉਂਦਾ ਹੈ ਕਿ ਸਾਨੂੰ ਇਹ ਜਾਣਕਾਰੀ ਕਿਉਂ ਚਾਹੀਦੀ ਹੈ';
 
   @override
   String get nextButton => 'ਅਗਲਾ';
@@ -138,7 +145,8 @@ class AppLocalizationsPa extends AppLocalizations {
   String get interestsTitle => 'ਇੱਕ ਆਖਰੀ ਗੱਲ...\nਤੁਹਾਨੂੰ ਕੀ ਦਿਲਚਸਪੀ ਹੈ?';
 
   @override
-  String get interestsDesc => 'ਘੱਟੋ ਘੱਟ 3 ਵਿਸ਼ਿਆਂ ਦੀ ਚੋਣ ਕਰੋ ਜੋ ਤੁਹਾਨੂੰ ਦਿਲਚਸਪੀ ਦਿੰਦੇ ਹਨ, ਤਾਂ ਜੋ ਅਸੀਂ ਤੁਹਾਨੂੰ ਸਭ ਤੋਂ ਵਧੀਆ ਸਮਾਗਮਾਂ ਦੀ ਸਿਫਾਰਸ਼ ਕਰ ਸਕੀਏ!';
+  String get interestsDesc =>
+      'ਘੱਟੋ ਘੱਟ 3 ਵਿਸ਼ਿਆਂ ਦੀ ਚੋਣ ਕਰੋ ਜੋ ਤੁਹਾਨੂੰ ਦਿਲਚਸਪੀ ਦਿੰਦੇ ਹਨ, ਤਾਂ ਜੋ ਅਸੀਂ ਤੁਹਾਨੂੰ ਸਭ ਤੋਂ ਵਧੀਆ ਸਮਾਗਮਾਂ ਦੀ ਸਿਫਾਰਸ਼ ਕਰ ਸਕੀਏ!';
 
   @override
   String get updateIntrestErrror => 'ਦਿਲਚਸਪੀਆਂ ਨੂੰ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ।';
@@ -203,7 +211,8 @@ class AppLocalizationsPa extends AppLocalizations {
   String get neweventnearyou => 'ਤੁਹਾਡੇ ਨੇੜੇ ਨਵੇਂ ਸਮਾਗਮ';
 
   @override
-  String get eventsbasedonyourinterests => 'ਤੁਹਾਡੀਆਂ ਦਿਲਚਸਪੀਆਂ ਉੱਤੇ ਆਧਾਰਿਤ ਸਮਾਗਮ';
+  String get eventsbasedonyourinterests =>
+      'ਤੁਹਾਡੀਆਂ ਦਿਲਚਸਪੀਆਂ ਉੱਤੇ ਆਧਾਰਿਤ ਸਮਾਗਮ';
 
   @override
   String get remainderforattendingevents => 'ਸਮਾਗਮਾਂ ਵਿੱਚ ਭਾਗ ਲੈਣ ਲਈ ਰਿਮਾਈਂਡਰ';
@@ -308,16 +317,20 @@ class AppLocalizationsPa extends AppLocalizations {
   String get savingchanges => 'ਤਬਦੀਲੀਆਂ ਸੰਭਾਲੀ ਜਾ ਰਹੀਆਂ ਹਨ';
 
   @override
-  String get updateuserphotoerror => 'ਉਪਭੋਗਤਾ ਦੀ ਫੋਟੋ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ, ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
+  String get updateuserphotoerror =>
+      'ਉਪਭੋਗਤਾ ਦੀ ਫੋਟੋ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ, ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
 
   @override
-  String get deleteuserphotoerror => 'ਉਪਭੋਗਤਾ ਦੀ ਫੋਟੋ ਮਿਟਾਉਣ ਵਿੱਚ ਗਲਤੀ ਹੋਈ, ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
+  String get deleteuserphotoerror =>
+      'ਉਪਭੋਗਤਾ ਦੀ ਫੋਟੋ ਮਿਟਾਉਣ ਵਿੱਚ ਗਲਤੀ ਹੋਈ, ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
 
   @override
-  String get updateuserphotosuccess => 'ਉਪਭੋਗਤਾ ਦੀ ਫੋਟੋ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਹੋ ਗਈ।';
+  String get updateuserphotosuccess =>
+      'ਉਪਭੋਗਤਾ ਦੀ ਫੋਟੋ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਹੋ ਗਈ।';
 
   @override
-  String get updateusererror => 'ਉਪਭੋਗਤਾ ਨੂੰ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ, ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
+  String get updateusererror =>
+      'ਉਪਭੋਗਤਾ ਨੂੰ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ, ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
 
   @override
   String get updateusersuccess => 'ਉਪਭੋਗਤਾ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਹੋ ਗਿਆ।';
@@ -335,7 +348,8 @@ class AppLocalizationsPa extends AppLocalizations {
   String get updateemailaddress => 'ਈਮੇਲ ਪਤਾ ਅੱਪਡੇਟ ਕਰੋ';
 
   @override
-  String get updateemailaddressdesc => 'ਆਪਣਾ ਨਵਾਂ ਈਮੇਲ ਪਤਾ ਦਰਜ ਕਰੋ। ਅਸੀਂ ਤੁਹਾਨੂੰ ਇੱਕ ਵੈਰੀਫਿਕੇਸ਼ਨ ਕੋਡ ਭੇਜਾਂਗੇ।';
+  String get updateemailaddressdesc =>
+      'ਆਪਣਾ ਨਵਾਂ ਈਮੇਲ ਪਤਾ ਦਰਜ ਕਰੋ। ਅਸੀਂ ਤੁਹਾਨੂੰ ਇੱਕ ਵੈਰੀਫਿਕੇਸ਼ਨ ਕੋਡ ਭੇਜਾਂਗੇ।';
 
   @override
   String get updateemaillabelhint => 'ਨਵਾਂ ਈਮੇਲ ਪਤਾ ਦਰਜ ਕਰੋ';
@@ -344,7 +358,8 @@ class AppLocalizationsPa extends AppLocalizations {
   String get confirm => 'ਪੁਸ਼ਟੀ ਕਰੋ';
 
   @override
-  String get updateuseremailerror => 'ਈਮੇਲ ਪਤਾ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ, ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ��';
+  String get updateuseremailerror =>
+      'ਈਮੇਲ ਪਤਾ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ, ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ��';
 
   @override
   String get verifyemailaddress => 'ਆਪਣਾ ਈਮੇਲ ਪਤਾ ਪ੍ਰਮਾਣਿਕਤਾ ਕਰੋ';
@@ -358,13 +373,15 @@ class AppLocalizationsPa extends AppLocalizations {
   String get updatephonenumber => 'ਫੋਨ ਨੰਬਰ ਅੱਪਡੇਟ ਕਰੋ';
 
   @override
-  String get updatephonenumberdesc => 'ਆਪਣਾ ਨਵਾਂ ਫੋਨ ਨੰਬਰ ਦਰਜ ਕਰੋ। ਅਸੀਂ ਤੁਹਾਨੂੰ ਇੱਕ ਵੈਰੀਫਿਕੇਸ਼ਨ ਕੋਡ ਭੇਜਾਂਗੇ।';
+  String get updatephonenumberdesc =>
+      'ਆਪਣਾ ਨਵਾਂ ਫੋਨ ਨੰਬਰ ਦਰਜ ਕਰੋ। ਅਸੀਂ ਤੁਹਾਨੂੰ ਇੱਕ ਵੈਰੀਫਿਕੇਸ਼ਨ ਕੋਡ ਭੇਜਾਂਗੇ।';
 
   @override
   String get updatephonenumberlabelhint => 'ਨਵਾਂ ਫੋਨ ਨੰਬਰ ਦਰਜ ਕਰੋ';
 
   @override
-  String get updateuserphoneerror => 'ਫੋਨ ਨੰਬਰ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ, ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
+  String get updateuserphoneerror =>
+      'ਫੋਨ ਨੰਬਰ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ, ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
 
   @override
   String get verifyphonenumber => 'ਆਪਣਾ ਫੋਨ ਨੰਬਰ ਪ੍ਰਮਾਣਿਕਤਾ ਕਰੋ';
@@ -375,13 +392,16 @@ class AppLocalizationsPa extends AppLocalizations {
   }
 
   @override
-  String get verifyphoneerror => 'ਫੋਨ ਨੰਬਰ ਪ੍ਰ��ਾਣਿਕਤਾ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ, ਅਵੈਧ ਕੋਡ।';
+  String get verifyphoneerror =>
+      'ਫੋਨ ਨੰਬਰ ਪ੍ਰ��ਾਣਿਕਤਾ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ, ਅਵੈਧ ਕੋਡ।';
 
   @override
-  String get updateLanguagePreferenceError => 'ਭਾਸ਼ਾ ਪਸੰਦ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ।';
+  String get updateLanguagePreferenceError =>
+      'ਭਾਸ਼ਾ ਪਸੰਦ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ।';
 
   @override
-  String get updateLanguagePreferenceSuccess => 'ਭਾਸ਼ਾ ਪਸੰਦ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਹੋ ਗਈ।';
+  String get updateLanguagePreferenceSuccess =>
+      'ਭਾਸ਼ਾ ਪਸੰਦ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਹੋ ਗਈ।';
 
   @override
   String get savingYourPreferences => 'ਤੁਹਾਡੀਆਂ ਪਸੰਦਾਂ ਸੰਭਾਲੀ ਜਾ ਰਹੀਆਂ ਹਨ';
@@ -390,25 +410,31 @@ class AppLocalizationsPa extends AppLocalizations {
   String get pleaseWait => 'ਕਿਰਪਾ ਕਰਕੇ ਉਡੀਕ ਕਰੋ...';
 
   @override
-  String get updateSharePrivateDataError => 'ਡੇਟਾ ਪ੍ਰਾਈਵੇਸੀ ਪਸੰਦਾਂ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ';
+  String get updateSharePrivateDataError =>
+      'ਡੇਟਾ ਪ੍ਰਾਈਵੇਸੀ ਪਸੰਦਾਂ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ ਹੋਈ';
 
   @override
-  String get updateSharePrivateDataSuccess => 'ਡੇਟਾ ਪ੍ਰਾਈਵੇਸੀ ਪਸੰਦਾਂ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਹੋ ਗਈਆਂ';
+  String get updateSharePrivateDataSuccess =>
+      'ਡੇਟਾ ਪ੍ਰਾਈਵੇਸੀ ਪਸੰਦਾਂ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਹੋ ਗਈਆਂ';
 
   @override
-  String get accountDeletionHeader1 => 'ਅਸੀਂ ਤੁਹਾਨੂੰ ਜਾਂਦਾ ਵੇਖ ਕੇ ਅਫ਼ਸੋਸ ਕਰਦੇ ਹਾਂ! ਆਪਣਾ ਖਾਤਾ ਮਿਟਾਉਣ ਨਾਲ, ਤੁਸੀਂ ਆਪਣੀਆਂ ਸਾਰੀਆਂ ਵਿਅਕਤੀਗਤ ਜਾਣਕਾਰੀਆਂ ਸਾਡੀ ਪ੍ਰਣਾਲੀ ਵਿੱਚੋਂ ਹਮੇਸ਼ਾ ਲਈ ਮਿਟਾ ਦੇਵੋਗੇ, ਜਿਸ ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ:';
+  String get accountDeletionHeader1 =>
+      'ਅਸੀਂ ਤੁਹਾਨੂੰ ਜਾਂਦਾ ਵੇਖ ਕੇ ਅਫ਼ਸੋਸ ਕਰਦੇ ਹਾਂ! ਆਪਣਾ ਖਾਤਾ ਮਿਟਾਉਣ ਨਾਲ, ਤੁਸੀਂ ਆਪਣੀਆਂ ਸਾਰੀਆਂ ਵਿਅਕਤੀਗਤ ਜਾਣਕਾਰੀਆਂ ਸਾਡੀ ਪ੍ਰਣਾਲੀ ਵਿੱਚੋਂ ਹਮੇਸ਼ਾ ਲਈ ਮਿਟਾ ਦੇਵੋਗੇ, ਜਿਸ ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ:';
 
   @override
-  String get accountDeletionDetails => '• ਤੁਹਾਡੀ ਪ੍ਰੋਫਾਈਲ ਜਾਣਕਾਰੀ\n• ਸਮਾਗਮ ਇਤਿਹਾਸ ਅਤੇ ਆਰਐਸਵੀਪੀਜ਼\n• ਸੰਭਾਲੀਆਂ ਗਈਆਂ ਪਸੰਦਾਂ ਅਤੇ ਸੈਟਿੰਗਜ਼\n• ਕੋਈ ਵੀ ਭੁਗਤਾਨ ਜਾਣਕਾਰੀ (ਜੇਕਰ ਸਟੋਰ ਕੀਤੀ ਹੋਈ ਹੈ)';
+  String get accountDeletionDetails =>
+      '• ਤੁਹਾਡੀ ਪ੍ਰੋਫਾਈਲ ਜਾਣਕਾਰੀ\n• ਸਮਾਗਮ ਇਤਿਹਾਸ ਅਤੇ ਆਰਐਸਵੀਪੀਜ਼\n• ਸੰਭਾਲੀਆਂ ਗਈਆਂ ਪਸੰਦਾਂ ਅਤੇ ਸੈਟਿੰਗਜ਼\n• ਕੋਈ ਵੀ ਭੁਗਤਾਨ ਜਾਣਕਾਰੀ (ਜੇਕਰ ਸਟੋਰ ਕੀਤੀ ਹੋਈ ਹੈ)';
 
   @override
   String get accountDeletionHeader2 => 'ਇੱਕ ਵਾਰ ਤੁਹਾਡਾ ਖਾਤਾ ਮਿਟਾਇਆ ਜਾਵੇਗਾ:';
 
   @override
-  String get accountDeletionDetails2 => '• ਤੁਸੀਂ ਆਪਣੇ ਸਮਾਗਮ ਇਤਿਹਾਸ ਜਾਂ ਸੰਭਾਲੀਆਂ ਗਈਆਂ ਪਸੰਦਾਂ ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਰਹੇਗੀ।\n• ਕੋਈ ਵੀ ਆਉਣ ਵਾਲੇ ਸਮਾਗਮ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਰੱਦ ਕਰ ਦਿੱਤੇ ਜਾਣਗੇ।\n• ਇਹ ਕਾਰਵਾਈ ਅਣਪਛਾਤੀ ਹੈ। ਐਪ ਨੂੰ ਮੁੜ ਵਰਤਣ ਲਈ ਤੁਹਾਨੂੰ ਇੱਕ ਨਵਾਂ ਖਾਤਾ ਬਣਾਉਣਾ ਪਵੇਗਾ।';
+  String get accountDeletionDetails2 =>
+      '• ਤੁਸੀਂ ਆਪਣੇ ਸਮਾਗਮ ਇਤਿਹਾਸ ਜਾਂ ਸੰਭਾਲੀਆਂ ਗਈਆਂ ਪਸੰਦਾਂ ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਰਹੇਗੀ।\n• ਕੋਈ ਵੀ ਆਉਣ ਵਾਲੇ ਸਮਾਗਮ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਰੱਦ ਕਰ ਦਿੱਤੇ ਜਾਣਗੇ।\n• ਇਹ ਕਾਰਵਾਈ ਅਣਪਛਾਤੀ ਹੈ। ਐਪ ਨੂੰ ਮੁੜ ਵਰਤਣ ਲਈ ਤੁਹਾਨੂੰ ਇੱਕ ਨਵਾਂ ਖਾਤਾ ਬਣਾਉਣਾ ਪਵੇਗਾ।';
 
   @override
-  String get accountDeletionHeader3 => 'ਕੀ ਤੁਸੀਂ ਪੱਕਾ ਆਪਣਾ ਖਾਤਾ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?';
+  String get accountDeletionHeader3 =>
+      'ਕੀ ਤੁਸੀਂ ਪੱਕਾ ਆਪਣਾ ਖਾਤਾ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?';
 
   @override
   String get continuebtn => 'ਜਾਰੀ ਰੱਖੋ';
@@ -419,7 +445,8 @@ class AppLocalizationsPa extends AppLocalizations {
   }
 
   @override
-  String get deleteAccountError => 'ਖਾਤਾ ਮਿਟਾਉਣ ਵਿੱਚ ਗਲਤੀ ਹੋਈ, ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
+  String get deleteAccountError =>
+      'ਖਾਤਾ ਮਿਟਾਉਣ ਵਿੱਚ ਗਲਤੀ ਹੋਈ, ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
 
   @override
   String get deleteMyAccount => 'ਮੇਰਾ ਖਾਤਾ ਮਿਟਾਓ';
@@ -434,7 +461,8 @@ class AppLocalizationsPa extends AppLocalizations {
   String get logout => 'ਲੌਗ ਆਉਟ';
 
   @override
-  String get internetError => 'ਕੁਝ ਗਲਤੀ ਹੋ ਗਈ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਚੈੱਕ ਕਰੋ ਅਤੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
+  String get internetError =>
+      'ਕੁਝ ਗਲਤੀ ਹੋ ਗਈ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਚੈੱਕ ਕਰੋ ਅਤੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
 
   @override
   String get explore => 'ਖੋਜੋ';
@@ -530,10 +558,12 @@ class AppLocalizationsPa extends AppLocalizations {
   String get orderComplete => 'ਆਰਡਰ ਪੂਰਾ ਹੋਇਆ';
 
   @override
-  String get orderCompleteDesc1 => 'ਤੁਹਾਡਾ ਆਰਡਰ ਸਫਲਤਾਪੂਰਵਕ ਪੂਰਾ ਹੋ ਗਿਆ ਹੈ। ਹੇਠਾਂ ਵੇਰਵੇ ਹਨ';
+  String get orderCompleteDesc1 =>
+      'ਤੁਹਾਡਾ ਆਰਡਰ ਸਫਲਤਾਪੂਰਵਕ ਪੂਰਾ ਹੋ ਗਿਆ ਹੈ। ਹੇਠਾਂ ਵੇਰਵੇ ਹਨ';
 
   @override
-  String get orderCompleteDesc2 => 'ਇੱਕ ਪੁਸ਼ਟੀਕਰਨ ਈਮੇਲ ਤੁਹਾਨੂੰ ਭੇਜੀ ਗਈ ਹੈ। ਤੁਸੀਂ ਇਹ ਜਾਣਕਾਰੀ \'ਤੁਹਾਡੇ ਸਮਾਗਮ\' ਟੈਬ ਵਿੱਚ ਵੀ ਪਾ ਸਕਦੇ ਹੋ।';
+  String get orderCompleteDesc2 =>
+      'ਇੱਕ ਪੁਸ਼ਟੀਕਰਨ ਈਮੇਲ ਤੁਹਾਨੂੰ ਭੇਜੀ ਗਈ ਹੈ। ਤੁਸੀਂ ਇਹ ਜਾਣਕਾਰੀ \'ਤੁਹਾਡੇ ਸਮਾਗਮ\' ਟੈਬ ਵਿੱਚ ਵੀ ਪਾ ਸਕਦੇ ਹੋ।';
 
   @override
   String get gotoYourEvents => 'ਤੁਹਾਡੇ ਸਮਾਗਮਾਂ \'ਤੇ ਜਾਓ';
@@ -552,4 +582,25 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get youHaveNoTicketPurchased => 'ਤੁਸੀਂ ਅਜੇ ਕੋਈ ਟਿਕਟ ਨਹੀਂ ਖਰੀਦੇ ਹਨ।';
+
+  @override
+  String get dateText => 'ਮਿਤੀ';
+
+  @override
+  String get locationText => 'ਸਥਾਨ';
+
+  @override
+  String get priceRangeText => 'ਕੀਮਤ ਰੇਂਜ';
+
+  @override
+  String get nearMeText => 'ਮੇਰੇ ਨੇੜੇ';
+
+  @override
+  String get customText => 'ਕਸਟਮ';
+
+  @override
+  String get searchRadiusText => 'ਖੋਜ ਦੀ ਰੇਂਜ';
+
+  @override
+  String get applyFiltersText => 'ਫਿਲਟਰ ਲਾਗੂ ਕਰੋ';
 }

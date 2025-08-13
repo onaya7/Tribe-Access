@@ -62,14 +62,8 @@ class _SignInViewState extends State<SignInView> {
     final l10n = context.l10n;
 
     final details = <Map<String, String>>[
-      {
-        'title': l10n.continueWithEmail,
-        'description': l10n.signInDescription,
-      },
-      {
-        'title': l10n.enterCode,
-        'description': l10n.enterCodeDescription(_emailController.text),
-      },
+      {'title': l10n.continueWithEmail, 'description': l10n.signInDescription},
+      {'title': l10n.enterCode, 'description': l10n.enterCodeDescription(_emailController.text)},
     ];
 
     return CustomScaffold(
@@ -78,10 +72,7 @@ class _SignInViewState extends State<SignInView> {
           if (_position == 0) {
             Navigator.of(context).pop();
           } else {
-            _pageController.previousPage(
-              duration: const Duration(milliseconds: 300),
-              curve: Curves.easeInOut,
-            );
+            _pageController.previousPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
             WidgetsBinding.instance.addPostFrameCallback((_) {
               _emailFocusNode.requestFocus();
             });
@@ -98,10 +89,7 @@ class _SignInViewState extends State<SignInView> {
             }
           } else if (state.status == AuthStatus.registerSuccess) {
             UiHelpers.showToast(context, 'success', l10n.emailSentSuccess);
-            _pageController.nextPage(
-              duration: const Duration(milliseconds: 300),
-              curve: Curves.easeInOut,
-            );
+            _pageController.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
           } else if (state.status == AuthStatus.verifyEmailError) {
             if (state.errorMessage.startsWith('Please')) {
               UiHelpers.showToast(context, 'error', l10n.internetError);
@@ -134,16 +122,11 @@ class _SignInViewState extends State<SignInView> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: <Widget>[
-                                Text(
-                                  details[index]['title']!,
-                                  style: Theme.of(context).textTheme.headlineMedium,
-                                ),
+                                Text(details[index]['title']!, style: Theme.of(context).textTheme.headlineMedium),
                                 const Gap(4),
                                 Text(
                                   details[index]['description']!,
-                                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                        color: AppColor.gray9,
-                                      ),
+                                  style: Theme.of(context).textTheme.titleMedium?.copyWith(color: AppColor.gray9),
                                 ),
                                 const Gap(24),
                                 if (_position == 0)
@@ -153,7 +136,7 @@ class _SignInViewState extends State<SignInView> {
                                     labelText: l10n.emailAddress,
                                     prefixIconPath: Assets.icons.mail.path,
                                     keyboardType: TextInputType.emailAddress,
-                                    validator: (value) => Validators.validateEmail(value),
+                                    validator: Validators.validateEmail,
                                     onChanged: (p0) => checkValidity(),
                                   )
                                 else
@@ -161,13 +144,8 @@ class _SignInViewState extends State<SignInView> {
                                     controller: _codeController,
                                     currentFocus: _codeFocusNode,
                                     labelText: l10n.enter6DigitCode,
-                                    inputFormatters: [
-                                      LengthLimitingTextInputFormatter(6),
-                                    ],
-                                    validator: (value) => Validators.validateField(
-                                      'Code',
-                                      value,
-                                    ),
+                                    inputFormatters: [LengthLimitingTextInputFormatter(6)],
+                                    validator: (value) => Validators.validateField('Code', value),
                                     onChanged: (p0) => checkValidity(),
                                   ),
                               ],
@@ -186,28 +164,22 @@ class _SignInViewState extends State<SignInView> {
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(15, 0, 15, 0),
-                child: PageIndicator(
-                  itemCount: details.length,
-                  currentIndex: _position,
-                ),
+                child: PageIndicator(itemCount: details.length, currentIndex: _position),
               ),
               Padding(
-                padding: const EdgeInsets.only(
-                  left: 15,
-                  right: 15,
-                  top: 12,
-                  bottom: 20,
-                ),
+                padding: const EdgeInsets.only(left: 15, right: 15, top: 12, bottom: 20),
                 child: SizedBox(
                   width: double.infinity,
                   child: CustomButton(
                     text: _position == 0 ? l10n.next : l10n.submit,
-                    textColor: _isNextEnabled()
-                        ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
-                        : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.gray9),
-                    backgroundColor: _isNextEnabled()
-                        ? (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white)
-                        : (Theme.of(context).brightness == Brightness.light ? AppColor.gray5 : AppColor.gray12),
+                    textColor:
+                        _isNextEnabled()
+                            ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
+                            : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.gray9),
+                    backgroundColor:
+                        _isNextEnabled()
+                            ? (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white)
+                            : (Theme.of(context).brightness == Brightness.light ? AppColor.gray5 : AppColor.gray12),
                     onPressed: _handleButtonPress,
                     isLoading:
                         state.status == AuthStatus.registerLoading || state.status == AuthStatus.verifyEmailLoading,
@@ -225,15 +197,11 @@ class _SignInViewState extends State<SignInView> {
   void _handleButtonPress() {
     if (_position == 0) {
       if (_emailCompleted) {
-        BlocProvider.of<AuthBloc>(context).add(
-          RegisterEvent(email: _emailController.text),
-        );
+        BlocProvider.of<AuthBloc>(context).add(RegisterEvent(email: _emailController.text));
       }
     } else if (_position == 1) {
       if (_codeCompleted) {
-        BlocProvider.of<AuthBloc>(context).add(
-          VerifyEmailEvent(token: _codeController.text),
-        );
+        BlocProvider.of<AuthBloc>(context).add(VerifyEmailEvent(token: _codeController.text));
       }
     }
   }

@@ -3,11 +3,7 @@ import 'package:tribe/features/profile/presentation/widget/profilebtn.dart';
 import 'package:tribe/l10n/l10n.dart';
 
 class BlockedAccountTile extends StatelessWidget {
-  const BlockedAccountTile({
-    required this.title,
-    required this.onTap,
-    super.key,
-  });
+  const BlockedAccountTile({required this.title, required this.onTap, super.key});
 
   final String title;
   final void Function()? onTap;
@@ -20,14 +16,8 @@ class BlockedAccountTile extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            title,
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w500),
-          ),
-          ProfileBtn(
-            title: l10n.unblock,
-            onTap: onTap,
-          ),
+          Text(title, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w500)),
+          ProfileBtn(title: l10n.unblock, onTap: onTap),
         ],
       ),
     );

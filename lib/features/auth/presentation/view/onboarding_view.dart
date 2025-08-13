@@ -36,7 +36,7 @@ class _OnBoardingViewState extends State<OnBoardingView> {
             context: context,
             isRequired: false,
             message:
-                'New features and improvements await! We\'ve enhanced Tribe with better performance, new events and ticketing options, and fixed several bugs. Update now for the best experience.',
+                "New features and improvements await! We've enhanced Tribe with better performance, new events and ticketing options, and fixed several bugs. Update now for the best experience.",
           ),
           required: () => CustomUpgradeAlert.show(
             context: context,
@@ -87,13 +87,9 @@ class _OnBoardingViewState extends State<OnBoardingView> {
                       Positioned(
                         child: SizedBox.expand(
                           child: Assets.images.onboarding1
-                              .image(
-                                fit: BoxFit.cover,
-                              )
+                              .image(fit: BoxFit.cover)
                               .animate()
-                              .shimmer(
-                                duration: 1000.ms,
-                              ),
+                              .shimmer(duration: 1000.ms),
                         ),
                       ),
                       Positioned(
@@ -123,14 +119,10 @@ class _OnBoardingViewState extends State<OnBoardingView> {
                         ).createShader(bounds),
                         child: Text(
                           l10n.onboardingTitle,
-                          style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                color: AppColor.gray1,
-                              ),
-                        ).animate().fadeIn(
-                              delay: 200.ms,
-                              duration: 1000.ms,
-                            ),
+                          style: Theme.of(
+                            context,
+                          ).textTheme.displayMedium?.copyWith(fontWeight: FontWeight.w600, color: AppColor.gray1),
+                        ).animate().fadeIn(delay: 200.ms, duration: 1000.ms),
                       ),
                       const Gap(20),
                       SizedBox(
@@ -142,10 +134,7 @@ class _OnBoardingViewState extends State<OnBoardingView> {
                           textColor: AppColor.gray12,
                           backgroundColor: AppColor.gray5,
                           onPressed: () => UiHelpers.navigateToPage(context, RoutesName.signInRoute),
-                        ).animate().fadeIn(
-                              delay: 300.ms,
-                              duration: 1000.ms,
-                            ),
+                        ).animate().fadeIn(delay: 300.ms, duration: 1000.ms),
                       ),
                       if (Platform.isIOS)
                         Column(
@@ -161,12 +150,9 @@ class _OnBoardingViewState extends State<OnBoardingView> {
                                 borderColor: AppColor.gray1,
                                 textColor: AppColor.gray1,
                                 backgroundColor: Colors.transparent,
-                                onPressed: () => appleSignin(),
+                                onPressed: appleSignin,
                                 isLoading: state.status == AuthStatus.appleAuthLoading,
-                              ).animate().fadeIn(
-                                    delay: 400.ms,
-                                    duration: 1000.ms,
-                                  ),
+                              ).animate().fadeIn(delay: 400.ms, duration: 1000.ms),
                             ),
                           ],
                         ),
@@ -181,12 +167,9 @@ class _OnBoardingViewState extends State<OnBoardingView> {
                           borderColor: AppColor.gray1,
                           textColor: AppColor.gray1,
                           backgroundColor: Colors.transparent,
-                          onPressed: () => googleSignin(),
+                          onPressed: googleSignin,
                           isLoading: state.status == AuthStatus.googleAuthLoading,
-                        ).animate().fadeIn(
-                              delay: 500.ms,
-                              duration: 1000.ms,
-                            ),
+                        ).animate().fadeIn(delay: 500.ms, duration: 1000.ms),
                       ),
                       const Gap(12),
                       SizedBox(
@@ -194,14 +177,10 @@ class _OnBoardingViewState extends State<OnBoardingView> {
                         child: Text(
                           l10n.termsAndPrivacy,
                           textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w500,
-                                color: AppColor.gray1,
-                              ),
-                        ).animate().fadeIn(
-                              delay: 600.ms,
-                              duration: 1000.ms,
-                            ),
+                          style: Theme.of(
+                            context,
+                          ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w500, color: AppColor.gray1),
+                        ).animate().fadeIn(delay: 600.ms, duration: 1000.ms),
                       ),
                     ],
                   ),

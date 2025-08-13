@@ -12,10 +12,7 @@ import 'package:tribe/utils/either_safe_runner.dart';
 
 @LazySingleton(as: ProfileRepository)
 class ProfileRepositoryImpl implements ProfileRepository {
-  const ProfileRepositoryImpl({
-    required this.datasource,
-    required this.localDataStorage,
-  });
+  const ProfileRepositoryImpl({required this.datasource, required this.localDataStorage});
   final ProfileRemoteDatasource datasource;
 
   final LocalDataStorage localDataStorage;
@@ -31,146 +28,100 @@ class ProfileRepositoryImpl implements ProfileRepository {
   }
 
   @override
-  Future<Either<Failure, bool>> updateUserPhoto({
-    required File photoUrl,
-  }) {
+  Future<Either<Failure, bool>> updateUserPhoto({required File photoUrl}) {
     return EitherSafeRunner()<bool>(
       safeCallback: () async {
-        final result = await datasource.updateUserPhoto(
-          photoUrl: photoUrl,
-        );
+        final result = await datasource.updateUserPhoto(photoUrl: photoUrl);
         return result;
       },
     );
   }
 
   @override
-  Future<Either<Failure, bool>> updateUser({
-    required String name,
-    required String bio,
-    required String dateOfBirth,
-  }) {
+  Future<Either<Failure, bool>> updateUser({required String name, required String bio, required String dateOfBirth}) {
     return EitherSafeRunner()<bool>(
       safeCallback: () async {
-        final result = await datasource.updateUser(
-          name: name,
-          bio: bio,
-          dateOfBirth: dateOfBirth,
-        );
+        final result = await datasource.updateUser(name: name, bio: bio, dateOfBirth: dateOfBirth);
         return result;
       },
     );
   }
 
   @override
-  Future<Either<Failure, bool>> updateUserEmail({
-    required String email,
-  }) {
+  Future<Either<Failure, bool>> updateUserEmail({required String email}) {
     return EitherSafeRunner()<bool>(
       safeCallback: () async {
-        final result = await datasource.updateUserEmail(
-          email: email,
-        );
+        final result = await datasource.updateUserEmail(email: email);
         return result;
       },
     );
   }
 
   @override
-  Future<Either<Failure, bool>> verifyUserEmail({
-    required String token,
-  }) {
+  Future<Either<Failure, bool>> verifyUserEmail({required String token}) {
     return EitherSafeRunner()<bool>(
       safeCallback: () async {
-        final result = await datasource.verifyUserEmail(
-          token: token,
-        );
+        final result = await datasource.verifyUserEmail(token: token);
         return result;
       },
     );
   }
 
   @override
-  Future<Either<Failure, bool>> updateUserPhone({
-    required String phone,
-  }) {
+  Future<Either<Failure, bool>> updateUserPhone({required String phone}) {
     return EitherSafeRunner()<bool>(
       safeCallback: () async {
-        final result = await datasource.updateUserPhone(
-          phone: phone,
-        );
+        final result = await datasource.updateUserPhone(phone: phone);
         return result;
       },
     );
   }
 
   @override
-  Future<Either<Failure, bool>> verifyUserPhone({
-    required String token,
-  }) {
+  Future<Either<Failure, bool>> verifyUserPhone({required String token}) {
     return EitherSafeRunner()<bool>(
       safeCallback: () async {
-        final result = await datasource.verifyUserPhone(
-          token: token,
-        );
+        final result = await datasource.verifyUserPhone(token: token);
         return result;
       },
     );
   }
 
   @override
-  Future<Either<Failure, bool>> updateUserInterests({
-    required List<String> interests,
-  }) {
+  Future<Either<Failure, bool>> updateUserInterests({required List<String> interests}) {
     return EitherSafeRunner()<bool>(
       safeCallback: () async {
-        final result = await datasource.updateUserInterests(
-          interests: interests,
-        );
+        final result = await datasource.updateUserInterests(interests: interests);
         return result;
       },
     );
   }
 
   @override
-  Future<Either<Failure, bool>> updateNotificationPreference({
-    required String preferenceName,
-    required bool value,
-  }) {
+  Future<Either<Failure, bool>> updateNotificationPreference({required String preferenceName, required bool value}) {
     return EitherSafeRunner()<bool>(
       safeCallback: () async {
-        final result = await datasource.updateNotificationPreference(
-          preferenceName: preferenceName,
-          value: value,
-        );
+        final result = await datasource.updateNotificationPreference(preferenceName: preferenceName, value: value);
         return result;
       },
     );
   }
 
   @override
-  Future<Either<Failure, bool>> updateLanguagePreference({
-    required String languagePreference,
-  }) {
+  Future<Either<Failure, bool>> updateLanguagePreference({required String languagePreference}) {
     return EitherSafeRunner()<bool>(
       safeCallback: () async {
-        final result = await datasource.updateLanguagePreference(
-          languagePreference: languagePreference,
-        );
+        final result = await datasource.updateLanguagePreference(languagePreference: languagePreference);
         return result;
       },
     );
   }
 
   @override
-  Future<Either<Failure, bool>> updateSharePrivateData({
-    required bool sharePrivateData,
-  }) {
+  Future<Either<Failure, bool>> updateSharePrivateData({required bool sharePrivateData}) {
     return EitherSafeRunner()<bool>(
       safeCallback: () async {
-        final result = await datasource.updateSharePrivateData(
-          sharePrivateData: sharePrivateData,
-        );
+        final result = await datasource.updateSharePrivateData(sharePrivateData: sharePrivateData);
         return result;
       },
     );

@@ -752,5 +752,33 @@
     "youHaveNoTicketPurchased": "Você ainda não comprou nenhum ingresso.",
     "@youHaveNoTicketPurchased": {
       "description": "Texto para o texto 'Você ainda não comprou nenhum ingresso.'"
+    },
+    "dateText": "Data",
+    "@dateText": {
+      "description": "Texto para o campo 'Data'"
+    },
+    "locationText": "Localização",
+    "@locationText": {
+      "description": "Texto para o campo 'Localização'"
+    },
+    "priceRangeText": "Faixa de preço",
+    "@priceRangeText": {
+      "description": "Texto para o campo 'Faixa de preço'"
+    },
+    "nearMeText": "Perto de mim",
+    "@nearMeText": {
+      "description": "Texto para o campo 'Perto de mim'"
+    },
+    "customText": "Personalizado",
+    "@customText": {
+      "description": "Texto para o campo 'Personalizado'"
+    },
+    "searchRadiusText": "Raio de busca",
+    "@searchRadiusText": {
+      "description": "Texto para o campo 'Raio de busca'"
+    },
+    "applyFiltersText": "Aplicar filtros",
+    "@applyFiltersText": {
+      "description": "Texto para o botão 'Aplicar filtros'"
     }
   }

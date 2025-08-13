@@ -65,10 +65,7 @@ class _YourEventsState extends State<YourEvents> {
                   height: 250,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10),
-                    image: DecorationImage(
-                      image: Assets.images.backgroundGlow.image().image,
-                      fit: BoxFit.cover,
-                    ),
+                    image: DecorationImage(image: Assets.images.backgroundGlow.image().image, fit: BoxFit.cover),
                   ),
                 ),
                 BlocBuilder<YoureventBloc, YourEventState>(
@@ -84,18 +81,13 @@ class _YourEventsState extends State<YourEvents> {
                       child: Column(
                         children: [
                           if (state.status == YourEventStatus.getUserTicketsLoading)
-                            const SpinKitRipple(
-                              color: AppColor.white,
-                              size: 30,
-                            )
+                            const SpinKitRipple(color: AppColor.white, size: 30)
                           else
                             state.status == YourEventStatus.getUserTicketsError
                                 ? const Center(child: Text('Error loading tickets'))
                                 : (state.paidTickets?.isEmpty ?? true)
-                                    ? const Center(child: Text('No tickets available'))
-                                    : AppleWalletWidget(
-                                        cards: state.paidTickets ?? const [],
-                                      )
+                                ? const Center(child: Text('No tickets available'))
+                                : AppleWalletWidget(cards: state.paidTickets ?? const []),
                         ],
                       ),
                     );
@@ -106,9 +98,10 @@ class _YourEventsState extends State<YourEvents> {
                   left: 0,
                   right: 0,
                   child: GestureDetector(
-                    onTap: () => context.pushNamed(RoutesName.allTicketsRoute, extra: {
-                      'data': context.read<YoureventBloc>().state.paidTickets,
-                    }),
+                    onTap: () => context.pushNamed(
+                      RoutesName.allTicketsRoute,
+                      extra: {'data': context.read<YoureventBloc>().state.paidTickets},
+                    ),
                     child: Container(
                       height: 60,
                       decoration: BoxDecoration(
@@ -121,15 +114,14 @@ class _YourEventsState extends State<YourEvents> {
                       alignment: Alignment.center,
                       child: Text(
                         l10n.seeAllTickets,
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                              color: AppColor.white,
-                              fontWeight: FontWeight.w600,
-                            ),
+                        style: Theme.of(
+                          context,
+                        ).textTheme.titleMedium?.copyWith(color: AppColor.white, fontWeight: FontWeight.w600),
                         textAlign: TextAlign.center,
                       ),
                     ),
                   ),
-                )
+                ),
               ],
             ),
             AppSizes.h(16),
@@ -151,11 +143,7 @@ class _YourEventsState extends State<YourEvents> {
   }
 
   void _onTabChanged(int index) {
-    _pageController.animateToPage(
-      index,
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeInOut,
-    );
+    _pageController.animateToPage(index, duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
     switch (index) {
       case 0:
         context.read<YoureventBloc>().add(const GetUserEvent(status: 'all'));

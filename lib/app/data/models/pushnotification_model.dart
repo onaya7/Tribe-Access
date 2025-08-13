@@ -4,7 +4,7 @@ part 'pushnotification_model.freezed.dart';
 part 'pushnotification_model.g.dart';
 
 @freezed
-class PushNotificationModel with _$PushNotificationModel {
+abstract class PushNotificationModel with _$PushNotificationModel {
   const factory PushNotificationModel({
     @JsonKey(name: 'type') String? type,
     @JsonKey(name: 'screen') String? screen,
@@ -16,5 +16,6 @@ class PushNotificationModel with _$PushNotificationModel {
     @JsonKey(name: 'startTime') String? startTime,
   }) = _PushNotificationModel;
 
-  factory PushNotificationModel.fromJson(Map<String, dynamic> json) => _$PushNotificationModelFromJson(json);
+  factory PushNotificationModel.fromJson(Map<String, dynamic> json) =>
+      _$PushNotificationModelFromJson(json);
 }

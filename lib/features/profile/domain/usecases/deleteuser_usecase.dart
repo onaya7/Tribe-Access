@@ -6,9 +6,7 @@ import 'package:tribe/features/profile/domain/repositories/profile_repository.da
 
 @lazySingleton
 class DeleteUserUsecase extends UseCase<bool, NoParams> {
-  DeleteUserUsecase({
-    required this.repository,
-  });
+  DeleteUserUsecase({required this.repository});
   final ProfileRepository repository;
 
   @override

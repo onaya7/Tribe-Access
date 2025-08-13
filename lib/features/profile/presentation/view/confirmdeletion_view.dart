@@ -36,9 +36,7 @@ class _ConfirmDeletionViewState extends State<ConfirmDeletionView> {
   }
 
   void _deleteAccount() {
-    context.read<ProfileBloc>().add(
-          const ProfileEvent.deleteUser(),
-        );
+    context.read<ProfileBloc>().add(const ProfileEvent.deleteUser());
   }
 
   @override
@@ -73,10 +71,7 @@ class _ConfirmDeletionViewState extends State<ConfirmDeletionView> {
                   CustomInputField(
                     controller: _textController,
                     hintText: '',
-                    validator: (value) => Validators.validateField(
-                      'Field',
-                      value,
-                    ),
+                    validator: (value) => Validators.validateField('Field', value),
                     onChanged: (p0) => checkValidity(),
                   ),
                   AppSizes.h(20),
@@ -84,16 +79,21 @@ class _ConfirmDeletionViewState extends State<ConfirmDeletionView> {
                     width: double.infinity,
                     child: CustomButton(
                       text: l10n.deleteMyAccount,
-                      textColor: _isFormValid
-                          ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
-                          : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white),
-                      backgroundColor: _isFormValid
-                          ? (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white)
-                          : (Theme.of(context).brightness == Brightness.light ? AppColor.white : Colors.transparent),
-                      borderColor: _isFormValid
-                          ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
-                          : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.grey100),
-                      onPressed: _isFormValid ? () => _deleteAccount() : null,
+                      textColor:
+                          _isFormValid
+                              ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
+                              : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white),
+                      backgroundColor:
+                          _isFormValid
+                              ? (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white)
+                              : (Theme.of(context).brightness == Brightness.light
+                                  ? AppColor.white
+                                  : Colors.transparent),
+                      borderColor:
+                          _isFormValid
+                              ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
+                              : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.grey100),
+                      onPressed: _isFormValid ? _deleteAccount : null,
                       isLoading: state.status == ProfileStatus.deleteUserLoading,
                     ),
                   ),
@@ -109,7 +109,7 @@ class _ConfirmDeletionViewState extends State<ConfirmDeletionView> {
                           (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.grey100),
                       onPressed: () => UiHelpers.popPage(context),
                     ),
-                  )
+                  ),
                 ],
               ),
             ),

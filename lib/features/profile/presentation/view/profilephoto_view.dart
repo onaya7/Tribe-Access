@@ -21,10 +21,7 @@ class ProfilePhotoView extends StatelessWidget {
                 child: Container(
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    image: DecorationImage(
-                      image: CachedNetworkImageProvider(imageUrl),
-                      fit: BoxFit.cover,
-                    ),
+                    image: DecorationImage(image: CachedNetworkImageProvider(imageUrl), fit: BoxFit.cover),
                   ),
                 ),
               ),

@@ -2,6 +2,8 @@ import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 import 'package:tribe/core/error/failure.dart';
 import 'package:tribe/core/local_data/local_data_storage.dart';
+import 'package:tribe/core/shared/data/mappers/filter_location_mapper.dart';
+import 'package:tribe/core/shared/domain/entities/filter_location.dart';
 import 'package:tribe/features/home/data/datasources/home_remote_datasource.dart';
 import 'package:tribe/features/home/data/models/event_model.dart';
 import 'package:tribe/features/home/data/models/notification_model.dart';
@@ -10,55 +12,36 @@ import 'package:tribe/utils/either_safe_runner.dart';
 
 @LazySingleton(as: HomeRepository)
 class HomeRepositoryImpl implements HomeRepository {
-  const HomeRepositoryImpl({
-    required this.datasource,
-    required this.localDataStorage,
-  });
+  const HomeRepositoryImpl({required this.datasource, required this.localDataStorage});
   final HomeRemoteDatasource datasource;
 
   final LocalDataStorage localDataStorage;
 
   @override
-  Future<Either<Failure, EventModel>> getEventWithLimit({
-    required String page,
-    required String limit,
-  }) {
+  Future<Either<Failure, EventModel>> getEventWithLimit({required String page, required String limit}) {
     return EitherSafeRunner()<EventModel>(
       safeCallback: () async {
-        final result = await datasource.getEventWithLimit(
-          page: page,
-          limit: limit,
-        );
+        final result = await datasource.getEventWithLimit(page: page, limit: limit);
         return result;
       },
     );
   }
 
   @override
-  Future<Either<Failure, EventModel>> getEventWithDates({
-    required DateTime startDate,
-    required DateTime endDate,
-  }) {
+  Future<Either<Failure, EventModel>> getEventWithDates({required DateTime startDate, required DateTime endDate}) {
     return EitherSafeRunner()<EventModel>(
       safeCallback: () async {
-        final result = await datasource.getEventWithDates(
-          startDate: startDate,
-          endDate: endDate,
-        );
+        final result = await datasource.getEventWithDates(startDate: startDate, endDate: endDate);
         return result;
       },
     );
   }
 
   @override
-  Future<Either<Failure, EventModel>> getEventWithTag({
-    required String tag,
-  }) {
+  Future<Either<Failure, EventModel>> getEventWithTag({required String tag}) {
     return EitherSafeRunner()<EventModel>(
       safeCallback: () async {
-        final result = await datasource.getEventWithTag(
-          tag: tag,
-        );
+        final result = await datasource.getEventWithTag(tag: tag);
         return result;
       },
     );
@@ -72,25 +55,17 @@ class HomeRepositoryImpl implements HomeRepository {
   }) {
     return EitherSafeRunner()<EventModel>(
       safeCallback: () async {
-        final result = await datasource.getEventWithSearch(
-          search: search,
-          page: page,
-          limit: limit,
-        );
+        final result = await datasource.getEventWithSearch(search: search, page: page, limit: limit);
         return result;
       },
     );
   }
 
   @override
-  Future<Either<Failure, Event>> getEventById({
-    required String id,
-  }) {
+  Future<Either<Failure, Event>> getEventById({required String id}) {
     return EitherSafeRunner()<Event>(
       safeCallback: () async {
-        final result = await datasource.getEventById(
-          id: id,
-        );
+        final result = await datasource.getEventById(id: id);
         return result;
       },
     );
@@ -111,6 +86,28 @@ class HomeRepositoryImpl implements HomeRepository {
     return EitherSafeRunner()<int>(
       safeCallback: () async {
         final result = await datasource.getNotificationCount();
+        return result;
+      },
+    );
+  }
+
+  @override
+  Future<Either<Failure, EventModel>> getEventsByFilter({
+    required String date,
+    required FilterLocation location,
+    required double priceRangeMax,
+    required double searchRadiusKm,
+    double priceRangeMin = 0.0,
+  }) {
+    return EitherSafeRunner()<EventModel>(
+      safeCallback: () async {
+        final result = await datasource.getEventsByFilter(
+          date: date,
+          location: FilterLocationMapper.toModel(location),
+          priceRangeMax: priceRangeMax,
+          searchRadiusKm: searchRadiusKm,
+          priceRangeMin: priceRangeMin,
+        );
         return result;
       },
     );

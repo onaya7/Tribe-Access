@@ -752,5 +752,33 @@
         "youHaveNoTicketPurchased": "您尚未购买任何票券。",
         "@youHaveNoTicketPurchased": {
             "description": "'您尚未购买任何票券'文本"
+        },
+        "dateText": "日期",
+        "@dateText": {
+            "description": "日期字段的文本"
+        },
+        "locationText": "位置",
+        "@locationText": {
+            "description": "位置字段的文本"
+        },
+        "priceRangeText": "价格范围",
+        "@priceRangeText": {
+            "description": "价格范围字段的文本"
+        },
+        "nearMeText": "在我附近",
+        "@nearMeText": {
+            "description": "在我附近字段的文本"
+        },
+        "customText": "自定义",
+        "@customText": {
+            "description": "自定义字段的文本"
+        },
+        "searchRadiusText": "搜索半径",
+        "@searchRadiusText": {
+            "description": "搜索半径字段的文本"
+        },
+        "applyFiltersText": "应用筛选",
+        "@applyFiltersText": {
+            "description": "应用筛选按钮的文本"
         }
 }

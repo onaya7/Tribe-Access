@@ -7,9 +7,7 @@ import 'package:tribe/features/home/data/models/event_model.dart';
 import 'package:tribe/features/radar/domain/repositories/radar_repository.dart';
 
 class GetEventByIdParams extends Equatable {
-  const GetEventByIdParams({
-    required this.id,
-  });
+  const GetEventByIdParams({required this.id});
   final String id;
 
   @override
@@ -18,15 +16,11 @@ class GetEventByIdParams extends Equatable {
 
 @lazySingleton
 class GetEventByIdUsecase extends UseCase<Event, GetEventByIdParams> {
-  GetEventByIdUsecase({
-    required this.repository,
-  });
+  GetEventByIdUsecase({required this.repository});
   final RadarRepository repository;
 
   @override
   Future<Either<Failure, Event>> call(GetEventByIdParams params) {
-    return repository.getEventById(
-      id: params.id,
-    );
+    return repository.getEventById(id: params.id);
   }
 }

@@ -5,8 +5,8 @@ class CustomPageTransformer extends StatelessWidget {
     required this.pageController,
     required this.children,
     required this.onPageChanged,
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
   final PageController pageController;
   final List<Widget> children;
   final void Function(int) onPageChanged;

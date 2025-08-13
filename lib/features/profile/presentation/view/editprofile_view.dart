@@ -20,9 +20,8 @@ import 'package:tribe/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:tribe/features/profile/presentation/widget/profilebtn.dart';
 import 'package:tribe/gen/assets.gen.dart';
 import 'package:tribe/l10n/l10n.dart';
+import 'package:tribe/utils/logger.dart';
 import 'package:tribe/utils/validators.dart';
-
-import '../../../../utils/logger.dart';
 
 class EditProfileView extends StatefulWidget {
   const EditProfileView({super.key});
@@ -88,17 +87,11 @@ class _EditProfileViewState extends State<EditProfileView> {
   }
 
   void _updateUserPhoto() {
-    context.read<ProfileBloc>().add(
-          ProfileEvent.updateUserPhoto(
-            photoUrl: _imageUrl,
-          ),
-        );
+    context.read<ProfileBloc>().add(ProfileEvent.updateUserPhoto(photoUrl: _imageUrl));
   }
 
   void _removeUserPhoto() {
-    context.read<ProfileBloc>().add(
-          const ProfileEvent.deletePhoto(),
-        );
+    context.read<ProfileBloc>().add(const ProfileEvent.deletePhoto());
   }
 
   @override
@@ -154,7 +147,8 @@ class _EditProfileViewState extends State<EditProfileView> {
                     children: [
                       CustomCircularAvatar(
                         imageUrl: state.user.picture ?? '',
-                        isLoading: state.status == ProfileStatus.updateUserPhotoLoading ||
+                        isLoading:
+                            state.status == ProfileStatus.updateUserPhotoLoading ||
                             state.status == ProfileStatus.deletePhotoLoading,
                       ),
                       AppSizes.w(26),
@@ -163,41 +157,35 @@ class _EditProfileViewState extends State<EditProfileView> {
                           children: [
                             AnimatedSwitcher(
                               duration: const Duration(milliseconds: 300),
-                              child: state.user.picture != null
-                                  ? Column(
-                                      children: [
-                                        ProfileBtn(
-                                          title: l10n.removephoto,
-                                          onTap: () => _removeUserPhoto(),
-                                        ),
-                                        AppSizes.h(10),
-                                        ProfileBtn(
-                                          title: l10n.changephoto,
-                                          onTap: () => CustomImagePicker().showOptions(
-                                            context,
-                                            (File pickedImage) {
+                              child:
+                                  state.user.picture != null
+                                      ? Column(
+                                        children: [
+                                          ProfileBtn(title: l10n.removephoto, onTap: _removeUserPhoto),
+                                          AppSizes.h(10),
+                                          ProfileBtn(
+                                            title: l10n.changephoto,
+                                            onTap:
+                                                () => CustomImagePicker().showOptions(context, (File pickedImage) {
+                                                  setState(() {
+                                                    _imageUrl = pickedImage;
+                                                  });
+                                                  _updateUserPhoto();
+                                                }),
+                                          ),
+                                        ],
+                                      )
+                                      : ProfileBtn(
+                                        title: l10n.uploadaphoto,
+                                        onTap:
+                                            () => CustomImagePicker().showOptions(context, (File pickedImage) {
                                               setState(() {
                                                 _imageUrl = pickedImage;
+                                                logger.i(pickedImage);
                                               });
                                               _updateUserPhoto();
-                                            },
-                                          ),
-                                        ),
-                                      ],
-                                    )
-                                  : ProfileBtn(
-                                      title: l10n.uploadaphoto,
-                                      onTap: () => CustomImagePicker().showOptions(
-                                        context,
-                                        (File pickedImage) {
-                                          setState(() {
-                                            _imageUrl = pickedImage;
-                                            logger.i(pickedImage);
-                                          });
-                                          _updateUserPhoto();
-                                        },
+                                            }),
                                       ),
-                                    ),
                             ),
                           ],
                         ),
@@ -206,126 +194,109 @@ class _EditProfileViewState extends State<EditProfileView> {
                   ),
                   AppSizes.h(40),
                   Form(
-                      key: _formKey,
-                      child: Column(
-                        children: [
-                          CustomInputFieldLabel(
-                            label: l10n.fullName,
-                          ),
-                          AppSizes.h(10),
-                          CustomInputField(
-                            controller: _fullNameController,
-                            currentFocus: _fullNameFocusNode,
-                            hintText: l10n.fullName,
-                            validator: (value) => Validators.validateField(
-                              l10n.fullName,
-                              value,
-                            ),
-                            onChanged: (p0) => checkValidity(),
-                          ),
-                          AppSizes.h(20),
-                          CustomInputFieldLabel(
-                            label: l10n.bio,
-                          ),
-                          AppSizes.h(10),
-                          CustomInputField(
-                            controller: _bioController,
-                            currentFocus: _bioFocusNode,
-                            inputFormatters: [
-                              LengthLimitingTextInputFormatter(250),
-                            ],
-                            hintText: l10n.bio,
-                            validator: (value) => Validators.validateField(
-                              l10n.bio,
-                              value,
-                            ),
-                            onChanged: (p0) => checkValidity(),
-                            maxlines: 3,
-                          ),
-                          AppSizes.h(20),
-                          CustomInputFieldLabel(
-                            label: l10n.birthday,
-                          ),
-                          AppSizes.h(10),
-                          GestureDetector(
-                            onTap: () async {
-                              final date = await UiHelpers.datePicker(context);
-                              if (date != null) {
-                                final formattedDate = DateFormat('MM/dd/yyyy').format(date);
-                                _birthdayController.text = formattedDate;
-                                checkValidity();
-                              } else {}
-                            },
-                            child: CustomInputField(
-                              prefixIconPath: Assets.icons.calendar.path,
-                              enabled: false,
-                              hintText: '10/10/1990',
-                              controller: _birthdayController,
-                              currentFocus: _birthdayFocusNode,
-                              keyboardType: TextInputType.datetime,
-                              validator: (value) => Validators.validateField(
-                                l10n.birthday,
-                                value,
-                              ),
-                              onChanged: (p0) => checkValidity(),
-                            ),
-                          ),
-                          AppSizes.h(20),
-                          CustomInputFieldLabel(
-                            label: l10n.email,
-                            content: l10n.change,
-                            onTap: () => UiHelpers.navigateToPage(context, RoutesName.updateEmailRoute),
-                          ),
-                          AppSizes.h(10),
-                          CustomInputField(
-                            controller: _emailController,
-                            currentFocus: _emailFocusNode,
+                    key: _formKey,
+                    child: Column(
+                      children: [
+                        CustomInputFieldLabel(label: l10n.fullName),
+                        AppSizes.h(10),
+                        CustomInputField(
+                          controller: _fullNameController,
+                          currentFocus: _fullNameFocusNode,
+                          hintText: l10n.fullName,
+                          validator: (value) => Validators.validateField(l10n.fullName, value),
+                          onChanged: (p0) => checkValidity(),
+                        ),
+                        AppSizes.h(20),
+                        CustomInputFieldLabel(label: l10n.bio),
+                        AppSizes.h(10),
+                        CustomInputField(
+                          controller: _bioController,
+                          currentFocus: _bioFocusNode,
+                          inputFormatters: [LengthLimitingTextInputFormatter(250)],
+                          hintText: l10n.bio,
+                          validator: (value) => Validators.validateField(l10n.bio, value),
+                          onChanged: (p0) => checkValidity(),
+                          maxlines: 3,
+                        ),
+                        AppSizes.h(20),
+                        CustomInputFieldLabel(label: l10n.birthday),
+                        AppSizes.h(10),
+                        GestureDetector(
+                          onTap: () async {
+                            final date = await UiHelpers.datePicker(context);
+                            if (date != null) {
+                              final formattedDate = DateFormat('MM/dd/yyyy').format(date);
+                              _birthdayController.text = formattedDate;
+                              checkValidity();
+                            } else {}
+                          },
+                          child: CustomInputField(
+                            prefixIconPath: Assets.icons.calendar.path,
                             enabled: false,
-                            hintText: l10n.email,
-                            validator: (value) => Validators.validateEmail(value),
+                            hintText: '10/10/1990',
+                            controller: _birthdayController,
+                            currentFocus: _birthdayFocusNode,
+                            keyboardType: TextInputType.datetime,
+                            validator: (value) => Validators.validateField(l10n.birthday, value),
                             onChanged: (p0) => checkValidity(),
                           ),
-                          AppSizes.h(20),
-                          CustomInputFieldLabel(
-                            label: l10n.phoneNumberHint,
-                            content: l10n.change,
-                            onTap: () => UiHelpers.navigateToPage(
-                              context,
-                              RoutesName.updatePhoneRoute,
-                            ),
-                          ),
-                          AppSizes.h(10),
-                          CustomInputField(
-                            controller: _phoneController,
-                            currentFocus: _phoneFocusNode,
-                            enabled: false,
-                            hintText: l10n.phoneNumberHint,
-                            validator: (value) => Validators.validateField(
-                              l10n.phoneNumberHint,
-                              value,
-                            ),
-                            onChanged: (p0) => checkValidity(),
-                          ),
-                        ],
-                      )),
+                        ),
+                        AppSizes.h(20),
+                        CustomInputFieldLabel(
+                          label: l10n.email,
+                          content: l10n.change,
+                          onTap: () => UiHelpers.navigateToPage(context, RoutesName.updateEmailRoute),
+                        ),
+                        AppSizes.h(10),
+                        CustomInputField(
+                          controller: _emailController,
+                          currentFocus: _emailFocusNode,
+                          enabled: false,
+                          hintText: l10n.email,
+                          validator: Validators.validateEmail,
+                          onChanged: (p0) => checkValidity(),
+                        ),
+                        AppSizes.h(20),
+                        CustomInputFieldLabel(
+                          label: l10n.phoneNumberHint,
+                          content: l10n.change,
+                          onTap: () => UiHelpers.navigateToPage(context, RoutesName.updatePhoneRoute),
+                        ),
+                        AppSizes.h(10),
+                        CustomInputField(
+                          controller: _phoneController,
+                          currentFocus: _phoneFocusNode,
+                          enabled: false,
+                          hintText: l10n.phoneNumberHint,
+                          validator: (value) => Validators.validateField(l10n.phoneNumberHint, value),
+                          onChanged: (p0) => checkValidity(),
+                        ),
+                      ],
+                    ),
+                  ),
                   AppSizes.h(40),
                   SizedBox(
                     width: double.infinity,
                     child: CustomButton(
                       text: l10n.savechanges,
-                      textColor: _isFormValid
-                          ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
-                          : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white),
-                      backgroundColor: _isFormValid
-                          ? (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white)
-                          : (Theme.of(context).brightness == Brightness.light ? AppColor.white : Colors.transparent),
-                      borderColor: _isFormValid
-                          ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
-                          : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.grey100),
-                      onPressed: _isFormValid ? () => onPressed() : null,
+                      textColor:
+                          _isFormValid
+                              ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
+                              : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white),
+                      backgroundColor:
+                          _isFormValid
+                              ? (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white)
+                              : (Theme.of(context).brightness == Brightness.light
+                                  ? AppColor.white
+                                  : Colors.transparent),
+                      borderColor:
+                          _isFormValid
+                              ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
+                              : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.grey100),
+                      onPressed: _isFormValid ? onPressed : null,
                       isLoading: state.status == ProfileStatus.updateUserLoading,
                     ),
-                  )
+                  ),
                 ],
               ),
             ),
@@ -337,7 +308,8 @@ class _EditProfileViewState extends State<EditProfileView> {
 
   void checkValidity() {
     setState(() {
-      _isFormValid = _fullNameController.text.isNotEmpty &&
+      _isFormValid =
+          _fullNameController.text.isNotEmpty &&
           _emailController.text.isNotEmpty &&
           _phoneController.text.isNotEmpty &&
           _birthdayController.text.isNotEmpty &&
@@ -347,11 +319,11 @@ class _EditProfileViewState extends State<EditProfileView> {
 
   void onPressed() {
     context.read<ProfileBloc>().add(
-          ProfileEvent.updateUser(
-            name: _fullNameController.text,
-            bio: _bioController.text,
-            dateOfBirth: _birthdayController.text,
-          ),
-        );
+      ProfileEvent.updateUser(
+        name: _fullNameController.text,
+        bio: _bioController.text,
+        dateOfBirth: _birthdayController.text,
+      ),
+    );
   }
 }

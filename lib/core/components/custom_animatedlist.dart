@@ -5,8 +5,8 @@ class CustomAnimatedListItem extends StatelessWidget {
   const CustomAnimatedListItem({
     required this.position,
     required this.child,
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
   final int position;
   final Widget child;
 

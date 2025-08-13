@@ -27,45 +27,37 @@ class RadarImageWrapper extends StatelessWidget {
   Widget build(BuildContext context) {
     return CachedNetworkImage(
       imageUrl: imageUrl,
-      imageBuilder: (context, imageProvider) => Container(
-          width: width,
-          height: height,
-          decoration: BoxDecoration(
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(10),
-              bottomLeft: Radius.circular(10),
+      imageBuilder:
+          (context, imageProvider) => Container(
+            width: width,
+            height: height,
+            decoration: BoxDecoration(
+              borderRadius: const BorderRadius.only(topLeft: Radius.circular(10), bottomLeft: Radius.circular(10)),
+              image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
             ),
-            image: DecorationImage(
-              image: imageProvider,
-              fit: BoxFit.cover,
-            ),
-          )),
-      placeholder: (context, url) => Shimmer.fromColors(
-        baseColor: Colors.black45,
-        highlightColor: Colors.black12,
-        child: Container(
-          width: width,
-          height: height,
-          decoration: BoxDecoration(
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(10),
-              bottomLeft: Radius.circular(10),
-            ),
-            color: backgroundColor,
           ),
-        ),
-      ),
-      errorWidget: (context, url, error) => Container(
-        width: width,
-        height: height,
-        decoration: BoxDecoration(
-          borderRadius: const BorderRadius.only(
-            topLeft: Radius.circular(10),
-            bottomLeft: Radius.circular(10),
+      placeholder:
+          (context, url) => Shimmer.fromColors(
+            baseColor: Colors.black45,
+            highlightColor: Colors.black12,
+            child: Container(
+              width: width,
+              height: height,
+              decoration: BoxDecoration(
+                borderRadius: const BorderRadius.only(topLeft: Radius.circular(10), bottomLeft: Radius.circular(10)),
+                color: backgroundColor,
+              ),
+            ),
           ),
-          color: AppColor.gray10,
-        ),
-      ),
+      errorWidget:
+          (context, url, error) => Container(
+            width: width,
+            height: height,
+            decoration: BoxDecoration(
+              borderRadius: const BorderRadius.only(topLeft: Radius.circular(10), bottomLeft: Radius.circular(10)),
+              color: AppColor.gray10,
+            ),
+          ),
     );
   }
 }

@@ -3,13 +3,7 @@ import 'package:tribe/core/components/custom_ripple.dart';
 import 'package:tribe/core/constants/app_size.dart';
 
 class Profiletile extends StatelessWidget {
-  const Profiletile({
-    required this.leadingIcon,
-    required this.title,
-    this.removeSuffix = false,
-    this.onTap,
-    super.key,
-  });
+  const Profiletile({required this.leadingIcon, required this.title, this.removeSuffix = false, this.onTap, super.key});
   final IconData leadingIcon;
   final String title;
   final void Function()? onTap;
@@ -27,10 +21,7 @@ class Profiletile extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(
-                  leadingIcon,
-                  size: 16,
-                ),
+                Icon(leadingIcon, size: 16),
                 AppSizes.w(8),
                 Text(
                   title,
@@ -39,11 +30,7 @@ class Profiletile extends StatelessWidget {
               ],
             ),
             const Spacer(),
-            if (removeSuffix == false)
-              const Icon(
-                Icons.arrow_forward_ios,
-                size: 16,
-              ),
+            if (removeSuffix == false) const Icon(Icons.arrow_forward_ios, size: 16),
           ],
         ),
       ),

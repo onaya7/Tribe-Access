@@ -75,27 +75,23 @@ class _OrderTicketState extends State<OrderTicket> {
               Column(
                 children: [
                   GestureDetector(
-                    onTap: widget.isDecrementLoading
-                        ? null
-                        : () {
-                            if (_quantity > 0) {
-                              setState(() {
-                                _quantity--;
-                              });
-                              widget.onDecrement(
-                                {widget.ticketId: _quantity},
-                              );
-                            }
-                          },
+                    onTap:
+                        widget.isDecrementLoading
+                            ? null
+                            : () {
+                              if (_quantity > 0) {
+                                setState(() {
+                                  _quantity--;
+                                });
+                                widget.onDecrement({widget.ticketId: _quantity});
+                              }
+                            },
                     child: Container(
                       height: 30,
                       width: 30,
                       decoration: const BoxDecoration(color: AppColor.white, shape: BoxShape.circle),
                       alignment: Alignment.center,
-                      child: SvgPicture.asset(
-                        Assets.icons.minus.path,
-                        fit: BoxFit.cover,
-                      ),
+                      child: SvgPicture.asset(Assets.icons.minus.path, fit: BoxFit.cover),
                     ),
                   ),
                 ],
@@ -109,25 +105,25 @@ class _OrderTicketState extends State<OrderTicket> {
               Column(
                 children: [
                   GestureDetector(
-                    onTap: widget.isIncrementLoading
-                        ? null
-                        : () {
-                            if (_quantity < widget.ticketLimit) {
-                              setState(() {
-                                _quantity++;
-                              });
-                              widget.onIncrement(
-                                {widget.ticketId: _quantity},
-                              );
-                            } else {
-                              UiHelpers.showToast(context, 'error', 'You have reached the maximum limit of tickets');
-                            }
-                          },
+                    onTap:
+                        widget.isIncrementLoading
+                            ? null
+                            : () {
+                              if (_quantity < widget.ticketLimit) {
+                                setState(() {
+                                  _quantity++;
+                                });
+                                widget.onIncrement({widget.ticketId: _quantity});
+                              } else {
+                                UiHelpers.showToast(context, 'error', 'You have reached the maximum limit of tickets');
+                              }
+                            },
                     child: Container(
                       height: 30,
                       width: 30,
                       decoration: BoxDecoration(
-                        color: (_quantity < widget.ticketLimit) ? AppColor.white : AppColor.white.withOpacity(0.5),
+                        color:
+                            (_quantity < widget.ticketLimit) ? AppColor.white : AppColor.white.withValues(alpha: 0.5),
                         shape: BoxShape.circle,
                       ),
                       alignment: Alignment.center,
@@ -135,12 +131,12 @@ class _OrderTicketState extends State<OrderTicket> {
                         Assets.icons.plus.path,
                         fit: BoxFit.cover,
                         colorFilter: ColorFilter.mode(
-                          (_quantity < widget.ticketLimit) ? AppColor.black : AppColor.black.withOpacity(0.5),
+                          (_quantity < widget.ticketLimit) ? AppColor.black : AppColor.black.withValues(alpha: 0.5),
                           BlendMode.srcIn,
                         ),
                       ),
                     ),
-                  )
+                  ),
                 ],
               ),
             ],

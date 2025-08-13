@@ -55,10 +55,7 @@ class _HnotificationsViewState extends State<HnotificationsView> {
         listener: (context, state) {},
         builder: (context, state) {
           if (state.status == HomeStatus.getNotificationsLoading) {
-            return const CustomLoading(
-              title: '',
-              subtitile: '',
-            );
+            return const CustomLoading(title: '', subtitile: '');
           } else if (state.status == HomeStatus.getNotificationsError) {
             if (state.errorMessage.startsWith('Please')) {
               return CustomInternetError(
@@ -79,26 +76,18 @@ class _HnotificationsViewState extends State<HnotificationsView> {
             child: Column(
               children: [
                 if (state.notifications?.notifications?.isEmpty ?? true)
-                  Expanded(
-                    child: CustomEmptyState(
-                      icon: Icons.notifications,
-                      title: l10n.noNotificationsYet,
-                    ),
-                  )
+                  Expanded(child: CustomEmptyState(icon: Icons.notifications, title: l10n.noNotificationsYet))
                 else
                   Expanded(
                     child: CustomRefreshIndicator(
                       onRefresh: () async {
                         getNotifications(context);
                         await context.read<HomeBloc>().stream.firstWhere(
-                              (HomeState state) => state.status == HomeStatus.getNotificationsSuccess,
-                            );
+                          (HomeState state) => state.status == HomeStatus.getNotificationsSuccess,
+                        );
                       },
                       child: ListView.separated(
-                        separatorBuilder: (context, index) => const CustomDivider(
-                          height: 0,
-                          thickness: 1.5,
-                        ),
+                        separatorBuilder: (context, index) => const CustomDivider(height: 0, thickness: 1.5),
                         physics: const AlwaysScrollableScrollPhysics(),
                         controller: _scrollController,
                         itemCount: state.notifications?.notifications?.length ?? 0,
@@ -117,14 +106,17 @@ class _HnotificationsViewState extends State<HnotificationsView> {
                                   Text(
                                     data?.title ?? '',
                                     style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                          overflow: TextOverflow.ellipsis,
-                                          fontWeight: FontWeight.w600,
-                                        ),
+                                      overflow: TextOverflow.ellipsis,
+                                      fontWeight: FontWeight.w600,
+                                    ),
                                   ),
                                   Text(
                                     UiHelpers.getTimeAgo(data?.createdAt ?? DateTime.now(), locale: l10n.localeName),
                                     style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                        overflow: TextOverflow.ellipsis, fontWeight: FontWeight.w400, fontSize: 12),
+                                      overflow: TextOverflow.ellipsis,
+                                      fontWeight: FontWeight.w400,
+                                      fontSize: 12,
+                                    ),
                                   ),
                                 ],
                               ),
@@ -141,16 +133,13 @@ class _HnotificationsViewState extends State<HnotificationsView> {
                       if (state.status == HomeStatus.getMoreNotificationsLoading) {
                         return const Padding(
                           padding: EdgeInsets.all(8),
-                          child: SpinKitThreeBounce(
-                            color: AppColor.white,
-                            size: 20,
-                          ),
+                          child: SpinKitThreeBounce(color: AppColor.white, size: 20),
                         );
                       }
                       return const SizedBox.shrink();
                     },
                   ),
-                )
+                ),
               ],
             ),
           );
@@ -191,7 +180,7 @@ class _HnotificationsViewState extends State<HnotificationsView> {
       'screen': 'event-details',
       'parameters': {'eventId': '67781b720eeab181686b1ca8', 'userId': '67890'},
       'action': 'view_event',
-      'extras': {'priority': 'high'}
+      'extras': {'priority': 'high'},
     };
 
     LocalNotificationServices.showSimpleNotification(

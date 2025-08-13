@@ -4,17 +4,14 @@ part 'event_model.freezed.dart';
 part 'event_model.g.dart';
 
 @freezed
-class EventModel with _$EventModel {
-  const factory EventModel({
-    DateTime? date,
-    List<Events>? events,
-  }) = _EventModel;
+abstract class EventModel with _$EventModel {
+  const factory EventModel({DateTime? date, List<Events>? events}) = _EventModel;
 
   factory EventModel.fromJson(Map<String, dynamic> json) => _$EventModelFromJson(json);
 }
 
 @freezed
-class Events with _$Events {
+abstract class Events with _$Events {
   const factory Events({
     String? imgUrl,
     String? title,

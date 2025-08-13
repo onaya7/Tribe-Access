@@ -1,4 +1,4 @@
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:hive_ce/hive.dart';
 import 'package:injectable/injectable.dart';
 import 'package:tribe/utils/logger.dart';
 
@@ -11,9 +11,7 @@ abstract class AuthLocalDataSource {
 
 @LazySingleton(as: AuthLocalDataSource)
 class AuthLocalDataSourceImpl implements AuthLocalDataSource {
-  AuthLocalDataSourceImpl(
-    this.box,
-  );
+  AuthLocalDataSourceImpl(this.box);
   final Box<dynamic> box;
   final String _email = 'email';
   final String _password = 'password';

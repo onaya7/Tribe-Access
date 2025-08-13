@@ -24,7 +24,7 @@ class CustomRipple extends StatelessWidget {
       borderRadius: BorderRadius.circular(borderRadius),
       child: InkWell(
         onTap: onTap,
-        splashColor: Colors.grey.withOpacity(0.3),
+        splashColor: Colors.grey.withValues(alpha: 0.3),
         borderRadius: BorderRadius.circular(borderRadius),
         child: child,
       ),

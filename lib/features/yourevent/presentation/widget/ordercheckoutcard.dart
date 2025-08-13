@@ -39,12 +39,7 @@ class OrderCheckoutCard extends StatelessWidget {
               Positioned.fill(
                 child: Container(
                   decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(10)),
-                  child: const Center(
-                    child: SpinKitFadingCircle(
-                      color: AppColor.white,
-                      size: 20,
-                    ),
-                  ),
+                  child: const Center(child: SpinKitFadingCircle(color: AppColor.white, size: 20)),
                 ),
               ),
             Column(
@@ -65,28 +60,18 @@ class OrderCheckoutCard extends StatelessWidget {
                       children: [
                         Text(
                           '$ticketType - #$ticketQuantity',
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium
-                              ?.copyWith(fontSize: 12, fontWeight: FontWeight.w600),
+                          style: Theme.of(
+                            context,
+                          ).textTheme.bodyMedium?.copyWith(fontSize: 12, fontWeight: FontWeight.w600),
                         ),
                         Text(
                           '$ticketPrice',
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium
-                              ?.copyWith(fontSize: 12, fontWeight: FontWeight.w600),
+                          style: Theme.of(
+                            context,
+                          ).textTheme.bodyMedium?.copyWith(fontSize: 12, fontWeight: FontWeight.w600),
                         ),
                       ],
-                    )
-                        .animate()
-                        .flipH(
-                          delay: 100.ms,
-                          duration: 500.ms,
-                        )
-                        .then(
-                          delay: 500.ms,
-                        );
+                    ).animate().flipH(delay: 100.ms, duration: 500.ms).then(delay: 500.ms);
                   },
                 ),
                 Row(
@@ -94,13 +79,15 @@ class OrderCheckoutCard extends StatelessWidget {
                   children: [
                     Text(
                       l10n.subTotal,
-                      style:
-                          Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodyMedium?.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
                     ),
                     Text(
                       '${subtotal?.toCurrency()}',
-                      style:
-                          Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodyMedium?.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
                     ),
                   ],
                 ),
@@ -110,13 +97,15 @@ class OrderCheckoutCard extends StatelessWidget {
                   children: [
                     Text(
                       l10n.fees,
-                      style:
-                          Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodyMedium?.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
                     ),
                     Text(
                       '${fees?.toCurrency()}',
-                      style:
-                          Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodyMedium?.copyWith(fontSize: 12, fontWeight: FontWeight.w400),
                     ),
                   ],
                 ),
@@ -126,13 +115,15 @@ class OrderCheckoutCard extends StatelessWidget {
                   children: [
                     Text(
                       l10n.total,
-                      style:
-                          Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 14, fontWeight: FontWeight.w600),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodyMedium?.copyWith(fontSize: 14, fontWeight: FontWeight.w600),
                     ),
                     Text(
                       '${total?.toCurrency()}',
-                      style:
-                          Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 14, fontWeight: FontWeight.w600),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodyMedium?.copyWith(fontSize: 14, fontWeight: FontWeight.w600),
                     ),
                   ],
                 ),

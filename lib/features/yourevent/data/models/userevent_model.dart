@@ -51,10 +51,7 @@ class UserEvent with _$UserEvent {
 
 @freezed
 class Date with _$Date {
-  const factory Date({
-    @JsonKey(name: 'start') DateTime? start,
-    @JsonKey(name: 'end') DateTime? end,
-  }) = _Date;
+  const factory Date({@JsonKey(name: 'start') DateTime? start, @JsonKey(name: 'end') DateTime? end}) = _Date;
 
   factory Date.fromJson(Map<String, dynamic> json) => _$DateFromJson(json);
 }

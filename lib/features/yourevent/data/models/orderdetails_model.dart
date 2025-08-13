@@ -5,10 +5,8 @@ part 'orderdetails_model.g.dart';
 
 @freezed
 class OrderDetails with _$OrderDetails {
-  const factory OrderDetails({
-    @JsonKey(name: 'event') Event? event,
-    @JsonKey(name: 'order') Order? order,
-  }) = _OrderDetails;
+  const factory OrderDetails({@JsonKey(name: 'event') Event? event, @JsonKey(name: 'order') Order? order}) =
+      _OrderDetails;
 
   factory OrderDetails.fromJson(Map<String, dynamic> json) => _$OrderDetailsFromJson(json);
 }
@@ -39,10 +37,7 @@ class Address with _$Address {
 
 @freezed
 class TimeDate with _$TimeDate {
-  const factory TimeDate({
-    @JsonKey(name: 'start') DateTime? start,
-    @JsonKey(name: 'end') DateTime? end,
-  }) = _TimeDate;
+  const factory TimeDate({@JsonKey(name: 'start') DateTime? start, @JsonKey(name: 'end') DateTime? end}) = _TimeDate;
 
   factory TimeDate.fromJson(Map<String, dynamic> json) => _$TimeDateFromJson(json);
 }

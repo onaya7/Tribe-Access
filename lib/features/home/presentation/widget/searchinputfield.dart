@@ -64,34 +64,34 @@ class SearchInputField extends StatelessWidget {
         hintText: hintText,
         hintStyle: const TextStyle(color: Colors.white, fontSize: 14),
         contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-        prefixIcon: prefixIconPath != null
-            ? Container(
-                width: 16,
-                height: 16,
-                alignment: Alignment.center,
-                margin: const EdgeInsets.fromLTRB(10, 10, 0, 10),
-                child: SvgPicture.asset(
-                  prefixIconPath!,
+        prefixIcon:
+            prefixIconPath != null
+                ? Container(
                   width: 16,
                   height: 16,
-                  colorFilter: ColorFilter.mode(
-                    Theme.of(context).inputDecorationTheme.labelStyle?.color ?? Colors.black,
-                    BlendMode.srcIn,
+                  alignment: Alignment.center,
+                  margin: const EdgeInsets.fromLTRB(10, 10, 0, 10),
+                  child: SvgPicture.asset(
+                    prefixIconPath!,
+                    width: 16,
+                    height: 16,
+                    colorFilter: ColorFilter.mode(
+                      Theme.of(context).inputDecorationTheme.labelStyle?.color ?? Colors.black,
+                      BlendMode.srcIn,
+                    ),
+                    fit: BoxFit.cover,
                   ),
-                  fit: BoxFit.cover,
-                ),
-              )
-            : null,
-        suffixIcon: isPasswordField
-            ? GestureDetector(
-                onTap: onSuffixIconTap,
-                child: Icon(
-                  obscureText ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-                ),
-              )
-            : null,
+                )
+                : null,
+        suffixIcon:
+            isPasswordField
+                ? GestureDetector(
+                  onTap: onSuffixIconTap,
+                  child: Icon(obscureText ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+                )
+                : null,
         enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: AppColor.gray10.withOpacity(0.5), width: 1.5),
+          borderSide: BorderSide(color: AppColor.gray10.withValues(alpha: 0.5), width: 1.5),
           borderRadius: BorderRadius.circular(100),
         ),
         focusedBorder: OutlineInputBorder(
@@ -99,7 +99,7 @@ class SearchInputField extends StatelessWidget {
           borderRadius: BorderRadius.circular(100),
         ),
         disabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: AppColor.gray10.withOpacity(0.5), width: 1.5),
+          borderSide: BorderSide(color: AppColor.gray10.withValues(alpha: 0.5), width: 1.5),
           borderRadius: BorderRadius.circular(100),
         ),
       ),

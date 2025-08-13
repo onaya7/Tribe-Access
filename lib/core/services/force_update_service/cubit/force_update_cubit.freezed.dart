@@ -12,7 +12,8 @@ part of 'force_update_cubit.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 /// @nodoc
 mixin _$ForceUpdateState {
@@ -21,52 +22,47 @@ mixin _$ForceUpdateState {
     required TResult Function() initial,
     required TResult Function() recommended,
     required TResult Function() required,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? recommended,
     TResult? Function()? required,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? recommended,
     TResult Function()? required,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(InitialForceUpdate value) initial,
     required TResult Function(RecommendedForceUpdate value) recommended,
     required TResult Function(RequiredForceUpdate value) required,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(InitialForceUpdate value)? initial,
     TResult? Function(RecommendedForceUpdate value)? recommended,
     TResult? Function(RequiredForceUpdate value)? required,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(InitialForceUpdate value)? initial,
     TResult Function(RecommendedForceUpdate value)? recommended,
     TResult Function(RequiredForceUpdate value)? required,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $ForceUpdateStateCopyWith<$Res> {
   factory $ForceUpdateStateCopyWith(
-          ForceUpdateState value, $Res Function(ForceUpdateState) then) =
-      _$ForceUpdateStateCopyWithImpl<$Res, ForceUpdateState>;
+    ForceUpdateState value,
+    $Res Function(ForceUpdateState) then,
+  ) = _$ForceUpdateStateCopyWithImpl<$Res, ForceUpdateState>;
 }
 
 /// @nodoc
@@ -85,18 +81,20 @@ class _$ForceUpdateStateCopyWithImpl<$Res, $Val extends ForceUpdateState>
 
 /// @nodoc
 abstract class _$$InitialForceUpdateImplCopyWith<$Res> {
-  factory _$$InitialForceUpdateImplCopyWith(_$InitialForceUpdateImpl value,
-          $Res Function(_$InitialForceUpdateImpl) then) =
-      __$$InitialForceUpdateImplCopyWithImpl<$Res>;
+  factory _$$InitialForceUpdateImplCopyWith(
+    _$InitialForceUpdateImpl value,
+    $Res Function(_$InitialForceUpdateImpl) then,
+  ) = __$$InitialForceUpdateImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
 class __$$InitialForceUpdateImplCopyWithImpl<$Res>
     extends _$ForceUpdateStateCopyWithImpl<$Res, _$InitialForceUpdateImpl>
     implements _$$InitialForceUpdateImplCopyWith<$Res> {
-  __$$InitialForceUpdateImplCopyWithImpl(_$InitialForceUpdateImpl _value,
-      $Res Function(_$InitialForceUpdateImpl) _then)
-      : super(_value, _then);
+  __$$InitialForceUpdateImplCopyWithImpl(
+    _$InitialForceUpdateImpl _value,
+    $Res Function(_$InitialForceUpdateImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of ForceUpdateState
   /// with the given fields replaced by the non-null parameter values.
@@ -104,20 +102,12 @@ class __$$InitialForceUpdateImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$InitialForceUpdateImpl
-    with DiagnosticableTreeMixin
-    implements InitialForceUpdate {
+class _$InitialForceUpdateImpl implements InitialForceUpdate {
   const _$InitialForceUpdateImpl();
 
   @override
-  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
+  String toString() {
     return 'ForceUpdateState.initial()';
-  }
-
-  @override
-  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty('type', 'ForceUpdateState.initial'));
   }
 
   @override
@@ -205,9 +195,9 @@ abstract class InitialForceUpdate implements ForceUpdateState {
 /// @nodoc
 abstract class _$$RecommendedForceUpdateImplCopyWith<$Res> {
   factory _$$RecommendedForceUpdateImplCopyWith(
-          _$RecommendedForceUpdateImpl value,
-          $Res Function(_$RecommendedForceUpdateImpl) then) =
-      __$$RecommendedForceUpdateImplCopyWithImpl<$Res>;
+    _$RecommendedForceUpdateImpl value,
+    $Res Function(_$RecommendedForceUpdateImpl) then,
+  ) = __$$RecommendedForceUpdateImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
@@ -215,9 +205,9 @@ class __$$RecommendedForceUpdateImplCopyWithImpl<$Res>
     extends _$ForceUpdateStateCopyWithImpl<$Res, _$RecommendedForceUpdateImpl>
     implements _$$RecommendedForceUpdateImplCopyWith<$Res> {
   __$$RecommendedForceUpdateImplCopyWithImpl(
-      _$RecommendedForceUpdateImpl _value,
-      $Res Function(_$RecommendedForceUpdateImpl) _then)
-      : super(_value, _then);
+    _$RecommendedForceUpdateImpl _value,
+    $Res Function(_$RecommendedForceUpdateImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of ForceUpdateState
   /// with the given fields replaced by the non-null parameter values.
@@ -225,20 +215,12 @@ class __$$RecommendedForceUpdateImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$RecommendedForceUpdateImpl
-    with DiagnosticableTreeMixin
-    implements RecommendedForceUpdate {
+class _$RecommendedForceUpdateImpl implements RecommendedForceUpdate {
   const _$RecommendedForceUpdateImpl();
 
   @override
-  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
+  String toString() {
     return 'ForceUpdateState.recommended()';
-  }
-
-  @override
-  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty('type', 'ForceUpdateState.recommended'));
   }
 
   @override
@@ -326,18 +308,20 @@ abstract class RecommendedForceUpdate implements ForceUpdateState {
 
 /// @nodoc
 abstract class _$$RequiredForceUpdateImplCopyWith<$Res> {
-  factory _$$RequiredForceUpdateImplCopyWith(_$RequiredForceUpdateImpl value,
-          $Res Function(_$RequiredForceUpdateImpl) then) =
-      __$$RequiredForceUpdateImplCopyWithImpl<$Res>;
+  factory _$$RequiredForceUpdateImplCopyWith(
+    _$RequiredForceUpdateImpl value,
+    $Res Function(_$RequiredForceUpdateImpl) then,
+  ) = __$$RequiredForceUpdateImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
 class __$$RequiredForceUpdateImplCopyWithImpl<$Res>
     extends _$ForceUpdateStateCopyWithImpl<$Res, _$RequiredForceUpdateImpl>
     implements _$$RequiredForceUpdateImplCopyWith<$Res> {
-  __$$RequiredForceUpdateImplCopyWithImpl(_$RequiredForceUpdateImpl _value,
-      $Res Function(_$RequiredForceUpdateImpl) _then)
-      : super(_value, _then);
+  __$$RequiredForceUpdateImplCopyWithImpl(
+    _$RequiredForceUpdateImpl _value,
+    $Res Function(_$RequiredForceUpdateImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of ForceUpdateState
   /// with the given fields replaced by the non-null parameter values.
@@ -345,20 +329,12 @@ class __$$RequiredForceUpdateImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$RequiredForceUpdateImpl
-    with DiagnosticableTreeMixin
-    implements RequiredForceUpdate {
+class _$RequiredForceUpdateImpl implements RequiredForceUpdate {
   const _$RequiredForceUpdateImpl();
 
   @override
-  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
+  String toString() {
     return 'ForceUpdateState.required()';
-  }
-
-  @override
-  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty('type', 'ForceUpdateState.required'));
   }
 
   @override
