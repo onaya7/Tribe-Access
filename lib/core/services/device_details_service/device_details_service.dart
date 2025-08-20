@@ -11,13 +11,16 @@ class DeviceDetailsService {
   final DeviceInfoPlugin _deviceInfo = DeviceInfoPlugin();
 
   /// Fetches device, package, and notification token details
+  /// Optimized to run operations in parallel for better performance
   Future<DeviceDetailsModel> fetchDeviceDetails() async {
-    // Retrieve native info
-    final native = await _getNativeInfo();
-    // Retrieve package info
-    final pkg = await PackageInfo.fromPlatform();
-    // Retrieve FCM token
-    // final token = await FirebaseMessaging.instance.getToken();
+    // Run both operations in parallel instead of sequentially
+    final futures = await Future.wait([
+      _getNativeInfo(),
+      PackageInfo.fromPlatform(),
+    ]);
+    
+    final native = futures[0] as Map<String, dynamic>;
+    final pkg = futures[1] as PackageInfo;
 
     return DeviceDetailsModel(
       osVersion: native['osVersion'] as String,

@@ -45,18 +45,20 @@ class _HomeState extends State<Home> {
     _pageController = PageController();
     _scrollController = ScrollController();
     _scrollController.addListener(_scrollListener);
+    _initializeHomeScreenServices();
+  }
+
+  void _initializeHomeScreenServices() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      sl<DeepLinkService>().init();
+      sl<PushNotificationService>().init();
       context.read<HomeBloc>().add(const GetEventWithLimitEvent(page: '1', limit: '10'));
-      context.read<HomeBloc>().add(const GetNotificationCountEvent());
+      Future.delayed(const Duration(milliseconds: 500), () {
+        if (mounted) {
+          context.read<HomeBloc>().add(const GetNotificationCountEvent());
+        }
+      });
     });
-    sl<DeepLinkService>().init();
-    sl<PushNotificationService>().init();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<HomeBloc>().add(const GetEventWithLimitEvent(page: '1', limit: '10'));
-      context.read<HomeBloc>().add(const GetNotificationCountEvent());
-    });
-    sl<DeepLinkService>().init();
-    sl<PushNotificationService>().init();
   }
 
   @override

@@ -34,22 +34,22 @@ class FirebaseMessagingService {
   }
 
   // Get the device token for sending push notifications
+  // Optimized with better error handling and platform detection
   Future<String?> getToken() async {
-    final String? token;
     try {
+      String? token;
       if (Platform.isAndroid) {
         token = await _firebaseMessaging.getToken();
-        logger.i('FCM Token: $token');
-      } else {
+        logger.i('FCM Token retrieved successfully');
+      } else if (Platform.isIOS) {
         token = await _firebaseMessaging.getAPNSToken();
-
-        logger.i('APNS Token: $token');
+        logger.i('APNS Token retrieved successfully');
       }
       return token ?? '';
     } on Exception catch (e) {
       logger.e('Error getting token: $e');
+      return ''; // Return empty string instead of null to prevent null issues
     }
-    return '';
   }
 
   // Handle incoming messages

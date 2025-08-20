@@ -12,33 +12,36 @@ import 'package:tribe/core/services/firebase/messaging/firebasemessaging_service
 import 'package:tribe/core/services/force_update_service/tribe_remote_config_service.dart';
 import 'package:tribe/core/services/localnotification/localnotification_service.dart';
 import 'package:tribe/core/services/location/location_service.dart';
-import 'package:tribe/core/services/tracking/tracking_util.dart';
 import 'package:tribe/firebase_options.dart';
 import 'package:tribe/gen/assets.gen.dart';
 import 'package:tribe/hive_registrar.g.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
   await dotenv.load(fileName: Assets.aPrd);
-  Stripe.publishableKey = Env.stripePublishableKey;
-  Stripe.merchantIdentifier = Env.stripeMerchantIdentifier;
-  await Stripe.instance.applySettings();
-  await dotenv.load(fileName: Assets.aPrd);
-  Stripe.publishableKey = Env.stripePublishableKey;
-  Stripe.merchantIdentifier = Env.stripeMerchantIdentifier;
-  await Stripe.instance.applySettings();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   await Hive.initFlutter();
   Hive.registerAdapters();
   await Hive.openBox<dynamic>(Env.tribeDb);
   configureDependencies();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  await sl<FirebaseMessagingService>().init();
-  await sl<LocalNotificationServices>().init();
-  await sl<LocationService>().requestPermission();
-  await sl<TribeFirebaseRemoteConfig>().initialize();
-  await TrackingUtils.appOpen();
-  await sl<TribeFirebaseRemoteConfig>().initialize();
-  await TrackingUtils.appOpen();
+  Stripe.publishableKey = Env.stripePublishableKey;
+  Stripe.merchantIdentifier = Env.stripeMerchantIdentifier;
+  await Stripe.instance.applySettings();
   await bootstrap(() => const App());
+  _initializeBackgroundServices();
+}
+
+/// Initialize services that are not critical for app startup
+void _initializeBackgroundServices() {
+  Future.wait([
+    sl<FirebaseMessagingService>().init(),
+    sl<LocalNotificationServices>().init(),
+    sl<LocationService>().requestPermission(),
+    sl<TribeFirebaseRemoteConfig>().initialize(),
+  ]).catchError((dynamic error) {
+    debugPrint('Background service initialization error: $error');
+    return <void>[];
+  });
 }

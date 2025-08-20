@@ -46,7 +46,8 @@ class SplashView extends StatelessWidget {
                 if (isLoggedIn == true) {
                   UiHelpers.goToPage(context, RoutesPath.homeTab);
                 } else {
-                  await Future<void>.delayed(const Duration(seconds: 1)).then((_) {
+                  // Reduced delay for faster navigation
+                  await Future<void>.delayed(const Duration(milliseconds: 300)).then((_) {
                     UiHelpers.navigateToPageAndRemoveUntil(context, RoutesName.onboardingRoute);
                   });
                 }
@@ -55,7 +56,8 @@ class SplashView extends StatelessWidget {
                   UiHelpers.navigateToPageAndRemoveUntil(context, RoutesName.onboardingRoute);
                   UiHelpers.showToast(context, 'error', l10n.internetError);
                 } else {
-                  await Future<void>.delayed(const Duration(seconds: 1)).then((_) {
+                  // Reduced delay for faster error recovery
+                  await Future<void>.delayed(const Duration(milliseconds: 300)).then((_) {
                     UiHelpers.navigateToPageAndRemoveUntil(context, RoutesName.onboardingRoute);
                   });
                 }
