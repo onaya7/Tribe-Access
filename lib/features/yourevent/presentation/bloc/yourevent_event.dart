@@ -17,11 +17,14 @@ class YourEvent with _$YourEvent {
   const factory YourEvent.decrementTicket({required String eventId, required Map<String, int> ticketQuantities}) =
       DecrementTicket;
 
-  const factory YourEvent.purchaseTicketApple({required Map<String, int> ticketQuantities, required PaymentType type}) =
+  const factory YourEvent.purchaseTicketApple({required String eventid, required Map<String, int> ticketQuantities, required PaymentType type}) =
       PurchaseTicketApple;
 
-  const factory YourEvent.purchaseTicketCard({required Map<String, int> ticketQuantities, required PaymentType type}) =
+  const factory YourEvent.purchaseTicketCard({required String eventid, required Map<String, int> ticketQuantities, required PaymentType type}) =
       PurchaseTicketCard;
+
+  const factory YourEvent.purchaseTicketRsvp({required String eventid, required PaymentType type}) = 
+      PurchaseTicketRsvp;
 
   const factory YourEvent.getOrderDetails({required String paymentId}) = GetOrderDetails;
 

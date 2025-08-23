@@ -83,12 +83,17 @@ class YourEventRepositoryImpl implements YourEventRepository {
 
   @override
   Future<Either<Failure, PaymentModel>> purchaseTicket({
-    required Map<String, int> ticketQuantities,
     required PaymentType type,
+    String? eventId,
+    Map<String, int>? ticketQuantities,
   }) {
     return EitherSafeRunner()<PaymentModel>(
       safeCallback: () async {
-        final result = await datasource.purchaseTicket(ticketQuantities: ticketQuantities, type: type);
+        final result = await datasource.purchaseTicket(
+          eventId: eventId,
+          ticketQuantities: ticketQuantities,
+          type: type,
+        );
         return result;
       },
     );

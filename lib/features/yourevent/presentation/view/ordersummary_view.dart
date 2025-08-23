@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:tribe/config/navigators/routes_names.dart';
+import 'package:tribe/config/navigators/routes_path.dart';
 import 'package:tribe/core/components/custom_appbar.dart';
 import 'package:tribe/core/components/custom_button.dart';
 import 'package:tribe/core/components/custom_checkbox.dart';
@@ -91,6 +92,16 @@ class _OrderSummaryViewState extends State<OrderSummaryView> {
             } else {
               UiHelpers.navigateToPage(context, RoutesName.orderFailureRoute);
             }
+          } else if (state.status == YourEventStatus.purchaseTicketRsvpSuccess) {
+            UiHelpers.goToPage(context, RoutesPath.yourEventsTab);
+            context.read<YoureventBloc>().add(const GetUserEvent(status: 'all'));
+            context.read<YoureventBloc>().add(const GetUserTickets());
+          } else if (state.status == YourEventStatus.purchaseTicketRsvpError) {
+            if (state.errorMessage.startsWith('Please')) {
+              UiHelpers.showToast(context, 'error', l10n.internetError);
+            } else {
+              UiHelpers.navigateToPage(context, RoutesName.orderFailureRoute);
+            }
           }
         },
         builder: (context, state) {
@@ -111,8 +122,9 @@ class _OrderSummaryViewState extends State<OrderSummaryView> {
           // Check conditions for enabling buttons
           final hasTickets = state.orderSummary?.tickets?.isNotEmpty ?? false;
           final totalNonZero = (state.orderSummary?.total ?? 0) > 0;
-          final isProceedEnabled = hasTickets && totalNonZero;
+          final totalIsZero = (state.orderSummary?.total ?? 0) == 0;
 
+          final isProceedEnabled = (hasTickets && totalNonZero) || totalIsZero;
           return SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(15, 10, 15, 30),
             child: Column(
@@ -199,7 +211,19 @@ class _OrderSummaryViewState extends State<OrderSummaryView> {
                   ],
                 ),
                 AppSizes.h(36),
-                if (proceedToPayment)
+
+                if (totalIsZero)
+                  SizedBox(
+                    width: double.infinity,
+                    child: CustomButton(
+                      text: 'Confirm RSVP',
+                      textColor: AppColor.black,
+                      backgroundColor: acceptTerms ? AppColor.white : AppColor.gray5,
+                      onPressed: onConfirmRSVP,
+                      isLoading: state.status == YourEventStatus.purchaseTicketRsvpLoading,
+                    ),
+                  )
+                else if (proceedToPayment)
                   Column(
                     children: [
                       if (Platform.isIOS)
@@ -293,6 +317,7 @@ class _OrderSummaryViewState extends State<OrderSummaryView> {
       if (type == PaymentType.applePay) {
         context.read<YoureventBloc>().add(
           PurchaseTicketApple(
+            eventid: widget.eventId,
             ticketQuantities: getTicketQuantitiesMap(context.read<YoureventBloc>().state),
             type: type,
           ),
@@ -301,12 +326,21 @@ class _OrderSummaryViewState extends State<OrderSummaryView> {
         if (_cardDetails != null && _cardDetails!.complete) {
           context.read<YoureventBloc>().add(
             PurchaseTicketCard(
+              eventid: widget.eventId,
               ticketQuantities: getTicketQuantitiesMap(context.read<YoureventBloc>().state),
               type: type,
             ),
           );
         }
       }
+    } else {
+      UiHelpers.showToast(context, 'error', 'Please accept the Terms of Service.');
+    }
+  }
+
+  void onConfirmRSVP() {
+    if (acceptTerms) {
+      context.read<YoureventBloc>().add(PurchaseTicketRsvp(eventid: widget.eventId, type: PaymentType.rsvp));
     } else {
       UiHelpers.showToast(context, 'error', 'Please accept the Terms of Service.');
     }

@@ -23,8 +23,9 @@ abstract class YourEventRepository {
   });
 
   Future<Either<Failure, PaymentModel>> purchaseTicket({
-    required Map<String, int> ticketQuantities,
     required PaymentType type,
+    String? eventId,
+    Map<String, int>? ticketQuantities,
   });
 
   Future<Either<Failure, OrderDetails>> getOrderDetails({required String paymentId});

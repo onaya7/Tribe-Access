@@ -10,4 +10,5 @@ enum DashboardTab {
 enum PaymentType {
   applePay,
   card,
+  rsvp,
 }

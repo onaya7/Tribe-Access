@@ -27,11 +27,13 @@ abstract class YourEventRemoteDatasource {
 
   Future<OrderSummaryModel> updateOrderSummary({required String eventId, required Map<String, int> ticketQuantities});
 
-  Future<PaymentModel> purchaseTicket({required Map<String, int> ticketQuantities, required PaymentType type});
+  Future<PaymentModel> purchaseTicket({required PaymentType type, String? eventId, Map<String, int>? ticketQuantities});
 
   Future<PaymentModel> payWithApplePay({required String clientSecret});
 
   Future<PaymentModel> payWithCard({required String clientSecret});
+
+  Future<PaymentModel> payWithRsvp({required String paymentId});
 
   Future<OrderDetails> getOrderDetails({required String paymentId});
 
@@ -171,7 +173,11 @@ class YourEventRemoteDatasourceImpl implements YourEventRemoteDatasource {
   }
 
   @override
-  Future<PaymentModel> purchaseTicket({required Map<String, int> ticketQuantities, required PaymentType type}) {
+  Future<PaymentModel> purchaseTicket({
+    required PaymentType type,
+    String? eventId,
+    Map<String, int>? ticketQuantities,
+  }) {
     return internetSafeRunner<PaymentModel>(
       safeCallback: () async {
         var status = const PaymentModel();
@@ -181,17 +187,23 @@ class YourEventRemoteDatasourceImpl implements YourEventRemoteDatasource {
           language: locale.languagePreference ?? 'en',
           token: 'Bearer $userToken',
           path: AppUrl.purchaseTicket,
-          body: {'ticketQuantities': ticketQuantities},
+          body: {
+            if (eventId != null) 'eventId': eventId,
+            if (ticketQuantities != null) 'eventId': eventId,
+            'ticketQuantities': ticketQuantities,
+          },
         );
-        final clientSecret = result.response.data['data']['clientSecret'] as String;
         if (type == PaymentType.applePay) {
+          final clientSecret = result.response.data['data']['clientSecret'] as String;
           logger.d('Apple Pay Client Secret: $clientSecret');
           status = await payWithApplePay(clientSecret: clientSecret);
         } else if (type == PaymentType.card) {
+          final clientSecret = result.response.data['data']['clientSecret'] as String;
           logger.d('Card Payment Client Secret: $clientSecret');
           status = await payWithCard(clientSecret: clientSecret);
+        } else if (type == PaymentType.rsvp) {
+          status = await payWithRsvp(paymentId: '8jheue8393');
         }
-
         return status;
       },
     );
@@ -242,54 +254,6 @@ class YourEventRemoteDatasourceImpl implements YourEventRemoteDatasource {
       },
     );
   }
-  // @override
-  // Future<PaymentModel> payWithApplePay({
-  //   required String clientSecret,
-  // }) {
-  //   return internetSafeRunner<PaymentModel>(
-  //     safeCallback: () async {
-  //       var result = const PaymentModel();
-
-  //       try {
-  //         // Initialize Payment Sheet
-  //         await Stripe.instance.initPaymentSheet(
-  //           paymentSheetParameters: SetupPaymentSheetParameters(
-  //             paymentIntentClientSecret: clientSecret,
-  //             merchantDisplayName: 'Tribe',
-  //             applePay: const PaymentSheetApplePay(
-  //               merchantCountryCode: 'US',
-  //             ),
-  //             style: ThemeMode.system,
-  //             googlePay: null,
-  //           ),
-  //         );
-  //         logger.d('Payment Sheet Initialized with client secret: $clientSecret');
-
-  //         // Present the Payment Sheet
-  //         await Stripe.instance.presentPaymentSheet();
-  //         logger.d('Payment Sheet Presented and Payment Completed');
-
-  //         // Retrieve the payment intent to get the payment ID
-  //         final paymentIntent = await Stripe.instance.retrievePaymentIntent(clientSecret);
-  //         logger.d('Payment Intent ID: ${paymentIntent.id}');
-
-  //         // If we reach here, payment was successful
-  //         result = PaymentModel(
-  //           status: true,
-  //           paymentId: paymentIntent.id,
-  //         );
-  //       } on StripeException catch (e) {
-  //         logger.e('Stripe Exception: ${e.error.localizedMessage}');
-  //         rethrow;
-  //       } catch (e) {
-  //         logger.e('Payment failed: $e');
-  //         rethrow;
-  //       }
-
-  //       return result;
-  //     },
-  //   );
-  // }
 
   @override
   Future<PaymentModel> payWithCard({required String clientSecret}) {
@@ -322,6 +286,24 @@ class YourEventRemoteDatasourceImpl implements YourEventRemoteDatasource {
           rethrow;
         }
 
+        return result;
+      },
+    );
+  }
+
+  @override
+  Future<PaymentModel> payWithRsvp({required String paymentId}) {
+    return internetSafeRunner<PaymentModel>(
+      safeCallback: () async {
+        var result = const PaymentModel();
+        try {
+          await Future<dynamic>.delayed(const Duration(milliseconds: 2));
+          logger.d('RSVP Payment Processed');
+          result = PaymentModel(status: true, paymentId: paymentId);
+        } catch (e) {
+          logger.e('Payment failed: $e');
+          rethrow;
+        }
         return result;
       },
     );

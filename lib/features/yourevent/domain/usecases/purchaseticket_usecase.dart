@@ -8,12 +8,12 @@ import 'package:tribe/features/yourevent/data/models/payment_model.dart';
 import 'package:tribe/features/yourevent/domain/repositories/yourevent_repository.dart';
 
 class PurchaseTicketParams extends Equatable {
-  const PurchaseTicketParams({required this.ticketQuantities, required this.type});
-
-  final Map<String, int> ticketQuantities;
+  const PurchaseTicketParams({required this.type, this.eventId, this.ticketQuantities});
+  final String? eventId;
+  final Map<String, int>? ticketQuantities;
   final PaymentType type;
   @override
-  List<Object> get props => [ticketQuantities, type];
+  List<Object> get props => [eventId ?? '', ticketQuantities ?? {}, type];
 }
 
 @lazySingleton
@@ -23,6 +23,10 @@ class PurchaseTicketUsecase extends UseCase<PaymentModel, PurchaseTicketParams> 
 
   @override
   Future<Either<Failure, PaymentModel>> call(PurchaseTicketParams params) {
-    return repository.purchaseTicket(ticketQuantities: params.ticketQuantities, type: params.type);
+    return repository.purchaseTicket(
+      eventId: params.eventId,
+      ticketQuantities: params.ticketQuantities,
+      type: params.type,
+    );
   }
 }

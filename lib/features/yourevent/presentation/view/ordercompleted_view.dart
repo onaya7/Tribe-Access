@@ -121,8 +121,8 @@ class _OrderCompletedViewState extends State<OrderCompletedView> {
                     backgroundColor: AppColor.white,
                     onPressed: () {
                       UiHelpers.goToPage(context, RoutesPath.yourEventsTab);
-                      context.read<YoureventBloc>().add(const GetUserEvent(status: 'all'));
-                      context.read<YoureventBloc>().add(const GetUserTickets());
+                      // context.read<YoureventBloc>().add(const GetUserEvent(status: 'all'));
+                      // context.read<YoureventBloc>().add(const GetUserTickets());
                     },
                   ),
                 ),

@@ -56,6 +56,7 @@ class YoureventBloc extends Bloc<YourEvent, YourEventState> {
     on<DecrementTicket>(_decrementTicket);
     on<PurchaseTicketApple>(_purchaseTicketApple);
     on<PurchaseTicketCard>(_purchaseTicketCard);
+    on<PurchaseTicketRsvp>(_purchaseTicketRsvp);
     on<GetOrderDetails>(_getOrderDetails);
     on<GetUserTickets>(_getUserTickets);
   }
@@ -176,7 +177,11 @@ class YoureventBloc extends Bloc<YourEvent, YourEventState> {
     emit(state.copyWith(status: YourEventStatus.purchaseTicketAppleLoading));
 
     final result = await _purchaseTicketUsecase(
-      PurchaseTicketParams(ticketQuantities: event.ticketQuantities, type: PaymentType.applePay),
+      PurchaseTicketParams(
+        eventId: event.eventid,
+        ticketQuantities: event.ticketQuantities,
+        type: PaymentType.applePay,
+      ),
     );
     result.fold(
       (failure) => emit(
@@ -195,7 +200,7 @@ class YoureventBloc extends Bloc<YourEvent, YourEventState> {
     emit(state.copyWith(status: YourEventStatus.purchaseTicketCardLoading));
 
     final result = await _purchaseTicketUsecase(
-      PurchaseTicketParams(ticketQuantities: event.ticketQuantities, type: PaymentType.card),
+      PurchaseTicketParams(eventId: event.eventid, ticketQuantities: event.ticketQuantities, type: PaymentType.card),
     );
     result.fold(
       (failure) => emit(
@@ -206,6 +211,23 @@ class YoureventBloc extends Bloc<YourEvent, YourEventState> {
       ),
       (paymentModel) =>
           emit(state.copyWith(status: YourEventStatus.purchaseTicketCardSuccess, paymentModel: paymentModel)),
+    );
+  }
+
+  // This method is called when the PurchaseTicketRsvp is dispatched
+  FutureOr<void> _purchaseTicketRsvp(PurchaseTicketRsvp event, Emitter<YourEventState> emit) async {
+    emit(state.copyWith(status: YourEventStatus.purchaseTicketRsvpLoading));
+
+    final result = await _purchaseTicketUsecase(PurchaseTicketParams(eventId: event.eventid, type: PaymentType.rsvp));
+    result.fold(
+      (failure) => emit(
+        state.copyWith(
+          status: YourEventStatus.purchaseTicketRsvpError,
+          errorMessage: ConvertFailureToString()(failure),
+        ),
+      ),
+      (paymentModel) =>
+          emit(state.copyWith(status: YourEventStatus.purchaseTicketRsvpSuccess, paymentModel: paymentModel)),
     );
   }
 
