@@ -12,7 +12,8 @@ import 'package:tribe/core/shared/presentation/widgets/search_radius_filter_sele
 
 class FilterScreen extends StatefulWidget {
   const FilterScreen({
-    required this.date,
+    required this.startDate,
+    required this.endDate,
     required this.location,
     required this.priceRangeMin,
     required this.priceRangeMax,
@@ -20,7 +21,8 @@ class FilterScreen extends StatefulWidget {
     super.key,
   });
 
-  final String date;
+  final String startDate;
+  final String endDate;
   final FilterLocation location;
   final double priceRangeMin;
   final double priceRangeMax;
@@ -37,7 +39,8 @@ class _FilterScreenState extends State<FilterScreen> {
   void initState() {
     super.initState();
     filter = {
-      'date': widget.date,
+      'startDate': widget.startDate,
+      'endDate': widget.endDate,
       'location': widget.location,
       'priceRangeMin': widget.priceRangeMin,
       'priceRangeMax': widget.priceRangeMax,
@@ -81,14 +84,19 @@ class _FilterScreenState extends State<FilterScreen> {
                 AppSizes.h(12),
                 Container(
                   padding: const EdgeInsets.only(left: 12),
-                  height: 470,
+                  height: 516,
                   child: Column(
                     spacing: 53,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       DateFilterSelector(
-                        onDateSelected: (date) {
-                          filter['date'] = date.toUtc().toIso8601String();
+                        onDateSelected: (dateRange) {
+                          filter['startDate'] = dateRange.$1
+                              .toUtc()
+                              .toIso8601String();
+                          filter['endDate'] = dateRange.$2
+                              .toUtc()
+                              .toIso8601String();
                         },
                       ),
 
@@ -101,12 +109,16 @@ class _FilterScreenState extends State<FilterScreen> {
                       PriceRangeFilterSelector(
                         onPriceRangeSelected: (priceRange) {
                           filter['priceRangeMin'] = priceRange.start;
-                          filter['priceRangeMax'] = priceRange.end;
+                          // Handle infinity marker: convert -1 back to a high value
+                          filter['priceRangeMax'] = priceRange.end < 0
+                              ? 1000000.0 // Use 1M as max instead of infinity for compatibility
+                              : priceRange.end;
                         },
                       ),
                       SearchRadiusFilterSelector(
                         onSearchRadiusSelected: (radius) {
-                          filter['searchRadiusKm'] = radius;
+                          filter['searchRadiusKm'] =
+                              radius ?? 10.0; // Default to 10 if null
                         },
                       ),
                     ],

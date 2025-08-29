@@ -12,26 +12,41 @@ import 'package:tribe/utils/either_safe_runner.dart';
 
 @LazySingleton(as: HomeRepository)
 class HomeRepositoryImpl implements HomeRepository {
-  const HomeRepositoryImpl({required this.datasource, required this.localDataStorage});
+  const HomeRepositoryImpl({
+    required this.datasource,
+    required this.localDataStorage,
+  });
   final HomeRemoteDatasource datasource;
 
   final LocalDataStorage localDataStorage;
 
   @override
-  Future<Either<Failure, EventModel>> getEventWithLimit({required String page, required String limit}) {
+  Future<Either<Failure, EventModel>> getEventWithLimit({
+    required String page,
+    required String limit,
+  }) {
     return EitherSafeRunner()<EventModel>(
       safeCallback: () async {
-        final result = await datasource.getEventWithLimit(page: page, limit: limit);
+        final result = await datasource.getEventWithLimit(
+          page: page,
+          limit: limit,
+        );
         return result;
       },
     );
   }
 
   @override
-  Future<Either<Failure, EventModel>> getEventWithDates({required DateTime startDate, required DateTime endDate}) {
+  Future<Either<Failure, EventModel>> getEventWithDates({
+    required DateTime startDate,
+    required DateTime endDate,
+  }) {
     return EitherSafeRunner()<EventModel>(
       safeCallback: () async {
-        final result = await datasource.getEventWithDates(startDate: startDate, endDate: endDate);
+        final result = await datasource.getEventWithDates(
+          startDate: startDate,
+          endDate: endDate,
+        );
         return result;
       },
     );
@@ -55,7 +70,11 @@ class HomeRepositoryImpl implements HomeRepository {
   }) {
     return EitherSafeRunner()<EventModel>(
       safeCallback: () async {
-        final result = await datasource.getEventWithSearch(search: search, page: page, limit: limit);
+        final result = await datasource.getEventWithSearch(
+          search: search,
+          page: page,
+          limit: limit,
+        );
         return result;
       },
     );
@@ -72,7 +91,9 @@ class HomeRepositoryImpl implements HomeRepository {
   }
 
   @override
-  Future<Either<Failure, NotificationData>> getNotifications({required int page}) {
+  Future<Either<Failure, NotificationData>> getNotifications({
+    required int page,
+  }) {
     return EitherSafeRunner()<NotificationData>(
       safeCallback: () async {
         final result = await datasource.getNotifications(page: page);
@@ -93,7 +114,8 @@ class HomeRepositoryImpl implements HomeRepository {
 
   @override
   Future<Either<Failure, EventModel>> getEventsByFilter({
-    required String date,
+    required String startDate,
+    required String endDate,
     required FilterLocation location,
     required double priceRangeMax,
     required double searchRadiusKm,
@@ -102,7 +124,8 @@ class HomeRepositoryImpl implements HomeRepository {
     return EitherSafeRunner()<EventModel>(
       safeCallback: () async {
         final result = await datasource.getEventsByFilter(
-          date: date,
+          startDate: startDate,
+          endDate: endDate,
           location: FilterLocationMapper.toModel(location),
           priceRangeMax: priceRangeMax,
           searchRadiusKm: searchRadiusKm,

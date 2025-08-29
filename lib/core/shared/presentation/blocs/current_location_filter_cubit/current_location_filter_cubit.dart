@@ -20,7 +20,7 @@ class CurrentLocationFilterCubit extends Cubit<CurrentLocationFilterState> {
     result.fold((failure) => emit(state.copyWith(isLocating: false)), (loc) {
       final nearme = FilterLocation(
         name: 'Near Me',
-        coordinates: [loc.latitude, loc.longitude],
+        coordinates: [loc.longitude, loc.latitude],
         type: LocationFilterType.coordinates,
       );
       emit(state.copyWith(selected: nearme, isLocating: false));

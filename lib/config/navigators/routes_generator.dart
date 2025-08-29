@@ -236,7 +236,8 @@ class RoutesGenerator {
                   builder: (context, state) {
                     return FilterScreen(
                       location: state.extra! as FilterLocation,
-                      date: state.uri.queryParameters['date'] ?? '',
+                      startDate: state.uri.queryParameters['startDate'] ?? DateTime.now().toIso8601String(),
+                      endDate: state.uri.queryParameters['endDate'] ?? DateTime.now().add(const Duration(days: 1)).toIso8601String(),
                       priceRangeMin:
                           double.tryParse(
                             state.uri.queryParameters['priceRangeMin'] ?? '0',

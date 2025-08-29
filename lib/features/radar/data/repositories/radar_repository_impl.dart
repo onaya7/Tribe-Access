@@ -46,7 +46,9 @@ class RadarRepositoryImpl implements RadarRepository {
 
   @override
   Future<Either<Failure, EventModel>> getEventsByFilter({
-    required String date,
+
+    required String startDate,
+    required String endDate,
     required FilterLocation location,
     required double priceRangeMax,
     required double searchRadiusKm,
@@ -55,7 +57,8 @@ class RadarRepositoryImpl implements RadarRepository {
     return EitherSafeRunner()<EventModel>(
       safeCallback: () async {
         final result = await datasource.getEventsByFilter(
-          date: date,
+          startDate: startDate,
+          endDate: endDate,
           location: FilterLocationMapper.toModel(location),
           priceRangeMax: priceRangeMax,
           searchRadiusKm: searchRadiusKm,

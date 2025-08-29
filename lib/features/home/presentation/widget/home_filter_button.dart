@@ -20,7 +20,8 @@ class HomeFilterButton extends StatelessWidget {
           context: context,
           builder: (context) {
             return FilterScreen(
-              date: DateTime.now().toIso8601String(),
+              startDate: DateTime.now().toIso8601String(),
+              endDate: DateTime.now().add(const Duration(days: 1)).toIso8601String(),
               location: const FilterLocation(type: LocationFilterType.string, name: 'Toronto'),
               priceRangeMin: 0,
               priceRangeMax: 200,

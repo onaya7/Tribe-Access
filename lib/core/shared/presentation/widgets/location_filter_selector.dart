@@ -20,12 +20,12 @@ class LocationFilterSelector extends StatelessWidget {
     const FilterLocation(
       name: 'Toronto',
       type: LocationFilterType.coordinates,
-      coordinates: [-79.383184, 43.653226],
+      coordinates: [43.653226, -79.383184],
     ),
     const FilterLocation(
       name: 'Vancouver',
       type: LocationFilterType.coordinates,
-      coordinates: [-123.120738, 49.282729],
+      coordinates: [49.282729, -123.120738],
     ),
   ];
 

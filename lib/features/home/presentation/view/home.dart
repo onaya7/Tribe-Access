@@ -52,7 +52,9 @@ class _HomeState extends State<Home> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       sl<DeepLinkService>().init();
       sl<PushNotificationService>().init();
-      context.read<HomeBloc>().add(const GetEventWithLimitEvent(page: '1', limit: '10'));
+      context.read<HomeBloc>().add(
+        const GetEventWithLimitEvent(page: '1', limit: '10'),
+      );
       Future.delayed(const Duration(milliseconds: 500), () {
         if (mounted) {
           context.read<HomeBloc>().add(const GetNotificationCountEvent());
@@ -95,62 +97,99 @@ class _HomeState extends State<Home> {
           children: [
             Container(
               decoration: BoxDecoration(
-                image: DecorationImage(image: Assets.images.backgroundGlow.image().image, fit: BoxFit.cover),
+                image: DecorationImage(
+                  image: Assets.images.backgroundGlow.image().image,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
             NestedScrollView(
               floatHeaderSlivers: true,
               controller: _scrollController,
-              headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
-                return <Widget>[
-                  SliverAppBar(
-                    floating: true,
-                    snap: true,
-                    backgroundColor: Colors.transparent,
-                    flexibleSpace: FlexibleSpaceBar(
-                      background: CustomBlurBg(child: Container(color: Colors.transparent)),
-                    ),
-                    bottom: PreferredSize(
-                      preferredSize: const Size.fromHeight(0),
-                      child: Padding(
-                        padding: const EdgeInsets.only(left: 10, bottom: 10),
-                        child: Row(
-                          children: [
-                            BlocBuilder<HomeBloc, HomeState>(
-                              builder: (context, state) {
-                                final count = state.notificationCount;
-                                return NotificationIcon(hasNotification: count > 0);
-                              },
+              headerSliverBuilder:
+                  (BuildContext context, bool innerBoxIsScrolled) {
+                    return <Widget>[
+                      SliverAppBar(
+                        floating: true,
+                        snap: true,
+                        backgroundColor: Colors.transparent,
+                        flexibleSpace: FlexibleSpaceBar(
+                          background: CustomBlurBg(
+                            child: Container(color: Colors.transparent),
+                          ),
+                        ),
+                        bottom: PreferredSize(
+                          preferredSize: const Size.fromHeight(0),
+                          child: Padding(
+                            padding: const EdgeInsets.only(
+                              left: 10,
+                              bottom: 10,
                             ),
-                            AppSizes.w(8),
-                            HomeFilterButton(
-                              onFilterCallBack: (filterValues) {
-                                context.read<HomeBloc>().add(
-                                  HomeEvent.getEventsByFilter(
-                                    date: filterValues['date'] as String,
-                                    location: filterValues['location'] as FilterLocation,
-                                    priceRangeMax: filterValues['priceRangeMax'] as double,
-                                    priceRangeMin: filterValues['priceRangeMin'] as double,
-                                    searchRadiusKm: filterValues['searchRadiusKm'] as double,
-                                  ),
-                                );
-                              },
+                            child: Row(
+                              children: [
+                                BlocBuilder<HomeBloc, HomeState>(
+                                  builder: (context, state) {
+                                    final count = state.notificationCount;
+                                    return NotificationIcon(
+                                      hasNotification: count > 0,
+                                    );
+                                  },
+                                ),
+                                AppSizes.w(8),
+                                HomeFilterButton(
+                                  onFilterCallBack: (filterValues) {
+                                    context.read<HomeBloc>().add(
+                                      HomeEvent.getEventsByFilter(
+                                        startDate:
+                                            filterValues['startDate']
+                                                as String? ??
+                                            DateTime.now().toIso8601String(),
+                                        endDate:
+                                            filterValues['endDate']
+                                                as String? ??
+                                            DateTime.now().toIso8601String(),
+                                        location:
+                                            filterValues['location']
+                                                as FilterLocation,
+                                        priceRangeMax:
+                                            filterValues['priceRangeMax']
+                                                as double? ??
+                                            1000000.0,
+                                        priceRangeMin:
+                                            filterValues['priceRangeMin']
+                                                as double? ??
+                                            0.0,
+                                        searchRadiusKm:
+                                            filterValues['searchRadiusKm']
+                                                as double? ??
+                                            10.0,
+                                      ),
+                                    );
+                                  },
+                                ),
+                                AppSizes.w(8),
+                                HomeAppBarFilter(
+                                  selectedIndex: _selectedIndex,
+                                  onChange: _onItemTapped,
+                                ),
+                              ],
                             ),
-                            AppSizes.w(8),
-                            HomeAppBarFilter(selectedIndex: _selectedIndex, onChange: _onItemTapped),
-                          ],
+                          ),
                         ),
                       ),
-                    ),
-                  ),
-                ];
-              },
+                    ];
+                  },
               body: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
                 child: CustomPageTransformer(
                   pageController: _pageController,
                   onPageChanged: _onPageChanged,
-                  children: const <Widget>[Explore(), HappenNow(), Djs(), Concerts()],
+                  children: const <Widget>[
+                    Explore(),
+                    HappenNow(),
+                    Djs(),
+                    Concerts(),
+                  ],
                 ),
               ),
             ),
@@ -160,7 +199,10 @@ class _HomeState extends State<Home> {
           duration: const Duration(milliseconds: 500),
           transitionBuilder: (Widget child, Animation<double> animation) {
             return SlideTransition(
-              position: Tween<Offset>(begin: const Offset(0, 1), end: Offset.zero).animate(animation),
+              position: Tween<Offset>(
+                begin: const Offset(0, 1),
+                end: Offset.zero,
+              ).animate(animation),
               child: child,
             );
           },
@@ -169,7 +211,10 @@ class _HomeState extends State<Home> {
                   key: ValueKey<bool>(_showFab),
                   padding: const EdgeInsets.all(20),
                   child: GestureDetector(
-                    onTap: () => UiHelpers.navigateToPage(context, RoutesName.searchRoute),
+                    onTap: () => UiHelpers.navigateToPage(
+                      context,
+                      RoutesName.searchRoute,
+                    ),
                     child: SearchInputField(
                       prefixIconPath: Assets.icons.search.path,
                       hintText: l10n.search,
@@ -185,13 +230,15 @@ class _HomeState extends State<Home> {
   }
 
   void _scrollListener() {
-    if (_scrollController.position.userScrollDirection == ScrollDirection.reverse) {
+    if (_scrollController.position.userScrollDirection ==
+        ScrollDirection.reverse) {
       if (_showFab) {
         setState(() {
           _showFab = false;
         });
       }
-    } else if (_scrollController.position.userScrollDirection == ScrollDirection.forward) {
+    } else if (_scrollController.position.userScrollDirection ==
+        ScrollDirection.forward) {
       if (!_showFab) {
         setState(() {
           _showFab = true;
@@ -207,18 +254,29 @@ class _HomeState extends State<Home> {
   }
 
   void _onItemTapped(int index) {
-    _pageController.animateToPage(index, duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
+    _pageController.animateToPage(
+      index,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+    );
     switch (index) {
       case 0:
-        context.read<HomeBloc>().add(const GetEventWithLimitEvent(page: '1', limit: '10'));
+        context.read<HomeBloc>().add(
+          const GetEventWithLimitEvent(page: '1', limit: '10'),
+        );
       case 1:
         context.read<HomeBloc>().add(
-          GetEventWithDatesEvent(startDate: DateTime.now(), endDate: DateTime.now().add(const Duration(days: 1))),
+          GetEventWithDatesEvent(
+            startDate: DateTime.now(),
+            endDate: DateTime.now().add(const Duration(days: 1)),
+          ),
         );
       case 2:
         context.read<HomeBloc>().add(const GetEventWithTagEvent(tag: 'DJs'));
       case 3:
-        context.read<HomeBloc>().add(const GetEventWithTagEvent(tag: 'Concerts'));
+        context.read<HomeBloc>().add(
+          const GetEventWithTagEvent(tag: 'Concerts'),
+        );
       default:
         break;
     }

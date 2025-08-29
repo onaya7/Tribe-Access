@@ -5,9 +5,15 @@ import 'package:tribe/features/home/data/models/event_model.dart';
 import 'package:tribe/features/home/data/models/notification_model.dart';
 
 abstract class HomeRepository {
-  Future<Either<Failure, EventModel>> getEventWithLimit({required String page, required String limit});
+  Future<Either<Failure, EventModel>> getEventWithLimit({
+    required String page,
+    required String limit,
+  });
 
-  Future<Either<Failure, EventModel>> getEventWithDates({required DateTime startDate, required DateTime endDate});
+  Future<Either<Failure, EventModel>> getEventWithDates({
+    required DateTime startDate,
+    required DateTime endDate,
+  });
 
   Future<Either<Failure, EventModel>> getEventWithTag({required String tag});
 
@@ -19,11 +25,14 @@ abstract class HomeRepository {
 
   Future<Either<Failure, Event>> getEventById({required String id});
 
-  Future<Either<Failure, NotificationData>> getNotifications({required int page});
+  Future<Either<Failure, NotificationData>> getNotifications({
+    required int page,
+  });
   Future<Either<Failure, int>> getNotificationCount();
 
   Future<Either<Failure, EventModel>> getEventsByFilter({
-    required String date,
+    required String startDate,
+    required String endDate,
     required FilterLocation location,
     required double priceRangeMax,
     required double searchRadiusKm,

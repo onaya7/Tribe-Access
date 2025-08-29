@@ -10,9 +10,14 @@ import 'package:tribe/core/injections/injection.dart';
 import 'package:tribe/core/shared/domain/entities/filter_location.dart';
 import 'package:tribe/core/shared/domain/entities/user_location.dart';
 import 'package:tribe/core/shared/presentation/blocs/location_bloc/location_bloc.dart';
+import 'package:tribe/gen/assets.gen.dart';
 
 class RadarSearchBar extends StatefulWidget {
-  const RadarSearchBar({super.key, this.onFilterCallBack, this.onLocationCallBack});
+  const RadarSearchBar({
+    super.key,
+    this.onFilterCallBack,
+    this.onLocationCallBack,
+  });
   final void Function(Map<String, dynamic> filterValues)? onFilterCallBack;
   final void Function(UserLocation location)? onLocationCallBack;
 
@@ -49,7 +54,9 @@ class _RadarSearchBarState extends State<RadarSearchBar> {
                 return TextField(
                   controller: _searchLocationController,
                   onChanged: (value) {
-                    context.read<LocationBloc>().add(LocationBlocEvent.locationQueryChanged(value));
+                    context.read<LocationBloc>().add(
+                      LocationBlocEvent.locationQueryChanged(value),
+                    );
                   },
                   cursorColor: Colors.white,
                   decoration: InputDecoration(
@@ -58,32 +65,60 @@ class _RadarSearchBarState extends State<RadarSearchBar> {
                     errorBorder: InputBorder.none,
                     disabledBorder: InputBorder.none,
 
-                    constraints: BoxConstraints(maxHeight: 36, maxWidth: AppSizes.screenWidth(context) * 0.8),
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                    constraints: BoxConstraints(
+                      maxHeight: 36,
+                      maxWidth: AppSizes.screenWidth(context) * 0.8,
+                    ),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 8,
+                    ),
                     isDense: true,
                     hintText: 'Search',
-                    hintStyle: context.textTheme.labelLarge?.copyWith(color: Colors.white70),
+                    hintStyle: context.textTheme.labelLarge?.copyWith(
+                      color: Colors.white70,
+                    ),
                     border: InputBorder.none,
 
-                    prefixIcon: const Icon(CupertinoIcons.search, color: Colors.white70),
-                    prefixIconConstraints: const BoxConstraints(minHeight: 36, minWidth: 36),
-                    suffixIconConstraints: const BoxConstraints(minHeight: 36, minWidth: 36),
+                    prefixIcon: const Icon(
+                      CupertinoIcons.search,
+                      color: Colors.white70,
+                    ),
+                    prefixIconConstraints: const BoxConstraints(
+                      minHeight: 36,
+                      minWidth: 36,
+                    ),
+                    suffixIconConstraints: const BoxConstraints(
+                      minHeight: 36,
+                      minWidth: 36,
+                    ),
                     suffixIcon: IconButton(
                       color: Colors.white70,
                       splashRadius: 20,
                       tooltip: 'Filter',
-                      icon: const Icon(Icons.filter_alt_outlined, color: Colors.white70),
+                      icon: Assets.icons.filterFunnel.svg(
+                        width: 24,
+                        height: 24,
+                      ),
                       onPressed: () {
                         showAdaptiveDialog<Map<String, dynamic>?>(
-                          routeSettings: const RouteSettings(name: RoutesName.radarFilterRoute),
+                          routeSettings: const RouteSettings(
+                            name: RoutesName.radarFilterRoute,
+                          ),
                           barrierDismissible: false,
                           barrierColor: Colors.black,
                           requestFocus: true,
                           context: context,
                           builder: (context) {
                             return FilterScreen(
-                              date: DateTime.now().toIso8601String(),
-                              location: const FilterLocation(type: LocationFilterType.string, name: 'Toronto'),
+                              startDate: DateTime.now().toIso8601String(),
+                              endDate: DateTime.now()
+                                  .add(const Duration(days: 1))
+                                  .toIso8601String(),
+                              location: const FilterLocation(
+                                type: LocationFilterType.string,
+                                name: 'Toronto',
+                              ),
                               priceRangeMin: 0,
                               priceRangeMax: 200,
                               searchRadiusKm: 10,
@@ -131,10 +166,15 @@ class _RadarSearchBarState extends State<RadarSearchBar> {
                         final loc = successData.locations[i];
                         return ListTile(
                           dense: true,
-                          title: Text(loc.address, style: context.textTheme.labelMedium),
+                          title: Text(
+                            loc.address,
+                            style: context.textTheme.labelMedium,
+                          ),
                           subtitle: Text(
                             loc.city ?? '',
-                            style: context.textTheme.labelSmall?.copyWith(color: Colors.grey.shade300),
+                            style: context.textTheme.labelSmall?.copyWith(
+                              color: Colors.grey.shade300,
+                            ),
                           ),
                           onTap: () {
                             _searchLocationController.clear();

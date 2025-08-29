@@ -12,7 +12,8 @@ part 'getradareventsbyfilter_usecase.freezed.dart';
 @freezed
 abstract class GetRadarEventsByFilterParams with _$GetRadarEventsByFilterParams {
   const factory GetRadarEventsByFilterParams({
-    required String date,
+       required String startDate,
+    required String endDate,
     required FilterLocation location,
     required double priceRangeMax,
     required double searchRadiusKm,
@@ -28,7 +29,8 @@ class GetRadarEventsByFilterUsecase extends UseCase<EventModel, GetRadarEventsBy
   @override
   Future<Either<Failure, EventModel>> call(GetRadarEventsByFilterParams params) {
     return repository.getEventsByFilter(
-      date: params.date,
+      startDate: params.startDate,
+      endDate: params.endDate,
       location: params.location,
       priceRangeMin: params.priceRangeMin,
       priceRangeMax: params.priceRangeMax,

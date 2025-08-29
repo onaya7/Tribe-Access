@@ -12,7 +12,8 @@ part 'geteventsbyfilter_usecase.freezed.dart';
 @freezed
 abstract class GetEventsByFilterParams with _$GetEventsByFilterParams {
   const factory GetEventsByFilterParams({
-    required String date,
+    required String startDate,
+    required String endDate,
     required FilterLocation location,
     required double priceRangeMax,
     required double searchRadiusKm,
@@ -21,14 +22,16 @@ abstract class GetEventsByFilterParams with _$GetEventsByFilterParams {
 }
 
 @lazySingleton
-class GetEventsByFilterUsecase extends UseCase<EventModel, GetEventsByFilterParams> {
+class GetEventsByFilterUsecase
+    extends UseCase<EventModel, GetEventsByFilterParams> {
   GetEventsByFilterUsecase(this.repository);
   final HomeRepository repository;
 
   @override
   Future<Either<Failure, EventModel>> call(GetEventsByFilterParams params) {
     return repository.getEventsByFilter(
-      date: params.date,
+      startDate: params.startDate,
+      endDate: params.endDate,
       location: params.location,
       priceRangeMin: params.priceRangeMin,
       priceRangeMax: params.priceRangeMax,

@@ -13,7 +13,8 @@ abstract class RadarRepository {
   Future<Either<Failure, Event>> getEventById({required String id});
 
   Future<Either<Failure, EventModel>> getEventsByFilter({
-    required String date,
+      required String startDate,
+    required String endDate,
     required FilterLocation location,
     required double priceRangeMax,
     required double searchRadiusKm,

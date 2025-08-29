@@ -11,7 +11,8 @@ sealed class RadarEvent with _$RadarEvent {
   const factory RadarEvent.getEventById({required String id}) = GetEventByIdEvent;
 
   const factory RadarEvent.getEventsByFilter({
-    required String date,
+    required String startDate,
+    required String endDate,
     required FilterLocation location,
     required double priceRangeMax,
     required double searchRadiusKm,

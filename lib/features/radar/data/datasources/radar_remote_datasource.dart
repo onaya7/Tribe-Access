@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:dio/dio.dart';
 import 'package:dio_smart_retry/dio_smart_retry.dart';
 import 'package:injectable/injectable.dart';
@@ -23,7 +21,8 @@ abstract class RadarRemoteDatasource {
 
   Future<Event> getEventById({required String id});
   Future<EventModel> getEventsByFilter({
-    required String date,
+    required String startDate,
+    required String endDate,
     required FilterLocationModel location,
     required double priceRangeMax,
     required double searchRadiusKm,
@@ -31,7 +30,10 @@ abstract class RadarRemoteDatasource {
   });
 }
 
-final PrettyDioLogger _prettyDioLogger = PrettyDioLogger(requestHeader: true, requestBody: true);
+final PrettyDioLogger _prettyDioLogger = PrettyDioLogger(
+  requestHeader: true,
+  requestBody: true,
+);
 
 final RetryInterceptor _retryInterceptor = RetryInterceptor(
   dio: Dio(),
@@ -92,7 +94,10 @@ class RadarRemoteDatasourceImpl implements RadarRemoteDatasource {
   Future<Event> getEventById({required String id}) {
     return internetSafeRunner<Event>(
       safeCallback: () async {
-        final result = await client.getRequest(path: AppUrl.getEvent, query: {'id': id});
+        final result = await client.getRequest(
+          path: AppUrl.getEvent,
+          query: {'id': id},
+        );
         final data = result.response.data['data'] as Map<String, dynamic>;
         return Event.fromJson(data);
       },
@@ -101,7 +106,8 @@ class RadarRemoteDatasourceImpl implements RadarRemoteDatasource {
 
   @override
   Future<EventModel> getEventsByFilter({
-    required String date,
+    required String startDate,
+    required String endDate,
     required FilterLocationModel location,
     required double priceRangeMax,
     required double searchRadiusKm,
@@ -110,16 +116,18 @@ class RadarRemoteDatasourceImpl implements RadarRemoteDatasource {
     return internetSafeRunner<EventModel>(
       safeCallback: () async {
         final filtersMap = {
-          'filters': {
-            'date': date,
-            'location': location.toJson(),
-            'priceRangeMax': priceRangeMax,
-            'searchRadiusKm': searchRadiusKm,
-            'priceRangeMin': priceRangeMin,
-          },
+          'startDate': startDate,
+          'endDate': endDate,
+          'location': location.toJson(),
+          'priceRangeMax': priceRangeMax,
+          'searchRadiusKm': searchRadiusKm,
+          'priceRangeMin': priceRangeMin,
         };
-        final encodedJsonFilterMapString = jsonEncode(filtersMap);
-        final result = await client.getRequest(path: AppUrl.searchEvent, query: {'query': encodedJsonFilterMapString});
+
+        final result = await client.getRequest(
+          path: AppUrl.searchEvent,
+          query: filtersMap,
+        );
 
         final data = result.response.data['data'] as Map<String, dynamic>;
         final eventModel = EventModel.fromJson(data);

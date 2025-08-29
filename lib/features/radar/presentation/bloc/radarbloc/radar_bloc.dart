@@ -34,10 +34,17 @@ class RadarBloc extends Bloc<RadarEvent, RadarState> {
   final GetRadarEventsByFilterUsecase _getRadarEventsByFilterUsecase;
 
   // This method is called when the GetEventWithCoordinateEvent is dispatched
-  FutureOr<void> _getEventWithCoordinate(GetEventWithCoordinateEvent event, Emitter<RadarState> emit) async {
+  FutureOr<void> _getEventWithCoordinate(
+    GetEventWithCoordinateEvent event,
+    Emitter<RadarState> emit,
+  ) async {
     emit(state.copyWith(status: RadarStatus.getEventWithCoordinatesLoading));
     final result = await _getEventWithCoordinateUsecase(
-      GetEventWithCoordinateParams(longitude: event.longitude, latitude: event.latitude, radius: event.radius),
+      GetEventWithCoordinateParams(
+        longitude: event.longitude,
+        latitude: event.latitude,
+        radius: event.radius,
+      ),
     );
     result.fold(
       (failure) => emit(
@@ -47,18 +54,28 @@ class RadarBloc extends Bloc<RadarEvent, RadarState> {
         ),
       ),
       (coordinateEventModel) => emit(
-        state.copyWith(status: RadarStatus.getEventWithCoordinatesSuccess, coordinateEventModel: coordinateEventModel),
+        state.copyWith(
+          status: RadarStatus.getEventWithCoordinatesSuccess,
+          coordinateEventModel: coordinateEventModel,
+        ),
       ),
     );
   }
 
   // This method is called when the GetEventByIdEvent is dispatched
-  FutureOr<void> _getEventById(GetEventByIdEvent event, Emitter<RadarState> emit) async {
+  FutureOr<void> _getEventById(
+    GetEventByIdEvent event,
+    Emitter<RadarState> emit,
+  ) async {
     emit(state.copyWith(status: RadarStatus.getEventByIdLoading));
     final result = await _getEventByIdUsecase(GetEventByIdParams(id: event.id));
     result.fold(
-      (failure) =>
-          emit(state.copyWith(status: RadarStatus.getEventByIdError, errorMessage: ConvertFailureToString()(failure))),
+      (failure) => emit(
+        state.copyWith(
+          status: RadarStatus.getEventByIdError,
+          errorMessage: ConvertFailureToString()(failure),
+        ),
+      ),
       (event) => emit(
         RadarState.dataLoaded(
           coordinateEventModel: state.coordinateEventModel,
@@ -69,11 +86,15 @@ class RadarBloc extends Bloc<RadarEvent, RadarState> {
     );
   }
 
-  FutureOr<void> _getEventsByFilter(GetEventsByFilterEvent event, Emitter<RadarState> emit) async {
+  FutureOr<void> _getEventsByFilter(
+    GetEventsByFilterEvent event,
+    Emitter<RadarState> emit,
+  ) async {
     emit(state.copyWith(status: RadarStatus.getEventsByFilterLoading));
     final result = await _getRadarEventsByFilterUsecase(
       GetRadarEventsByFilterParams(
-        date: event.date,
+        startDate: event.startDate,
+        endDate: event.endDate,
         location: event.location,
         priceRangeMin: event.priceRangeMin,
         priceRangeMax: event.priceRangeMax,
@@ -82,10 +103,17 @@ class RadarBloc extends Bloc<RadarEvent, RadarState> {
     );
     return result.fold(
       (failure) => emit(
-        state.copyWith(status: RadarStatus.getEventsByFilterError, errorMessage: ConvertFailureToString()(failure)),
+        state.copyWith(
+          status: RadarStatus.getEventsByFilterError,
+          errorMessage: ConvertFailureToString()(failure),
+        ),
       ),
-      (successData) =>
-          emit(RadarState.dataLoaded(status: RadarStatus.getEventsByFilterSuccess, coordinateEventModel: successData)),
+      (successData) => emit(
+        RadarState.dataLoaded(
+          status: RadarStatus.getEventsByFilterSuccess,
+          coordinateEventModel: successData,
+        ),
+      ),
     );
   }
 }

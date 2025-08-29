@@ -71,121 +71,226 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   NotificationData? _notificationData = const NotificationData();
 
   // This method is called when the GetEventWithLimitEvent is dispatched
-  FutureOr<void> _getEventWithLimit(GetEventWithLimitEvent event, Emitter<HomeState> emit) async {
+  FutureOr<void> _getEventWithLimit(
+    GetEventWithLimitEvent event,
+    Emitter<HomeState> emit,
+  ) async {
     emit(state.copyWith(status: HomeStatus.getEventWithLimitLoading));
-    final result = await _getEventWithLimitUsecase(GetEventWithLimitParams(page: event.page, limit: event.limit));
+    final result = await _getEventWithLimitUsecase(
+      GetEventWithLimitParams(page: event.page, limit: event.limit),
+    );
     result.fold(
       (failure) => emit(
-        state.copyWith(status: HomeStatus.getEventWithLimitError, errorMessage: ConvertFailureToString()(failure)),
+        state.copyWith(
+          status: HomeStatus.getEventWithLimitError,
+          errorMessage: ConvertFailureToString()(failure),
+        ),
       ),
-      (exploreEventModel) =>
-          emit(state.copyWith(status: HomeStatus.getEventWithLimitSuccess, exploreEventModel: exploreEventModel)),
+      (exploreEventModel) => emit(
+        state.copyWith(
+          status: HomeStatus.getEventWithLimitSuccess,
+          exploreEventModel: exploreEventModel,
+        ),
+      ),
     );
   }
 
   // This method is called when the GetEventWithDatesEvent is dispatched
-  FutureOr<void> _getEventWithDates(GetEventWithDatesEvent event, Emitter<HomeState> emit) async {
+  FutureOr<void> _getEventWithDates(
+    GetEventWithDatesEvent event,
+    Emitter<HomeState> emit,
+  ) async {
     emit(state.copyWith(status: HomeStatus.getEventWithDatesLoading));
     final result = await _getEventWithDatesUsecase(
-      GetEventWithDatesParams(startDate: event.startDate, endDate: event.endDate),
+      GetEventWithDatesParams(
+        startDate: event.startDate,
+        endDate: event.endDate,
+      ),
     );
     result.fold(
       (failure) => emit(
-        state.copyWith(status: HomeStatus.getEventWithDatesError, errorMessage: ConvertFailureToString()(failure)),
+        state.copyWith(
+          status: HomeStatus.getEventWithDatesError,
+          errorMessage: ConvertFailureToString()(failure),
+        ),
       ),
-      (happenNowEventModel) =>
-          emit(state.copyWith(status: HomeStatus.getEventWithDatesSuccess, happenNowEventModel: happenNowEventModel)),
+      (happenNowEventModel) => emit(
+        state.copyWith(
+          status: HomeStatus.getEventWithDatesSuccess,
+          happenNowEventModel: happenNowEventModel,
+        ),
+      ),
     );
   }
 
-  FutureOr<void> _getEventWithTag(GetEventWithTagEvent event, Emitter<HomeState> emit) async {
+  FutureOr<void> _getEventWithTag(
+    GetEventWithTagEvent event,
+    Emitter<HomeState> emit,
+  ) async {
     emit(state.copyWith(status: HomeStatus.getEventWithTagLoading));
-    final result = await _getEventWithTagUsecase(GetEventWithTagParams(tag: event.tag));
+    final result = await _getEventWithTagUsecase(
+      GetEventWithTagParams(tag: event.tag),
+    );
     result.fold(
       (failure) => emit(
-        state.copyWith(status: HomeStatus.getEventWithTagError, errorMessage: ConvertFailureToString()(failure)),
+        state.copyWith(
+          status: HomeStatus.getEventWithTagError,
+          errorMessage: ConvertFailureToString()(failure),
+        ),
       ),
-      (tagsEventModel) =>
-          emit(state.copyWith(status: HomeStatus.getEventWithTagSuccess, tagsEventModel: tagsEventModel)),
+      (tagsEventModel) => emit(
+        state.copyWith(
+          status: HomeStatus.getEventWithTagSuccess,
+          tagsEventModel: tagsEventModel,
+        ),
+      ),
     );
   }
 
-  FutureOr<void> _getEventWithSearch(GetEventWithSearchEvent event, Emitter<HomeState> emit) async {
+  FutureOr<void> _getEventWithSearch(
+    GetEventWithSearchEvent event,
+    Emitter<HomeState> emit,
+  ) async {
     emit(state.copyWith(status: HomeStatus.getEventWithSearchLoading));
     final result = await _getEventWithSearchUsecase(
-      GetEventWithSearchParams(search: event.search, page: event.page, limit: event.limit),
+      GetEventWithSearchParams(
+        search: event.search,
+        page: event.page,
+        limit: event.limit,
+      ),
     );
     result.fold(
       (failure) => emit(
-        state.copyWith(status: HomeStatus.getEventWithSearchError, errorMessage: ConvertFailureToString()(failure)),
+        state.copyWith(
+          status: HomeStatus.getEventWithSearchError,
+          errorMessage: ConvertFailureToString()(failure),
+        ),
       ),
-      (searchModel) => emit(state.copyWith(status: HomeStatus.getEventWithSearchSuccess, searchModel: searchModel)),
+      (searchModel) => emit(
+        state.copyWith(
+          status: HomeStatus.getEventWithSearchSuccess,
+          searchModel: searchModel,
+        ),
+      ),
     );
   }
 
-  FutureOr<void> _getEventById(GetEventByIdEvent event, Emitter<HomeState> emit) async {
+  FutureOr<void> _getEventById(
+    GetEventByIdEvent event,
+    Emitter<HomeState> emit,
+  ) async {
     emit(state.copyWith(status: HomeStatus.getEventByIdLoading));
     final result = await _getEventByIdUsecase(GetEventByIdParams(id: event.id));
     result.fold(
-      (failure) =>
-          emit(state.copyWith(status: HomeStatus.getEventByIdError, errorMessage: ConvertFailureToString()(failure))),
-      (event) => emit(state.copyWith(status: HomeStatus.getEventByIdSuccess, event: event)),
+      (failure) => emit(
+        state.copyWith(
+          status: HomeStatus.getEventByIdError,
+          errorMessage: ConvertFailureToString()(failure),
+        ),
+      ),
+      (event) => emit(
+        state.copyWith(status: HomeStatus.getEventByIdSuccess, event: event),
+      ),
     );
   }
 
-  FutureOr<void> _getNotifications(GetNotificationsEvent event, Emitter<HomeState> emit) async {
+  FutureOr<void> _getNotifications(
+    GetNotificationsEvent event,
+    Emitter<HomeState> emit,
+  ) async {
     emit(state.copyWith(status: HomeStatus.getNotificationsLoading));
     _notificationPage = event.page;
     _notificationData = const NotificationData();
-    final result = await _getNotificationsUsecase(GetNotificationsParams(page: event.page));
+    final result = await _getNotificationsUsecase(
+      GetNotificationsParams(page: event.page),
+    );
     result.fold(
       (failure) => emit(
-        state.copyWith(status: HomeStatus.getNotificationsError, errorMessage: ConvertFailureToString()(failure)),
+        state.copyWith(
+          status: HomeStatus.getNotificationsError,
+          errorMessage: ConvertFailureToString()(failure),
+        ),
       ),
       (notifications) {
         _notificationData = notifications;
-        emit(state.copyWith(status: HomeStatus.getNotificationsSuccess, notifications: notifications));
+        emit(
+          state.copyWith(
+            status: HomeStatus.getNotificationsSuccess,
+            notifications: notifications,
+          ),
+        );
       },
     );
   }
 
-  FutureOr<void> _getMoreNotifications(GetMoreNotificationsEvent event, Emitter<HomeState> emit) async {
-    if (_notificationData?.pagination?.page == _notificationData?.pagination?.totalPages) {
+  FutureOr<void> _getMoreNotifications(
+    GetMoreNotificationsEvent event,
+    Emitter<HomeState> emit,
+  ) async {
+    if (_notificationData?.pagination?.page ==
+        _notificationData?.pagination?.totalPages) {
       return;
     }
     emit(state.copyWith(status: HomeStatus.getMoreNotificationsLoading));
     _notificationPage += 1;
-    final result = await _getNotificationsUsecase(GetNotificationsParams(page: _notificationPage));
+    final result = await _getNotificationsUsecase(
+      GetNotificationsParams(page: _notificationPage),
+    );
     result.fold(
       (failure) => emit(
-        state.copyWith(status: HomeStatus.getNotificationsError, errorMessage: ConvertFailureToString()(failure)),
+        state.copyWith(
+          status: HomeStatus.getNotificationsError,
+          errorMessage: ConvertFailureToString()(failure),
+        ),
       ),
       (notifications) {
         final currentData = _notificationData?.notifications ?? [];
         final newData = notifications.notifications ?? [];
-        final combinedNotifications = notifications.copyWith(notifications: [...currentData, ...newData]);
+        final combinedNotifications = notifications.copyWith(
+          notifications: [...currentData, ...newData],
+        );
         _notificationData = combinedNotifications;
-        emit(state.copyWith(status: HomeStatus.getNotificationsSuccess, notifications: combinedNotifications));
+        emit(
+          state.copyWith(
+            status: HomeStatus.getNotificationsSuccess,
+            notifications: combinedNotifications,
+          ),
+        );
       },
     );
   }
 
-  FutureOr<void> _getNotificationCount(GetNotificationCountEvent event, Emitter<HomeState> emit) async {
+  FutureOr<void> _getNotificationCount(
+    GetNotificationCountEvent event,
+    Emitter<HomeState> emit,
+  ) async {
     emit(state.copyWith(status: HomeStatus.getNotificationCountLoading));
     final result = await _getNotificationCountUsecase(NoParams());
     result.fold(
       (failure) => emit(
-        state.copyWith(status: HomeStatus.getNotificationCountError, errorMessage: ConvertFailureToString()(failure)),
+        state.copyWith(
+          status: HomeStatus.getNotificationCountError,
+          errorMessage: ConvertFailureToString()(failure),
+        ),
       ),
-      (count) => emit(state.copyWith(status: HomeStatus.getNotificationCountSuccess, notificationCount: count)),
+      (count) => emit(
+        state.copyWith(
+          status: HomeStatus.getNotificationCountSuccess,
+          notificationCount: count,
+        ),
+      ),
     );
   }
 
-  FutureOr<void> _getEventsByFilter(GetEventsByFilterEvent event, Emitter<HomeState> emit) async {
+  FutureOr<void> _getEventsByFilter(
+    GetEventsByFilterEvent event,
+    Emitter<HomeState> emit,
+  ) async {
     emit(state.copyWith(status: HomeStatus.getEventWithLimitLoading));
     final result = await _getEventsByFilterUsecase(
       GetEventsByFilterParams(
-        date: event.date,
+        startDate: event.startDate,
+        endDate: event.endDate,
         location: event.location,
         priceRangeMin: event.priceRangeMin,
         priceRangeMax: event.priceRangeMax,
@@ -194,10 +299,17 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     );
     result.fold(
       (failure) => emit(
-        state.copyWith(status: HomeStatus.getEventWithLimitError, errorMessage: ConvertFailureToString()(failure)),
+        state.copyWith(
+          status: HomeStatus.getEventWithLimitError,
+          errorMessage: ConvertFailureToString()(failure),
+        ),
       ),
-      (exploreEventModel) =>
-          emit(state.copyWith(status: HomeStatus.getEventWithLimitSuccess, exploreEventModel: exploreEventModel)),
+      (exploreEventModel) => emit(
+        state.copyWith(
+          status: HomeStatus.getEventWithLimitSuccess,
+          exploreEventModel: exploreEventModel,
+        ),
+      ),
     );
   }
 }

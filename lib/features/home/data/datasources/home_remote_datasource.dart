@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:dio/dio.dart';
 import 'package:dio_smart_retry/dio_smart_retry.dart';
 import 'package:injectable/injectable.dart';
@@ -14,13 +12,23 @@ import 'package:tribe/features/home/data/models/notification_model.dart';
 import 'package:tribe/utils/internet_safe_runner.dart';
 
 abstract class HomeRemoteDatasource {
-  Future<EventModel> getEventWithLimit({required String page, required String limit});
+  Future<EventModel> getEventWithLimit({
+    required String page,
+    required String limit,
+  });
 
-  Future<EventModel> getEventWithDates({required DateTime startDate, required DateTime endDate});
+  Future<EventModel> getEventWithDates({
+    required DateTime startDate,
+    required DateTime endDate,
+  });
 
   Future<EventModel> getEventWithTag({required String tag});
 
-  Future<EventModel> getEventWithSearch({required String search, required String page, required String limit});
+  Future<EventModel> getEventWithSearch({
+    required String search,
+    required String page,
+    required String limit,
+  });
 
   Future<Event> getEventById({required String id});
 
@@ -29,7 +37,8 @@ abstract class HomeRemoteDatasource {
   Future<int> getNotificationCount();
 
   Future<EventModel> getEventsByFilter({
-    required String date,
+    required String startDate,
+    required String endDate,
     required FilterLocationModel location,
     required double priceRangeMax,
     required double searchRadiusKm,
@@ -37,7 +46,10 @@ abstract class HomeRemoteDatasource {
   });
 }
 
-final PrettyDioLogger _prettyDioLogger = PrettyDioLogger(requestHeader: true, requestBody: true);
+final PrettyDioLogger _prettyDioLogger = PrettyDioLogger(
+  requestHeader: true,
+  requestBody: true,
+);
 
 final RetryInterceptor _retryInterceptor = RetryInterceptor(
   dio: Dio(),
@@ -51,7 +63,11 @@ final RetryInterceptor _retryInterceptor = RetryInterceptor(
 
 @LazySingleton(as: HomeRemoteDatasource)
 class HomeRemoteDatasourceImpl implements HomeRemoteDatasource {
-  HomeRemoteDatasourceImpl({required this.networkInfo, required this.localDataStorage, required this.dio}) : super() {
+  HomeRemoteDatasourceImpl({
+    required this.networkInfo,
+    required this.localDataStorage,
+    required this.dio,
+  }) : super() {
     dio.interceptors.add(_prettyDioLogger);
     dio.interceptors.add(_retryInterceptor);
     client = ApiClient(dio, baseUrl: AppUrl.baseUrl);
@@ -64,10 +80,16 @@ class HomeRemoteDatasourceImpl implements HomeRemoteDatasource {
   late final InternetSafeRunner internetSafeRunner;
 
   @override
-  Future<EventModel> getEventWithLimit({required String page, required String limit}) {
+  Future<EventModel> getEventWithLimit({
+    required String page,
+    required String limit,
+  }) {
     return internetSafeRunner<EventModel>(
       safeCallback: () async {
-        final result = await client.getRequest(path: AppUrl.allEvents, query: {'page': page, 'limit': limit});
+        final result = await client.getRequest(
+          path: AppUrl.allEvents,
+          query: {'page': page, 'limit': limit},
+        );
         final data = result.response.data['data'] as Map<String, dynamic>;
         return EventModel.fromJson(data);
       },
@@ -75,7 +97,10 @@ class HomeRemoteDatasourceImpl implements HomeRemoteDatasource {
   }
 
   @override
-  Future<EventModel> getEventWithDates({required DateTime startDate, required DateTime endDate}) {
+  Future<EventModel> getEventWithDates({
+    required DateTime startDate,
+    required DateTime endDate,
+  }) {
     return internetSafeRunner<EventModel>(
       safeCallback: () async {
         //  final dynamic s = startDate;
@@ -98,7 +123,10 @@ class HomeRemoteDatasourceImpl implements HomeRemoteDatasource {
   Future<EventModel> getEventWithTag({required String tag}) {
     return internetSafeRunner<EventModel>(
       safeCallback: () async {
-        final result = await client.getRequest(path: AppUrl.allEvents, query: {'tag': tag});
+        final result = await client.getRequest(
+          path: AppUrl.allEvents,
+          query: {'tag': tag},
+        );
         final data = result.response.data['data'] as Map<String, dynamic>;
         return EventModel.fromJson(data);
       },
@@ -106,7 +134,11 @@ class HomeRemoteDatasourceImpl implements HomeRemoteDatasource {
   }
 
   @override
-  Future<EventModel> getEventWithSearch({required String search, required String page, required String limit}) {
+  Future<EventModel> getEventWithSearch({
+    required String search,
+    required String page,
+    required String limit,
+  }) {
     return internetSafeRunner<EventModel>(
       safeCallback: () async {
         final result = await client.getRequest(
@@ -123,7 +155,10 @@ class HomeRemoteDatasourceImpl implements HomeRemoteDatasource {
   Future<Event> getEventById({required String id}) {
     return internetSafeRunner<Event>(
       safeCallback: () async {
-        final result = await client.getRequest(path: AppUrl.allEvents, query: {'id': id});
+        final result = await client.getRequest(
+          path: AppUrl.allEvents,
+          query: {'id': id},
+        );
         final data = result.response.data['data'] as Map<String, dynamic>;
         return Event.fromJson(data);
       },
@@ -164,7 +199,8 @@ class HomeRemoteDatasourceImpl implements HomeRemoteDatasource {
 
   @override
   Future<EventModel> getEventsByFilter({
-    required String date,
+    required String startDate,
+    required String endDate,
     required FilterLocationModel location,
     required double priceRangeMax,
     required double searchRadiusKm,
@@ -173,16 +209,18 @@ class HomeRemoteDatasourceImpl implements HomeRemoteDatasource {
     return internetSafeRunner<EventModel>(
       safeCallback: () async {
         final filtersMap = {
-          'filters': {
-            'date': date,
-            'location': location.toJson(),
-            'priceRangeMax': priceRangeMax,
-            'searchRadiusKm': searchRadiusKm,
-            'priceRangeMin': priceRangeMin,
-          },
+          'startDate': startDate,
+          'endDate': endDate,
+          'location': location.toJson(),
+          'priceRangeMax': priceRangeMax,
+          'searchRadiusKm': searchRadiusKm,
+          'priceRangeMin': priceRangeMin,
         };
-        final encodedJsonFilterMapString = jsonEncode(filtersMap);
-        final result = await client.getRequest(path: AppUrl.searchEvent, query: {'query': encodedJsonFilterMapString});
+
+        final result = await client.getRequest(
+          path: AppUrl.searchEvent,
+          query: filtersMap,
+        );
 
         final data = result.response.data['data'] as Map<String, dynamic>;
         final eventModel = EventModel.fromJson(data);
