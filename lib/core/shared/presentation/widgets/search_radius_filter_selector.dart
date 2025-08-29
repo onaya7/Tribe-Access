@@ -63,7 +63,7 @@ class _SearchRadiusFilterSelectorState
               padding: EdgeInsets.zero,
               allowedInteraction: SliderInteraction.tapAndSlide,
               secondaryActiveTrackColor: Colors.white,
-              showValueIndicator: ShowValueIndicator.onDrag,
+              showValueIndicator: ShowValueIndicator.onlyForContinuous,
               activeTickMarkColor: Colors.transparent,
               inactiveTickMarkColor: Colors.transparent,
               thumbShape: const RoundSliderThumbShape(

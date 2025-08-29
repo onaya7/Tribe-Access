@@ -26,7 +26,7 @@ platform :ios do
     # Run pod install before building
     cocoapods(
       clean_install: true,
-      podfile: "./Podfile"
+      podfile: "./Podfile",
       use_bundle_exec: true
     )
 

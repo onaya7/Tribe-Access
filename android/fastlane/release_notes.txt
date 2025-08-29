@@ -6,4 +6,6 @@ Thank you for testing Tribe! We're excited to share our Event Marketing Platform
 * Future Enhancements: Suggest improvements or new features for upcoming updates.
 
 New update:
-* Enhanced Order Summary & RSVP Experience.
+* Feat: Qr code and Ticketing scanning.
+* Fix: Bug fixes on filter.
+* Fix: Bug fixes and performance improvements.

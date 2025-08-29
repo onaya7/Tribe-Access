@@ -75,7 +75,7 @@ class _PriceRangeFilterSelectorState extends State<PriceRangeFilterSelector> {
               trackHeight: 4,
               showValueIndicator: selectedPriceRange.end > 1000000
                   ? ShowValueIndicator.never
-                  : ShowValueIndicator.onDrag, // Hide indicator when beyond 1M
+                  : ShowValueIndicator.onlyForContinuous, // Hide indicator when beyond 1M
               mouseCursor: const WidgetStatePropertyAll(
                 SystemMouseCursors.move,
               ),
