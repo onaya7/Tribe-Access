@@ -3,11 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:tribe/core/error/failure.dart';
 import 'package:tribe/core/shared/domain/entities/filter_location.dart';
-import 'package:tribe/features/home/data/models/event_model.dart';
-import 'package:tribe/features/radar/domain/usecases/geteventbyid_usecase.dart';
-import 'package:tribe/features/radar/domain/usecases/geteventwithcoordinate_usecase.dart';
-import 'package:tribe/features/radar/domain/usecases/getradareventsbyfilter_usecase.dart';
-import 'package:tribe/features/radar/presentation/bloc/radarbloc/radar_bloc.dart';
+import 'package:tribe/features/user/home/data/models/event_model.dart';
+import 'package:tribe/features/user/radar/domain/usecases/geteventbyid_usecase.dart';
+import 'package:tribe/features/user/radar/domain/usecases/geteventwithcoordinate_usecase.dart';
+import 'package:tribe/features/user/radar/domain/usecases/getradareventsbyfilter_usecase.dart';
+import 'package:tribe/features/user/radar/presentation/bloc/radarbloc/radar_bloc.dart';
 
 // Mock classes
 class MockGetEventWithCoordinateUsecase extends Mock

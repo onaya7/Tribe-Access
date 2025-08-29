@@ -13,31 +13,35 @@ import 'package:tribe/features/auth/presentation/view/signup_view.dart';
 import 'package:tribe/features/auth/presentation/view/splash_view.dart';
 import 'package:tribe/features/auth/presentation/view/topic_view.dart';
 import 'package:tribe/features/auth/presentation/view/welcome_view.dart';
-import 'package:tribe/features/dashboard/presentation/view/dashboard_view.dart';
-import 'package:tribe/features/home/presentation/view/hnotifications_view.dart';
-import 'package:tribe/features/home/presentation/view/home.dart';
-import 'package:tribe/features/home/presentation/view/search_view.dart';
-import 'package:tribe/features/profile/presentation/view/accountdeletion_view.dart';
-import 'package:tribe/features/profile/presentation/view/confirmdeletion_view.dart';
-import 'package:tribe/features/profile/presentation/view/dataprivacy_view.dart';
-import 'package:tribe/features/profile/presentation/view/editprofile_view.dart';
-import 'package:tribe/features/profile/presentation/view/language_view.dart';
-import 'package:tribe/features/profile/presentation/view/notifications_view.dart';
-import 'package:tribe/features/profile/presentation/view/preferredinterest_view.dart';
-import 'package:tribe/features/profile/presentation/view/profile.dart';
-import 'package:tribe/features/profile/presentation/view/profilephoto_view.dart';
-import 'package:tribe/features/profile/presentation/view/updateemail_view.dart';
-import 'package:tribe/features/profile/presentation/view/updatephone_view.dart';
-import 'package:tribe/features/profile/presentation/view/verifyemail_view.dart';
-import 'package:tribe/features/profile/presentation/view/verifyphone_view.dart';
-import 'package:tribe/features/radar/presentation/view/radar.dart';
-import 'package:tribe/features/yourevent/data/models/paidticket_model.dart';
-import 'package:tribe/features/yourevent/presentation/view/alltickets_view.dart';
-import 'package:tribe/features/yourevent/presentation/view/eventdetails_view.dart';
-import 'package:tribe/features/yourevent/presentation/view/ordercompleted_view.dart';
-import 'package:tribe/features/yourevent/presentation/view/orderfailure_view.dart';
-import 'package:tribe/features/yourevent/presentation/view/ordersummary_view.dart';
-import 'package:tribe/features/yourevent/presentation/view/yourevent.dart';
+import 'package:tribe/features/host/createevent/presentation/view/hostcreateevent_view.dart';
+import 'package:tribe/features/host/home/presentation/view/hosthome_view.dart';
+import 'package:tribe/features/host/yourevent/presentation/view/hostyourevent_view.dart';
+import 'package:tribe/features/host/yourevent/presentation/view/manageevent_view.dart';
+import 'package:tribe/features/user/home/presentation/view/hnotifications_view.dart';
+import 'package:tribe/features/user/home/presentation/view/home.dart';
+import 'package:tribe/features/user/home/presentation/view/search_view.dart';
+import 'package:tribe/features/user/profile/presentation/view/accountdeletion_view.dart';
+import 'package:tribe/features/user/profile/presentation/view/confirmdeletion_view.dart';
+import 'package:tribe/features/user/profile/presentation/view/dataprivacy_view.dart';
+import 'package:tribe/features/user/profile/presentation/view/editprofile_view.dart';
+import 'package:tribe/features/user/profile/presentation/view/language_view.dart';
+import 'package:tribe/features/user/profile/presentation/view/notifications_view.dart';
+import 'package:tribe/features/user/profile/presentation/view/preferredinterest_view.dart';
+import 'package:tribe/features/user/profile/presentation/view/profile.dart';
+import 'package:tribe/features/user/profile/presentation/view/profilephoto_view.dart';
+import 'package:tribe/features/user/profile/presentation/view/updateemail_view.dart';
+import 'package:tribe/features/user/profile/presentation/view/updatephone_view.dart';
+import 'package:tribe/features/user/profile/presentation/view/verifyemail_view.dart';
+import 'package:tribe/features/user/profile/presentation/view/verifyphone_view.dart';
+import 'package:tribe/features/user/radar/presentation/view/radar.dart';
+import 'package:tribe/features/user/yourevent/data/models/paidticket_model.dart';
+import 'package:tribe/features/user/yourevent/presentation/view/alltickets_view.dart';
+import 'package:tribe/features/user/yourevent/presentation/view/eventdetails_view.dart';
+import 'package:tribe/features/user/yourevent/presentation/view/ordercompleted_view.dart';
+import 'package:tribe/features/user/yourevent/presentation/view/orderfailure_view.dart';
+import 'package:tribe/features/user/yourevent/presentation/view/ordersummary_view.dart';
+import 'package:tribe/features/user/yourevent/presentation/view/scanticket_view.dart';
+import 'package:tribe/features/user/yourevent/presentation/view/yourevent.dart';
 
 class RoutesGenerator {
   RoutesGenerator._();
@@ -68,22 +72,11 @@ class RoutesGenerator {
         name: RoutesName.signUpRoute,
         builder: (context, state) => const SignUpView(),
       ),
-      GoRoute(
-        path: RoutesPath.topicRoute,
-        name: RoutesName.topicRoute,
-        builder: (context, state) => const TopicView(),
-      ),
+      GoRoute(path: RoutesPath.topicRoute, name: RoutesName.topicRoute, builder: (context, state) => const TopicView()),
       GoRoute(
         path: RoutesPath.welcomeRoute,
         name: RoutesName.welcomeRoute,
         builder: (context, state) => const WelcomeView(),
-      ),
-
-      // Dashboard Routes
-      GoRoute(
-        path: RoutesPath.dashboardRoute,
-        name: RoutesName.dashboardRoute,
-        builder: (context, state) => const DashboardView(),
       ),
 
       // Home Routes
@@ -186,6 +179,13 @@ class RoutesGenerator {
         builder: (context, state) => const ConfirmDeletionView(),
       ),
       GoRoute(
+        path: RoutesPath.scanticketRoute,
+        name: RoutesName.scanticketRoute,
+        builder: (context, state) {
+          return const ScanticketView();
+        },
+      ),
+      GoRoute(
         path: RoutesPath.deepLinkErrorRoute,
         name: RoutesName.deepLinkErrorRoute,
         builder: (context, state) => const UndefinedRoute(),
@@ -194,8 +194,7 @@ class RoutesGenerator {
       // Tribe Bottom Navigation Routes
       _buildMainNavigationRoutes(),
     ],
-    errorPageBuilder: (context, state) =>
-        const MaterialPage(child: UndefinedRoute()),
+    errorPageBuilder: (context, state) => const MaterialPage(child: UndefinedRoute()),
   );
 
   // Tribe Bottom Navigation Route ------------------------------------------------
@@ -203,13 +202,10 @@ class RoutesGenerator {
     return StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) {
         final showBottomNavigation = !_shouldHideBottomNavigation(state);
-        return CustomNavigationBar(
-          navigationShell: navigationShell,
-          showBottomNavigation: showBottomNavigation,
-        );
+        return CustomNavigationBar(navigationShell: navigationShell, showBottomNavigation: showBottomNavigation);
       },
       branches: [
-        // HOME BRANCH
+        // USER TABS ------------------------------------------------
         StatefulShellBranch(
           routes: [
             GoRoute(
@@ -222,7 +218,6 @@ class RoutesGenerator {
           ],
         ),
 
-        // RADAR BRANCH
         StatefulShellBranch(
           routes: [
             GoRoute(
@@ -238,21 +233,9 @@ class RoutesGenerator {
                       location: state.extra! as FilterLocation,
                       startDate: state.uri.queryParameters['startDate'] ?? DateTime.now().toIso8601String(),
                       endDate: state.uri.queryParameters['endDate'] ?? DateTime.now().add(const Duration(days: 1)).toIso8601String(),
-                      priceRangeMin:
-                          double.tryParse(
-                            state.uri.queryParameters['priceRangeMin'] ?? '0',
-                          ) ??
-                          0.0,
-                      priceRangeMax:
-                          double.tryParse(
-                            state.uri.queryParameters['priceRangeMax'] ?? '0',
-                          ) ??
-                          0.0,
-                      searchRadiusKm:
-                          double.tryParse(
-                            state.uri.queryParameters['searchRadiusKm'] ?? '0',
-                          ) ??
-                          0.0,
+                      priceRangeMin: double.tryParse(state.uri.queryParameters['priceRangeMin'] ?? '0') ?? 0.0,
+                      priceRangeMax: double.tryParse(state.uri.queryParameters['priceRangeMax'] ?? '0') ?? 0.0,
+                      searchRadiusKm: double.tryParse(state.uri.queryParameters['searchRadiusKm'] ?? '0') ?? 0.0,
                     );
                   },
                 ),
@@ -261,7 +244,6 @@ class RoutesGenerator {
           ],
         ),
 
-        // YOUR EVENTS BRANCH
         StatefulShellBranch(
           routes: [
             GoRoute(
@@ -283,7 +265,6 @@ class RoutesGenerator {
           ],
         ),
 
-        // PROFILE BRANCH
         StatefulShellBranch(
           routes: [
             GoRoute(
@@ -297,10 +278,69 @@ class RoutesGenerator {
                   builder: (context, state) {
                     final extra = state.extra as Map<String, dynamic>? ?? {};
                     final imageUrl = extra['imageUrl'] as String? ?? '';
-                    return ProfilePhotoView(imageUrl: imageUrl);
+                    final heroTag = extra['heroTag'] as String? ?? '';
+                    return ProfilePhotoView(imageUrl: imageUrl, heroTag: heroTag);
                   },
                 ),
               ],
+            ),
+          ],
+        ),
+
+        // HOST TABS ------------------------------------------------
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: RoutesPath.hostHomeTab,
+              name: RoutesName.hostHomeTab,
+              builder: (context, state) {
+                return const HostHomeView();
+              },
+            ),
+          ],
+        ),
+
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: RoutesPath.hostYourEventTab,
+              name: RoutesName.hostYourEventTab,
+              builder: (context, state) {
+                return const HostYourEventView();
+              },
+              routes: [
+                GoRoute(
+                  path: RoutesPath.manageEventRoute,
+                  name: RoutesName.manageEventRoute,
+                  builder: (context, state) {
+                    return const ManageEventView();
+                  },
+                ),
+              ],
+            ),
+          ],
+        ),
+
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: RoutesPath.hostCreateEventTab,
+              name: RoutesName.hostCreateEventTab,
+              builder: (context, state) {
+                return const HostCreateEventView();
+              },
+            ),
+          ],
+        ),
+
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: RoutesPath.hostProfileTab,
+              name: RoutesName.hostProfileTab,
+              builder: (context, state) {
+                return const Profile();
+              },
             ),
           ],
         ),

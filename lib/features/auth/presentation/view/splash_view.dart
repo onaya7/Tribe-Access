@@ -10,7 +10,7 @@ import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/core/injections/injection.dart';
 import 'package:tribe/core/local_data/local_data_storage.dart';
-import 'package:tribe/features/profile/presentation/bloc/profile_bloc.dart';
+import 'package:tribe/features/user/profile/presentation/bloc/profile_bloc.dart';
 import 'package:tribe/gen/assets.gen.dart';
 import 'package:tribe/l10n/l10n.dart';
 import 'package:tribe/utils/logger.dart';

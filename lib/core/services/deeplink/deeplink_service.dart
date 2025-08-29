@@ -38,6 +38,10 @@ class DeepLinkService {
           logger.i('Navigating to event details with ID: $eventId');
           // Navigator.pushNamed(context, RoutesName.eventDetailsRoute, arguments: eventId);
           UiHelpers.navigateToPage(context, RoutesName.eventDetailsRoute, pathParameters: {'eventId': eventId});
+        case 'ticket':
+          final ticketId = pathSegments[2];
+          logger.i('Navigating to ticket scanner with ID: $ticketId');
+          // UiHelpers.navigateToPage(context, RoutesName.ticketScannerRoute, pathParameters: {'ticketId': ticketId});
         case 'profile':
           final userId = pathSegments[2];
           logger.i('Navigating to profile with ID: $userId');

@@ -19,6 +19,10 @@ class AppColor {
   static const Color borderColor = Color.fromRGBO(28, 28, 31, 0.76);
   static Color borderColor2 = gray10.withValues(alpha: 0.5);
 
+  static const Color scanbgInitial = Color.fromRGBO(0, 0, 0, 0.87);
+  static const Color scanbgSuccess = Color.fromRGBO(3, 64, 15, 0.72);
+  static const Color scanbgError = Color.fromRGBO(56, 0, 0, 0.72);
+
   // White colors
   static Color white1 = RadixColors.whiteA.step1;
   static Color white2 = RadixColors.whiteA.step2;

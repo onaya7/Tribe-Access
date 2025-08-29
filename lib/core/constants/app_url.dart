@@ -32,14 +32,14 @@ class AppUrl {
   static String getOrderDetails = '/api/v1/order';
   static String getUserTickets = '/api/v1/tickets/user';
   static String getCities = '/api/v1/events/for-you-locations';
+  static String scanTicket = '/api/v1/tickets/scan-ticket';
 
   // Profile Endpoints ------------------------------------------------------------
   static String deletePhoto = '/api/v1/user/delete-user-picture';
   static String updateUserPhoto = '/api/v1/user/update-user-picture';
   static String updateUserEmail = '/api/v1/user/update-user-email';
   static String updateUserPreference = '/api/v1/user/update-user-preference';
-  static String updateUserNotificationPreference =
-      '/api/v1/user/update-user-notification-preference';
+  static String updateUserNotificationPreference = '/api/v1/user/update-user-notification-preference';
   static String getUser = '/api/v1/user/get-user';
   static String deleteUser = '/api/v1/user/delete-user';
 }

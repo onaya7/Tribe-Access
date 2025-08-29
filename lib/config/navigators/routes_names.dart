@@ -16,10 +16,8 @@ class RoutesName {
   //Welcome
   static const String welcomeRoute = 'welcomeView';
 
-  // Dashboard -----------------------------------------------------------------
-  static const String dashboardRoute = 'dashboardView';
-
-  // Tabs
+  // User View -----------------------------------------------------------------
+  // User Tabs
   static const String homeTab = 'homeTab';
   static const String radarTab = 'radarTab';
   static const String yourEventsTab = 'yourEventsTab';
@@ -56,6 +54,17 @@ class RoutesName {
   static const String dataPrivacyRoute = 'dataPrivacyView';
   static const String accountDeletionRoute = 'accountDeletionView';
   static const String confirmDeletionRoute = 'confirmDeletionView';
+  static const String scanticketRoute = 'scanticketView';
+
+  // Host View -----------------------------------------------------------------
+  // Host Tabs
+  static const String hostHomeTab = 'hostHomeTab';
+  static const String hostYourEventTab = 'hostYourEventTab';
+  static const String hostCreateEventTab = 'hostCreateEventTab';
+  static const String hostProfileTab = 'hostProfileTab';
+
+  // Your Events
+  static const String manageEventRoute = 'manageEventView';
 
   // DeepLink
   static const String deepLinkErrorRoute = 'deepLinkErrorView';

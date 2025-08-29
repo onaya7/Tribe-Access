@@ -2,11 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 
 class CustomAnimatedListItem extends StatelessWidget {
-  const CustomAnimatedListItem({
-    required this.position,
-    required this.child,
-    super.key,
-  });
+  const CustomAnimatedListItem({required this.position, required this.child, super.key});
   final int position;
   final Widget child;
 
@@ -14,13 +10,9 @@ class CustomAnimatedListItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimationConfiguration.staggeredList(
       position: position,
-      duration: const Duration(milliseconds: 500),
-      child: SlideAnimation(
-        verticalOffset: 50,
-        child: FadeInAnimation(
-          child: child,
-        ),
-      ),
+      duration: const Duration(milliseconds: 230),
+      delay: const Duration(milliseconds: 50),
+      child: SlideAnimation(verticalOffset: 50, child: FadeInAnimation(child: child)),
     );
   }
 }

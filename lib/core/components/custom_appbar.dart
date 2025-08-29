@@ -43,10 +43,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             child: AppBar(
               title: (title != null)
                   ? title ?? const SizedBox.shrink()
-                  : Text(
-                      titleText,
-                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(),
-                    ),
+                  : Text(titleText, style: Theme.of(context).textTheme.headlineMedium?.copyWith()),
               centerTitle: true,
               leading: (useLeading != true)
                   ? const SizedBox.shrink()
@@ -57,13 +54,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                         color: Theme.of(context).brightness == Brightness.dark ? AppColor.white : AppColor.black,
                         borderRadius: 100,
                         child: Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(50),
-                          ),
-                          child: const Icon(
-                            Icons.chevron_left,
-                            size: 30,
-                          ),
+                          decoration: BoxDecoration(borderRadius: BorderRadius.circular(50)),
+                          child: const Icon(Icons.chevron_left, size: 30),
                         ),
                       ),
                     ),
@@ -79,10 +71,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         : AppBar(
             title: (title != null)
                 ? title ?? const SizedBox.shrink()
-                : Text(
-                    titleText,
-                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(),
-                  ),
+                : Text(titleText, style: Theme.of(context).textTheme.headlineMedium?.copyWith()),
             centerTitle: true,
             leading: (useLeading != true)
                 ? const SizedBox.shrink()
@@ -93,13 +82,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                       color: Theme.of(context).brightness == Brightness.dark ? AppColor.white : AppColor.black,
                       borderRadius: 100,
                       child: Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(50),
-                        ),
-                        child: const Icon(
-                          Icons.chevron_left,
-                          size: 30,
-                        ),
+                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(50)),
+                        child: const Icon(Icons.chevron_left, size: 30),
                       ),
                     ),
                   ),
@@ -110,6 +94,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             automaticallyImplyLeading: false,
             bottom: bottom,
             flexibleSpace: flexibleSpace,
+            leadingWidth: useLeading ? null : 0,
           );
   }
 

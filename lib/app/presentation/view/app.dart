@@ -2,15 +2,17 @@ import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:toastification/toastification.dart';
+import 'package:tribe/app/presentation/cubit/appview_cubit.dart';
 import 'package:tribe/config/navigators/routes_generator.dart';
 import 'package:tribe/config/theme/theme.dart';
 import 'package:tribe/core/injections/injection.dart';
 import 'package:tribe/core/services/force_update_service/cubit/force_update_cubit.dart';
 import 'package:tribe/features/auth/presentation/bloc/auth_bloc.dart';
-import 'package:tribe/features/home/presentation/bloc/home_bloc.dart';
-import 'package:tribe/features/profile/presentation/bloc/profile_bloc.dart';
-import 'package:tribe/features/radar/presentation/bloc/radarbloc/radar_bloc.dart';
-import 'package:tribe/features/yourevent/presentation/bloc/yourevent_bloc.dart';
+import 'package:tribe/features/user/home/presentation/bloc/home_bloc.dart';
+import 'package:tribe/features/user/profile/presentation/bloc/profile_bloc.dart';
+import 'package:tribe/features/user/radar/presentation/bloc/radarbloc/radar_bloc.dart';
+import 'package:tribe/features/user/yourevent/presentation/bloc/yourevent_bloc.dart';
+import 'package:tribe/features/user/yourevent/presentation/cubit/scanticket_cubit.dart';
 import 'package:tribe/l10n/arb/app_localizations.dart';
 import 'package:tribe/utils/logger.dart';
 
@@ -26,12 +28,10 @@ class App extends StatelessWidget {
         BlocProvider<RadarBloc>(create: (context) => sl<RadarBloc>()),
         BlocProvider<YoureventBloc>(create: (context) => sl<YoureventBloc>()),
         BlocProvider<ProfileBloc>(create: (context) => sl<ProfileBloc>()),
-        BlocProvider<ForceUpdateCubit>(
-          create: (context) => sl<ForceUpdateCubit>(),
-        ),
-         BlocProvider<ForceUpdateCubit>(
-          create: (context) => sl<ForceUpdateCubit>(),
-        ),
+        BlocProvider<ForceUpdateCubit>(create: (context) => sl<ForceUpdateCubit>()),
+        BlocProvider<ForceUpdateCubit>(create: (context) => sl<ForceUpdateCubit>()),
+        BlocProvider<AppviewCubit>(create: (context) => sl<AppviewCubit>()),
+        BlocProvider<ScanticketCubit>(create: (context) => sl<ScanticketCubit>()),
       ],
       child: BlocBuilder<ProfileBloc, ProfileState>(
         builder: (context, state) {

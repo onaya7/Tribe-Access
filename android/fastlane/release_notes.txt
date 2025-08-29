@@ -1,1 +1,9 @@
-feat: notifications and search ui and Api implementation update #1
+Thank you for testing Tribe! We're excited to share our Event Marketing Platform for internal testing. Please focus on the following:
+* Core Functionality: Test key features like viewing events, maps on radar and ticket purchasing. Ensure processes are intuitive and reliable.
+* Transaction Flow: Verify secure payment processing, ticket selection, and confirmation displays.
+* General Performance: Check app stability, loading speeds, and any crashes, particularly during high-data operations like event listings or notifications.
+* User Experience: Provide feedback on navigation ease, design consistency, and overall app flow.
+* Future Enhancements: Suggest improvements or new features for upcoming updates.
+
+New update:
+* Enhanced Order Summary & RSVP Experience.

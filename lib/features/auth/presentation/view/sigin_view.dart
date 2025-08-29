@@ -12,7 +12,7 @@ import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:tribe/features/auth/presentation/widget/pageindicator.dart';
-import 'package:tribe/features/profile/presentation/bloc/profile_bloc.dart';
+import 'package:tribe/features/user/profile/presentation/bloc/profile_bloc.dart';
 import 'package:tribe/gen/assets.gen.dart';
 import 'package:tribe/l10n/l10n.dart';
 import 'package:tribe/utils/validators.dart';

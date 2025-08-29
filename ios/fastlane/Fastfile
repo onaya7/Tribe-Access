@@ -1,0 +1,51 @@
+# This file contains the fastlane.tools configuration
+# You can find the documentation at https://docs.fastlane.tools
+#
+# For a list of all available actions, check out
+#
+#     https://docs.fastlane.tools/actions
+#
+# For a list of all available plugins, check out
+#
+#     https://docs.fastlane.tools/plugins/available-plugins
+#
+
+# Uncomment the line if you want fastlane to automatically update itself
+# update_fastlane
+
+default_platform(:ios)
+
+platform :ios do
+  desc "Deploy a new version to TestFlight"
+  lane :beta do
+
+    # Clean Flutter and get dependencies first
+    sh "cd .. && fvm flutter clean"
+    sh "cd .. && fvm flutter pub get"
+
+    # Run pod install before building
+    cocoapods(
+      clean_install: true,
+      podfile: "./Podfile"
+      use_bundle_exec: true
+    )
+
+    # Get the latest build number from TestFlight
+    increment_build_number(
+      build_number: latest_testflight_build_number + 1,
+      xcodeproj: "Runner.xcodeproj"
+    )
+
+    # Build the app
+    build_app(workspace: "Runner.xcworkspace", scheme: "Runner", clean: true)
+
+    # Upload to TestFlight
+    upload_to_testflight(
+      apple_id: "A36RK4GP3T",
+      skip_waiting_for_build_processing: true,
+      skip_submission: true
+    )
+
+  end
+
+end

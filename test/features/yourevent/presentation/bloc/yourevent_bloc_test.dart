@@ -2,17 +2,17 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:tribe/core/error/failure.dart';
-import 'package:tribe/features/yourevent/data/models/userevent_model.dart';
-import 'package:tribe/features/yourevent/domain/usecases/geteventdetails_usecase.dart';
-import 'package:tribe/features/yourevent/domain/usecases/getorderdetails_usecase.dart';
-import 'package:tribe/features/yourevent/domain/usecases/getordersummary_usecase.dart';
-import 'package:tribe/features/yourevent/domain/usecases/getuserevent_usecase.dart';
-import 'package:tribe/features/yourevent/domain/usecases/getusertickets_usecase.dart';
-import 'package:tribe/features/yourevent/domain/usecases/purchaseticket_usecase.dart';
-import 'package:tribe/features/yourevent/domain/usecases/saveevent_usecase.dart';
-import 'package:tribe/features/yourevent/domain/usecases/unsaveevent_usecase.dart';
-import 'package:tribe/features/yourevent/domain/usecases/updateordersummary_usecase.dart';
-import 'package:tribe/features/yourevent/presentation/bloc/yourevent_bloc.dart';
+import 'package:tribe/features/user/yourevent/data/models/userevent_model.dart';
+import 'package:tribe/features/user/yourevent/domain/usecases/geteventdetails_usecase.dart';
+import 'package:tribe/features/user/yourevent/domain/usecases/getorderdetails_usecase.dart';
+import 'package:tribe/features/user/yourevent/domain/usecases/getordersummary_usecase.dart';
+import 'package:tribe/features/user/yourevent/domain/usecases/getuserevent_usecase.dart';
+import 'package:tribe/features/user/yourevent/domain/usecases/getusertickets_usecase.dart';
+import 'package:tribe/features/user/yourevent/domain/usecases/purchaseticket_usecase.dart';
+import 'package:tribe/features/user/yourevent/domain/usecases/saveevent_usecase.dart';
+import 'package:tribe/features/user/yourevent/domain/usecases/unsaveevent_usecase.dart';
+import 'package:tribe/features/user/yourevent/domain/usecases/updateordersummary_usecase.dart';
+import 'package:tribe/features/user/yourevent/presentation/bloc/yourevent_bloc.dart';
 
 // Mock classes
 class MockGetUserEventUsecase extends Mock implements GetUserEventUsecase {}

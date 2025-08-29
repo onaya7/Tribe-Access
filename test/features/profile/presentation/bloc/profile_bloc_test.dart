@@ -5,19 +5,19 @@ import 'package:tribe/core/error/failure.dart';
 import 'package:tribe/core/local_data/local_data_storage.dart';
 import 'package:tribe/core/usecase/usecase.dart';
 import 'package:tribe/features/auth/domain/usecases/updateuserphone_usecase.dart';
-import 'package:tribe/features/profile/domain/usecases/deletephoto_usecase.dart';
-import 'package:tribe/features/profile/domain/usecases/deleteuser_usecase.dart';
-import 'package:tribe/features/profile/domain/usecases/getuser_usecase.dart';
-import 'package:tribe/features/profile/domain/usecases/updatelanguagepreference_usecase.dart';
-import 'package:tribe/features/profile/domain/usecases/updatenotificationpreference_usecase.dart';
-import 'package:tribe/features/profile/domain/usecases/updateshareprivatedata_usecase.dart';
-import 'package:tribe/features/profile/domain/usecases/updateuseremail_usecase.dart';
-import 'package:tribe/features/profile/domain/usecases/updateuserinterests_usecase.dart';
-import 'package:tribe/features/profile/domain/usecases/updateuserphoto_usecase.dart';
-import 'package:tribe/features/profile/domain/usecases/updateuserprofile_usecase.dart';
-import 'package:tribe/features/profile/domain/usecases/verifyuseremail_usecase.dart';
-import 'package:tribe/features/profile/domain/usecases/verifyuserphone_usecase.dart';
-import 'package:tribe/features/profile/presentation/bloc/profile_bloc.dart';
+import 'package:tribe/features/user/profile/domain/usecases/deletephoto_usecase.dart';
+import 'package:tribe/features/user/profile/domain/usecases/deleteuser_usecase.dart';
+import 'package:tribe/features/user/profile/domain/usecases/getuser_usecase.dart';
+import 'package:tribe/features/user/profile/domain/usecases/updatelanguagepreference_usecase.dart';
+import 'package:tribe/features/user/profile/domain/usecases/updatenotificationpreference_usecase.dart';
+import 'package:tribe/features/user/profile/domain/usecases/updateshareprivatedata_usecase.dart';
+import 'package:tribe/features/user/profile/domain/usecases/updateuseremail_usecase.dart';
+import 'package:tribe/features/user/profile/domain/usecases/updateuserinterests_usecase.dart';
+import 'package:tribe/features/user/profile/domain/usecases/updateuserphoto_usecase.dart';
+import 'package:tribe/features/user/profile/domain/usecases/updateuserprofile_usecase.dart';
+import 'package:tribe/features/user/profile/domain/usecases/verifyuseremail_usecase.dart';
+import 'package:tribe/features/user/profile/domain/usecases/verifyuserphone_usecase.dart';
+import 'package:tribe/features/user/profile/presentation/bloc/profile_bloc.dart';
 
 // Mock classes
 class MockDeletePhotoUsecase extends Mock implements DeletePhotoUsecase {}

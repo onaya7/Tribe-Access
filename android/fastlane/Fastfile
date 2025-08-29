@@ -18,34 +18,34 @@ default_platform(:android)
 
 app = ENV["APP_ID"]
 groups = ENV["GROUPS"]
+dev_group = ENV["DEV_GROUP"]
+beta_group = ENV["BETA_GROUP"]
 release_notes_file = ENV["RELEASE_NOTES_FILE"]
 apk_path = ENV["APK_PATH"]
 firebase_cli_token = ENV["FIREBASE_CLI_TOKEN"]
+service_credentials_file = ENV["SERVICE_CREDENTIALS_FILE"]
 
 platform :android do
   desc "Submit a new Beta Build to Firebase App Distribution"
   lane :beta do
-    # Retrieve the latest release
-    latest_release = firebase_app_distribution_get_latest_release(app:app) rescue {}
+    # Retrieve the latest release using service account
+    latest_release = firebase_app_distribution_get_latest_release(
+      app: app,
+      service_credentials_file: service_credentials_file
+    ) rescue {}
     build_number = (latest_release[:buildVersion].to_i rescue 0) + 1
 
     # Clean and build the APK
-    sh "flutter clean"
-    sh "flutter build apk --flavor production --target lib/main_production.dart --build-number=#{build_number}"
-
-    # Generate changelog
-    # changelog = changelog_from_git_commits(
-    #   between: ["HEAD"],
-    #   pretty: "- %s"
-    # ) rescue "No changes in this release"
+    sh "fvm flutter clean"
+    sh "fvm flutter build apk --flavor production --target lib/main_production.dart --build-number=#{build_number}"
 
     # Distribute the APK to Firebase App Distribution
     firebase_app_distribution(
       app: app,
-      firebase_cli_token:  firebase_cli_token,
-      groups: groups,
+      groups: dev_group,
       release_notes_file: release_notes_file,
       apk_path: apk_path,
+      service_credentials_file: service_credentials_file
     )
   end
 end

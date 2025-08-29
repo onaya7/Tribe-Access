@@ -3,17 +3,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:tribe/core/error/failure.dart';
 import 'package:tribe/core/usecase/usecase.dart';
-import 'package:tribe/features/home/data/models/event_model.dart';
-import 'package:tribe/features/home/data/models/notification_model.dart';
-import 'package:tribe/features/home/domain/usecases/geteventbyid_usecase.dart';
-import 'package:tribe/features/home/domain/usecases/geteventsbyfilter_usecase.dart';
-import 'package:tribe/features/home/domain/usecases/geteventwithdates_usecase.dart';
-import 'package:tribe/features/home/domain/usecases/geteventwithlimit_usecase.dart';
-import 'package:tribe/features/home/domain/usecases/geteventwithsearch_usecase.dart';
-import 'package:tribe/features/home/domain/usecases/geteventwithtag_usecase.dart';
-import 'package:tribe/features/home/domain/usecases/getnotificationcount_usecase.dart';
-import 'package:tribe/features/home/domain/usecases/getnotifications_usecase.dart';
-import 'package:tribe/features/home/presentation/bloc/home_bloc.dart';
+import 'package:tribe/features/user/home/data/models/event_model.dart';
+import 'package:tribe/features/user/home/data/models/notification_model.dart';
+import 'package:tribe/features/user/home/domain/usecases/geteventbyid_usecase.dart';
+import 'package:tribe/features/user/home/domain/usecases/geteventsbyfilter_usecase.dart';
+import 'package:tribe/features/user/home/domain/usecases/geteventwithdates_usecase.dart';
+import 'package:tribe/features/user/home/domain/usecases/geteventwithlimit_usecase.dart';
+import 'package:tribe/features/user/home/domain/usecases/geteventwithsearch_usecase.dart';
+import 'package:tribe/features/user/home/domain/usecases/geteventwithtag_usecase.dart';
+import 'package:tribe/features/user/home/domain/usecases/getnotificationcount_usecase.dart';
+import 'package:tribe/features/user/home/domain/usecases/getnotifications_usecase.dart';
+import 'package:tribe/features/user/home/presentation/bloc/home_bloc.dart';
 
 // Mock classes
 class MockGetEventWithLimitUsecase extends Mock implements GetEventWithLimitUsecase {}

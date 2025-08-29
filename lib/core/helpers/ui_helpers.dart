@@ -14,7 +14,7 @@ import 'package:toastification/toastification.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/env.dart';
 import 'package:tribe/core/constants/keys.dart';
-import 'package:tribe/features/home/data/models/event_model.dart';
+import 'package:tribe/features/user/home/data/models/event_model.dart';
 import 'package:tribe/utils/logger.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
