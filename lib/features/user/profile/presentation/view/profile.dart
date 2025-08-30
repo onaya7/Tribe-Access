@@ -3,10 +3,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tribe/app/presentation/cubit/appview_cubit.dart';
 import 'package:tribe/config/navigators/routes_names.dart';
+import 'package:tribe/config/navigators/routes_path.dart';
 import 'package:tribe/core/components/custom_appbar.dart';
 import 'package:tribe/core/components/custom_circularavatar.dart';
+import 'package:tribe/core/components/custom_ripple.dart';
 import 'package:tribe/core/components/custom_scaffold.dart';
 import 'package:tribe/core/components/customloading.dart';
+import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/core/constants/enums.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
@@ -187,55 +190,55 @@ class Profile extends StatelessWidget {
                   removeSuffix: true,
                 ),
 
-                // BlocConsumer<AppviewCubit, AppviewState>(
-                //   listener: (context, state) {
-                //     state.maybeWhen(
-                //       setView: (type) {
-                //         if (type == AppView.host) {
-                //           UiHelpers.goToPage(context, RoutesPath.hostHomeTab);
-                //         } else if (type == AppView.user) {
-                //           UiHelpers.goToPage(context, RoutesPath.homeTab);
-                //         }
-                //       },
-                //       orElse: () {},
-                //     );
-                //   },
-                //   builder: (context, state) {
-                //     final isHostView = state.maybeWhen(setView: (type) => type == AppView.host, orElse: () => false);
-                //     return Align(
-                //       child: CustomRipple(
-                //         onTap: () {
-                //           final newViewType = isHostView ? AppView.user : AppView.host;
-                //           context.read<AppviewCubit>().toggleView(type: newViewType);
-                //           UiHelpers.showToast(
-                //             context,
-                //             'success',
-                //             'Switched to ${newViewType == AppView.host ? 'Host' : 'User'} View',
-                //           );
-                //         },
-                //         borderRadius: 100,
-                //         color: Colors.transparent,
-                //         child: Container(
-                //           width: 170,
-                //           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                //           alignment: Alignment.center,
-                //           decoration: BoxDecoration(
-                //             borderRadius: BorderRadius.circular(20),
-                //             border: Border.all(
-                //               color: Theme.of(context).brightness == Brightness.light
-                //                   ? AppColor.black
-                //                   : AppColor.grey100,
-                //             ),
-                //           ),
-                //           child: Text(
-                //             isHostView ? 'Switch to User View' : 'Switch to Host View',
-                //             style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
-                //           ),
-                //         ),
-                //       ),
-                //     );
-                //   },
-                // ),
+                BlocConsumer<AppviewCubit, AppviewState>(
+                  listener: (context, state) {
+                    state.maybeWhen(
+                      setView: (type) {
+                        if (type == AppView.host) {
+                          UiHelpers.goToPage(context, RoutesPath.hostHomeTab);
+                        } else if (type == AppView.user) {
+                          UiHelpers.goToPage(context, RoutesPath.homeTab);
+                        }
+                      },
+                      orElse: () {},
+                    );
+                  },
+                  builder: (context, state) {
+                    final isHostView = state.maybeWhen(setView: (type) => type == AppView.host, orElse: () => false);
+                    return Align(
+                      child: CustomRipple(
+                        onTap: () {
+                          final newViewType = isHostView ? AppView.user : AppView.host;
+                          context.read<AppviewCubit>().toggleView(type: newViewType);
+                          UiHelpers.showToast(
+                            context,
+                            'success',
+                            'Switched to ${newViewType == AppView.host ? 'Host' : 'User'} View',
+                          );
+                        },
+                        borderRadius: 100,
+                        color: Colors.transparent,
+                        child: Container(
+                          width: 170,
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(
+                              color: Theme.of(context).brightness == Brightness.light
+                                  ? AppColor.black
+                                  : AppColor.grey100,
+                            ),
+                          ),
+                          child: Text(
+                            isHostView ? 'Switch to User View' : 'Switch to Host View',
+                            style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
               ],
             ),
           );

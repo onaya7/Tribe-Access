@@ -22,6 +22,7 @@ class CustomInputField extends StatelessWidget {
     this.inputFormatters,
     this.fillColor,
     this.onSuffixIconTap,
+    this.onTap,
   });
 
   final TextEditingController? controller;
@@ -39,6 +40,7 @@ class CustomInputField extends StatelessWidget {
   final List<TextInputFormatter>? inputFormatters;
   final Color? fillColor;
   final VoidCallback? onSuffixIconTap;
+  final void Function()? onTap;
 
   final String? Function(String?)? validator;
   final void Function(String)? onChanged;
@@ -46,6 +48,7 @@ class CustomInputField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      onTap: onTap,
       enabled: enabled,
       controller: controller,
       maxLines: maxlines,
@@ -77,9 +80,7 @@ class CustomInputField extends StatelessWidget {
         suffixIcon: isPasswordField
             ? GestureDetector(
                 onTap: onSuffixIconTap,
-                child: Icon(
-                  obscureText ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-                ),
+                child: Icon(obscureText ? Icons.visibility_off_outlined : Icons.visibility_outlined),
               )
             : null,
       ),

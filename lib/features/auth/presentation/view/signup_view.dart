@@ -240,14 +240,12 @@ class _SignUpViewState extends State<SignUpView> {
                     width: double.infinity,
                     child: CustomButton(
                       text: _position == details.length - 1 ? l10n.submit : l10n.next,
-                      textColor:
-                          _isNextEnabled()
-                              ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
-                              : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.gray9),
-                      backgroundColor:
-                          _isNextEnabled()
-                              ? (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white)
-                              : (Theme.of(context).brightness == Brightness.light ? AppColor.gray5 : AppColor.gray12),
+                      textColor: _isNextEnabled()
+                          ? (Theme.of(context).brightness == Brightness.light ? AppColor.white : AppColor.black)
+                          : (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.gray9),
+                      backgroundColor: _isNextEnabled()
+                          ? (Theme.of(context).brightness == Brightness.light ? AppColor.black : AppColor.white)
+                          : (Theme.of(context).brightness == Brightness.light ? AppColor.gray5 : AppColor.gray12),
                       onPressed: _handleButtonPress,
                       isLoading:
                           state.status == AuthStatus.updateUserPhoneLoading ||
