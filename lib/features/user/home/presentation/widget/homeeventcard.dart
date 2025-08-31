@@ -71,14 +71,13 @@ class HomeEventCardState extends State<HomeEventCard> {
   }
 
   Widget _buildImageCard() {
-    final imageUrls =
-        widget.imageUrls.isEmpty ? ['https://static.thenounproject.com/png/2932881-200.png'] : widget.imageUrls;
+    final imageUrls = widget.imageUrls.isEmpty
+        ? ['https://static.thenounproject.com/png/2932881-200.png']
+        : widget.imageUrls;
     return Container(
       height: 484,
       width: double.infinity,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-      ),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(20)),
       child: Stack(
         children: [
           ClipRRect(
@@ -122,12 +121,8 @@ class HomeEventCardState extends State<HomeEventCard> {
   Widget _buildEventCardDetails(BuildContext context) {
     final l10n = context.l10n;
     return GestureDetector(
-      onTap:
-          () => UiHelpers.navigateToPage(
-            context,
-            RoutesName.eventDetailsRoute,
-            pathParameters: {'eventId': widget.eventId},
-          ),
+      onTap: () =>
+          UiHelpers.navigateToPage(context, RoutesName.eventDetailsRoute, pathParameters: {'eventId': widget.eventId}),
       onHorizontalDragEnd: (details) {
         if (details.primaryVelocity! > 0) {
           _previousImage();
@@ -243,18 +238,16 @@ class HomeEventCardState extends State<HomeEventCard> {
                                 child: CustomButton(
                                   text: l10n.attend,
                                   textSize: 14,
-                                  textColor: AppColor.white,
                                   hasLeadingIcon: true,
                                   leadingIconPath: Assets.icons.bookmark.path,
                                   leadingIconColor: AppColor.white,
                                   backgroundColor: AppColor.black,
                                   borderColor: AppColor.gray10.withValues(alpha: 0.5),
-                                  onPressed:
-                                      () => UiHelpers.navigateToPage(
-                                        context,
-                                        RoutesName.orderSummaryRoute,
-                                        pathParameters: {'eventId': widget.eventId},
-                                      ),
+                                  onPressed: () => UiHelpers.navigateToPage(
+                                    context,
+                                    RoutesName.orderSummaryRoute,
+                                    pathParameters: {'eventId': widget.eventId},
+                                  ),
                                 ),
                               ),
                               AppSizes.w(8),
@@ -267,22 +260,20 @@ class HomeEventCardState extends State<HomeEventCard> {
                                   textColor: AppColor.black,
                                   leadingIconColor: AppColor.white,
                                   backgroundColor: Colors.white,
-                                  onPressed:
-                                      () => UiHelpers.navigateToPage(
-                                        context,
-                                        RoutesName.eventDetailsRoute,
-                                        pathParameters: {'eventId': widget.eventId},
-                                      ),
+                                  onPressed: () => UiHelpers.navigateToPage(
+                                    context,
+                                    RoutesName.eventDetailsRoute,
+                                    pathParameters: {'eventId': widget.eventId},
+                                  ),
                                 ),
                               ),
                             ],
                           ),
                           CustomRipple(
-                            onTap:
-                                () => UiHelpers.onShareWithResult(
-                                  context,
-                                  uri: 'https://wetribe.io/app/event/${widget.eventId}',
-                                ),
+                            onTap: () => UiHelpers.onShareWithResult(
+                              context,
+                              uri: 'https://wetribe.io/app/event/${widget.eventId}',
+                            ),
                             borderRadius: 100,
                             child: Container(
                               height: 36,

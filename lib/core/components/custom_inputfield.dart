@@ -67,14 +67,19 @@ class CustomInputField extends StatelessWidget {
         hintText: hintText,
         prefixIcon: prefixIconPath != null
             ? Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: SvgPicture.asset(
-                  prefixIconPath!,
-                  width: 20,
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Container(
+                  alignment: Alignment.center,
                   height: 20,
-                  colorFilter: ColorFilter.mode(
-                    Theme.of(context).inputDecorationTheme.labelStyle?.color ?? Colors.black,
-                    BlendMode.srcIn,
+                  width: 20,
+                  child: SvgPicture.asset(
+                    prefixIconPath!,
+                    width: 20,
+                    height: 20,
+                    colorFilter: ColorFilter.mode(
+                      Theme.of(context).inputDecorationTheme.labelStyle?.color ?? Colors.black,
+                      BlendMode.srcIn,
+                    ),
                   ),
                 ),
               )

@@ -8,9 +8,9 @@ import 'package:tribe/gen/assets.gen.dart';
 class CustomButton extends StatelessWidget {
   const CustomButton({
     required this.text,
-    required this.textColor,
-    required this.backgroundColor,
     required this.onPressed,
+    this.backgroundColor = AppColor.primary,
+    this.textColor = AppColor.white,
     this.textFontWeight = FontWeight.w500,
     this.textSize = 16,
     this.sufficIconPath,
@@ -28,6 +28,8 @@ class CustomButton extends StatelessWidget {
     this.height = 48,
     this.isLoading = false,
     this.useApplePayBtn = false,
+    this.disabled = false,
+
     super.key,
   });
   final String text;
@@ -51,6 +53,7 @@ class CustomButton extends StatelessWidget {
   final void Function()? onPressed;
   final bool isLoading;
   final bool useApplePayBtn;
+  final bool disabled;
 
   void _handleButtonPress() {
     HapticFeedback.mediumImpact();
@@ -67,7 +70,7 @@ class CustomButton extends StatelessWidget {
         side: WidgetStateProperty.all<BorderSide>(BorderSide(color: borderColor ?? Colors.transparent)),
         elevation: WidgetStateProperty.all<double>(0),
         backgroundColor: WidgetStateProperty.resolveWith<Color>((Set<WidgetState> states) {
-          if (states.contains(WidgetState.disabled) || isLoading) {
+          if (states.contains(WidgetState.disabled) || isLoading || disabled) {
             return backgroundColor.withValues(alpha: 0.8);
           }
           return backgroundColor;
@@ -78,7 +81,7 @@ class CustomButton extends StatelessWidget {
         padding: WidgetStateProperty.all(EdgeInsets.zero),
         fixedSize: WidgetStateProperty.all(Size.fromHeight(height)),
       ),
-      onPressed: isLoading ? null : _handleButtonPress,
+      onPressed: isLoading || disabled ? null : _handleButtonPress,
       child: isLoading
           ? const Center(child: SpinKitThreeBounce(color: AppColor.white, size: 20))
           : useApplePayBtn

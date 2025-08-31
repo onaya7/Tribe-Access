@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:tribe/core/components/custom_appbar.dart';
+import 'package:tribe/core/components/custom_bottomsheet.dart';
 import 'package:tribe/core/components/custom_button.dart';
 import 'package:tribe/core/components/custom_inputfield.dart';
 import 'package:tribe/core/components/custom_inputfield_label.dart';
@@ -9,6 +10,7 @@ import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/features/auth/presentation/widget/pageindicator.dart';
+import 'package:tribe/features/host/createevent/presentation/widget/locationselection.dart';
 import 'package:tribe/gen/assets.gen.dart';
 import 'package:tribe/utils/validators.dart';
 
@@ -82,7 +84,6 @@ class _HostCreateEventViewState extends State<HostCreateEventView> {
               width: double.infinity,
               child: CustomButton(
                 text: 'Next',
-                textColor: AppColor.white,
                 backgroundColor: AppColor.gray12,
                 onPressed: () {
                   if (_position < 2) {
@@ -217,6 +218,25 @@ class _EventStep1State extends State<EventStep1> {
                     ),
                   ),
                 ],
+              ),
+              AppSizes.h(20),
+              const CustomInputFieldLabel(label: 'Location*'),
+              AppSizes.h(10),
+              CustomInputField(
+                controller: _locationController,
+                prefixIconPath: Assets.icons.sewingPin.path,
+                hintText: 'Enter an address',
+                readOnly: true,
+                onTap: () => CustomBottomSheet.show(
+                  context,
+                  title: 'Location',
+                  child: LocationSelection(
+                    selectedLocation: (p0) {
+                      _locationController.text = p0;
+                      checkValidity();
+                    },
+                  ),
+                ),
               ),
             ],
           ),

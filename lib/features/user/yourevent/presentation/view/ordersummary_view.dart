@@ -233,7 +233,6 @@ class _OrderSummaryViewState extends State<OrderSummaryView> {
                               width: double.infinity,
                               child: CustomButton(
                                 text: 'Pay with Apple Pay',
-                                textColor: AppColor.white,
                                 useApplePayBtn: true,
                                 backgroundColor: Colors.white,
                                 // onPressed: () {},
