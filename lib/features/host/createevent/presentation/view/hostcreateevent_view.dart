@@ -170,7 +170,7 @@ class _EventStep1State extends State<EventStep1> {
                         AppSizes.h(10),
                         CustomInputField(
                           onTap: () async {
-                            final date = await UiHelpers.datePicker(context);
+                            final date = await UiHelpers.datePicker(context, lastDate: DateTime(2100));
                             if (date != null) {
                               final formattedDate = DateFormat('MM/dd/yyyy').format(date);
                               _startDateController.text = formattedDate;
@@ -179,6 +179,7 @@ class _EventStep1State extends State<EventStep1> {
                           },
                           prefixIconPath: Assets.icons.calendar.path,
                           hintText: '10/10/1990',
+                          readOnly: true,
                           controller: _startDateController,
                           currentFocus: _startDateFocusNode,
                           keyboardType: TextInputType.datetime,
@@ -197,7 +198,7 @@ class _EventStep1State extends State<EventStep1> {
                         CustomInputField(
                           prefixIconPath: Assets.icons.calendar.path,
                           onTap: () async {
-                            final date = await UiHelpers.datePicker(context);
+                            final date = await UiHelpers.datePicker(context, lastDate: DateTime(2100));
                             if (date != null) {
                               final formattedDate = DateFormat('MM/dd/yyyy').format(date);
                               _endDateController.text = formattedDate;
@@ -205,6 +206,7 @@ class _EventStep1State extends State<EventStep1> {
                             } else {}
                           },
                           hintText: '10/10/1990',
+                          readOnly: true,
                           controller: _endDateController,
                           currentFocus: _endDateFocusNode,
                           keyboardType: TextInputType.datetime,

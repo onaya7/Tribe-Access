@@ -28,8 +28,13 @@ class TInputDecorationTheme {
       borderSide: BorderSide(color: Colors.red[300]!, width: 1.5),
       borderRadius: BorderRadius.circular(4),
     ),
-    // errorStyle: const TextStyle(color: Colors.redAccent),
-    contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+    errorStyle: const TextStyle(
+      color: Color(0xFFF2B8B5),
+      fontSize: 12,
+      fontFamily: 'Roboto',
+      fontWeight: FontWeight.w500,
+    ),
+    contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
   );
 
   static InputDecorationTheme inputDecorationThemeDark = InputDecorationTheme(
@@ -61,10 +66,8 @@ class TInputDecorationTheme {
       color: Color(0xFFF2B8B5),
       fontSize: 12,
       fontFamily: 'Roboto',
-      fontWeight: FontWeight.w400,
-      height: 0.11,
-      letterSpacing: 0.40,
+      fontWeight: FontWeight.w500,
     ),
-    contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+    contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
   );
 }

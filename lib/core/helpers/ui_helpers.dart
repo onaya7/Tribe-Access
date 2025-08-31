@@ -47,11 +47,7 @@ class UiHelpers {
         style: ToastificationStyle.flatColored,
         title: Text(
           message,
-          style: const TextStyle(
-            color: AppColor.black,
-            fontSize: 10,
-            fontWeight: FontWeight.w600,
-          ),
+          style: const TextStyle(color: AppColor.black, fontSize: 10, fontWeight: FontWeight.w600),
         ),
         alignment: Alignment.topCenter,
         autoCloseDuration: const Duration(seconds: 3),
@@ -86,11 +82,7 @@ class UiHelpers {
             color: AppColor.white,
             borderRadius: BorderRadius.circular(10),
             boxShadow: [
-              BoxShadow(
-                color: AppColor.black.withValues(alpha: 0.1),
-                blurRadius: 10,
-                offset: const Offset(0, 2),
-              ),
+              BoxShadow(color: AppColor.black.withValues(alpha: 0.1), blurRadius: 10, offset: const Offset(0, 2)),
             ],
           ),
           child: Row(
@@ -103,11 +95,7 @@ class UiHelpers {
                     Flexible(
                       child: Text(
                         message,
-                        style: const TextStyle(
-                          color: AppColor.black,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                        ),
+                        style: const TextStyle(color: AppColor.black, fontSize: 13, fontWeight: FontWeight.w600),
                       ),
                     ),
                   ],
@@ -121,11 +109,7 @@ class UiHelpers {
                   },
                   child: const Text(
                     'Dismiss',
-                    style: TextStyle(
-                      color: AppColor.black,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w400,
-                    ),
+                    style: TextStyle(color: AppColor.black, fontSize: 13, fontWeight: FontWeight.w400),
                   ),
                 ),
             ],
@@ -145,8 +129,7 @@ class UiHelpers {
   //CloseKeyboard --------------------------------------------------------------
 
   static void closeKeyboard(BuildContext context) {
-    if (FocusScope.of(context).hasPrimaryFocus ||
-        FocusScope.of(context).hasFocus) {
+    if (FocusScope.of(context).hasPrimaryFocus || FocusScope.of(context).hasFocus) {
       FocusScope.of(context).unfocus();
     }
   }
@@ -160,9 +143,7 @@ class UiHelpers {
     Map<String, String>? queryParameters,
     Object? extra,
   }) {
-    logger.i(
-      ':::::::::::::::::::::::::::Navigating to $routeName::::::::::::::::::::',
-    );
+    logger.i(':::::::::::::::::::::::::::Navigating to $routeName::::::::::::::::::::');
     return context.pushNamed(
       routeName,
       pathParameters: pathParameters ?? {},
@@ -184,9 +165,7 @@ class UiHelpers {
     Map<String, dynamic>? queryParameters,
     Object? extra,
   }) {
-    logger.i(
-      ':::::::::::::::::::::::::::Navigating to $routeName and replacing current page::::::::::::::::::::',
-    );
+    logger.i(':::::::::::::::::::::::::::Navigating to $routeName and replacing current page::::::::::::::::::::');
     context.pushReplacementNamed(
       routeName,
       pathParameters: pathParameters ?? {},
@@ -203,9 +182,7 @@ class UiHelpers {
     Map<String, dynamic>? queryParameters,
     Object? extra,
   }) {
-    logger.i(
-      ':::::::::::::::::::::::::::Navigating to $routeName and removing all until::::::::::::::::::::',
-    );
+    logger.i(':::::::::::::::::::::::::::Navigating to $routeName and removing all until::::::::::::::::::::');
     context.goNamed(
       routeName,
       pathParameters: pathParameters ?? {},
@@ -222,9 +199,7 @@ class UiHelpers {
     Map<String, String>? queryParameters,
     Object? extra,
   }) {
-    logger.i(
-      ':::::::::::::::::::::::::::Going to $routeName::::::::::::::::::::',
-    );
+    logger.i(':::::::::::::::::::::::::::Going to $routeName::::::::::::::::::::');
     context.go(routeName, extra: extra);
   }
 
@@ -234,11 +209,7 @@ class UiHelpers {
   }
 
   //Shift focus functions --------------------------------------------------------
-  static void shiftFocus(
-    BuildContext context,
-    FocusNode? currentFocus,
-    FocusNode? nextFocus,
-  ) {
+  static void shiftFocus(BuildContext context, FocusNode? currentFocus, FocusNode? nextFocus) {
     if (nextFocus != null) {
       currentFocus?.unfocus();
       FocusScope.of(context).requestFocus(nextFocus);
@@ -248,27 +219,25 @@ class UiHelpers {
   }
 
   //Date Picker  ---------------------------------------------------------------
-  static Future<DateTime?> datePicker(BuildContext context) async {
+  static Future<DateTime?> datePicker(BuildContext context, {DateTime? firstDate, DateTime? lastDate}) async {
     DateTime? selectedDate;
+    firstDate ??= DateTime(1900);
+    lastDate ??= DateTime.now();
 
     if (Platform.isAndroid || Platform.isIOS) {
       selectedDate = await showDatePicker(
         context: context,
         initialDate: DateTime.now(),
-        firstDate: DateTime(1900),
-        lastDate: DateTime.now(),
+        firstDate: firstDate,
+        lastDate: lastDate,
       );
     }
-
     return selectedDate;
   }
 
   //Time Picker  ---------------------------------------------------------------
   static Future<TimeOfDay?> timePicker(BuildContext context) async {
-    final selectedTime = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay.now(),
-    );
+    final selectedTime = await showTimePicker(context: context, initialTime: TimeOfDay.now());
     return selectedTime;
   }
 
@@ -281,9 +250,7 @@ class UiHelpers {
         .split(' ')
         .map((word) {
           final firstLetter = word.isNotEmpty ? word[0].toUpperCase() : '';
-          final remainingLetters = word.length > 1
-              ? word.substring(1).toLowerCase()
-              : '';
+          final remainingLetters = word.length > 1 ? word.substring(1).toLowerCase() : '';
           return firstLetter + remainingLetters;
         })
         .join(' ');
@@ -378,17 +345,11 @@ class UiHelpers {
       for (var i = 0; i < imagePaths.length; i++) {
         files.add(XFile(imagePaths[i], name: imageNames[i]));
       }
-      shareResult = await SharePlus.instance.share(
-        ShareParams(files: files, text: text, subject: subject),
-      );
+      shareResult = await SharePlus.instance.share(ShareParams(files: files, text: text, subject: subject));
     } else if (uri != null && uri.isNotEmpty) {
-      shareResult = await SharePlus.instance.share(
-        ShareParams(uri: Uri.parse(uri)),
-      );
+      shareResult = await SharePlus.instance.share(ShareParams(uri: Uri.parse(uri)));
     } else {
-      shareResult = await SharePlus.instance.share(
-        ShareParams(text: text, subject: subject),
-      );
+      shareResult = await SharePlus.instance.share(ShareParams(text: text, subject: subject));
     }
     if (shareResult == ShareResult.unavailable) {
       logger.e('Share failed: ShareResult.unavailable');
@@ -408,37 +369,27 @@ class UiHelpers {
         if (Platform.isIOS) {
           return CupertinoAlertDialog(
             title: const Text('Location Permission'),
-            content: const Text(
-              'This app needs location permission to work properly.',
-            ),
+            content: const Text('This app needs location permission to work properly.'),
             actions: <Widget>[
               CupertinoDialogAction(
                 onPressed: () {
                   exit(0);
                 },
-                child: const Text(
-                  'Close app',
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
-                ),
+                child: const Text('Close app', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400)),
               ),
               CupertinoDialogAction(
                 onPressed: () async {
                   Navigator.of(context).pop();
                   await Geolocator.openLocationSettings();
                 },
-                child: const Text(
-                  'Open Settings',
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
-                ),
+                child: const Text('Open Settings', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400)),
               ),
             ],
           );
         } else {
           return AlertDialog(
             title: const Text('Location Permission'),
-            content: const Text(
-              'This app needs location permission to work properly.',
-            ),
+            content: const Text('This app needs location permission to work properly.'),
             actions: <Widget>[
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -446,17 +397,9 @@ class UiHelpers {
                   Flexible(
                     child: TextButton(
                       onPressed: () {
-                        SystemChannels.platform.invokeMethod(
-                          'SystemNavigator.pop',
-                        );
+                        SystemChannels.platform.invokeMethod('SystemNavigator.pop');
                       },
-                      child: const Text(
-                        'Close app',
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
+                      child: const Text('Close app', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400)),
                     ),
                   ),
                   Flexible(
@@ -465,13 +408,7 @@ class UiHelpers {
                         Navigator.of(context).pop();
                         await Geolocator.openLocationSettings();
                       },
-                      child: const Text(
-                        'Open Settings',
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
+                      child: const Text('Open Settings', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400)),
                     ),
                   ),
                 ],

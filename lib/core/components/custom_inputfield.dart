@@ -18,6 +18,7 @@ class CustomInputField extends StatelessWidget {
     this.onChanged,
     this.enabled = true,
     this.obscureText = false,
+    this.readOnly = false,
     this.keyboardType = TextInputType.text,
     this.inputFormatters,
     this.fillColor,
@@ -36,12 +37,12 @@ class CustomInputField extends StatelessWidget {
   final int? maxlines;
   final bool? enabled;
   final bool obscureText;
+  final bool? readOnly;
   final TextInputType? keyboardType;
   final List<TextInputFormatter>? inputFormatters;
   final Color? fillColor;
   final VoidCallback? onSuffixIconTap;
   final void Function()? onTap;
-
   final String? Function(String?)? validator;
   final void Function(String)? onChanged;
 
@@ -52,6 +53,7 @@ class CustomInputField extends StatelessWidget {
       enabled: enabled,
       controller: controller,
       maxLines: maxlines,
+      readOnly: readOnly ?? false,
       textInputAction: action,
       keyboardType: keyboardType,
       inputFormatters: inputFormatters,
@@ -84,6 +86,7 @@ class CustomInputField extends StatelessWidget {
               )
             : null,
       ),
+
       validator: validator,
       onChanged: onChanged,
     );
