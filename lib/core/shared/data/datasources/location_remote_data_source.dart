@@ -141,7 +141,7 @@ final class LocationRemoteDataSourceImpl implements LocationRemoteDataSource {
           path: AppUrl.getPlaceDetails,
           query: {'place_id': placeId, 'key': Env.googleApiKey},
         );
-        final data = result.response.data['data'] as Map<String, dynamic>;
+        final data = result.response.data as Map<String, dynamic>;
         return PlaceDetails.fromJson(data);
       },
     );

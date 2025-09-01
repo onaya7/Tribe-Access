@@ -9,6 +9,7 @@ import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/core/shared/data/models/places_model.dart';
+import 'package:tribe/core/shared/presentation/cubit/getplacedetails_cubit.dart';
 import 'package:tribe/core/shared/presentation/cubit/getplaces_cubit.dart';
 import 'package:tribe/gen/assets.gen.dart';
 
@@ -27,6 +28,7 @@ class _LocationSelectionState extends State<LocationSelection> {
   @override
   void initState() {
     super.initState();
+    context.read<GetplacesCubit>().getPlaces('');
     _selectedLocation = null;
   }
 
@@ -221,19 +223,30 @@ class _LocationSelectionState extends State<LocationSelection> {
           ),
         ),
         AppSizes.w(16),
-        Expanded(
-          child: CustomButton(
-            onPressed: _selectedLocation != null
-                ? () {
-                    widget.selectedLocation!(_selectedLocation!);
-                    UiHelpers.popPage(context);
-                  }
-                : null,
-            text: 'Save',
-            textColor: AppColor.black,
-            backgroundColor: AppColor.white,
-            disabled: _selectedLocation == null,
-          ),
+        BlocConsumer<GetplacedetailsCubit, GetplacedetailsState>(
+          listener: (context, state) {
+            state.maybeWhen(
+              orElse: () => null,
+              success: (placeDetails) {
+                widget.selectedLocation?.call(UiHelpers.cleanAddress(placeDetails.result?.formattedAddress ?? 'N/A'));
+                UiHelpers.popPage(context);
+              },
+            );
+          },
+          builder: (context, state) {
+            return Expanded(
+              child: CustomButton(
+                onPressed: _selectedLocation != null
+                    ? () => context.read<GetplacedetailsCubit>().getPlaceDetails(_selectedLocation ?? 'N/A')
+                    : null,
+                text: 'Save',
+                textColor: AppColor.black,
+                backgroundColor: AppColor.white,
+                disabled: _selectedLocation == null,
+                isLoading: state.maybeWhen(orElse: () => false, loading: () => true),
+              ),
+            );
+          },
         ),
       ],
     );

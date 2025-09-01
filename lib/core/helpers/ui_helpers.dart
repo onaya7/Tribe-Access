@@ -523,4 +523,11 @@ class UiHelpers {
       logger.e('Could not launch $url');
     }
   }
+
+  static String cleanAddress(String address) {
+    // This regex matches plus codes that often appear at the beginning of Google addresses
+    final plusCodePattern = RegExp(r'^\s*[A-Z0-9]{4,6}\+[A-Z0-9]{2,3}(,|\s)');
+    // Remove the plus code if found at the beginning
+    return address.replaceFirst(plusCodePattern, '').trim();
+  }
 }
