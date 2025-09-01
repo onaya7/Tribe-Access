@@ -42,4 +42,9 @@ class AppUrl {
   static String updateUserNotificationPreference = '/api/v1/user/update-user-notification-preference';
   static String getUser = '/api/v1/user/get-user';
   static String deleteUser = '/api/v1/user/delete-user';
+
+  // Google Maps Endpoints ------------------------------------------------------------
+  static const getPlaces = 'https://maps.googleapis.com/maps/api/place/autocomplete/json';
+  static const getPlaceDetails = 'https://maps.googleapis.com/maps/api/place/details/json';
+  static const getPlaceIdFromCordinate = 'https://maps.googleapis.com/maps/api/geocode/json';
 }

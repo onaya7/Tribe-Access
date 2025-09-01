@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:injectable/injectable.dart';
 import 'package:tribe/core/constants/app_url.dart';
@@ -7,6 +8,8 @@ import 'package:tribe/core/local_data/local_data_storage.dart';
 import 'package:tribe/core/network_info/api_client.dart';
 import 'package:tribe/core/network_info/network_info.dart';
 import 'package:tribe/core/services/location/location_service.dart';
+import 'package:tribe/core/shared/data/models/places_model.dart';
+import 'package:tribe/core/shared/data/models/placesdetails_model.dart';
 import 'package:tribe/core/shared/data/models/user_location_model.dart';
 import 'package:tribe/utils/internet_safe_runner.dart';
 
@@ -14,6 +17,8 @@ abstract class LocationRemoteDataSource {
   Future<List<UserLocationModel>> customSearch(String query);
   Future<UserLocationModel> getCurrentLocation();
   Future<List<UserLocationModel>> getCities({required String forCountry});
+  Future<List<PlacesModel>> getPlaces({required String query});
+  Future<PlaceDetails> getPlaceDetails({required String placeId});
 }
 
 @LazySingleton(as: LocationRemoteDataSource)
@@ -45,16 +50,9 @@ final class LocationRemoteDataSourceImpl implements LocationRemoteDataSource {
         final results = <UserLocationModel>[];
         for (final loc in locations) {
           // Reverse geocoding: coordinates -> placemark for city
-          final placemarks = await placemarkFromCoordinates(
-            loc.latitude,
-            loc.longitude,
-          );
+          final placemarks = await placemarkFromCoordinates(loc.latitude, loc.longitude);
           final place = placemarks.first;
-          final city =
-              place.locality ??
-              place.subAdministrativeArea ??
-              place.administrativeArea ??
-              '';
+          final city = place.locality ?? place.subAdministrativeArea ?? place.administrativeArea ?? '';
           final address = [
             place.name,
             place.street,
@@ -64,12 +62,7 @@ final class LocationRemoteDataSourceImpl implements LocationRemoteDataSource {
             place.country,
           ].where((e) => e != null && e.isNotEmpty).join(', ');
           results.add(
-            UserLocationModel(
-              latitude: loc.latitude,
-              longitude: loc.longitude,
-              city: city,
-              address: address,
-            ),
+            UserLocationModel(latitude: loc.latitude, longitude: loc.longitude, city: city, address: address),
           );
         }
         return results;
@@ -83,10 +76,7 @@ final class LocationRemoteDataSourceImpl implements LocationRemoteDataSource {
     final pos = await locationService.determineUserPosition();
 
     // 2. Reverse‐geocode into address components
-    final placemarks = await placemarkFromCoordinates(
-      pos!.latitude,
-      pos.longitude,
-    );
+    final placemarks = await placemarkFromCoordinates(pos!.latitude, pos.longitude);
     if (placemarks.isEmpty) {
       throw AppException(errorMessage: 'No placemark found');
     }
@@ -123,12 +113,36 @@ final class LocationRemoteDataSourceImpl implements LocationRemoteDataSource {
         );
         final dataList = result.response.data as List<dynamic>;
 
-        return dataList
-            .map(
-              (data) =>
-                  UserLocationModel.fromJson(data as Map<String, dynamic>),
-            )
-            .toList();
+        return dataList.map((data) => UserLocationModel.fromJson(data as Map<String, dynamic>)).toList();
+      },
+    );
+  }
+
+  @override
+  Future<List<PlacesModel>> getPlaces({required String query}) async {
+    return internetSafeRunner<List<PlacesModel>>(
+      safeCallback: () async {
+        final result = await client.getRequest(
+          path: AppUrl.getPlaces,
+          query: {'input': query, 'key': dotenv.env['GOOGLE_MAP_KEY']},
+        );
+
+        final data = result.response.data['predictions'] as List;
+        return data.map((e) => PlacesModel.fromJson(e as Map<String, dynamic>)).toList();
+      },
+    );
+  }
+
+  @override
+  Future<PlaceDetails> getPlaceDetails({required String placeId}) async {
+    return internetSafeRunner<PlaceDetails>(
+      safeCallback: () async {
+        final result = await client.getRequest(
+          path: AppUrl.getPlaceDetails,
+          query: {'place_id': placeId, 'key': dotenv.env['GOOGLE_MAP_KEY']},
+        );
+        final data = result.response.data['data'] as Map<String, dynamic>;
+        return PlaceDetails.fromJson(data);
       },
     );
   }

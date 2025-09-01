@@ -3,7 +3,7 @@ import 'package:equatable/equatable.dart';
 import 'package:injectable/injectable.dart';
 import 'package:tribe/core/error/failure.dart';
 import 'package:tribe/core/shared/domain/entities/user_location.dart';
-import 'package:tribe/core/shared/domain/interfaces/location_repository.dart';
+import 'package:tribe/core/shared/domain/repositories/location_repository.dart';
 import 'package:tribe/core/usecase/usecase.dart';
 
 class CustomLocationSearchParams extends Equatable {

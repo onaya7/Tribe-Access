@@ -1,10 +1,12 @@
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 import 'package:tribe/core/error/failure.dart';
-import 'package:tribe/core/shared/data/data_sources/location_remote_data_source.dart';
+import 'package:tribe/core/shared/data/datasources/location_remote_data_source.dart';
 import 'package:tribe/core/shared/data/mappers/location_mappers.dart';
+import 'package:tribe/core/shared/data/models/places_model.dart';
+import 'package:tribe/core/shared/data/models/placesdetails_model.dart';
 import 'package:tribe/core/shared/domain/entities/user_location.dart';
-import 'package:tribe/core/shared/domain/interfaces/location_repository.dart';
+import 'package:tribe/core/shared/domain/repositories/location_repository.dart';
 import 'package:tribe/utils/either_safe_runner.dart';
 
 @LazySingleton(as: LocationRepository)
@@ -38,10 +40,28 @@ class LocationRepositoryImplementation implements LocationRepository {
     return EitherSafeRunner()<List<UserLocation>>(
       safeCallback: () async {
         final currentLocation = await datasource.getCurrentLocation();
-        final result = await datasource.getCities(
-          forCountry: currentLocation.country!,
-        );
+        final result = await datasource.getCities(forCountry: currentLocation.country!);
         return UserLocationMappers.getEntities(result);
+      },
+    );
+  }
+
+  @override
+  Future<Either<Failure, List<PlacesModel>>> getPlaces(String query) {
+    return EitherSafeRunner()<List<PlacesModel>>(
+      safeCallback: () async {
+        final result = await datasource.getPlaces(query: query);
+        return result;
+      },
+    );
+  }
+
+  @override
+  Future<Either<Failure, PlaceDetails>> getPlaceDetails(String placeId) {
+    return EitherSafeRunner()<PlaceDetails>(
+      safeCallback: () async {
+        final result = await datasource.getPlaceDetails(placeId: placeId);
+        return result;
       },
     );
   }
