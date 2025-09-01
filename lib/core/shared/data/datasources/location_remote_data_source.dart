@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:injectable/injectable.dart';
 import 'package:tribe/core/constants/app_url.dart';
+import 'package:tribe/core/constants/env.dart';
 import 'package:tribe/core/exception/app_exceptions.dart';
 import 'package:tribe/core/local_data/local_data_storage.dart';
 import 'package:tribe/core/network_info/api_client.dart';
@@ -124,7 +124,7 @@ final class LocationRemoteDataSourceImpl implements LocationRemoteDataSource {
       safeCallback: () async {
         final result = await client.getRequest(
           path: AppUrl.getPlaces,
-          query: {'input': query, 'key': dotenv.env['GOOGLE_MAP_KEY']},
+          query: {'input': query, 'key': Env.googleApiKey},
         );
 
         final data = result.response.data['predictions'] as List;
@@ -139,7 +139,7 @@ final class LocationRemoteDataSourceImpl implements LocationRemoteDataSource {
       safeCallback: () async {
         final result = await client.getRequest(
           path: AppUrl.getPlaceDetails,
-          query: {'place_id': placeId, 'key': dotenv.env['GOOGLE_MAP_KEY']},
+          query: {'place_id': placeId, 'key': Env.googleApiKey},
         );
         final data = result.response.data['data'] as Map<String, dynamic>;
         return PlaceDetails.fromJson(data);

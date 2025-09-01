@@ -12,6 +12,7 @@ import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/features/auth/presentation/widget/pageindicator.dart';
 import 'package:tribe/features/host/createevent/presentation/widget/locationselection.dart';
 import 'package:tribe/gen/assets.gen.dart';
+import 'package:tribe/utils/logger.dart';
 import 'package:tribe/utils/validators.dart';
 
 class HostCreateEventView extends StatefulWidget {
@@ -233,6 +234,7 @@ class _EventStep1State extends State<EventStep1> {
                   child: LocationSelection(
                     selectedLocation: (p0) {
                       _locationController.text = p0;
+                      logger.i('Place Id $p0');
                       checkValidity();
                     },
                   ),

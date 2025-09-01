@@ -7,6 +7,8 @@ import 'package:tribe/config/navigators/routes_generator.dart';
 import 'package:tribe/config/theme/theme.dart';
 import 'package:tribe/core/injections/injection.dart';
 import 'package:tribe/core/services/force_update_service/cubit/force_update_cubit.dart';
+import 'package:tribe/core/shared/presentation/cubit/getplacedetails_cubit.dart';
+import 'package:tribe/core/shared/presentation/cubit/getplaces_cubit.dart';
 import 'package:tribe/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:tribe/features/user/home/presentation/bloc/home_bloc.dart';
 import 'package:tribe/features/user/profile/presentation/bloc/profile_bloc.dart';
@@ -32,6 +34,8 @@ class App extends StatelessWidget {
         BlocProvider<ForceUpdateCubit>(create: (context) => sl<ForceUpdateCubit>()),
         BlocProvider<AppviewCubit>(create: (context) => sl<AppviewCubit>()),
         BlocProvider<ScanticketCubit>(create: (context) => sl<ScanticketCubit>()),
+        BlocProvider<GetplacesCubit>(create: (context) => sl<GetplacesCubit>()),
+        BlocProvider<GetplacedetailsCubit>(create: (context) => sl<GetplacedetailsCubit>()),
       ],
       child: BlocBuilder<ProfileBloc, ProfileState>(
         builder: (context, state) {
