@@ -11,6 +11,9 @@ enum RadarStatus {
   getEventsByFilterLoading,
   getEventsByFilterSuccess,
   getEventsByFilterError,
+  getEventsWithCurrentLocationLoading,
+  getEventsWithCurrentLocationSuccess,
+  getEventsWithCurrentLocationError,
 }
 
 @freezed

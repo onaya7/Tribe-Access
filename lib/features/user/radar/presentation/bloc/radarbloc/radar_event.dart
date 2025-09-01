@@ -8,7 +8,8 @@ sealed class RadarEvent with _$RadarEvent {
     required String radius,
   }) = GetEventWithCoordinateEvent;
 
-  const factory RadarEvent.getEventById({required String id}) = GetEventByIdEvent;
+  const factory RadarEvent.getEventById({required String id}) =
+      GetEventByIdEvent;
 
   const factory RadarEvent.getEventsByFilter({
     required String startDate,
@@ -18,4 +19,8 @@ sealed class RadarEvent with _$RadarEvent {
     required double searchRadiusKm,
     @Default(0.0) double priceRangeMin,
   }) = GetEventsByFilterEvent;
+
+  const factory RadarEvent.getEventsWithCurrentLocation({
+    @Default('100') String radius,
+  }) = GetEventsWithCurrentLocationEvent;
 }

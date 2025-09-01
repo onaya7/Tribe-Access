@@ -21,7 +21,10 @@ class _PriceRangeFilterSelectorState extends State<PriceRangeFilterSelector> {
 
   @override
   void initState() {
-    selectedPriceRange = const RangeValues(0, 20); // Default range from 0 to 20
+    selectedPriceRange = const RangeValues(
+      0,
+      1000,
+    ); // Default range from 0 to 1000
     _priceLabels = ['0', '∞'];
     // Initialize with safe values (no infinity in initialization)
     widget.onPriceRangeSelected(
@@ -73,9 +76,7 @@ class _PriceRangeFilterSelectorState extends State<PriceRangeFilterSelector> {
             data: SliderTheme.of(context).copyWith(
               padding: EdgeInsets.zero,
               trackHeight: 4,
-              showValueIndicator: selectedPriceRange.end > 1000000
-                  ? ShowValueIndicator.never
-                  : ShowValueIndicator.onlyForContinuous, // Hide indicator when beyond 1M
+              showValueIndicator: ShowValueIndicator.onlyForDiscrete,
               mouseCursor: const WidgetStatePropertyAll(
                 SystemMouseCursors.move,
               ),

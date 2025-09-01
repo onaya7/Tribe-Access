@@ -55,24 +55,33 @@ class HomeEventCardState extends State<HomeEventCard> {
 
   void _nextImage() {
     if (_currentIndex < widget.imageUrls.length - 1) {
-      _pageController.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
+      _pageController.nextPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
     }
   }
 
   void _previousImage() {
     if (_currentIndex > 0) {
-      _pageController.previousPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
+      _pageController.previousPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Stack(children: [_buildImageCard(), _buildEventCardDetails(context)]);
+    return Stack(
+      children: [_buildImageCard(), _buildEventCardDetails(context)],
+    );
   }
 
   Widget _buildImageCard() {
-    final imageUrls =
-        widget.imageUrls.isEmpty ? ['https://static.thenounproject.com/png/2932881-200.png'] : widget.imageUrls;
+    final imageUrls = widget.imageUrls.isEmpty
+        ? ['https://static.thenounproject.com/png/2932881-200.png']
+        : widget.imageUrls;
     return Container(
       height: 484,
       width: double.infinity,
@@ -92,7 +101,11 @@ class HomeEventCardState extends State<HomeEventCard> {
                 });
               },
               itemBuilder: (context, index) {
-                return HomeImageWrapper(imageUrl: imageUrls[index], width: double.infinity, height: 484);
+                return HomeImageWrapper(
+                  imageUrl: imageUrls[index],
+                  width: double.infinity,
+                  height: 484,
+                );
               },
             ),
           ),
@@ -102,7 +115,10 @@ class HomeEventCardState extends State<HomeEventCard> {
             right: 0,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(19),
-              child: Assets.images.gradientTop.image(height: 350, fit: BoxFit.cover),
+              child: Assets.images.gradientTop.image(
+                height: 350,
+                fit: BoxFit.cover,
+              ),
             ),
           ),
           Positioned(
@@ -111,7 +127,10 @@ class HomeEventCardState extends State<HomeEventCard> {
             right: 0,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(19),
-              child: Assets.images.gradientBottom.image(height: 355, fit: BoxFit.cover),
+              child: Assets.images.gradientBottom.image(
+                height: 355,
+                fit: BoxFit.cover,
+              ),
             ),
           ),
         ],
@@ -122,12 +141,11 @@ class HomeEventCardState extends State<HomeEventCard> {
   Widget _buildEventCardDetails(BuildContext context) {
     final l10n = context.l10n;
     return GestureDetector(
-      onTap:
-          () => UiHelpers.navigateToPage(
-            context,
-            RoutesName.eventDetailsRoute,
-            pathParameters: {'eventId': widget.eventId},
-          ),
+      onTap: () => UiHelpers.navigateToPage(
+        context,
+        RoutesName.eventDetailsRoute,
+        pathParameters: {'eventId': widget.eventId},
+      ),
       onHorizontalDragEnd: (details) {
         if (details.primaryVelocity! > 0) {
           _previousImage();
@@ -137,14 +155,21 @@ class HomeEventCardState extends State<HomeEventCard> {
       },
       child: Container(
         height: 484,
-        decoration: BoxDecoration(color: Colors.transparent, borderRadius: BorderRadius.circular(20)),
+        decoration: BoxDecoration(
+          color: Colors.transparent,
+          borderRadius: BorderRadius.circular(20),
+        ),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Row(
               children: [
-                CustomCircularAvatar(imageUrl: widget.hostImage, radius: 25, iconSize: 22),
+                CustomCircularAvatar(
+                  imageUrl: widget.hostImage,
+                  radius: 25,
+                  iconSize: 22,
+                ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Column(
@@ -152,17 +177,19 @@ class HomeEventCardState extends State<HomeEventCard> {
                     children: [
                       Text(
                         widget.hostName,
-                        style: Theme.of(
-                          context,
-                        ).textTheme.titleSmall?.copyWith(fontSize: 12, fontWeight: FontWeight.w500),
+                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         '${widget.address} • ${UiHelpers.formatDateToMMDD(widget.date)}',
                         overflow: TextOverflow.ellipsis,
-                        style: Theme.of(
-                          context,
-                        ).textTheme.titleSmall?.copyWith(fontSize: 12, fontWeight: FontWeight.w500),
+                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ],
                   ),
@@ -181,8 +208,15 @@ class HomeEventCardState extends State<HomeEventCard> {
                       height: 35,
                       width: 35,
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(color: Colors.transparent, borderRadius: BorderRadius.circular(100)),
-                      child: const Icon(Icons.chevron_left, color: Colors.white, size: 25),
+                      decoration: BoxDecoration(
+                        color: Colors.transparent,
+                        borderRadius: BorderRadius.circular(100),
+                      ),
+                      child: const Icon(
+                        Icons.chevron_left,
+                        color: Colors.white,
+                        size: 25,
+                      ),
                     ),
                   ),
                   CustomRipple(
@@ -193,8 +227,15 @@ class HomeEventCardState extends State<HomeEventCard> {
                       height: 35,
                       width: 35,
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(color: Colors.transparent, borderRadius: BorderRadius.circular(100)),
-                      child: const Icon(Icons.chevron_right, color: Colors.white, size: 25),
+                      decoration: BoxDecoration(
+                        color: Colors.transparent,
+                        borderRadius: BorderRadius.circular(100),
+                      ),
+                      child: const Icon(
+                        Icons.chevron_right,
+                        color: Colors.white,
+                        size: 25,
+                      ),
                     ),
                   ),
                 ],
@@ -220,16 +261,25 @@ class HomeEventCardState extends State<HomeEventCard> {
                         ),
                       Text(
                         widget.eventName,
-                        style: Theme.of(
-                          context,
-                        ).textTheme.titleLarge?.copyWith(fontSize: 24, fontWeight: FontWeight.w700),
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          fontSize: 24,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                       AppSizes.h(5),
-                      Text(
-                        widget.eventDescription,
-                        style: Theme.of(
-                          context,
-                        ).textTheme.titleSmall?.copyWith(fontSize: 14, fontWeight: FontWeight.w400),
+                      SizedBox(
+                        width: 80,
+                        child: Text(
+                          widget.eventDescription,
+                          maxLines: 1,
+                          textWidthBasis: TextWidthBasis.parent,
+                          style: Theme.of(context).textTheme.titleSmall
+                              ?.copyWith(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w400,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                        ),
                       ),
                       const SizedBox(height: 8),
                       Row(
@@ -248,13 +298,14 @@ class HomeEventCardState extends State<HomeEventCard> {
                                   leadingIconPath: Assets.icons.bookmark.path,
                                   leadingIconColor: AppColor.white,
                                   backgroundColor: AppColor.black,
-                                  borderColor: AppColor.gray10.withValues(alpha: 0.5),
-                                  onPressed:
-                                      () => UiHelpers.navigateToPage(
-                                        context,
-                                        RoutesName.orderSummaryRoute,
-                                        pathParameters: {'eventId': widget.eventId},
-                                      ),
+                                  borderColor: AppColor.gray10.withValues(
+                                    alpha: 0.5,
+                                  ),
+                                  onPressed: () => UiHelpers.navigateToPage(
+                                    context,
+                                    RoutesName.orderSummaryRoute,
+                                    pathParameters: {'eventId': widget.eventId},
+                                  ),
                                 ),
                               ),
                               AppSizes.w(8),
@@ -267,22 +318,21 @@ class HomeEventCardState extends State<HomeEventCard> {
                                   textColor: AppColor.black,
                                   leadingIconColor: AppColor.white,
                                   backgroundColor: Colors.white,
-                                  onPressed:
-                                      () => UiHelpers.navigateToPage(
-                                        context,
-                                        RoutesName.eventDetailsRoute,
-                                        pathParameters: {'eventId': widget.eventId},
-                                      ),
+                                  onPressed: () => UiHelpers.navigateToPage(
+                                    context,
+                                    RoutesName.eventDetailsRoute,
+                                    pathParameters: {'eventId': widget.eventId},
+                                  ),
                                 ),
                               ),
                             ],
                           ),
                           CustomRipple(
-                            onTap:
-                                () => UiHelpers.onShareWithResult(
-                                  context,
-                                  uri: 'https://wetribe.io/app/event/${widget.eventId}',
-                                ),
+                            onTap: () => UiHelpers.onShareWithResult(
+                              context,
+                              uri:
+                                  'https://wetribe.io/app/event/${widget.eventId}',
+                            ),
                             borderRadius: 100,
                             child: Container(
                               height: 36,

@@ -72,7 +72,11 @@ class RoutesGenerator {
         name: RoutesName.signUpRoute,
         builder: (context, state) => const SignUpView(),
       ),
-      GoRoute(path: RoutesPath.topicRoute, name: RoutesName.topicRoute, builder: (context, state) => const TopicView()),
+      GoRoute(
+        path: RoutesPath.topicRoute,
+        name: RoutesName.topicRoute,
+        builder: (context, state) => const TopicView(),
+      ),
       GoRoute(
         path: RoutesPath.welcomeRoute,
         name: RoutesName.welcomeRoute,
@@ -194,7 +198,8 @@ class RoutesGenerator {
       // Tribe Bottom Navigation Routes
       _buildMainNavigationRoutes(),
     ],
-    errorPageBuilder: (context, state) => const MaterialPage(child: UndefinedRoute()),
+    errorPageBuilder: (context, state) =>
+        const MaterialPage(child: UndefinedRoute()),
   );
 
   // Tribe Bottom Navigation Route ------------------------------------------------
@@ -202,7 +207,10 @@ class RoutesGenerator {
     return StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) {
         final showBottomNavigation = !_shouldHideBottomNavigation(state);
-        return CustomNavigationBar(navigationShell: navigationShell, showBottomNavigation: showBottomNavigation);
+        return CustomNavigationBar(
+          navigationShell: navigationShell,
+          showBottomNavigation: showBottomNavigation,
+        );
       },
       branches: [
         // USER TABS ------------------------------------------------
@@ -231,11 +239,29 @@ class RoutesGenerator {
                   builder: (context, state) {
                     return FilterScreen(
                       location: state.extra! as FilterLocation,
-                      startDate: state.uri.queryParameters['startDate'] ?? DateTime.now().toIso8601String(),
-                      endDate: state.uri.queryParameters['endDate'] ?? DateTime.now().add(const Duration(days: 1)).toIso8601String(),
-                      priceRangeMin: double.tryParse(state.uri.queryParameters['priceRangeMin'] ?? '0') ?? 0.0,
-                      priceRangeMax: double.tryParse(state.uri.queryParameters['priceRangeMax'] ?? '0') ?? 0.0,
-                      searchRadiusKm: double.tryParse(state.uri.queryParameters['searchRadiusKm'] ?? '0') ?? 0.0,
+                      startDate:
+                          state.uri.queryParameters['startDate'] ??
+                          DateTime.now().toIso8601String(),
+                      endDate:
+                          state.uri.queryParameters['endDate'] ??
+                          DateTime.now()
+                              .add(const Duration(days: 1))
+                              .toIso8601String(),
+                      priceRangeMin:
+                          double.tryParse(
+                            state.uri.queryParameters['priceRangeMin'] ?? '0',
+                          ) ??
+                          0.0,
+                      priceRangeMax:
+                          double.tryParse(
+                            state.uri.queryParameters['priceRangeMax'] ?? '0',
+                          ) ??
+                          0.0,
+                      searchRadiusKm:
+                          double.tryParse(
+                            state.uri.queryParameters['searchRadiusKm'] ?? '0',
+                          ) ??
+                          0.0,
                     );
                   },
                 ),
@@ -279,7 +305,10 @@ class RoutesGenerator {
                     final extra = state.extra as Map<String, dynamic>? ?? {};
                     final imageUrl = extra['imageUrl'] as String? ?? '';
                     final heroTag = extra['heroTag'] as String? ?? '';
-                    return ProfilePhotoView(imageUrl: imageUrl, heroTag: heroTag);
+                    return ProfilePhotoView(
+                      imageUrl: imageUrl,
+                      heroTag: heroTag,
+                    );
                   },
                 ),
               ],
