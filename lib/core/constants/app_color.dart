@@ -192,5 +192,11 @@ class AppColor {
   static Color yellowDark11 = RadixColors.yellowA.step11;
   static Color yellowDark12 = RadixColors.yellowA.step12;
 
-  // Add more colors as needed...
+  // finalStep Colors
+  static const Color lightGreen = Color(0xFF28BA8D);
+  static const Color orange = Color(0xFFED9F2D);
+  static const Color skyBlue = Color(0xFF459CB0);
+  static const Color lightPurple = Color(0xFF6A51A4);
+  static const Color red = Color(0xFFD52637);
+  static const Color navyBlue = Color(0xFF065796);
 }
