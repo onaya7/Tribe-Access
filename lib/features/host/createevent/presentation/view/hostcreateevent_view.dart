@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:tribe/core/components/custom_appbar.dart';
 import 'package:tribe/core/components/custom_button.dart';
 import 'package:tribe/core/components/custom_scaffold.dart';
-import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/features/auth/presentation/widget/pageindicator.dart';
 import 'package:tribe/features/host/createevent/presentation/widget/eventstep1.dart';
+import 'package:tribe/utils/logger.dart';
 
 class HostCreateEventView extends StatefulWidget {
   const HostCreateEventView({super.key});
@@ -17,10 +17,16 @@ class HostCreateEventView extends StatefulWidget {
 class _HostCreateEventViewState extends State<HostCreateEventView> {
   final _pageController = PageController();
   late int _position;
+  late bool _eventStep1Completed;
+  late bool _eventStep2Completed;
+  late bool _eventStep3Completed;
 
   @override
   void initState() {
     _position = 0;
+    _eventStep1Completed = false;
+    _eventStep2Completed = false;
+    _eventStep3Completed = false;
     super.initState();
   }
 
@@ -50,10 +56,23 @@ class _HostCreateEventViewState extends State<HostCreateEventView> {
                 child: PageView(
                   controller: _pageController,
                   // physics: const NeverScrollableScrollPhysics(),
-                  children: const [
-                    EventStep1(),
-                    Center(child: Text('Page 2')),
-                    Center(child: Text('Page 3')),
+                  children: [
+                    EventStep1(
+                      formCompleted: ({required bool isCompleted}) {
+                        logger.i('Step 1 completed: $isCompleted');
+                        _onFormStepCompleted(1, isCompleted);
+                      },
+                    ),
+                    EventStep1(
+                      formCompleted: ({required bool isCompleted}) {
+                        _onFormStepCompleted(2, isCompleted);
+                      },
+                    ),
+                    EventStep1(
+                      formCompleted: ({required bool isCompleted}) {
+                        _onFormStepCompleted(3, isCompleted);
+                      },
+                    ),
                   ],
                   onPageChanged: (index) {
                     setState(() {
@@ -75,19 +94,45 @@ class _HostCreateEventViewState extends State<HostCreateEventView> {
             AppSizes.h(15),
             SizedBox(
               width: double.infinity,
-              child: CustomButton(
-                text: 'Next',
-                backgroundColor: AppColor.gray12,
-                onPressed: () {
-                  if (_position < 2) {
-                    _pageController.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
-                  } else {}
-                },
-              ),
+              child: CustomButton(text: 'Next', disabled: _disabled(), onPressed: _onNextPressed),
             ),
           ],
         ),
       ),
     );
+  }
+
+  void _onFormStepCompleted(int step, bool isCompleted) {
+    setState(() {
+      switch (step) {
+        case 1:
+          _eventStep1Completed = isCompleted;
+        case 2:
+          _eventStep2Completed = isCompleted;
+        case 3:
+          _eventStep3Completed = isCompleted;
+      }
+    });
+  }
+
+  bool _disabled() {
+    switch (_position) {
+      case 0:
+        return !_eventStep1Completed;
+      case 1:
+        return !_eventStep2Completed;
+      case 2:
+        return !_eventStep3Completed;
+      default:
+        return true;
+    }
+  }
+
+  void _onNextPressed() {
+    if (_position < 2 && !_disabled()) {
+      _pageController.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
+    } else {
+      // Final submission logic here
+    }
   }
 }

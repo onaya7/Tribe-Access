@@ -9,8 +9,8 @@ class CustomButton extends StatelessWidget {
   const CustomButton({
     required this.text,
     required this.onPressed,
-    this.backgroundColor = AppColor.primary,
-    this.textColor = AppColor.white,
+    this.backgroundColor = AppColor.white,
+    this.textColor = AppColor.black,
     this.textFontWeight = FontWeight.w500,
     this.textSize = 16,
     this.sufficIconPath,
@@ -29,9 +29,9 @@ class CustomButton extends StatelessWidget {
     this.isLoading = false,
     this.useApplePayBtn = false,
     this.disabled = false,
-
     super.key,
   });
+
   final String text;
   final Color textColor;
   final double textSize;
@@ -58,22 +58,22 @@ class CustomButton extends StatelessWidget {
   void _handleButtonPress() {
     HapticFeedback.mediumImpact();
     if (onPressed != null) {
-      // ignore: prefer_null_aware_method_calls
-      onPressed!();
+      onPressed?.call();
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final isDisabledState = isLoading || disabled || onPressed == null;
+    final effectiveBackgroundColor = isDisabledState ? AppColor.gray12 : backgroundColor;
+    final effectiveTextColor = isDisabledState ? AppColor.white : textColor;
+
     return ElevatedButton(
       style: ButtonStyle(
         side: WidgetStateProperty.all<BorderSide>(BorderSide(color: borderColor ?? Colors.transparent)),
         elevation: WidgetStateProperty.all<double>(0),
         backgroundColor: WidgetStateProperty.resolveWith<Color>((Set<WidgetState> states) {
-          if (states.contains(WidgetState.disabled) || isLoading || disabled) {
-            return backgroundColor.withValues(alpha: 0.8);
-          }
-          return backgroundColor;
+          return effectiveBackgroundColor;
         }),
         shape: WidgetStateProperty.all<RoundedRectangleBorder>(
           RoundedRectangleBorder(borderRadius: BorderRadius.circular(borderRadius)),
@@ -81,7 +81,7 @@ class CustomButton extends StatelessWidget {
         padding: WidgetStateProperty.all(EdgeInsets.zero),
         fixedSize: WidgetStateProperty.all(Size.fromHeight(height)),
       ),
-      onPressed: isLoading || disabled ? null : _handleButtonPress,
+      onPressed: isDisabledState ? null : _handleButtonPress,
       child: isLoading
           ? const Center(child: SpinKitThreeBounce(color: AppColor.white, size: 20))
           : useApplePayBtn
@@ -96,7 +96,10 @@ class CustomButton extends StatelessWidget {
                           leadingIconPath ?? Assets.icons.mail.path,
                           width: iconWidth,
                           height: iconHeight,
-                          colorFilter: ColorFilter.mode(leadingIconColor, BlendMode.srcIn),
+                          colorFilter: ColorFilter.mode(
+                            isDisabledState ? AppColor.white : leadingIconColor,
+                            BlendMode.srcIn,
+                          ),
                         )
                       : Image.asset(
                           leadingImagePath ?? Assets.images.appLogo.path,
@@ -107,7 +110,7 @@ class CustomButton extends StatelessWidget {
                 Text(
                   text,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: textColor, fontSize: textSize, fontWeight: textFontWeight),
+                  style: TextStyle(color: effectiveTextColor, fontSize: textSize, fontWeight: textFontWeight),
                 ),
                 if (hasSuffixIcon) const SizedBox(width: 8),
                 if (hasSuffixIcon)
@@ -115,7 +118,7 @@ class CustomButton extends StatelessWidget {
                     sufficIconPath ?? Assets.icons.mail.path,
                     width: iconWidth,
                     height: iconHeight,
-                    colorFilter: ColorFilter.mode(suffixIconColor, BlendMode.srcIn),
+                    colorFilter: ColorFilter.mode(isDisabledState ? AppColor.white : suffixIconColor, BlendMode.srcIn),
                   ),
               ],
             ),

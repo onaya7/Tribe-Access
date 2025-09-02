@@ -9,11 +9,11 @@ import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/features/host/createevent/presentation/widget/locationselection.dart';
 import 'package:tribe/gen/assets.gen.dart';
-import 'package:tribe/utils/logger.dart';
 import 'package:tribe/utils/validators.dart';
 
 class EventStep1 extends StatefulWidget {
-  const EventStep1({super.key});
+  const EventStep1({required this.formCompleted, super.key});
+  final void Function({required bool isCompleted}) formCompleted;
 
   @override
   State<EventStep1> createState() => _EventStep1State();
@@ -35,6 +35,13 @@ class _EventStep1State extends State<EventStep1> {
   final FocusNode _descriptionFocusNode = FocusNode();
   final FocusNode _categoryFocusNode = FocusNode();
   final FocusNode _tagsFocusNode = FocusNode();
+  late bool _isFormValid;
+
+  @override
+  void initState() {
+    super.initState();
+    _isFormValid = false;
+  }
 
   @override
   void dispose() {
@@ -89,7 +96,7 @@ class _EventStep1State extends State<EventStep1> {
                             } else {}
                           },
                           prefixIconPath: Assets.icons.calendar.path,
-                          hintText: '10/10/1990',
+                          hintText: 'MM/DD/YYYY',
                           readOnly: true,
                           controller: _startDateController,
                           currentFocus: _startDateFocusNode,
@@ -116,7 +123,7 @@ class _EventStep1State extends State<EventStep1> {
                               checkValidity();
                             } else {}
                           },
-                          hintText: '10/10/1990',
+                          hintText: 'MM/DD/YYYY',
                           readOnly: true,
                           controller: _endDateController,
                           currentFocus: _endDateFocusNode,
@@ -143,7 +150,6 @@ class _EventStep1State extends State<EventStep1> {
                   child: LocationSelection(
                     selectedLocation: (p0) {
                       _locationController.text = p0;
-                      logger.i('Place Id $p0');
                       checkValidity();
                     },
                   ),
@@ -156,7 +162,7 @@ class _EventStep1State extends State<EventStep1> {
                 controller: _descriptionController,
                 currentFocus: _descriptionFocusNode,
                 hintText: 'Describe your event',
-                validator: (value) => Validators.validateField('Event Name', value),
+                validator: (value) => Validators.validateField('Description', value),
                 onChanged: (p0) => checkValidity(),
                 maxlines: 4,
               ),
@@ -185,8 +191,7 @@ class _EventStep1State extends State<EventStep1> {
                   'parties',
                 ]),
                 onChange: (allSelectedItems, selectedItem) {
-                  logger.i('All selected items: $allSelectedItems');
-                  setState(() {});
+                  _categoryController.text = selectedItem;
                 },
               ),
               AppSizes.h(20),
@@ -197,7 +202,12 @@ class _EventStep1State extends State<EventStep1> {
                 currentFocus: _tagsFocusNode,
                 hintText: 'Enter tags separated by commas',
                 validator: (value) => Validators.validateField('Tags', value),
-                onChanged: (p0) => checkValidity(),
+                onChanged: (p0) {
+                  // final tags = p0.split(',').map((tag) => tag.trim()).where((tag) => tag.isNotEmpty).toList();
+                  // logger.i('Valid tags: $tags');
+                  // logger.i('All selected tags: ${_tagsController.text}');
+                  checkValidity();
+                },
               ),
             ],
           ),
@@ -205,8 +215,6 @@ class _EventStep1State extends State<EventStep1> {
       ],
     );
   }
-
-  void checkValidity() {}
 
   List<MultiSelectCard<String>> _buildMultiSelectItems(List<String> userInterests) {
     return userInterests.asMap().entries.map((entry) {
@@ -217,12 +225,12 @@ class _EventStep1State extends State<EventStep1> {
         decorations: MultiSelectItemDecorations(
           selectedDecoration: BoxDecoration(
             color: selectedColor,
-            borderRadius: BorderRadius.circular(10), 
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(color: selectedColor),
           ),
           decoration: BoxDecoration(
             color: Colors.transparent,
-            borderRadius: BorderRadius.circular(10), 
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(color: AppColor.gray11.withValues(alpha: 0.3)),
           ),
         ),
@@ -240,4 +248,16 @@ class _EventStep1State extends State<EventStep1> {
     AppColor.red,
     AppColor.navyBlue,
   ];
+
+  void checkValidity() {
+    setState(() {
+      _isFormValid =
+          _eventnameController.text.isNotEmpty &&
+          _locationController.text.isNotEmpty &&
+          _descriptionController.text.isNotEmpty &&
+          _categoryController.text.isNotEmpty &&
+          _tagsController.text.isNotEmpty;
+    });
+    widget.formCompleted(isCompleted: _isFormValid);
+  }
 }
