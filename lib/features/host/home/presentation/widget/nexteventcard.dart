@@ -47,9 +47,7 @@ class NextEventCard extends StatelessWidget {
                       child: CustomButton(
                         text: 'Manage',
                         textSize: 14,
-                        textColor: AppColor.black,
                         leadingIconColor: AppColor.white,
-                        backgroundColor: Colors.white,
                         onPressed: () => UiHelpers.navigateToPage(context, RoutesName.manageEventRoute),
                       ),
                     ),

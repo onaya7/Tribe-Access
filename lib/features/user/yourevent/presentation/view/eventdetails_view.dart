@@ -135,9 +135,7 @@ class _EventDetailsViewState extends State<EventDetailsView> {
                           child: CustomButton(
                             text: l10n.attend,
                             textSize: 14,
-                            textColor: AppColor.black,
                             borderRadius: 8,
-                            backgroundColor: AppColor.white,
                             onPressed: () => UiHelpers.navigateToPage(
                               context,
                               RoutesName.orderSummaryRoute,

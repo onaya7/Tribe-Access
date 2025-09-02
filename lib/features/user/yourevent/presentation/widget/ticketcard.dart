@@ -138,8 +138,6 @@ class TicketCard extends StatelessWidget {
                         height: 40,
                         child: CustomButton(
                           text: 'More Info',
-                          textColor: AppColor.black,
-                          backgroundColor: AppColor.white,
                           onPressed: () => UiHelpers.navigateToPage(
                             context,
                             RoutesName.eventDetailsRoute,

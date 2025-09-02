@@ -66,9 +66,7 @@ class CustomUpgradeAlert {
                           child: CustomButton(
                             onPressed: () => UiHelpers.popPage(context),
                             text: 'Continue',
-                            textColor: AppColor.black,
                             borderRadius: 10,
-                            backgroundColor: AppColor.white,
                           ),
                         ),
                       ],

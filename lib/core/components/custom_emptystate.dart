@@ -5,14 +5,7 @@ import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/l10n/l10n.dart';
 
 class CustomEmptyState extends StatelessWidget {
-  const CustomEmptyState({
-    super.key,
-    this.title,
-    this.subtitile,
-    this.icon,
-    this.onPressed,
-    this.useBtn = false,
-  });
+  const CustomEmptyState({super.key, this.title, this.subtitile, this.icon, this.onPressed, this.useBtn = false});
   final String? title;
   final String? subtitile;
   final IconData? icon;
@@ -35,12 +28,7 @@ class CustomEmptyState extends StatelessWidget {
           ),
         ),
         AppSizes.h(10),
-        Text(
-          title ?? l10n.errorOccurred,
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontSize: 16,
-              ),
-        ),
+        Text(title ?? l10n.errorOccurred, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontSize: 16)),
         AppSizes.h(10),
         if (useBtn == true)
           SizedBox(
@@ -48,9 +36,7 @@ class CustomEmptyState extends StatelessWidget {
             child: CustomButton(
               text: 'refresh',
               textSize: 14,
-              textColor: AppColor.black,
               leadingIconColor: AppColor.white,
-              backgroundColor: Colors.white,
               onPressed: onPressed,
               height: 20,
             ),

@@ -217,7 +217,6 @@ class _OrderSummaryViewState extends State<OrderSummaryView> {
                     width: double.infinity,
                     child: CustomButton(
                       text: 'Confirm RSVP',
-                      textColor: AppColor.black,
                       backgroundColor: acceptTerms ? AppColor.white : AppColor.gray5,
                       onPressed: onConfirmRSVP,
                       isLoading: state.status == YourEventStatus.purchaseTicketRsvpLoading,
@@ -234,7 +233,6 @@ class _OrderSummaryViewState extends State<OrderSummaryView> {
                               child: CustomButton(
                                 text: 'Pay with Apple Pay',
                                 useApplePayBtn: true,
-                                backgroundColor: Colors.white,
                                 // onPressed: () {},
                                 onPressed: () => onPay(type: PaymentType.applePay),
                                 isLoading: state.status == YourEventStatus.purchaseTicketAppleLoading,
@@ -281,7 +279,6 @@ class _OrderSummaryViewState extends State<OrderSummaryView> {
                         width: double.infinity,
                         child: CustomButton(
                           text: '${l10n.pay} ${state.orderSummary?.total?.toCurrency() ?? 0}',
-                          textColor: AppColor.black,
                           backgroundColor: acceptTerms ? AppColor.white : AppColor.gray5,
                           onPressed: () => onPay(type: PaymentType.card),
                           isLoading: state.status == YourEventStatus.purchaseTicketCardLoading,
@@ -294,7 +291,6 @@ class _OrderSummaryViewState extends State<OrderSummaryView> {
                     width: double.infinity,
                     child: CustomButton(
                       text: l10n.proceedToPayment,
-                      textColor: AppColor.black,
                       backgroundColor: isProceedEnabled ? AppColor.white : AppColor.gray5,
                       onPressed: () => onProccedToPayment(
                         isProceedEnabled: isProceedEnabled,

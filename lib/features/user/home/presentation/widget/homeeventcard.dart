@@ -257,9 +257,7 @@ class HomeEventCardState extends State<HomeEventCard> {
                                 child: CustomButton(
                                   text: l10n.moreInfo,
                                   textSize: 14,
-                                  textColor: AppColor.black,
                                   leadingIconColor: AppColor.white,
-                                  backgroundColor: Colors.white,
                                   onPressed: () => UiHelpers.navigateToPage(
                                     context,
                                     RoutesName.eventDetailsRoute,

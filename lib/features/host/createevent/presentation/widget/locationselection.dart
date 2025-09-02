@@ -215,12 +215,7 @@ class _LocationSelectionState extends State<LocationSelection> {
     return Row(
       children: [
         Expanded(
-          child: CustomButton(
-            onPressed: () => UiHelpers.popPage(context),
-            text: 'Cancel',
-            textColor: AppColor.black,
-            backgroundColor: AppColor.white,
-          ),
+          child: CustomButton(onPressed: () => UiHelpers.popPage(context), text: 'Cancel'),
         ),
         AppSizes.w(16),
         BlocConsumer<GetplacedetailsCubit, GetplacedetailsState>(
@@ -240,8 +235,6 @@ class _LocationSelectionState extends State<LocationSelection> {
                     ? () => context.read<GetplacedetailsCubit>().getPlaceDetails(_selectedLocation ?? 'N/A')
                     : null,
                 text: 'Save',
-                textColor: AppColor.black,
-                backgroundColor: AppColor.white,
                 disabled: _selectedLocation == null,
                 isLoading: state.maybeWhen(orElse: () => false, loading: () => true),
               ),

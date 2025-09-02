@@ -5,13 +5,7 @@ import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/l10n/l10n.dart';
 
 class CustomErrorState extends StatelessWidget {
-  const CustomErrorState({
-    super.key,
-    this.title,
-    this.subtitile,
-    this.onPressed,
-    this.useBtn = false,
-  });
+  const CustomErrorState({super.key, this.title, this.subtitile, this.onPressed, this.useBtn = false});
   final String? title;
   final String? subtitile;
   final void Function()? onPressed;
@@ -31,12 +25,7 @@ class CustomErrorState extends StatelessWidget {
           ),
         ),
         AppSizes.h(10),
-        Text(
-          title ?? l10n.errorOccurred,
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontSize: 18,
-              ),
-        ),
+        Text(title ?? l10n.errorOccurred, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontSize: 18)),
         // AppSizes.h(10),
         // Text(
         //   subtitile ?? 'Please try again',
@@ -50,9 +39,7 @@ class CustomErrorState extends StatelessWidget {
             child: CustomButton(
               text: 'retry',
               textSize: 14,
-              textColor: AppColor.black,
               leadingIconColor: AppColor.white,
-              backgroundColor: Colors.white,
               onPressed: onPressed,
               height: 20,
             ),

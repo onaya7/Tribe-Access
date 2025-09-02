@@ -7,7 +7,6 @@ import 'package:tribe/core/components/custom_errorstate.dart';
 import 'package:tribe/core/components/custom_interneterror.dart';
 import 'package:tribe/core/components/custom_scaffold.dart';
 import 'package:tribe/core/components/customloading.dart';
-import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/core/extensions/int_extension.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
@@ -117,8 +116,6 @@ class _OrderCompletedViewState extends State<OrderCompletedView> {
                   width: double.infinity,
                   child: CustomButton(
                     text: l10n.gotoYourEvents,
-                    textColor: AppColor.black,
-                    backgroundColor: AppColor.white,
                     onPressed: () {
                       UiHelpers.goToPage(context, RoutesPath.yourEventsTab);
                       // context.read<YoureventBloc>().add(const GetUserEvent(status: 'all'));

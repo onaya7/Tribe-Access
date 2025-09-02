@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:tribe/core/components/custom_appbar.dart';
 import 'package:tribe/core/components/custom_button.dart';
 import 'package:tribe/core/components/custom_scaffold.dart';
-import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/gen/assets.gen.dart';
@@ -36,12 +35,7 @@ class OrderFailureView extends StatelessWidget {
             AppSizes.h(40),
             SizedBox(
               width: double.infinity,
-              child: CustomButton(
-                text: 'Go back',
-                textColor: AppColor.black,
-                backgroundColor: AppColor.white,
-                onPressed: () => UiHelpers.popPage(context),
-              ),
+              child: CustomButton(text: 'Go back', onPressed: () => UiHelpers.popPage(context)),
             ),
           ],
         ),
