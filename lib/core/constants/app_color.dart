@@ -12,6 +12,7 @@ class AppColor {
 
   static const Color mGray = Color(0xFF36343B);
   static const Color grey100 = Color(0xFF333333);
+  static const Color grey200 = Color(0xFF171717);
 
   static const Color surface = Color(0xFF141218);
   static const Color outline = Color(0xFF938F99);

@@ -5,6 +5,8 @@ import 'package:tribe/core/components/custom_scaffold.dart';
 import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/features/auth/presentation/widget/pageindicator.dart';
 import 'package:tribe/features/host/createevent/presentation/widget/eventstep1.dart';
+import 'package:tribe/features/host/createevent/presentation/widget/eventstep2.dart';
+import 'package:tribe/features/host/createevent/presentation/widget/eventstep3.dart';
 import 'package:tribe/utils/logger.dart';
 
 class HostCreateEventView extends StatefulWidget {
@@ -63,16 +65,8 @@ class _HostCreateEventViewState extends State<HostCreateEventView> {
                         _onFormStepCompleted(1, isCompleted);
                       },
                     ),
-                    EventStep1(
-                      formCompleted: ({required bool isCompleted}) {
-                        _onFormStepCompleted(2, isCompleted);
-                      },
-                    ),
-                    EventStep1(
-                      formCompleted: ({required bool isCompleted}) {
-                        _onFormStepCompleted(3, isCompleted);
-                      },
-                    ),
+                    const EventStep2(),
+                    const EventStep3(),
                   ],
                   onPageChanged: (index) {
                     setState(() {
