@@ -57,7 +57,7 @@ class _HostCreateEventViewState extends State<HostCreateEventView> {
               Expanded(
                 child: PageView(
                   controller: _pageController,
-                  // physics: const NeverScrollableScrollPhysics(),
+                  physics: const NeverScrollableScrollPhysics(),
                   children: [
                     EventStep1(
                       formCompleted: ({required bool isCompleted}) {
@@ -88,7 +88,18 @@ class _HostCreateEventViewState extends State<HostCreateEventView> {
             AppSizes.h(15),
             SizedBox(
               width: double.infinity,
-              child: CustomButton(text: 'Next', disabled: _disabled(), onPressed: _onNextPressed),
+              child: Row(
+                children: [
+                  if (_position > 0)
+                    Expanded(
+                      child: CustomButton(text: 'Back', onPressed: _onBackPressed),
+                    ),
+                  AppSizes.w(10),
+                  Expanded(
+                    child: CustomButton(text: 'Next', disabled: _disabled(), onPressed: _onNextPressed),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
@@ -127,6 +138,12 @@ class _HostCreateEventViewState extends State<HostCreateEventView> {
       _pageController.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
     } else {
       // Final submission logic here
+    }
+  }
+
+  void _onBackPressed() {
+    if (_position > 0) {
+      _pageController.previousPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
     }
   }
 }

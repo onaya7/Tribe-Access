@@ -90,7 +90,12 @@ class _BottomSheetState extends State<BottomSheet> {
           AppSizes.h(20),
           SizedBox(
             width: double.infinity,
-            child: CustomButton(text: l10n.savechanges, backgroundColor: AppColor.black, onPressed: onSaveChanges),
+            child: CustomButton(
+              text: l10n.savechanges,
+              backgroundColor: AppColor.black,
+              textColor: AppColor.white,
+              onPressed: onSaveChanges,
+            ),
           ),
         ],
       ),
