@@ -22,6 +22,7 @@ class _HostCreateEventViewState extends State<HostCreateEventView> {
   late bool _eventStep1Completed;
   late bool _eventStep2Completed;
   late bool _eventStep3Completed;
+  late bool _isPaidEvent;
 
   @override
   void initState() {
@@ -29,6 +30,7 @@ class _HostCreateEventViewState extends State<HostCreateEventView> {
     _eventStep1Completed = false;
     _eventStep2Completed = false;
     _eventStep3Completed = false;
+    _isPaidEvent = false;
     super.initState();
   }
 
@@ -57,16 +59,19 @@ class _HostCreateEventViewState extends State<HostCreateEventView> {
               Expanded(
                 child: PageView(
                   controller: _pageController,
-                  physics: const NeverScrollableScrollPhysics(),
+                  // physics: const NeverScrollableScrollPhysics(),
                   children: [
                     EventStep1(
                       formCompleted: ({required bool isCompleted}) {
                         logger.i('Step 1 completed: $isCompleted');
                         _onFormStepCompleted(1, isCompleted);
                       },
+                      isPaidEvent: ({required isPaidEvent}) => setState(() {
+                        _isPaidEvent = isPaidEvent;
+                      }),
                     ),
                     const EventStep2(),
-                    const EventStep3(),
+                    if (_isPaidEvent) const EventStep3(),
                   ],
                   onPageChanged: (index) {
                     setState(() {
@@ -84,7 +89,7 @@ class _HostCreateEventViewState extends State<HostCreateEventView> {
         padding: const EdgeInsets.fromLTRB(15, 10, 15, 0),
         child: Column(
           children: [
-            PageIndicator(itemCount: 3, currentIndex: _position),
+            PageIndicator(itemCount: _isPaidEvent ? 3 : 2, currentIndex: _position),
             AppSizes.h(15),
             SizedBox(
               width: double.infinity,
@@ -96,7 +101,7 @@ class _HostCreateEventViewState extends State<HostCreateEventView> {
                     ),
                   AppSizes.w(10),
                   Expanded(
-                    child: CustomButton(text: 'Next', disabled: _disabled(), onPressed: _onNextPressed),
+                    child: CustomButton(text: _buttonText(), disabled: _disabled(), onPressed: _onNextPressed),
                   ),
                 ],
               ),
@@ -131,6 +136,10 @@ class _HostCreateEventViewState extends State<HostCreateEventView> {
       default:
         return true;
     }
+  }
+
+  String _buttonText() {
+    return _position == (_isPaidEvent ? 2 : 1) ? 'Publish Event' : 'Next';
   }
 
   void _onNextPressed() {

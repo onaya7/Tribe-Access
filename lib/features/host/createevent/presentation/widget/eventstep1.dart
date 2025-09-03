@@ -13,8 +13,9 @@ import 'package:tribe/gen/assets.gen.dart';
 import 'package:tribe/utils/validators.dart';
 
 class EventStep1 extends StatefulWidget {
-  const EventStep1({required this.formCompleted, super.key});
+  const EventStep1({required this.formCompleted, required this.isPaidEvent, super.key});
   final void Function({required bool isCompleted}) formCompleted;
+  final void Function({required bool isPaidEvent}) isPaidEvent;
 
   @override
   State<EventStep1> createState() => _EventStep1State();
@@ -25,6 +26,8 @@ class _EventStep1State extends State<EventStep1> with AutomaticKeepAliveClientMi
   final TextEditingController _eventnameController = TextEditingController();
   final TextEditingController _startDateController = TextEditingController();
   final TextEditingController _endDateController = TextEditingController();
+  final TextEditingController _startTimeController = TextEditingController();
+  final TextEditingController _endTimeController = TextEditingController();
   final TextEditingController _locationController = TextEditingController();
   final TextEditingController _descriptionController = TextEditingController();
   final TextEditingController _categoryController = TextEditingController();
@@ -33,6 +36,8 @@ class _EventStep1State extends State<EventStep1> with AutomaticKeepAliveClientMi
   final FocusNode _eventnameFocusNode = FocusNode();
   final FocusNode _startDateFocusNode = FocusNode();
   final FocusNode _endDateFocusNode = FocusNode();
+  final FocusNode _startTimeFocusNode = FocusNode();
+  final FocusNode _endTimeFocusNode = FocusNode();
   final FocusNode _locationFocusNode = FocusNode();
   final FocusNode _descriptionFocusNode = FocusNode();
   final FocusNode _categoryFocusNode = FocusNode();
@@ -59,6 +64,8 @@ class _EventStep1State extends State<EventStep1> with AutomaticKeepAliveClientMi
     _eventnameController.dispose();
     _startDateController.dispose();
     _endDateController.dispose();
+    _startTimeController.dispose();
+    _endTimeController.dispose();
     _locationController.dispose();
     _descriptionController.dispose();
     _categoryController.dispose();
@@ -67,6 +74,8 @@ class _EventStep1State extends State<EventStep1> with AutomaticKeepAliveClientMi
     _eventnameFocusNode.dispose();
     _startDateFocusNode.dispose();
     _endDateFocusNode.dispose();
+    _startTimeFocusNode.dispose();
+    _endTimeFocusNode.dispose();
     _locationFocusNode.dispose();
     _descriptionFocusNode.dispose();
     _categoryFocusNode.dispose();
@@ -126,6 +135,38 @@ class _EventStep1State extends State<EventStep1> with AutomaticKeepAliveClientMi
                   Expanded(
                     child: Column(
                       children: [
+                        const CustomInputFieldLabel(label: 'Start Time*'),
+                        AppSizes.h(10),
+                        CustomInputField(
+                          prefixIconPath: Assets.icons.calendar.path,
+                          onTap: () async {
+                            final time = await UiHelpers.timePicker(context);
+                            if (time != null) {
+                              final now = DateTime.now();
+                              final datetime = DateTime(now.year, now.month, now.day, time.hour, time.minute);
+                              final formattedTime = DateFormat('hh:mm a').format(datetime);
+                              _startTimeController.text = formattedTime;
+                              checkValidity();
+                            }
+                          },
+                          hintText: 'HH:MM AM/PM',
+                          readOnly: true,
+                          controller: _startTimeController,
+                          currentFocus: _startTimeFocusNode,
+                          validator: (value) => Validators.validateField('Start Time', value),
+                          onChanged: (p0) => checkValidity(),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              AppSizes.h(10),
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      children: [
                         const CustomInputFieldLabel(label: 'End Date*'),
                         AppSizes.h(10),
                         CustomInputField(
@@ -144,6 +185,35 @@ class _EventStep1State extends State<EventStep1> with AutomaticKeepAliveClientMi
                           currentFocus: _endDateFocusNode,
                           keyboardType: TextInputType.datetime,
                           validator: (value) => Validators.validateField('End Date', value),
+                          onChanged: (p0) => checkValidity(),
+                        ),
+                      ],
+                    ),
+                  ),
+                  AppSizes.w(20),
+
+                  Expanded(
+                    child: Column(
+                      children: [
+                        const CustomInputFieldLabel(label: 'End Time*'),
+                        AppSizes.h(10),
+                        CustomInputField(
+                          onTap: () async {
+                            final time = await UiHelpers.timePicker(context);
+                            if (time != null) {
+                              final now = DateTime.now();
+                              final datetime = DateTime(now.year, now.month, now.day, time.hour, time.minute);
+                              final formattedTime = DateFormat('hh:mm a').format(datetime);
+                              _endTimeController.text = formattedTime;
+                              checkValidity();
+                            }
+                          },
+                          prefixIconPath: Assets.icons.calendar.path,
+                          hintText: 'HH:MM AM/PM',
+                          readOnly: true,
+                          controller: _endTimeController,
+                          currentFocus: _endTimeFocusNode,
+                          validator: (value) => Validators.validateField('End Time', value),
                           onChanged: (p0) => checkValidity(),
                         ),
                       ],
@@ -263,6 +333,7 @@ class _EventStep1State extends State<EventStep1> with AutomaticKeepAliveClientMi
                       setState(() {
                         _isPaidEvent = value;
                       });
+                      checkValidity();
                     },
                   ),
                   AppSizes.w(10),
@@ -302,7 +373,7 @@ class _EventStep1State extends State<EventStep1> with AutomaticKeepAliveClientMi
     return userInterests.asMap().entries.map((entry) {
       final index = entry.key;
       final category = entry.value;
-      final selectedColor = _colorOptions[index % _colorOptions.length];
+      final selectedColor = AppColor.colorOptions[index % AppColor.colorOptions.length];
       return MultiSelectCard<String>(
         decorations: MultiSelectItemDecorations(
           selectedDecoration: BoxDecoration(
@@ -322,21 +393,14 @@ class _EventStep1State extends State<EventStep1> with AutomaticKeepAliveClientMi
     }).toList();
   }
 
-  final List<Color> _colorOptions = [
-    AppColor.lightGreen,
-    AppColor.orange,
-    AppColor.skyBlue,
-    AppColor.lightPurple,
-    AppColor.red,
-    AppColor.navyBlue,
-  ];
-
   void checkValidity() {
     setState(() {
       _isFormValid =
           _eventnameController.text.isNotEmpty &&
           _startDateController.text.isNotEmpty &&
           _endDateController.text.isNotEmpty &&
+          _startTimeController.text.isNotEmpty &&
+          _endTimeController.text.isNotEmpty &&
           _locationController.text.isNotEmpty &&
           _descriptionController.text.isNotEmpty &&
           _categoryController.text.isNotEmpty &&
@@ -344,5 +408,6 @@ class _EventStep1State extends State<EventStep1> with AutomaticKeepAliveClientMi
           (!_isExternalEvent || _externalLinkController.text.isNotEmpty);
     });
     widget.formCompleted(isCompleted: _isFormValid);
+    widget.isPaidEvent(isPaidEvent: _isPaidEvent);
   }
 }

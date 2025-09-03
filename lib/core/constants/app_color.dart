@@ -200,4 +200,13 @@ class AppColor {
   static const Color lightPurple = Color(0xFF6A51A4);
   static const Color red = Color(0xFFD52637);
   static const Color navyBlue = Color(0xFF065796);
+
+  static List<Color> colorOptions = [
+    AppColor.lightGreen,
+    AppColor.orange,
+    AppColor.skyBlue,
+    AppColor.lightPurple,
+    AppColor.red,
+    AppColor.navyBlue,
+  ];
 }
