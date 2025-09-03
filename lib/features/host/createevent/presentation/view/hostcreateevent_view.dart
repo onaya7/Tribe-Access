@@ -33,7 +33,7 @@ class _HostCreateEventViewState extends State<HostCreateEventView> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) 
     return CustomScaffold(
       extendBodyBehindAppBar: true,
       appBar: CustomAppBar(
