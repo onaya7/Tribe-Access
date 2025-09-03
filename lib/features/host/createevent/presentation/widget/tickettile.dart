@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tribe/core/constants/app_color.dart';
+import 'package:tribe/gen/assets.gen.dart';
 
 class TicketTile extends StatelessWidget {
   const TicketTile({required this.title, required this.price, super.key, this.onEdit, this.onDuplicate, this.onDelete});
@@ -35,23 +36,56 @@ class TicketTile extends StatelessWidget {
                 itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
                   PopupMenuItem<String>(
                     value: 'Edit',
-                    child: Text(
-                      'Edit',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 14, color: AppColor.white),
+                    child: SizedBox(
+                      width: 120,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Edit',
+                            style: Theme.of(
+                              context,
+                            ).textTheme.bodyMedium?.copyWith(fontSize: 14, color: AppColor.white),
+                          ),
+                          Assets.icons.edit.svg(width: 15, height: 15),
+                        ],
+                      ),
                     ),
                   ),
                   PopupMenuItem<String>(
                     value: 'Duplicate',
-                    child: Text(
-                      'Duplicate',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 14, color: AppColor.white),
+                    child: SizedBox(
+                      width: 120,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Duplicate',
+                            style: Theme.of(
+                              context,
+                            ).textTheme.bodyMedium?.copyWith(fontSize: 14, color: AppColor.white),
+                          ),
+                          Assets.icons.duplicate.svg(width: 15, height: 15), // Add your duplicate icon
+                        ],
+                      ),
                     ),
                   ),
                   PopupMenuItem<String>(
                     value: 'Delete',
-                    child: Text(
-                      'Delete',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 14, color: AppColor.white),
+                    child: SizedBox(
+                      width: 120,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Delete',
+                            style: Theme.of(
+                              context,
+                            ).textTheme.bodyMedium?.copyWith(fontSize: 14, color: AppColor.white),
+                          ),
+                          Assets.icons.delete.svg(width: 15, height: 15), // Add your delete icon
+                        ],
+                      ),
                     ),
                   ),
                 ],
