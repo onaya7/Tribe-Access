@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tribe/core/components/custom_cachedimage.dart';
 import 'package:tribe/core/components/custom_ripple.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
@@ -60,7 +61,12 @@ class EventStep2 extends StatelessWidget {
                         ),
                       );
                     }
-                    return const Placeholder(fallbackWidth: 200, fallbackHeight: 328);
+                    return CustomCachedImage.rectangle(
+                      borderRadius: BorderRadius.circular(8),
+                      height: 328,
+                      width: 230,
+                      imageUrl: 'https://www.clubcrawlers.com/designedit/cache/events/21695/1000_flyer_image002_2.jpg',
+                    );
                   },
                 ),
               ),
