@@ -52,6 +52,7 @@ class _RadarState extends State<Radar> {
   late bool _isMapLoaded;
   late Map<String, dynamic> filter;
   late double zoom;
+  bool _hasInitializedEvents = false;
 
   @override
   void initState() {
@@ -73,9 +74,23 @@ class _RadarState extends State<Radar> {
   Future<void> _initialize() async {
     await requestPermission();
     await setMapStyle();
-    determineUserPosition();
-    getEvents();
     setTodayCluster([]);
+    // Move the current location event dispatch to didChangeDependencies
+    // to ensure the bloc context is available
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Dispatch the current location event after the widget is built
+    // and bloc context is available, but only once
+    if (!_hasInitializedEvents) {
+      _hasInitializedEvents = true;
+      logger.d('🚀 Initializing events on first load');
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        getEventsWithCurrentLocation();
+      });
+    }
   }
 
   @override
@@ -89,13 +104,21 @@ class _RadarState extends State<Radar> {
     final l10n = context.l10n;
     return BlocListener<RadarBloc, RadarState>(
       listener: (context, state) {
+        logger.d('📋 BlocListener received state: ${state.status}');
         if (state.status == RadarStatus.getEventWithCoordinatesSuccess ||
-            state.status == RadarStatus.getEventsByFilterSuccess) {
+            state.status == RadarStatus.getEventsByFilterSuccess ||
+            state.status == RadarStatus.getEventsWithCurrentLocationSuccess) {
+          logger.d(
+            '✅ Successfully received events: ${state.coordinateEventModel?.events?.length ?? 0} events',
+          );
           logger.d('Event chief ${state.coordinateEventModel?.events}');
           setTodayCluster(state.coordinateEventModel?.events ?? []);
           _moveToFirstEvent(state.coordinateEventModel?.events ?? []);
 
           // determineUserPosition();
+        } else if (state.status ==
+            RadarStatus.getEventsWithCurrentLocationError) {
+          logger.e('❌ Current location error: ${state.errorMessage}');
         }
       },
       child: CustomScaffold(
@@ -114,9 +137,9 @@ class _RadarState extends State<Radar> {
                         myLocationButtonEnabled: false,
                         initialCameraPosition: CameraPosition(
                           target: const LatLng(
-                            37.42796133580664,
-                            -122.085749655962,
-                          ),
+                            43.6532,
+                            -79.3832,
+                          ), // Toronto as default
                           zoom: zoom,
                         ),
                         style: _mapStyle,
@@ -162,23 +185,32 @@ class _RadarState extends State<Radar> {
                       if (state.status ==
                               RadarStatus.getEventWithCoordinatesLoading ||
                           state.status ==
-                              RadarStatus.getEventsByFilterLoading) {
+                              RadarStatus.getEventsByFilterLoading ||
+                          state.status ==
+                              RadarStatus.getEventsWithCurrentLocationLoading) {
                         return const RadarEventShimmer();
                       } else if (state.status ==
                               RadarStatus.getEventWithCoordinatesError ||
+                          state.status == RadarStatus.getEventsByFilterError ||
                           state.status ==
-                              RadarStatus.getEventWithCoordinatesError) {
+                              RadarStatus.getEventsWithCurrentLocationError) {
                         if (state.errorMessage.startsWith('Please')) {
                           return CustomInternetError(
                             title: l10n.internetError,
                             useBtn: true,
-                            onPressed: getEvents,
+                            onPressed: () {
+                              logger.d('🔄 Internet error retry pressed');
+                              getEventsWithCurrentLocation();
+                            },
                           );
                         } else {
                           return CustomErrorState(
                             title: l10n.getEventError,
                             useBtn: true,
-                            onPressed: getEvents,
+                            onPressed: () {
+                              logger.d('🔄 Error state retry pressed');
+                              getEventsWithCurrentLocation();
+                            },
                           );
                         }
                       }
@@ -192,14 +224,20 @@ class _RadarState extends State<Radar> {
                               child: CustomEmptyState(
                                 title: l10n.noEventArround,
                                 useBtn: true,
-                                onPressed: getEvents,
+                                onPressed: () {
+                                  logger.d('🔄 Empty state retry pressed');
+                                  getEventsWithCurrentLocation();
+                                },
                               ),
                             )
                           else
                             Expanded(
                               child: CustomRefreshIndicator(
                                 onRefresh: () async {
-                                  getEvents();
+                                  logger.d(
+                                    '🔄 Refresh button pressed - getting events with current location',
+                                  );
+                                  getEventsWithCurrentLocation();
                                   try {
                                     await context
                                         .read<RadarBloc>()
@@ -208,10 +246,14 @@ class _RadarState extends State<Radar> {
                                           (state) =>
                                               state.status ==
                                               RadarStatus
-                                                  .getEventWithCoordinatesSuccess,
+                                                  .getEventsWithCurrentLocationSuccess,
                                         )
                                         .timeout(const Duration(seconds: 10));
+                                    logger.d(
+                                      '✅ Refresh completed successfully',
+                                    );
                                   } catch (e) {
+                                    logger.e('❌ Refresh failed: $e');
                                     UiHelpers.showToast(
                                       context,
                                       'error',
@@ -379,20 +421,23 @@ class _RadarState extends State<Radar> {
   }
 
   void setTodayCluster(List<Event> events) {
-    // final todayEvents = events.where((event) {
-    //   final eventDate = event.date?.start ?? DateTime.now();
-    //   final today = DateTime.now();
-    //   return eventDate.day == today.day &&
-    //       eventDate.month == today.month &&
-    //       eventDate.year == today.year;
-    // }).toList();
     _markers.clear();
     final clusterItems = events.map((event) {
+      // Fix coordinate order: coordinates are [latitude, longitude]
+      final coordinates = event.location?.coordinates;
       final location = LatLng(
-        event.location?.coordinates?.last ?? 0,
-        event.location?.coordinates?.first ?? 0,
+        coordinates != null && coordinates.length >= 2
+            ? coordinates[0] // latitude (first element)
+            : 0.0,
+        coordinates != null && coordinates.length >= 2
+            ? coordinates[1] // longitude (second element)
+            : 0.0,
       );
-      logger.e('Sam Location: $location');
+
+      logger.d(
+        'Event: ${event.title}, Location: $location, Raw coordinates: $coordinates',
+      );
+
       return EventClusterModel(
         id: event.id ?? '',
         title: event.title ?? '',
@@ -432,11 +477,12 @@ class _RadarState extends State<Radar> {
       } else {
         final imgUrl = cluster.items.first.imgUrl;
 
-        icon = await RadarIconHelper.createMaskedMarker(
-          maskAssetPath: Assets.images.tickyLeft.path,
-          imageUrl: imgUrl,
-          size: const Size(80, 80),
-        );
+        // icon = await RadarIconHelper.createMaskedMarker(
+        //   maskAssetPath: Assets.images.tickyLeft.path,
+        //   imageUrl: imgUrl,
+        //   size: const Size(80, 80),
+        // );
+        icon = await RadarIconHelper.createEventIcon(imgUrl);
       }
     } catch (e, st) {
       logger.e('Marker icon error for $id: $e\n$st');
@@ -458,13 +504,11 @@ class _RadarState extends State<Radar> {
     );
   }
 
-  void getEvents() {
+  void getEventsWithCurrentLocation() {
+    logger.d('📍 Dispatching GetEventsWithCurrentLocationEvent');
+    // Now using bloc to handle current location internally
     context.read<RadarBloc>().add(
-      const GetEventWithCoordinateEvent(
-        latitude: '6.7119125',
-        longitude: '3.4213906',
-        radius: '10',
-      ),
+      const RadarEvent.getEventsWithCurrentLocation(),
     );
   }
 
@@ -492,20 +536,27 @@ class _RadarState extends State<Radar> {
   }
 
   void setCluster(List<Event> events) {
-    logger.d('Whats happening: $events');
+    logger.d('Setting cluster for ${events.length} events');
     final clusterItems = events.map((event) {
-      logger.d('big chief: $event');
+      // Fix coordinate order: coordinates are [latitude, longitude]
+      final coordinates = event.location?.coordinates;
       final location = LatLng(
-        event.location?.coordinates?.last ?? 0,
-        event.location?.coordinates?.first ?? 0,
+        coordinates != null && coordinates.length >= 2
+            ? coordinates[0] // latitude (first element)
+            : 0.0,
+        coordinates != null && coordinates.length >= 2
+            ? coordinates[1] // longitude (second element)
+            : 0.0,
       );
-      logger.i('Sam Location: $location');
+
+      logger.d(
+        'Event: ${event.title}, Location: $location, Raw coordinates: $coordinates',
+      );
+
       return EventClusterModel(
         id: event.id ?? '',
         title: event.title ?? '',
-        imgUrl:
-            event.imageUrls?.firstOrNull ??
-            'https://images.pexels.com/photos/787961/pexels-photo-787961.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+        imgUrl: event.imageUrls?.firstOrNull ?? TextConst.imgError1,
         location: location,
       );
     }).toList();
@@ -518,8 +569,18 @@ class _RadarState extends State<Radar> {
   Future<void> _moveToFirstEvent(List<Event> events) async {
     if (events.isEmpty) return;
     final e = events.first;
-    final lat = e.location?.coordinates?.last ?? 0.0;
-    final lng = e.location?.coordinates?.first ?? 0.0;
+
+    // Fix coordinate order: coordinates are [latitude, longitude]
+    final coordinates = e.location?.coordinates;
+    final lat = coordinates != null && coordinates.length >= 2
+        ? coordinates[0] // latitude (first element)
+        : 0.0;
+    final lng = coordinates != null && coordinates.length >= 2
+        ? coordinates[1] // longitude (second element)
+        : 0.0;
+
+    logger.d('Moving to first event: ${e.title}, Lat: $lat, Lng: $lng');
+
     final controller = await mapController.future;
     await controller.animateCamera(
       CameraUpdate.newCameraPosition(
