@@ -19,15 +19,10 @@ platform :ios do
   desc "Deploy a new version to TestFlight"
   lane :beta do
 
-    # Clean Flutter and get dependencies first
-    sh "cd .. && fvm flutter clean"
-    sh "cd .. && fvm flutter pub get"
-
     # Run pod install before building
     cocoapods(
       clean_install: true,
-      podfile: "./Podfile",
-      use_bundle_exec: true
+      podfile: "./Podfile"
     )
 
     # Get the latest build number from TestFlight
@@ -38,6 +33,7 @@ platform :ios do
 
     # Build the app
     build_app(workspace: "Runner.xcworkspace", scheme: "Runner", clean: true)
+
 
     # Upload to TestFlight
     upload_to_testflight(
