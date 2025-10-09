@@ -6,14 +6,26 @@ import 'package:tribe/core/components/custom_scaffold.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
+import 'package:tribe/features/host/home/presentation/cubit/gethomedashboard_cubit.dart';
 import 'package:tribe/features/host/home/presentation/widget/hometile.dart';
 import 'package:tribe/features/host/home/presentation/widget/nexteventcard.dart';
 import 'package:tribe/features/user/home/presentation/bloc/home_bloc.dart';
 import 'package:tribe/features/user/home/presentation/widget/notificationicon.dart';
 import 'package:tribe/gen/assets.gen.dart';
 
-class HostHomeView extends StatelessWidget {
+class HostHomeView extends StatefulWidget {
   const HostHomeView({super.key});
+
+  @override
+  State<HostHomeView> createState() => _HostHomeViewState();
+}
+
+class _HostHomeViewState extends State<HostHomeView> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<GethomedashboardCubit>().fetchDashboardData();
+  }
 
   @override
   Widget build(BuildContext context) {
