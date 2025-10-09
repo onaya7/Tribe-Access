@@ -10,6 +10,9 @@ import 'package:tribe/core/services/force_update_service/cubit/force_update_cubi
 import 'package:tribe/core/shared/presentation/cubit/getplacedetails_cubit.dart';
 import 'package:tribe/core/shared/presentation/cubit/getplaces_cubit.dart';
 import 'package:tribe/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:tribe/features/host/home/presentation/cubit/gethomedashboard_cubit.dart';
+import 'package:tribe/features/host/yourevent/presentation/cubit/geteventstats_cubit.dart';
+import 'package:tribe/features/host/yourevent/presentation/cubit/getyourevent_cubit.dart';
 import 'package:tribe/features/user/home/presentation/bloc/home_bloc.dart';
 import 'package:tribe/features/user/profile/presentation/bloc/profile_bloc.dart';
 import 'package:tribe/features/user/radar/presentation/bloc/radarbloc/radar_bloc.dart';
@@ -36,6 +39,9 @@ class App extends StatelessWidget {
         BlocProvider<ScanticketCubit>(create: (context) => sl<ScanticketCubit>()),
         BlocProvider<GetplacesCubit>(create: (context) => sl<GetplacesCubit>()),
         BlocProvider<GetplacedetailsCubit>(create: (context) => sl<GetplacedetailsCubit>()),
+        BlocProvider<GethomedashboardCubit>(create: (context) => sl<GethomedashboardCubit>()),
+        BlocProvider<GeteventstatsCubit>(create: (context) => sl<GeteventstatsCubit>()),
+        BlocProvider<GetyoureventCubit>(create: (context) => sl<GetyoureventCubit>()),
       ],
       child: BlocBuilder<ProfileBloc, ProfileState>(
         builder: (context, state) {

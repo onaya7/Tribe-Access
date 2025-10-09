@@ -21,6 +21,9 @@ class AppUrl {
   static String searchEvent = '/api/v1/events/search';
   static String getNotifications = '/api/v1/notification/user';
   static String getNotificationCount = '/api/v1/notification/user/count';
+  static String getHostDashboard(String userId) => '/api/v1/eventstats/users/$userId/dashboard-statistics';
+  static String getYourEvent = '/api/v1/events/created-events';
+  static String getEventStats(String eventId) => '/api/v1/eventstats/$eventId/statistics';
 
   // YourEvent Endpoints ------------------------------------------------------------
   static String getUserEvents = '/api/v1/events/get-user-events';
