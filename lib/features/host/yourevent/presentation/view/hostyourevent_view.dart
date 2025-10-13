@@ -9,6 +9,7 @@ import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/features/host/home/presentation/widget/nexteventcard.dart';
 import 'package:tribe/features/host/yourevent/presentation/cubit/getyourevent_cubit.dart';
+import 'package:tribe/features/user/home/presentation/widget/homeeventshimmer.dart';
 import 'package:tribe/gen/assets.gen.dart';
 import 'package:tribe/utils/logger.dart';
 
@@ -66,7 +67,7 @@ class _HostYourEventViewState extends State<HostYourEventView> {
                     ),
                     builder: (context, state) {
                       return state.maybeWhen(
-                        loading: LoadingIndicator.new,
+                        loading: HomeEventShimmer.new,
                         error: (message) => ErrorStateWidget(message: message, onRetry: _getYoureventsStats),
                         orElse: LoadingIndicator.new,
                         success: (data) {
@@ -135,7 +136,7 @@ class _HostYourEventViewState extends State<HostYourEventView> {
 
   void _onScroll() {
     if (_scrollController.position.pixels == _scrollController.position.maxScrollExtent) {
-      logger.i('Reached the bottom of the list, loading more events');
+      logger.i('Reached the bottom of the list');
       context.read<GetyoureventCubit>().fetchMoreEvents();
     }
   }

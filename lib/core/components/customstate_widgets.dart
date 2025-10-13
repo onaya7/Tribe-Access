@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
+import 'package:tribe/gen/assets.gen.dart';
 
 /// Small reusable loading indicator used across the app.
 class LoadingIndicator extends StatelessWidget {
@@ -41,7 +42,7 @@ class ErrorStateWidget extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, size: 50, color: iconColor),
+          Assets.icons.location.svg(colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn), width: 60, height: 60),
           AppSizes.h(8),
           Text(message, textAlign: TextAlign.center),
           if (showRetry && onRetry != null) ...[

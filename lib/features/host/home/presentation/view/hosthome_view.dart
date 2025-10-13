@@ -13,6 +13,7 @@ import 'package:tribe/features/host/home/presentation/cubit/gethomedashboard_cub
 import 'package:tribe/features/host/home/presentation/widget/hometile.dart';
 import 'package:tribe/features/host/home/presentation/widget/nexteventcard.dart';
 import 'package:tribe/features/user/home/presentation/bloc/home_bloc.dart';
+import 'package:tribe/features/user/home/presentation/widget/homeeventshimmer.dart';
 import 'package:tribe/features/user/home/presentation/widget/notificationicon.dart';
 import 'package:tribe/gen/assets.gen.dart';
 
@@ -62,7 +63,7 @@ class _HostHomeViewState extends State<HostHomeView> {
           child: BlocBuilder<GethomedashboardCubit, GethomedashboardState>(
             builder: (context, state) {
               return state.maybeWhen(
-                loading: LoadingIndicator.new,
+                loading: HostHomeEventShimmer.new,
                 error: (message) => ErrorStateWidget(message: message, onRetry: _getHomeStats),
                 orElse: LoadingIndicator.new,
                 success: (data) {
@@ -102,7 +103,7 @@ class _HostHomeViewState extends State<HostHomeView> {
                         ] else ...[
                           Column(
                             children: [
-                              Icon(Icons.event_busy, size: 50, color: AppColor.gray10),
+                              Icon(Icons.event_busy, size: 30, color: AppColor.gray10),
                               AppSizes.h(8),
                               Text(
                                 'You have no upcoming events.',
