@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
+import 'package:tribe/core/error/failure.dart';
 import 'package:tribe/features/host/home/data/models/eventstats_model.dart';
 import 'package:tribe/features/host/yourevent/domain/usecases/geteventstats_usecase.dart';
 
@@ -18,7 +19,7 @@ class GeteventstatsCubit extends Cubit<GeteventstatsState> {
     emit(const GeteventstatsState.loading());
     final result = await _getEventStatsUsecase(GetEventStatsParams(eventId: eventId));
     result.fold(
-      (failure) => emit(GeteventstatsState.error(failure.toString())),
+      (failure) => emit(GeteventstatsState.error(ConvertFailureToString()(failure))),
       (data) => emit(GeteventstatsState.success(data)),
     );
   }

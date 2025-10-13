@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
+import 'package:tribe/core/error/failure.dart';
 import 'package:tribe/core/usecase/usecase.dart';
 import 'package:tribe/features/host/home/data/models/hostdashboard_model.dart';
 import 'package:tribe/features/host/home/domain/usecases/gethostdashboard_usecase.dart';
@@ -19,7 +20,7 @@ class GethomedashboardCubit extends Cubit<GethomedashboardState> {
     emit(const GethomedashboardState.loading());
     final result = await _getHostDashboardUsecase(NoParams());
     result.fold(
-      (failure) => emit(GethomedashboardState.error(failure.toString())),
+      (failure) => emit(GethomedashboardState.error(ConvertFailureToString()(failure))),
       (data) => emit(GethomedashboardState.success(data)),
     );
   }

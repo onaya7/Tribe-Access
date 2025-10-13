@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tribe/config/navigators/routes_path.dart';
 import 'package:tribe/core/components/custom_appbar.dart';
+import 'package:tribe/core/components/custom_refreshindicator.dart';
 import 'package:tribe/core/components/custom_scaffold.dart';
+import 'package:tribe/core/components/customstate_widgets.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
+import 'package:tribe/core/extensions/int_extension.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/features/host/home/presentation/cubit/gethomedashboard_cubit.dart';
 import 'package:tribe/features/host/home/presentation/widget/hometile.dart';
@@ -24,7 +27,7 @@ class _HostHomeViewState extends State<HostHomeView> {
   @override
   void initState() {
     super.initState();
-    context.read<GethomedashboardCubit>().fetchDashboardData();
+    _getHomeStats();
   }
 
   @override
@@ -56,48 +59,84 @@ class _HostHomeViewState extends State<HostHomeView> {
           image: DecorationImage(image: Assets.images.backgroundGlow.image().image, fit: BoxFit.cover),
         ),
         child: SafeArea(
-          child: ListView(
-            children: [
-              Row(
-                children: [
-                  _buildStatCard(context, count: '35', title: 'Events'),
-                  AppSizes.w(12),
-                  _buildStatCard(context, count: '175', title: 'Tickets Attendees'),
-                ],
-              ),
-              AppSizes.h(12),
-              Row(
-                children: [
-                  _buildStatCard(context, count: r'$2,985', title: 'Sales'),
-                  AppSizes.w(12),
-                  _buildStatCard(context, count: r'$2,104', title: 'Profit'),
-                ],
-              ),
-              AppSizes.h(23),
-              Text(
-                'Next Event',
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600, fontSize: 16),
-              ),
-              AppSizes.h(12),
-              const NextEventCard(),
-              AppSizes.h(23),
-              Container(
-                decoration: BoxDecoration(color: AppColor.black, borderRadius: BorderRadius.circular(10)),
-                child: Column(
-                  children: [
-                    Hometile(
-                      title: 'Create New Event',
-                      onTap: () => UiHelpers.goToPage(context, RoutesPath.hostCreateEventTab),
+          child: BlocBuilder<GethomedashboardCubit, GethomedashboardState>(
+            builder: (context, state) {
+              return state.maybeWhen(
+                loading: LoadingIndicator.new,
+                error: (message) => ErrorStateWidget(message: message, onRetry: _getHomeStats),
+                orElse: LoadingIndicator.new,
+                success: (data) {
+                  final totalEvents = data.totalEvents ?? 'N/A';
+                  final ticketAttendes = data.totalTicketsSold ?? 'N/A';
+                  final sales = data.totalRevenue ?? 0;
+                  final profit = data.totalProfit ?? 0;
+                  return CustomRefreshIndicator(
+                    onRefresh: _getHomeStats,
+                    child: ListView(
+                      children: [
+                        Row(
+                          children: [
+                            _buildStatCard(context, count: totalEvents.toString(), title: 'Events'),
+                            AppSizes.w(12),
+                            _buildStatCard(context, count: ticketAttendes.toString(), title: 'Tickets Attendees'),
+                          ],
+                        ),
+                        AppSizes.h(12),
+                        Row(
+                          children: [
+                            _buildStatCard(context, count: sales.toCurrency(), title: 'Sales'),
+                            AppSizes.w(12),
+                            _buildStatCard(context, count: profit.toCurrency(), title: 'Profit'),
+                          ],
+                        ),
+                        AppSizes.h(23),
+                        Text(
+                          'Next Event',
+                          style: Theme.of(
+                            context,
+                          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600, fontSize: 16),
+                        ),
+                        AppSizes.h(12),
+                        if (data.nextEvent != null) ...[
+                          const NextEventCard(),
+                        ] else ...[
+                          Column(
+                            children: [
+                              Icon(Icons.event_busy, size: 50, color: AppColor.gray10),
+                              AppSizes.h(8),
+                              Text(
+                                'You have no upcoming events.',
+                                style: Theme.of(
+                                  context,
+                                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w500, fontSize: 16),
+                              ),
+                            ],
+                          ),
+                          AppSizes.h(12),
+                        ],
+                        AppSizes.h(23),
+                        Container(
+                          decoration: BoxDecoration(color: AppColor.black, borderRadius: BorderRadius.circular(10)),
+                          child: Column(
+                            children: [
+                              Hometile(
+                                title: 'Create New Event',
+                                onTap: () => UiHelpers.goToPage(context, RoutesPath.hostCreateEventTab),
+                              ),
+                              Hometile(
+                                title: 'View All Events',
+                                onTap: () => UiHelpers.goToPage(context, RoutesPath.hostYourEventTab),
+                              ),
+                              Hometile(title: 'Guestlist', onTap: () {}),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
-                    Hometile(
-                      title: 'View All Events',
-                      onTap: () => UiHelpers.goToPage(context, RoutesPath.hostYourEventTab),
-                    ),
-                    Hometile(title: 'Guestlist', onTap: () {}),
-                  ],
-                ),
-              ),
-            ],
+                  );
+                },
+              );
+            },
           ),
         ),
       ),
@@ -133,5 +172,9 @@ class _HostHomeViewState extends State<HostHomeView> {
         ),
       ),
     );
+  }
+
+  Future<void> _getHomeStats() async {
+    await context.read<GethomedashboardCubit>().fetchDashboardData();
   }
 }
