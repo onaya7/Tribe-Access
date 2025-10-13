@@ -15,13 +15,34 @@ class GetyoureventCubit extends Cubit<GetyoureventState> {
       super(const GetyoureventState.initial());
 
   final GetYourEventUsecase _getYourEventUsecase;
+  final int _limit = 10;
+  final String _status = 'published';
+  int _cachedPage = 1;
+  HYourEventModel? _cachedData;
 
-  Future<void> fetchYourEvents({required int page, required int limit, required String status}) async {
+  Future<void> fetchYourEvents() async {
     emit(const GetyoureventState.loading());
-    final result = await _getYourEventUsecase(GetYourEventParams(page: page, limit: limit, status: status));
-    result.fold(
-      (failure) => emit(GetyoureventState.error(ConvertFailureToString()(failure))),
-      (data) => emit(GetyoureventState.success(data)),
-    );
+    final result = await _getYourEventUsecase(GetYourEventParams(page: 1, limit: _limit, status: _status));
+    result.fold((failure) => emit(GetyoureventState.error(ConvertFailureToString()(failure))), (data) {
+      _cachedData = data;
+      emit(GetyoureventState.success(data));
+    });
+  }
+
+  Future<void> fetchMoreEvents() async {
+    if (_cachedData?.metadata?.currentPage == _cachedData?.metadata?.totalPages) {
+      return;
+    }
+    emit(const GetyoureventState.loadingMore());
+    final nextpage = _cachedPage += 1;
+    final result = await _getYourEventUsecase(GetYourEventParams(page: nextpage, limit: _limit, status: _status));
+    result.fold((failure) => emit(GetyoureventState.error(ConvertFailureToString()(failure))), (data) {
+      final currentEvent = _cachedData?.events ?? [];
+      final newEvent = data.events ?? [];
+      final combinedEvents = [...currentEvent, ...newEvent];
+      final updatedData = data.copyWith(events: combinedEvents);
+      _cachedData = updatedData;
+      emit(GetyoureventState.success(updatedData));
+    });
   }
 }
