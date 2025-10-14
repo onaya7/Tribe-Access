@@ -71,6 +71,13 @@ class _HostHomeViewState extends State<HostHomeView> {
                   final ticketAttendes = data.totalTicketsSold ?? 'N/A';
                   final sales = data.totalRevenue ?? 0;
                   final profit = data.totalProfit ?? 0;
+                  final id = data.nextEvent?.id ?? 'N/A';
+                  final name = data.nextEvent?.title ?? 'N/A';
+                  final location = data.nextEvent?.location?.address ?? 'N/A';
+                  // const revenue = 0;
+                  final ticketsSold = data.nextEvent?.totalTicketsSold ?? 0;
+                  // const pageVisits = 0;
+                  final imgurl = data.nextEvent?.imageUrls?.firstOrNull ?? 'N/A';
                   return CustomRefreshIndicator(
                     onRefresh: _getHomeStats,
                     child: ListView(
@@ -99,7 +106,13 @@ class _HostHomeViewState extends State<HostHomeView> {
                         ),
                         AppSizes.h(12),
                         if (data.nextEvent != null) ...[
-                          const NextEventCard(),
+                          NextEventCard(
+                            id: id,
+                            name: name,
+                            location: location,
+                            ticketsSold: ticketsSold,
+                            imgUrl: imgurl,
+                          ),
                         ] else ...[
                           Column(
                             children: [

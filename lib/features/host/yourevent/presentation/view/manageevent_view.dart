@@ -91,7 +91,7 @@ class _ManageEventViewState extends State<ManageEventView> {
                                   _currentPage = index;
                                 });
                               },
-                              children:  [
+                              children: [
                                 StatsCard(
                                   // ticketsSold: 0,
                                   // totalRevenue: 0,
@@ -132,8 +132,15 @@ class _ManageEventViewState extends State<ManageEventView> {
                         title: 'Scan Tickets',
                         onTap: () => UiHelpers.navigateToPage(context, RoutesName.scanticketRoute),
                       ),
-                      Hometile(title: 'Guestlist', onTap: () {}),
-                      Hometile(title: 'Preview Event', onTap: () {}),
+                      // Hometile(title: 'Guestlist', onTap: () {}),
+                      Hometile(
+                        title: 'Preview Event',
+                        onTap: () => UiHelpers.navigateToPage(
+                          context,
+                          RoutesName.eventDetailsRoute,
+                          pathParameters: {'eventId': widget.eventId},
+                        ),
+                      ),
                       Hometile(title: 'Edit Event', onTap: () {}),
                     ],
                   ),
