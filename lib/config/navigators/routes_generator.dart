@@ -342,7 +342,17 @@ class RoutesGenerator {
                   path: RoutesPath.manageEventRoute,
                   name: RoutesName.manageEventRoute,
                   builder: (context, state) {
-                    return const ManageEventView();
+                    final extra = state.extra as Map<String, dynamic>? ?? {};
+                    final eventId = extra['eventId'] as String? ?? '';
+                    final eventName = extra['eventName'] as String? ?? '';
+                    final eventLocation = extra['eventLocation'] as String? ?? '';
+                    final eventImgUrl = extra['eventImgUrl'] as String? ?? '';
+                    return ManageEventView(
+                      eventId: eventId,
+                      eventName: eventName,
+                      eventLocation: eventLocation,
+                      eventImgUrl: eventImgUrl,
+                    );
                   },
                 ),
               ],

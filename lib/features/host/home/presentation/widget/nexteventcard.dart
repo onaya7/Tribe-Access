@@ -10,15 +10,18 @@ import 'package:tribe/core/helpers/ui_helpers.dart';
 class NextEventCard extends StatelessWidget {
   const NextEventCard({
     this.removeStatistics = false,
+    this.id = 'N/A',
     this.name = 'Döppelgänger',
     this.location = '654 Nelson St. • Tonight',
     this.revenue = 0,
     this.ticketsSold = 0,
     this.pageVisits = 0,
     this.imgUrl = 'N/A',
+
     super.key,
   });
   final bool removeStatistics;
+  final String id;
   final String name;
   final String location;
   final int revenue;
@@ -63,17 +66,23 @@ class NextEventCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  if (!removeStatistics) AppSizes.w(10),
-                  SizedBox(
-                    width: 96,
-                    height: 30,
-                    child: CustomButton(
-                      text: 'Manage',
-                      textSize: 14,
-                      leadingIconColor: AppColor.white,
-                      onPressed: () => UiHelpers.navigateToPage(context, RoutesName.manageEventRoute),
+                  if (!removeStatistics) ...[
+                    AppSizes.w(10),
+                    SizedBox(
+                      width: 96,
+                      height: 30,
+                      child: CustomButton(
+                        text: 'Manage',
+                        textSize: 14,
+                        leadingIconColor: AppColor.white,
+                        onPressed: () => UiHelpers.navigateToPage(
+                          context,
+                          RoutesName.manageEventRoute,
+                          extra: {'eventId': id, 'eventName': name, 'eventLocation': location, 'eventImgUrl': imgUrl},
+                        ),
+                      ),
                     ),
-                  ),
+                  ],
                 ],
               ),
               AppSizes.h(12),

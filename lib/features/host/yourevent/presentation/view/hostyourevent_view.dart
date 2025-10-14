@@ -102,7 +102,9 @@ class _HostYourEventViewState extends State<HostYourEventView> {
                                   },
                                 );
                               }
+
                               final event = data.events?[index];
+                              final id = event?.id ?? 'N/A';
                               final name = event?.title ?? 'N/A';
                               final location = event?.location?.address ?? 'N/A';
                               // const revenue = 0;
@@ -110,6 +112,7 @@ class _HostYourEventViewState extends State<HostYourEventView> {
                               // const pageVisits = 0;
                               final imgurl = (event?.imageUrls?.firstOrNull as String?) ?? 'N/A';
                               return NextEventCard(
+                                id: id,
                                 name: name,
                                 location: location,
                                 ticketsSold: ticketsSold,

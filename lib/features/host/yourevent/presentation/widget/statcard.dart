@@ -1,9 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
+import 'package:tribe/core/extensions/double_extention.dart';
+import 'package:tribe/core/extensions/int_extension.dart';
 
 class StatsCard extends StatelessWidget {
-  const StatsCard({super.key});
+  const StatsCard({
+    required this.ticketsSold,
+    required this.totalRevenue,
+    required this.totalProfit,
+    required this.pageVisits,
+    super.key,
+  });
+  final int ticketsSold;
+  final int totalRevenue;
+  final double totalProfit;
+  final int pageVisits;
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +25,7 @@ class StatsCard extends StatelessWidget {
           children: [
             _buildStatCard(
               context,
-              count: '89,935',
+              count: ticketsSold.toString(),
               title: 'Tickets Sold',
               analyticsCount: '10.2',
               percentageChange: '+1.01%',
@@ -21,7 +33,7 @@ class StatsCard extends StatelessWidget {
             AppSizes.w(12),
             _buildStatCard(
               context,
-              count: r'$12,104',
+              count: totalProfit.toCurrency(),
               title: 'Profit',
               analyticsCount: '3.2',
               percentageChange: '+0.3%',
@@ -33,7 +45,7 @@ class StatsCard extends StatelessWidget {
           children: [
             _buildStatCard(
               context,
-              count: r'$23,985',
+              count: totalRevenue.toCurrency(),
               title: 'Sales',
               analyticsCount: '8.2',
               percentageChange: '+0.8%',
@@ -41,7 +53,7 @@ class StatsCard extends StatelessWidget {
             AppSizes.w(12),
             _buildStatCard(
               context,
-              count: '175',
+              count: pageVisits.toString(),
               title: 'Page Visits',
               analyticsCount: '3.2',
               percentageChange: '+0.3%',
