@@ -2,7 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:tribe/core/error/failure.dart';
-import 'package:tribe/core/shared/domain/entities/filter_location.dart';
+import 'package:tribe/core/shared/location/domain/entities/filter_location.dart';
 import 'package:tribe/core/usecase/usecase.dart';
 import 'package:tribe/features/user/home/data/models/event_model.dart';
 import 'package:tribe/features/user/radar/domain/repositories/radar_repository.dart';

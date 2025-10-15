@@ -8,9 +8,9 @@ import 'package:tribe/core/components/custom_ripple.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
-import 'package:tribe/core/shared/data/models/places_model.dart';
-import 'package:tribe/core/shared/presentation/cubit/getplacedetails_cubit.dart';
-import 'package:tribe/core/shared/presentation/cubit/getplaces_cubit.dart';
+import 'package:tribe/core/shared/location/data/models/places_model.dart';
+import 'package:tribe/core/shared/location/presentation/cubit/getplacedetails_cubit.dart';
+import 'package:tribe/core/shared/location/presentation/cubit/getplaces_cubit.dart';
 import 'package:tribe/gen/assets.gen.dart';
 
 class LocationSelection extends StatefulWidget {

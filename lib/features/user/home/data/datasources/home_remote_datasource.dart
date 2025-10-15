@@ -6,7 +6,7 @@ import 'package:tribe/core/constants/app_url.dart';
 import 'package:tribe/core/local_data/local_data_storage.dart';
 import 'package:tribe/core/network_info/api_client.dart';
 import 'package:tribe/core/network_info/network_info.dart';
-import 'package:tribe/core/shared/data/models/filter_location_model.dart';
+import 'package:tribe/core/shared/location/data/models/filter_location_model.dart';
 import 'package:tribe/features/user/home/data/models/event_model.dart';
 import 'package:tribe/features/user/home/data/models/notification_model.dart';
 import 'package:tribe/utils/internet_safe_runner.dart';

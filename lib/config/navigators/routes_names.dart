@@ -66,6 +66,9 @@ class RoutesName {
   // Your Events
   static const String manageEventRoute = 'manageEventView';
 
+  // Create Event
+  static const String eventStateRoute = 'eventStateView';
+
   // DeepLink
   static const String deepLinkErrorRoute = 'deepLinkErrorView';
 

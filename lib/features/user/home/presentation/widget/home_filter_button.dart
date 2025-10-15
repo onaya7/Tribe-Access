@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/components/filter_screen.dart';
-import 'package:tribe/core/shared/domain/entities/filter_location.dart';
+import 'package:tribe/core/shared/location/domain/entities/filter_location.dart';
 import 'package:tribe/gen/assets.gen.dart';
 
 class HomeFilterButton extends StatelessWidget {

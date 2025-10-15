@@ -7,9 +7,9 @@ import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/core/extensions/build_context_extension.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/core/injections/injection.dart';
-import 'package:tribe/core/shared/domain/entities/filter_location.dart';
-import 'package:tribe/core/shared/domain/entities/user_location.dart';
-import 'package:tribe/core/shared/presentation/blocs/location_bloc/location_bloc.dart';
+import 'package:tribe/core/shared/location/domain/entities/filter_location.dart';
+import 'package:tribe/core/shared/location/domain/entities/user_location.dart';
+import 'package:tribe/core/shared/location/presentation/blocs/location_bloc/location_bloc.dart';
 import 'package:tribe/gen/assets.gen.dart';
 
 class RadarSearchBar extends StatefulWidget {

@@ -6,7 +6,7 @@ import 'package:tribe/config/navigators/undefined_route.dart';
 import 'package:tribe/core/components/custom_navigationbar.dart';
 import 'package:tribe/core/components/filter_screen.dart';
 import 'package:tribe/core/constants/keys.dart';
-import 'package:tribe/core/shared/domain/entities/filter_location.dart';
+import 'package:tribe/core/shared/location/domain/entities/filter_location.dart';
 import 'package:tribe/features/auth/presentation/view/onboarding_view.dart';
 import 'package:tribe/features/auth/presentation/view/sigin_view.dart';
 import 'package:tribe/features/auth/presentation/view/signup_view.dart';
@@ -14,6 +14,7 @@ import 'package:tribe/features/auth/presentation/view/splash_view.dart';
 import 'package:tribe/features/auth/presentation/view/topic_view.dart';
 import 'package:tribe/features/auth/presentation/view/welcome_view.dart';
 import 'package:tribe/features/host/createevent/presentation/view/hostcreateevent_view.dart';
+import 'package:tribe/features/host/createevent/presentation/widget/event_states.dart';
 import 'package:tribe/features/host/home/presentation/view/hosthome_view.dart';
 import 'package:tribe/features/host/yourevent/presentation/view/hostyourevent_view.dart';
 import 'package:tribe/features/host/yourevent/presentation/view/manageevent_view.dart';
@@ -72,11 +73,7 @@ class RoutesGenerator {
         name: RoutesName.signUpRoute,
         builder: (context, state) => const SignUpView(),
       ),
-      GoRoute(
-        path: RoutesPath.topicRoute,
-        name: RoutesName.topicRoute,
-        builder: (context, state) => const TopicView(),
-      ),
+      GoRoute(path: RoutesPath.topicRoute, name: RoutesName.topicRoute, builder: (context, state) => const TopicView()),
       GoRoute(
         path: RoutesPath.welcomeRoute,
         name: RoutesName.welcomeRoute,
@@ -198,8 +195,7 @@ class RoutesGenerator {
       // Tribe Bottom Navigation Routes
       _buildMainNavigationRoutes(),
     ],
-    errorPageBuilder: (context, state) =>
-        const MaterialPage(child: UndefinedRoute()),
+    errorPageBuilder: (context, state) => const MaterialPage(child: UndefinedRoute()),
   );
 
   // Tribe Bottom Navigation Route ------------------------------------------------
@@ -207,10 +203,7 @@ class RoutesGenerator {
     return StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) {
         final showBottomNavigation = !_shouldHideBottomNavigation(state);
-        return CustomNavigationBar(
-          navigationShell: navigationShell,
-          showBottomNavigation: showBottomNavigation,
-        );
+        return CustomNavigationBar(navigationShell: navigationShell, showBottomNavigation: showBottomNavigation);
       },
       branches: [
         // USER TABS ------------------------------------------------
@@ -239,29 +232,13 @@ class RoutesGenerator {
                   builder: (context, state) {
                     return FilterScreen(
                       location: state.extra! as FilterLocation,
-                      startDate:
-                          state.uri.queryParameters['startDate'] ??
-                          DateTime.now().toIso8601String(),
+                      startDate: state.uri.queryParameters['startDate'] ?? DateTime.now().toIso8601String(),
                       endDate:
                           state.uri.queryParameters['endDate'] ??
-                          DateTime.now()
-                              .add(const Duration(days: 1))
-                              .toIso8601String(),
-                      priceRangeMin:
-                          double.tryParse(
-                            state.uri.queryParameters['priceRangeMin'] ?? '0',
-                          ) ??
-                          0.0,
-                      priceRangeMax:
-                          double.tryParse(
-                            state.uri.queryParameters['priceRangeMax'] ?? '0',
-                          ) ??
-                          0.0,
-                      searchRadiusKm:
-                          double.tryParse(
-                            state.uri.queryParameters['searchRadiusKm'] ?? '0',
-                          ) ??
-                          0.0,
+                          DateTime.now().add(const Duration(days: 1)).toIso8601String(),
+                      priceRangeMin: double.tryParse(state.uri.queryParameters['priceRangeMin'] ?? '0') ?? 0.0,
+                      priceRangeMax: double.tryParse(state.uri.queryParameters['priceRangeMax'] ?? '0') ?? 0.0,
+                      searchRadiusKm: double.tryParse(state.uri.queryParameters['searchRadiusKm'] ?? '0') ?? 0.0,
                     );
                   },
                 ),
@@ -305,10 +282,7 @@ class RoutesGenerator {
                     final extra = state.extra as Map<String, dynamic>? ?? {};
                     final imageUrl = extra['imageUrl'] as String? ?? '';
                     final heroTag = extra['heroTag'] as String? ?? '';
-                    return ProfilePhotoView(
-                      imageUrl: imageUrl,
-                      heroTag: heroTag,
-                    );
+                    return ProfilePhotoView(imageUrl: imageUrl, heroTag: heroTag);
                   },
                 ),
               ],
@@ -369,6 +343,13 @@ class RoutesGenerator {
                 return const HostCreateEventView();
               },
             ),
+            GoRoute(
+              path: RoutesPath.eventStateRoute,
+              name: RoutesName.eventStateRoute,
+              builder: (context, state) {
+                return const EventState();
+              },
+            ),
           ],
         ),
 
@@ -389,8 +370,7 @@ class RoutesGenerator {
 
   /// Determines whether to hide the bottom navigation based on the current route
   static bool _shouldHideBottomNavigation(GoRouterState state) {
-    const hideNavRoutePrefixes = ['/hnotificationsView'];
-
+    const hideNavRoutePrefixes = ['/hnotificationsView', '/eventStateView'];
     final currentPath = state.uri.toString();
     return hideNavRoutePrefixes.any(currentPath.startsWith);
   }

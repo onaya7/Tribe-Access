@@ -361,6 +361,13 @@ class UiHelpers {
     }
   }
 
+  // Copy to clipboard
+  static String onCopyToClipboard(BuildContext context, String text) {
+    Clipboard.setData(ClipboardData(text: text));
+    UiHelpers.showToast(context, 'success', 'Copied to clipboard');
+    return text;
+  }
+
   static Future<void> showPermissionDialog(BuildContext context) async {
     return showDialog(
       barrierDismissible: false,

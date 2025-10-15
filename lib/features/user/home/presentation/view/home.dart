@@ -12,7 +12,7 @@ import 'package:tribe/core/injections/injection.dart';
 import 'package:tribe/core/services/deeplink/deeplink_service.dart';
 import 'package:tribe/core/services/force_update_service/cubit/force_update_cubit.dart';
 import 'package:tribe/core/services/push/pushnotification_service.dart';
-import 'package:tribe/core/shared/domain/entities/filter_location.dart';
+import 'package:tribe/core/shared/location/domain/entities/filter_location.dart';
 import 'package:tribe/features/user/home/presentation/bloc/home_bloc.dart';
 import 'package:tribe/features/user/home/presentation/widget/concerts.dart';
 import 'package:tribe/features/user/home/presentation/widget/djs.dart';

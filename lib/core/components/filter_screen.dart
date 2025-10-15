@@ -4,11 +4,11 @@ import 'package:tribe/core/components/custom_scaffold.dart';
 import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/core/extensions/build_context_extension.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
-import 'package:tribe/core/shared/domain/entities/filter_location.dart';
-import 'package:tribe/core/shared/presentation/widgets/date_filter_selector.dart';
-import 'package:tribe/core/shared/presentation/widgets/location_filter_selector.dart';
-import 'package:tribe/core/shared/presentation/widgets/price_range_filter_selector.dart';
-import 'package:tribe/core/shared/presentation/widgets/search_radius_filter_selector.dart';
+import 'package:tribe/core/shared/location/domain/entities/filter_location.dart';
+import 'package:tribe/core/shared/location/presentation/widgets/date_filter_selector.dart';
+import 'package:tribe/core/shared/location/presentation/widgets/location_filter_selector.dart';
+import 'package:tribe/core/shared/location/presentation/widgets/price_range_filter_selector.dart';
+import 'package:tribe/core/shared/location/presentation/widgets/search_radius_filter_selector.dart';
 
 class FilterScreen extends StatefulWidget {
   const FilterScreen({
