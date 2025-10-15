@@ -8,9 +8,9 @@ import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/gen/assets.gen.dart';
 
 class EventState extends StatelessWidget {
-  const EventState({this.status = EventStatus.failed, this.id = 'ji0020', super.key});
-  final EventStatus? status;
-  final String? id;
+  const EventState({required this.status, required this.id, super.key});
+  final EventStatus status;
+  final String id;
 
   @override
   Widget build(BuildContext context) {
@@ -28,21 +28,17 @@ class EventState extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  ...[
-                    if (status == EventStatus.created) Assets.icons.tickCircle.svg() else Assets.icons.location.svg(),
-                  ],
+                  _getIconPath(),
                   AppSizes.h(32),
                   Text(
-                    status == EventStatus.created ? 'Event Created Successfully!' : 'Event Creation Failed',
+                    _getBodyTitle(),
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 20, fontWeight: FontWeight.w600),
                   ),
                   AppSizes.h(10),
                   SizedBox(
                     width: 313,
                     child: Text(
-                      status == EventStatus.created
-                          ? 'Your event is live on Tribe! You’re all set to welcome your guests, track RSVPs, and share your event link. Let the experience begin.'
-                          : 'Something went wrong while setting up your event. Please check your details and try again, or come back later when things are stable.',
+                      _getBodyDesc(),
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColor.grey300, fontSize: 14),
                     ),
@@ -103,9 +99,44 @@ class EventState extends StatelessWidget {
       ),
     );
   }
+
+  Widget _getIconPath() {
+    return switch (status) {
+      EventStatus.created => Assets.icons.tickCircle.svg(),
+      EventStatus.failed => Assets.icons.location.svg(),
+      EventStatus.edited => Assets.icons.tickCircle.svg(),
+      EventStatus.editFailed => Assets.icons.location.svg(),
+      _ => Assets.icons.location.svg(),
+    };
+  }
+
+  String _getBodyTitle() {
+    return switch (status) {
+      EventStatus.created => 'Event Created Successfully!',
+      EventStatus.failed => 'Event Creation Failed',
+      EventStatus.edited => 'Event Updated Successfully',
+      EventStatus.editFailed => 'Update Failed',
+      _ => 'Event Creation Failed',
+    };
+  }
+
+  String _getBodyDesc() {
+    return switch (status) {
+      EventStatus.created =>
+        'Your event is live on Tribe! You’re all set to welcome your guests, track RSVPs, and share your event link. Let the experience begin.',
+      EventStatus.failed =>
+        'Something went wrong while setting up your event. Please check your details and try again, or come back later when things are stable.',
+      EventStatus.edited =>
+        'Your event has been successfully updated. All changes are live, and your guests have been notified of the updates.',
+      EventStatus.editFailed =>
+        'There was an issue updating your event. Please review the changes you made and try again, or contact support if the problem persists.',
+      _ =>
+        'Something went wrong while setting up your event. Please check your details and try again, or come back later when things are stable.',
+    };
+  }
 }
 
-enum EventStatus { created, failed }
+enum EventStatus { created, failed, edited, editFailed }
 
 class NoTicketsState extends StatelessWidget {
   const NoTicketsState({super.key});

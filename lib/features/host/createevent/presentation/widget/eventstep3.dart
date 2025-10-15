@@ -3,6 +3,7 @@ import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
+import 'package:tribe/features/host/createevent/presentation/widget/event_states.dart';
 import 'package:tribe/features/host/createevent/presentation/widget/tickettile.dart';
 import 'package:tribe/utils/logger.dart';
 
@@ -26,7 +27,10 @@ class _EventStep3State extends State<EventStep3> {
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 20, fontWeight: FontWeight.w600),
             ),
             GestureDetector(
-              onTap: () => UiHelpers.navigateToPage(context, RoutesName.eventStateRoute),
+              onTap: () => UiHelpers.navigateToPage(context, RoutesName.eventStateRoute, extra: {
+                'status': EventStatus.created.name,
+                'id': 'ji0020',
+              }),
               child: const Icon(Icons.add_circle_outline, color: AppColor.white, size: 18),
             ),
           ],

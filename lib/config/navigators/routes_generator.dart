@@ -347,7 +347,11 @@ class RoutesGenerator {
               path: RoutesPath.eventStateRoute,
               name: RoutesName.eventStateRoute,
               builder: (context, state) {
-                return const EventState();
+                final extra = state.extra as Map<String, dynamic>? ?? {};
+                final statusStr = extra['status'] as String;
+                final status = EventStatus.values.byName(statusStr);
+                final id = extra['id'] as String;
+                return EventState(status: status, id: id);
               },
             ),
           ],
