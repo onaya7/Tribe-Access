@@ -46,6 +46,14 @@ class AppUrl {
   static String getUser = '/api/v1/user/get-user';
   static String deleteUser = '/api/v1/user/delete-user';
 
+
+  // Create Event Endpoints ------------------------------------------------------------
+  static String createEvent = '/api/v1/events/create';
+  static String editEvent(String eventId) => '/api/v1/events/update/$eventId';
+  static String publishEvent(String eventId) => '/api/v1/events/publish/$eventId';
+  static String uploadEventImage = '/api/v1/events/upload-event-image';
+  static String deleteEventImage = '/api/v1/events/delete-event-image';
+
   // Google Maps Endpoints ------------------------------------------------------------
   static const getPlaces = 'https://maps.googleapis.com/maps/api/place/autocomplete/json';
   static const getPlaceDetails = 'https://maps.googleapis.com/maps/api/place/details/json';

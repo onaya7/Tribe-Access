@@ -106,7 +106,6 @@ class EventState extends StatelessWidget {
       EventStatus.failed => Assets.icons.location.svg(),
       EventStatus.edited => Assets.icons.tickCircle.svg(),
       EventStatus.editFailed => Assets.icons.location.svg(),
-      _ => Assets.icons.location.svg(),
     };
   }
 
@@ -116,7 +115,6 @@ class EventState extends StatelessWidget {
       EventStatus.failed => 'Event Creation Failed',
       EventStatus.edited => 'Event Updated Successfully',
       EventStatus.editFailed => 'Update Failed',
-      _ => 'Event Creation Failed',
     };
   }
 
@@ -130,8 +128,6 @@ class EventState extends StatelessWidget {
         'Your event has been successfully updated. All changes are live, and your guests have been notified of the updates.',
       EventStatus.editFailed =>
         'There was an issue updating your event. Please review the changes you made and try again, or contact support if the problem persists.',
-      _ =>
-        'Something went wrong while setting up your event. Please check your details and try again, or come back later when things are stable.',
     };
   }
 }

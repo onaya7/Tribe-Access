@@ -47,5 +47,6 @@ abstract class ApiClient {
     @Queries() required Map<String, dynamic> query,
     @Header('Authorization') String? token,
     @Header('Accept') String accept = 'Application/json',
+    @Body() dynamic body,
   });
 }
