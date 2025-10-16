@@ -10,9 +10,15 @@ import 'package:tribe/features/host/createevent/presentation/widget/addpostercar
 import 'package:tribe/features/host/createevent/presentation/widget/eventmediabox.dart';
 import 'package:tribe/features/host/createevent/presentation/widget/uploadimage_shimmer.dart';
 
-class EventStep2 extends StatelessWidget {
-  const EventStep2({super.key});
+class EventStep2 extends StatefulWidget {
+  const EventStep2({required this.formCompleted, super.key});
+  final void Function({required bool isCompleted}) formCompleted;
 
+  @override
+  State<EventStep2> createState() => _EventStep2State();
+}
+
+class _EventStep2State extends State<EventStep2> {
   @override
   Widget build(BuildContext context) {
     return ListView(
@@ -50,6 +56,9 @@ class EventStep2 extends StatelessWidget {
               state.maybeWhen(
                 orElse: () {},
                 error: (message, imgUrl) => UiHelpers.showToast(context, 'error', message),
+                success: (data) {
+                  widget.formCompleted(isCompleted: data.isNotEmpty);
+                },
               );
             },
             builder: (context, state) {

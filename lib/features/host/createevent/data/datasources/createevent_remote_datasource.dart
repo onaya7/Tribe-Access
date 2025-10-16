@@ -97,7 +97,7 @@ class CreateEventRemoteDatasourceImpl implements CreateEventRemoteDatasource {
       safeCallback: () async {
         final userToken = await localDataStorage.getAccessToken();
         final user = await localDataStorage.getUserDetails();
-        final result = await client.postRequest(
+        final result = await client.putRequest(
           language: user.languagePreference ?? 'en',
           token: 'Bearer $userToken',
           path: AppUrl.publishEvent(eventId),

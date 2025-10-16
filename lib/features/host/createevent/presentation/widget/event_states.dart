@@ -44,44 +44,47 @@ class EventState extends StatelessWidget {
                     ),
                   ),
                   AppSizes.h(32),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: CustomButton(
-                          height: 36,
-                          text: 'Share Event',
-                          onPressed: () => UiHelpers.onShareWithResult(
-                            context,
-                            uri: realEventLink,
-                            text: displayLink,
-                            subject: 'Join my event on Tribe!',
+
+                  if (status == EventStatus.created || status == EventStatus.edited) ...[
+                    Row(
+                      children: [
+                        Expanded(
+                          child: CustomButton(
+                            height: 36,
+                            text: 'Share Event',
+                            onPressed: () => UiHelpers.onShareWithResult(
+                              context,
+                              uri: realEventLink,
+                              text: displayLink,
+                              subject: 'Join my event on Tribe!',
+                            ),
+                            borderRadius: 8,
+                            hasLeadingIcon: true,
+                            leadingIconPath: Assets.icons.share2.path,
+                            leadingIconColor: AppColor.white,
+                            backgroundColor: AppColor.green100,
+                            textColor: AppColor.white,
+                            textFontWeight: FontWeight.w600,
                           ),
-                          borderRadius: 8,
-                          hasLeadingIcon: true,
-                          leadingIconPath: Assets.icons.share2.path,
-                          leadingIconColor: AppColor.white,
-                          backgroundColor: AppColor.green100,
-                          textColor: AppColor.white,
-                          textFontWeight: FontWeight.w600,
                         ),
-                      ),
-                      AppSizes.w(10),
-                      Expanded(
-                        child: CustomButton(
-                          height: 36,
-                          text: 'Copy Link',
-                          onPressed: () => UiHelpers.onCopyToClipboard(context, realEventLink),
-                          borderRadius: 8,
-                          hasLeadingIcon: true,
-                          leadingIconPath: Assets.icons.share2.path,
-                          leadingIconColor: AppColor.white,
-                          backgroundColor: AppColor.green100,
-                          textColor: AppColor.white,
-                          textFontWeight: FontWeight.w600,
+                        AppSizes.w(10),
+                        Expanded(
+                          child: CustomButton(
+                            height: 36,
+                            text: 'Copy Link',
+                            onPressed: () => UiHelpers.onCopyToClipboard(context, realEventLink),
+                            borderRadius: 8,
+                            hasLeadingIcon: true,
+                            leadingIconPath: Assets.icons.share2.path,
+                            leadingIconColor: AppColor.white,
+                            backgroundColor: AppColor.green100,
+                            textColor: AppColor.white,
+                            textFontWeight: FontWeight.w600,
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
+                      ],
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -103,9 +106,9 @@ class EventState extends StatelessWidget {
   Widget _getIconPath() {
     return switch (status) {
       EventStatus.created => Assets.icons.tickCircle.svg(),
-      EventStatus.failed => Assets.icons.location.svg(),
+      EventStatus.failed => Assets.icons.warningCircle.svg(),
       EventStatus.edited => Assets.icons.tickCircle.svg(),
-      EventStatus.editFailed => Assets.icons.location.svg(),
+      EventStatus.editFailed => Assets.icons.warningCircle.svg(),
     };
   }
 

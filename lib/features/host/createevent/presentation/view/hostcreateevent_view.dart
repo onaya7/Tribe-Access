@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:tribe/config/navigators/routes_names.dart';
 import 'package:tribe/core/components/custom_appbar.dart';
 import 'package:tribe/core/components/custom_button.dart';
 import 'package:tribe/core/components/custom_scaffold.dart';
@@ -10,6 +11,7 @@ import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/core/injections/injection.dart';
 import 'package:tribe/core/local_data/local_data_storage.dart';
+import 'package:tribe/core/shared/loading/presentation/cubit/loading_cubit.dart';
 import 'package:tribe/features/auth/presentation/widget/pageindicator.dart';
 import 'package:tribe/features/host/createevent/data/models/event_request_model.dart';
 import 'package:tribe/features/host/createevent/data/models/eventstate_model.dart';
@@ -17,6 +19,7 @@ import 'package:tribe/features/host/createevent/presentation/cubit/createevent_c
 import 'package:tribe/features/host/createevent/presentation/cubit/publishevent_cubit.dart';
 import 'package:tribe/features/host/createevent/presentation/cubit/tevent_cubit.dart';
 import 'package:tribe/features/host/createevent/presentation/cubit/uploadeventimage_cubit.dart';
+import 'package:tribe/features/host/createevent/presentation/widget/event_states.dart';
 import 'package:tribe/features/host/createevent/presentation/widget/eventstep1.dart';
 import 'package:tribe/features/host/createevent/presentation/widget/eventstep2.dart';
 import 'package:tribe/features/host/createevent/presentation/widget/eventstep3.dart';
@@ -77,6 +80,30 @@ class _HostCreateEventViewState extends State<HostCreateEventView> {
             );
           },
         ),
+        BlocListener<PublisheventCubit, PublisheventState>(
+          listener: (context, state) {
+            state.maybeWhen(
+              loading: () => context.read<LoadingCubit>().show(),
+              orElse: () {},
+              success: () {
+                context.read<LoadingCubit>().hide();
+                UiHelpers.navigateToPage(
+                  context,
+                  RoutesName.eventStateRoute,
+                  extra: {'status': EventStatus.created.name, 'id': _eventData?.id ?? ''},
+                );
+              },
+              error: (message) {
+                context.read<LoadingCubit>().hide();
+                UiHelpers.navigateToPage(
+                  context,
+                  RoutesName.eventStateRoute,
+                  extra: {'status': EventStatus.failed.name, 'id': _eventData?.id ?? ''},
+                );
+              },
+            );
+          },
+        ),
       ],
       child: CustomScaffold(
         extendBodyBehindAppBar: true,
@@ -112,7 +139,12 @@ class _HostCreateEventViewState extends State<HostCreateEventView> {
                           _isPaidEvent = isPaidEvent;
                         }),
                       ),
-                      const EventStep2(),
+                      EventStep2(
+                        formCompleted: ({required bool isCompleted}) {
+                          logger.i('Step 2 completed: $isCompleted');
+                          _onFormStepCompleted(2, isCompleted);
+                        },
+                      ),
                       if (_isPaidEvent) const EventStep3(),
                     ],
                     onPageChanged: (index) {
@@ -199,7 +231,9 @@ class _HostCreateEventViewState extends State<HostCreateEventView> {
   }
 
   Future<void> _onNextPressed() async {
-    if (_position < 2 && !_disabled()) {
+    final isLastStep = _position == (_isPaidEvent ? 2 : 1);
+
+    if (!isLastStep && !_disabled()) {
       final data = _eventData;
       final user = await sl<LocalDataStorage>().getUserDetails();
       final apiRequestData = EventRequestModel(
@@ -217,7 +251,7 @@ class _HostCreateEventViewState extends State<HostCreateEventView> {
         tags: data?.tags ?? [],
         capacity: 500,
         visibility: data?.visibility ?? '',
-        socialLinks: data?.socialLinks ?? const SocialLinks(), // <-- never null
+        socialLinks: data?.socialLinks ?? const SocialLinks(),
         paymentProviders: data?.paymentProviders ?? const [],
         eventType: data?.eventType ?? 'live',
         repeats: data?.repeats ?? 0,
@@ -226,10 +260,50 @@ class _HostCreateEventViewState extends State<HostCreateEventView> {
         ticketsVariation: data?.ticketsVariation ?? '',
       );
       await context.read<CreateeventCubit>().createEvent(apiRequestData);
-    } else {
-      // Final submission logic here
+    } else if (isLastStep && !_disabled()) {
+      // Publish event logic
+      final eventId = _eventData?.id ?? '';
+      if (eventId.isNotEmpty) {
+        await context.read<PublisheventCubit>().publishEvent(eventId: eventId);
+        // Optionally, show a success message or navigate away
+      } else {
+        UiHelpers.showToast(context, 'error', 'Event ID is missing');
+      }
     }
   }
+
+  // Future<void> _onNextPressed() async {
+  //   if (_position < 2 && !_disabled()) {
+  //     final data = _eventData;
+  //     final user = await sl<LocalDataStorage>().getUserDetails();
+  //     final apiRequestData = EventRequestModel(
+  //       title: data?.eventName ?? '',
+  //       description: data?.description ?? '',
+  //       isExternalEvent: data?.isExternalEvent ?? false,
+  //       hostname: user.name ?? '',
+  //       hostNumber: user.phone ?? '',
+  //       hostEmailAddress: user.email ?? '',
+  //       date: Date(
+  //         start: combineDateAndTime(date: data?.startDate ?? '', time: data?.startTime ?? ''),
+  //         end: combineDateAndTime(date: data?.endDate ?? '', time: data?.endTime ?? ''),
+  //       ),
+  //       location: data?.location ?? const Location(),
+  //       tags: data?.tags ?? [],
+  //       capacity: 500,
+  //       visibility: data?.visibility ?? '',
+  //       socialLinks: data?.socialLinks ?? const SocialLinks(), // <-- never null
+  //       paymentProviders: data?.paymentProviders ?? const [],
+  //       eventType: data?.eventType ?? 'live',
+  //       repeats: data?.repeats ?? 0,
+  //       category: data?.categories ?? '',
+  //       currency: data?.currency ?? '',
+  //       ticketsVariation: data?.ticketsVariation ?? '',
+  //     );
+  //     await context.read<CreateeventCubit>().createEvent(apiRequestData);
+  //   } else {
+  //     // Final submission logic here
+  //   }
+  // }
 
   void _onBackPressed() {
     if (_position > 0) {
