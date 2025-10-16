@@ -49,18 +49,17 @@ class _EventStep1State extends State<EventStep1> with AutomaticKeepAliveClientMi
   final FocusNode _externalLinkFocusNode = FocusNode();
   late bool _isPaidEvent;
   late bool _isExternalEvent;
-  late bool _isFormValid;
+  bool _isFormValid = false;
   late PlaceDetails _selectedLocation;
 
   @override
-  bool get wantKeepAlive => true;
+  bool get wantKeepAlive => false;
 
   @override
   void initState() {
     super.initState();
     _isPaidEvent = false;
     _isExternalEvent = false;
-    _isFormValid = false;
     _selectedLocation = const PlaceDetails();
   }
 
@@ -197,7 +196,7 @@ class _EventStep1State extends State<EventStep1> with AutomaticKeepAliveClientMi
                     ),
                   ),
                   AppSizes.w(20),
-
+    
                   Expanded(
                     child: Column(
                       children: [
@@ -283,7 +282,11 @@ class _EventStep1State extends State<EventStep1> with AutomaticKeepAliveClientMi
                 itemsPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                 wrapSettings: const WrapSettings(runSpacing: 10, spacing: 12),
                 textStyles: MultiSelectTextStyles(
-                  selectedTextStyle: const TextStyle(color: AppColor.white, fontSize: 12, fontWeight: FontWeight.w500),
+                  selectedTextStyle: const TextStyle(
+                    color: AppColor.white,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                  ),
                   textStyle: TextStyle(color: AppColor.gray11, fontSize: 12, fontWeight: FontWeight.w500),
                 ),
                 items: _buildMultiSelectItems([
@@ -313,9 +316,6 @@ class _EventStep1State extends State<EventStep1> with AutomaticKeepAliveClientMi
                 hintText: 'Enter tags separated by commas',
                 validator: (value) => Validators.validateField('Tags', value),
                 onChanged: (p0) {
-                  // final tags = p0.split(',').map((tag) => tag.trim()).where((tag) => tag.isNotEmpty).toList();
-                  // logger.i('Valid tags: $tags');
-                  // logger.i('All selected tags: ${_tagsController.text}');
                   checkValidity();
                 },
               ),
@@ -346,7 +346,9 @@ class _EventStep1State extends State<EventStep1> with AutomaticKeepAliveClientMi
                   AppSizes.w(10),
                   Text(
                     'Paid Event',
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600, fontSize: 16),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600, fontSize: 16),
                   ),
                 ],
               ),
@@ -365,7 +367,9 @@ class _EventStep1State extends State<EventStep1> with AutomaticKeepAliveClientMi
                   AppSizes.w(10),
                   Text(
                     'External Event',
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600, fontSize: 16),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600, fontSize: 16),
                   ),
                 ],
               ),

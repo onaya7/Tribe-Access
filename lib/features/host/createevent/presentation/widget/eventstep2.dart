@@ -66,10 +66,12 @@ class _EventStep2State extends State<EventStep2> {
                 orElse: () => const Row(children: [Addpostercard()]),
                 loading: () => SizedBox(
                   height: 400,
-                  child: ListView(
+                  child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     shrinkWrap: true,
-                    children: [const Addpostercard(), AppSizes.w(10), const UploadimageShimmer()],
+                    itemCount: 3,
+                    separatorBuilder: (context, index) => AppSizes.w(10),
+                    itemBuilder: (context, index) => const UploadimageShimmer(),
                   ),
                 ),
                 success: (imageUrl) {

@@ -27,10 +27,11 @@ class _EventStep3State extends State<EventStep3> {
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 20, fontWeight: FontWeight.w600),
             ),
             GestureDetector(
-              onTap: () => UiHelpers.navigateToPage(context, RoutesName.eventStateRoute, extra: {
-                'status': EventStatus.created.name,
-                'id': 'ji0020',
-              }),
+              onTap: () => UiHelpers.navigateToPage(
+                context,
+                RoutesName.eventStateRoute,
+                extra: {'status': EventStatus.created.name, 'id': 'ji0020'},
+              ),
               child: const Icon(Icons.add_circle_outline, color: AppColor.white, size: 18),
             ),
           ],
@@ -71,7 +72,7 @@ class _EventStep3State extends State<EventStep3> {
             ),
           ],
         ),
-        AppSizes.h(43),
+        AppSizes.h(20),
         ListView.separated(
           itemCount: 3,
           shrinkWrap: true,

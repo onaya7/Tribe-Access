@@ -86,6 +86,7 @@ class _HostCreateEventViewState extends State<HostCreateEventView> {
               loading: () => context.read<LoadingCubit>().show(),
               orElse: () {},
               success: () {
+                _pageController.jumpToPage(0);
                 context.read<LoadingCubit>().hide();
                 UiHelpers.navigateToPage(
                   context,
@@ -225,6 +226,7 @@ class _HostCreateEventViewState extends State<HostCreateEventView> {
   bool _isLoading() {
     return switch (_position) {
       0 => context.watch<CreateeventCubit>().state.maybeWhen(orElse: () => false, loading: () => true),
+      1 => context.watch<PublisheventCubit>().state.maybeWhen(orElse: () => false, loading: () => true),
       2 => context.watch<PublisheventCubit>().state.maybeWhen(orElse: () => false, loading: () => true),
       _ => false,
     };
@@ -234,76 +236,47 @@ class _HostCreateEventViewState extends State<HostCreateEventView> {
     final isLastStep = _position == (_isPaidEvent ? 2 : 1);
 
     if (!isLastStep && !_disabled()) {
-      final data = _eventData;
-      final user = await sl<LocalDataStorage>().getUserDetails();
-      final apiRequestData = EventRequestModel(
-        title: data?.eventName ?? '',
-        description: data?.description ?? '',
-        isExternalEvent: data?.isExternalEvent ?? false,
-        hostname: user.name ?? '',
-        hostNumber: user.phone ?? '',
-        hostEmailAddress: user.email ?? '',
-        date: Date(
-          start: combineDateAndTime(date: data?.startDate ?? '', time: data?.startTime ?? ''),
-          end: combineDateAndTime(date: data?.endDate ?? '', time: data?.endTime ?? ''),
-        ),
-        location: data?.location ?? const Location(),
-        tags: data?.tags ?? [],
-        capacity: 500,
-        visibility: data?.visibility ?? '',
-        socialLinks: data?.socialLinks ?? const SocialLinks(),
-        paymentProviders: data?.paymentProviders ?? const [],
-        eventType: data?.eventType ?? 'live',
-        repeats: data?.repeats ?? 0,
-        category: data?.categories ?? '',
-        currency: data?.currency ?? '',
-        ticketsVariation: data?.ticketsVariation ?? '',
-      );
-      await context.read<CreateeventCubit>().createEvent(apiRequestData);
+      // Page 0: Create Event
+      if (_position == 0) {
+        final data = _eventData;
+        final user = await sl<LocalDataStorage>().getUserDetails();
+        final apiRequestData = EventRequestModel(
+          title: data?.eventName ?? '',
+          description: data?.description ?? '',
+          isExternalEvent: data?.isExternalEvent ?? false,
+          hostname: user.name ?? '',
+          hostNumber: user.phone ?? '',
+          hostEmailAddress: user.email ?? '',
+          date: Date(
+            start: combineDateAndTime(date: data?.startDate ?? '', time: data?.startTime ?? ''),
+            end: combineDateAndTime(date: data?.endDate ?? '', time: data?.endTime ?? ''),
+          ),
+          location: data?.location ?? const Location(),
+          tags: data?.tags ?? [],
+          capacity: 500,
+          visibility: data?.visibility ?? '',
+          socialLinks: data?.socialLinks ?? const SocialLinks(),
+          paymentProviders: data?.paymentProviders ?? const [],
+          eventType: data?.eventType ?? 'live',
+          repeats: data?.repeats ?? 0,
+          category: data?.categories ?? '',
+          currency: data?.currency ?? '',
+          ticketsVariation: data?.ticketsVariation ?? '',
+        );
+        await context.read<CreateeventCubit>().createEvent(apiRequestData);
+      }
+      // Page 1: Upload Event (only if not last step)
+      else if (_position == 1 && !isLastStep) {
+        await _pageController.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
+      }
     } else if (isLastStep && !_disabled()) {
-      // Publish event logic
+      // Page 1 or 2: Publish Event
       final eventId = _eventData?.id ?? '';
       if (eventId.isNotEmpty) {
         await context.read<PublisheventCubit>().publishEvent(eventId: eventId);
-        // Optionally, show a success message or navigate away
-      } else {
-        UiHelpers.showToast(context, 'error', 'Event ID is missing');
       }
     }
   }
-
-  // Future<void> _onNextPressed() async {
-  //   if (_position < 2 && !_disabled()) {
-  //     final data = _eventData;
-  //     final user = await sl<LocalDataStorage>().getUserDetails();
-  //     final apiRequestData = EventRequestModel(
-  //       title: data?.eventName ?? '',
-  //       description: data?.description ?? '',
-  //       isExternalEvent: data?.isExternalEvent ?? false,
-  //       hostname: user.name ?? '',
-  //       hostNumber: user.phone ?? '',
-  //       hostEmailAddress: user.email ?? '',
-  //       date: Date(
-  //         start: combineDateAndTime(date: data?.startDate ?? '', time: data?.startTime ?? ''),
-  //         end: combineDateAndTime(date: data?.endDate ?? '', time: data?.endTime ?? ''),
-  //       ),
-  //       location: data?.location ?? const Location(),
-  //       tags: data?.tags ?? [],
-  //       capacity: 500,
-  //       visibility: data?.visibility ?? '',
-  //       socialLinks: data?.socialLinks ?? const SocialLinks(), // <-- never null
-  //       paymentProviders: data?.paymentProviders ?? const [],
-  //       eventType: data?.eventType ?? 'live',
-  //       repeats: data?.repeats ?? 0,
-  //       category: data?.categories ?? '',
-  //       currency: data?.currency ?? '',
-  //       ticketsVariation: data?.ticketsVariation ?? '',
-  //     );
-  //     await context.read<CreateeventCubit>().createEvent(apiRequestData);
-  //   } else {
-  //     // Final submission logic here
-  //   }
-  // }
 
   void _onBackPressed() {
     if (_position > 0) {
