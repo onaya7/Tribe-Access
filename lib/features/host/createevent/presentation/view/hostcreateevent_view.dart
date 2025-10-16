@@ -72,12 +72,7 @@ class _HostCreateEventViewState extends State<HostCreateEventView> {
         BlocListener<TeventCubit, TeventState>(
           listenWhen: (previous, current) => current.maybeWhen(orElse: () => false, updateState: (data) => true),
           listener: (context, state) {
-            state.maybeWhen(
-              orElse: () {
-                logger.i('No state change in TeventCubit');
-              },
-              updateState: (data) => {_eventData = data},
-            );
+            state.maybeWhen(orElse: () {}, updateState: (data) => {_eventData = data});
           },
         ),
         BlocListener<PublisheventCubit, PublisheventState>(

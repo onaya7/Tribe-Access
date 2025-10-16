@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:tribe/core/constants/app_color.dart';
+import 'package:tribe/core/extensions/int_extension.dart';
 import 'package:tribe/gen/assets.gen.dart';
 
 class TicketTile extends StatelessWidget {
   const TicketTile({required this.title, required this.price, super.key, this.onEdit, this.onDuplicate, this.onDelete});
 
   final String title;
-  final String price;
+  final int price;
   final VoidCallback? onEdit;
   final VoidCallback? onDuplicate;
   final VoidCallback? onDelete;
@@ -23,7 +24,7 @@ class TicketTile extends StatelessWidget {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(price, style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 14)),
+              Text(price.toCurrency(), style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 14)),
               PopupMenuButton<String>(
                 icon: Container(
                   padding: const EdgeInsets.all(8),

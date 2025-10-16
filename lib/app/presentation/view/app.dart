@@ -15,6 +15,7 @@ import 'package:tribe/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:tribe/features/host/createevent/presentation/cubit/createevent_cubit.dart';
 import 'package:tribe/features/host/createevent/presentation/cubit/deleteeventimage_cubit.dart';
 import 'package:tribe/features/host/createevent/presentation/cubit/editevent_cubit.dart';
+import 'package:tribe/features/host/createevent/presentation/cubit/gettickets_cubit.dart';
 import 'package:tribe/features/host/createevent/presentation/cubit/publishevent_cubit.dart';
 import 'package:tribe/features/host/createevent/presentation/cubit/tevent_cubit.dart';
 import 'package:tribe/features/host/createevent/presentation/cubit/uploadeventimage_cubit.dart';
@@ -57,6 +58,7 @@ class App extends StatelessWidget {
         BlocProvider<UploadeventimageCubit>(create: (context) => sl<UploadeventimageCubit>()),
         BlocProvider<DeleteeventimageCubit>(create: (context) => sl<DeleteeventimageCubit>()),
         BlocProvider<TeventCubit>(create: (context) => sl<TeventCubit>()),
+        BlocProvider<GetticketsCubit>(create: (context) => sl<GetticketsCubit>()),
       ],
       child: BlocBuilder<ProfileBloc, ProfileState>(
         builder: (context, state) {
