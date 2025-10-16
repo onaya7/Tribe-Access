@@ -17,12 +17,12 @@ class UploadEventImageParams extends Equatable {
 }
 
 @lazySingleton
-class UploadEventImageUsecase extends UseCase<bool, UploadEventImageParams> {
+class UploadEventImageUsecase extends UseCase<List<String>, UploadEventImageParams> {
   UploadEventImageUsecase({required this.repository});
   final CreateEventRepository repository;
 
   @override
-  Future<Either<Failure, bool>> call(UploadEventImageParams params) {
+  Future<Either<Failure, List<String>>> call(UploadEventImageParams params) {
     return repository.uploadEventImage(eventId: params.eventId, pathUrl: params.pathUrl);
   }
 }

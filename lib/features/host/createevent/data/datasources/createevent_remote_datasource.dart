@@ -13,13 +13,14 @@ import 'package:tribe/core/services/location/location_service.dart';
 import 'package:tribe/features/host/createevent/data/models/event_request_model.dart';
 import 'package:tribe/features/host/createevent/data/models/event_response_model.dart';
 import 'package:tribe/utils/internet_safe_runner.dart';
+import 'package:tribe/utils/logger.dart';
 
 abstract class CreateEventRemoteDatasource {
   Future<EventResponseModel> createEvent({required EventRequestModel body});
   Future<EventResponseModel> editEvent({required String eventId, required EventRequestModel body});
   Future<bool> publishEvent({required String eventId});
-  Future<bool> uploadEventImage({required String eventId, required List<File> pathUrl});
-  Future<bool> deleteEventImage({required String eventId, required File pathUrl});
+  Future<List<String>> uploadEventImage({required String eventId, required List<File> pathUrl});
+  Future<bool> deleteEventImage({required String eventId, required String pathUrl});
 }
 
 final PrettyDioLogger _prettyDioLogger = PrettyDioLogger(requestHeader: true, requestBody: true);
@@ -108,43 +109,41 @@ class CreateEventRemoteDatasourceImpl implements CreateEventRemoteDatasource {
   }
 
   @override
-  Future<bool> uploadEventImage({required String eventId, required List<File> pathUrl}) {
-    return internetSafeRunner<bool>(
+  Future<List<String>> uploadEventImage({required String eventId, required List<File> pathUrl}) {
+    return internetSafeRunner<List<String>>(
       safeCallback: () async {
         final userToken = await localDataStorage.getAccessToken();
         final user = await localDataStorage.getUserDetails();
-        final mimeType = UiHelpers.checkTheMimeType(pathUrl.first);
-        final photo = await MultipartFile.fromFile(pathUrl.first.path, contentType: DioMediaType.parse(mimeType));
-        final body = FormData.fromMap({
-          'eventId': eventId,
-          'pictures': [photo],
-        });
+        final photos = await Future.wait(
+          pathUrl.map((file) async {
+            final mimeType = UiHelpers.checkTheMimeType(file);
+            return MultipartFile.fromFile(file.path, contentType: DioMediaType.parse(mimeType));
+          }),
+        );
+        logger.i('Uploading ${photos.length} images for event $eventId');
+        logger.i(photos);
+        final body = FormData.fromMap({'eventId': eventId, 'pictures': photos});
         final result = await client.postRequest(
           language: user.languagePreference ?? 'en',
           token: 'Bearer $userToken',
           path: AppUrl.uploadEventImage,
           body: body,
         );
-        return result.response.statusCode == 200;
+        final data = (result.response.data['data']['uploadedImageUrls'] as List).map((e) => e.toString()).toList();
+        return data;
       },
     );
   }
 
   @override
-  Future<bool> deleteEventImage({required String eventId, required File pathUrl}) {
+  Future<bool> deleteEventImage({required String eventId, required String pathUrl}) {
     return internetSafeRunner<bool>(
       safeCallback: () async {
         final userToken = await localDataStorage.getAccessToken();
-        final mimeType = UiHelpers.checkTheMimeType(pathUrl);
-        final photo = await MultipartFile.fromFile(pathUrl.path, contentType: DioMediaType.parse(mimeType));
-        final body = FormData.fromMap({
-          'eventId': eventId,
-          'pictures': [photo],
-        });
         final result = await client.deleteRequest(
           token: 'Bearer $userToken',
           path: AppUrl.deleteEventImage,
-          body: body,
+          body: {'eventId': eventId, 'imageUrl': pathUrl},
           query: {},
         );
         return result.response.statusCode == 200;

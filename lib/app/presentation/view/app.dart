@@ -7,9 +7,17 @@ import 'package:tribe/config/navigators/routes_generator.dart';
 import 'package:tribe/config/theme/theme.dart';
 import 'package:tribe/core/injections/injection.dart';
 import 'package:tribe/core/services/force_update_service/cubit/force_update_cubit.dart';
+import 'package:tribe/core/shared/loading/presentation/cubit/loading_cubit.dart';
+import 'package:tribe/core/shared/loading/presentation/view/loading_overlay.dart';
 import 'package:tribe/core/shared/location/presentation/cubit/getplacedetails_cubit.dart';
 import 'package:tribe/core/shared/location/presentation/cubit/getplaces_cubit.dart';
 import 'package:tribe/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:tribe/features/host/createevent/presentation/cubit/createevent_cubit.dart';
+import 'package:tribe/features/host/createevent/presentation/cubit/deleteeventimage_cubit.dart';
+import 'package:tribe/features/host/createevent/presentation/cubit/editevent_cubit.dart';
+import 'package:tribe/features/host/createevent/presentation/cubit/publishevent_cubit.dart';
+import 'package:tribe/features/host/createevent/presentation/cubit/tevent_cubit.dart';
+import 'package:tribe/features/host/createevent/presentation/cubit/uploadeventimage_cubit.dart';
 import 'package:tribe/features/host/home/presentation/cubit/gethomedashboard_cubit.dart';
 import 'package:tribe/features/host/yourevent/presentation/cubit/geteventstats_cubit.dart';
 import 'package:tribe/features/host/yourevent/presentation/cubit/getyourevent_cubit.dart';
@@ -28,6 +36,7 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
+        BlocProvider<LoadingCubit>(create: (_) => LoadingCubit()),
         BlocProvider<AuthBloc>(create: (context) => sl<AuthBloc>()),
         BlocProvider<HomeBloc>(create: (context) => sl<HomeBloc>()),
         BlocProvider<RadarBloc>(create: (context) => sl<RadarBloc>()),
@@ -42,6 +51,12 @@ class App extends StatelessWidget {
         BlocProvider<GethomedashboardCubit>(create: (context) => sl<GethomedashboardCubit>()),
         BlocProvider<GeteventstatsCubit>(create: (context) => sl<GeteventstatsCubit>()),
         BlocProvider<GetyoureventCubit>(create: (context) => sl<GetyoureventCubit>()),
+        BlocProvider<CreateeventCubit>(create: (context) => sl<CreateeventCubit>()),
+        BlocProvider<EditeventCubit>(create: (context) => sl<EditeventCubit>()),
+        BlocProvider<PublisheventCubit>(create: (context) => sl<PublisheventCubit>()),
+        BlocProvider<UploadeventimageCubit>(create: (context) => sl<UploadeventimageCubit>()),
+        BlocProvider<DeleteeventimageCubit>(create: (context) => sl<DeleteeventimageCubit>()),
+        BlocProvider<TeventCubit>(create: (context) => sl<TeventCubit>()),
       ],
       child: BlocBuilder<ProfileBloc, ProfileState>(
         builder: (context, state) {
@@ -57,7 +72,14 @@ class App extends StatelessWidget {
               title: 'Tribe',
               debugShowCheckedModeBanner: false,
               locale: locale,
-              builder: DevicePreview.appBuilder,
+              builder: (context, child) => LoadingOverlay(
+                child: Builder(
+                  builder: (context) {
+                    return DevicePreview.appBuilder(context, child);
+                  },
+                ),
+              ),
+              // builder: DevicePreview.appBuilder,
               theme: AppTheme.lightTheme,
               darkTheme: AppTheme.darkTheme,
               themeMode: ThemeMode.dark,

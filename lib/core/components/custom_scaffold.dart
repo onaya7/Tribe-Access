@@ -30,8 +30,7 @@ class CustomScaffold extends StatelessWidget {
     return Scaffold(
       key: key,
       extendBodyBehindAppBar: extendBodyBehindAppBar,
-      backgroundColor:
-          backgroundColor ?? Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: backgroundColor ?? Theme.of(context).scaffoldBackgroundColor,
       appBar: appBar,
       body: body,
       resizeToAvoidBottomInset: true,

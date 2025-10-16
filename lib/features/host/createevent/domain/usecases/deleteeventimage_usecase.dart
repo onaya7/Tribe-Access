@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 import 'package:injectable/injectable.dart';
@@ -10,7 +8,7 @@ import 'package:tribe/features/host/createevent/domain/repositories/createevent_
 class DeleteEventImageParams extends Equatable {
   const DeleteEventImageParams({required this.eventId, required this.pathUrl});
   final String eventId;
-  final List<File> pathUrl;
+  final String pathUrl;
 
   @override
   List<Object> get props => [eventId, pathUrl];
@@ -23,6 +21,6 @@ class DeleteEventImageUsecase extends UseCase<bool, DeleteEventImageParams> {
 
   @override
   Future<Either<Failure, bool>> call(DeleteEventImageParams params) {
-    return repository.uploadEventImage(eventId: params.eventId, pathUrl: params.pathUrl);
+    return repository.deleteEventImage(eventId: params.eventId, pathUrl: params.pathUrl);
   }
 }

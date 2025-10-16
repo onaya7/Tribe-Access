@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_multi_select_items/flutter_multi_select_items.dart';
 import 'package:intl/intl.dart';
 import 'package:tribe/core/components/custom_bottomsheet.dart';
@@ -8,6 +9,9 @@ import 'package:tribe/core/components/custom_toggle.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
+import 'package:tribe/core/shared/location/data/models/placesdetails_model.dart' hide Location;
+import 'package:tribe/features/host/createevent/data/models/event_request_model.dart';
+import 'package:tribe/features/host/createevent/presentation/cubit/tevent_cubit.dart';
 import 'package:tribe/features/host/createevent/presentation/widget/locationselection.dart';
 import 'package:tribe/gen/assets.gen.dart';
 import 'package:tribe/utils/validators.dart';
@@ -46,6 +50,7 @@ class _EventStep1State extends State<EventStep1> with AutomaticKeepAliveClientMi
   late bool _isPaidEvent;
   late bool _isExternalEvent;
   late bool _isFormValid;
+  late PlaceDetails _selectedLocation;
 
   @override
   bool get wantKeepAlive => true;
@@ -56,6 +61,7 @@ class _EventStep1State extends State<EventStep1> with AutomaticKeepAliveClientMi
     _isPaidEvent = false;
     _isExternalEvent = false;
     _isFormValid = false;
+    _selectedLocation = const PlaceDetails();
   }
 
   @override
@@ -229,8 +235,9 @@ class _EventStep1State extends State<EventStep1> with AutomaticKeepAliveClientMi
                   context,
                   title: 'Location',
                   child: LocationSelection(
-                    selectedLocation: (p0) {
+                    selectedLocation: (p0, p1) {
                       _locationController.text = p0;
+                      _selectedLocation = p1;
                       checkValidity();
                     },
                   ),
@@ -287,7 +294,7 @@ class _EventStep1State extends State<EventStep1> with AutomaticKeepAliveClientMi
                   '🏢 Conference',
                   '🛠 Workshop',
                   '🎉 Private Event',
-                  '🤝 Meet and Greet',
+                  '🤝 Meet and Great',
                   '👗 Fashion',
                   '⚽ Sports',
                   '🎈 Parties',
@@ -409,5 +416,36 @@ class _EventStep1State extends State<EventStep1> with AutomaticKeepAliveClientMi
     });
     widget.formCompleted(isCompleted: _isFormValid);
     widget.isPaidEvent(isPaidEvent: _isPaidEvent);
+    final location = Location(
+      address: _locationController.text,
+      placeName: _selectedLocation.result?.name ?? '',
+      coordinates: [
+        _selectedLocation.result?.geometry?.location?.lng ?? 0.0,
+        _selectedLocation.result?.geometry?.location?.lat ?? 0.0,
+      ],
+      type: 'Point',
+    );
+    context.read<TeventCubit>().updateEventData(
+      eventName: _eventnameController.text,
+      startDate: _startDateController.text,
+      endDate: _endDateController.text,
+      startTime: _startTimeController.text,
+      endTime: _endTimeController.text,
+      location: location,
+      description: _descriptionController.text,
+      categories: String.fromCharCodes(_categoryController.text.runes.skip(1)).trimLeft().toLowerCase(),
+      tags: _tagsController.text.split(',').map((tag) => tag.trim()).where((tag) => tag.isNotEmpty).toList(),
+      isPaidEvent: _isPaidEvent,
+      isExternalEvent: _isExternalEvent,
+      externalLink: _externalLinkController.text,
+      socialLinks: const SocialLinks(),
+      paymentProviders: [],
+      ticketsVariation: _isPaidEvent ? 'paid' : 'free',
+      visibility: 'public',
+      capacity: 500,
+      repeats: 0,
+      eventType: 'live',
+      currency: 'CAD',
+    );
   }
 }

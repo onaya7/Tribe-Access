@@ -9,13 +9,14 @@ import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/core/shared/location/data/models/places_model.dart';
+import 'package:tribe/core/shared/location/data/models/placesdetails_model.dart';
 import 'package:tribe/core/shared/location/presentation/cubit/getplacedetails_cubit.dart';
 import 'package:tribe/core/shared/location/presentation/cubit/getplaces_cubit.dart';
 import 'package:tribe/gen/assets.gen.dart';
 
 class LocationSelection extends StatefulWidget {
   const LocationSelection({this.selectedLocation, super.key});
-  final void Function(String)? selectedLocation;
+  final void Function(String, PlaceDetails)? selectedLocation;
 
   @override
   State<LocationSelection> createState() => _LocationSelectionState();
@@ -223,7 +224,7 @@ class _LocationSelectionState extends State<LocationSelection> {
             state.maybeWhen(
               orElse: () => null,
               success: (placeDetails) {
-                widget.selectedLocation?.call(UiHelpers.cleanAddress(placeDetails.result?.formattedAddress ?? 'N/A'));
+                widget.selectedLocation?.call(UiHelpers.cleanAddress(placeDetails.result?.formattedAddress ?? 'N/A'), placeDetails);
                 UiHelpers.popPage(context);
               },
             );

@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
@@ -15,7 +13,7 @@ class DeleteeventimageCubit extends Cubit<DeleteeventimageState> {
 
   final DeleteEventImageUsecase _deleteEventImageUsecase;
 
-  Future<void> deleteEventImage({required String eventId, required List<File> pathUrl}) async {
+  Future<void> deleteEventImage({required String eventId, required String pathUrl}) async {
     emit(const DeleteeventimageState.loading());
     final result = await _deleteEventImageUsecase(DeleteEventImageParams(eventId: eventId, pathUrl: pathUrl));
     result.fold(

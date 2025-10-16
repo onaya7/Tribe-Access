@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:tribe/core/components/custom_cachedimage.dart';
-import 'package:tribe/core/components/custom_ripple.dart';
-import 'package:tribe/core/constants/app_color.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tribe/core/constants/app_size.dart';
+import 'package:tribe/core/helpers/ui_helpers.dart';
+import 'package:tribe/core/shared/loading/presentation/cubit/loading_cubit.dart';
+import 'package:tribe/features/host/createevent/presentation/cubit/deleteeventimage_cubit.dart';
+import 'package:tribe/features/host/createevent/presentation/cubit/tevent_cubit.dart';
+import 'package:tribe/features/host/createevent/presentation/cubit/uploadeventimage_cubit.dart';
+import 'package:tribe/features/host/createevent/presentation/widget/addpostercard.dart';
+import 'package:tribe/features/host/createevent/presentation/widget/eventmediabox.dart';
+import 'package:tribe/features/host/createevent/presentation/widget/uploadimage_shimmer.dart';
 
 class EventStep2 extends StatelessWidget {
   const EventStep2({super.key});
@@ -16,91 +22,110 @@ class EventStep2 extends StatelessWidget {
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 20, fontWeight: FontWeight.w600),
         ),
         AppSizes.h(10),
-        Row(
-          children: [
-            Expanded(
-              child: SizedBox(
-                height: 328,
-                child: ListView.separated(
-                  separatorBuilder: (context, index) => AppSizes.w(10),
-                  scrollDirection: Axis.horizontal,
-                  itemCount: 5,
-                  itemBuilder: (context, index) {
-                    if (index == 0) {
-                      return CustomRipple(
-                        onTap: () {},
-                        color: AppColor.grey200,
-                        borderRadius: 8,
-                        child: Container(
-                          decoration: BoxDecoration(color: Colors.transparent, borderRadius: BorderRadius.circular(8)),
-                          width: 241,
-                          height: 328,
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              SizedBox(
-                                width: 128,
-                                child: Column(
-                                  children: [
-                                    const Icon(Icons.add_circle_outline, color: AppColor.white, size: 30),
-                                    AppSizes.h(12),
-                                    Text(
-                                      'Add Poster Image or Video',
-                                      textAlign: TextAlign.center,
-                                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                        fontSize: 13,
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColor.white,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
+        MultiBlocListener(
+          listeners: [
+            BlocListener<DeleteeventimageCubit, DeleteeventimageState>(
+              listener: (context, state) {
+                state.maybeWhen(
+                  loading: () => context.read<LoadingCubit>().show(),
+                  orElse: () {},
+                  success: () {
+                    context.read<LoadingCubit>().hide();
+                    final eventId = context.read<TeventCubit>().state.maybeWhen(
+                      orElse: () => '',
+                      updateState: (event) => event?.id,
+                    );
+                    context.read<UploadeventimageCubit>().updateEventImage(eventId: eventId ?? '');
+                  },
+                  error: (message) {
+                    context.read<LoadingCubit>().hide();
+                    UiHelpers.showToast(context, 'error', message);
+                  },
+                );
+              },
+            ),
+          ],
+          child: BlocConsumer<UploadeventimageCubit, UploadeventimageState>(
+            listener: (context, state) {
+              state.maybeWhen(
+                orElse: () {},
+                error: (message, imgUrl) => UiHelpers.showToast(context, 'error', message),
+              );
+            },
+            builder: (context, state) {
+              return state.maybeWhen(
+                orElse: () => const Row(children: [Addpostercard()]),
+                loading: () => SizedBox(
+                  height: 400,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    shrinkWrap: true,
+                    children: [const Addpostercard(), AppSizes.w(10), const UploadimageShimmer()],
+                  ),
+                ),
+                success: (imageUrl) {
+                  return Row(
+                    children: [
+                      Expanded(
+                        child: SizedBox(
+                          height: 400,
+                          child: ListView.separated(
+                            separatorBuilder: (context, index) => AppSizes.w(10),
+                            scrollDirection: Axis.horizontal,
+                            itemCount: (imageUrl.length) + 1,
+                            itemBuilder: (context, index) {
+                              if (index == 0) {
+                                return const Addpostercard();
+                              }
+                              final imageIndex = index - 1;
+                              final image = (imageUrl.length) > imageIndex ? imageUrl[imageIndex] : null;
+                              final eventId = context.read<TeventCubit>().state.maybeWhen(
+                                orElse: () => '',
+                                updateState: (event) => event?.id,
+                              );
+                              return (image != null && eventId != null && eventId.isNotEmpty)
+                                  ? EventMediaBox(imageUrl: image, eventId: eventId)
+                                  : const SizedBox.shrink();
+                            },
                           ),
                         ),
-                      );
-                    }
-                    return CustomCachedImage.rectangle(
-                      borderRadius: BorderRadius.circular(8),
-                      height: 328,
-                      width: 230,
-                      imageUrl: 'https://www.clubcrawlers.com/designedit/cache/events/21695/1000_flyer_image002_2.jpg',
-                    );
-                  },
-                ),
-              ),
-            ),
-          ],
-        ),
-        AppSizes.h(10),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            CustomRipple(
-              onTap: () {},
-              borderRadius: 8,
-              color: Colors.transparent,
-              child: Container(
-                color: Colors.transparent,
-                alignment: Alignment.center,
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                child: Row(
-                  children: [
-                    const Icon(Icons.delete_rounded, color: AppColor.red, size: 20),
-                    AppSizes.w(5),
-                    Text(
-                      'Remove Media',
-                      textAlign: TextAlign.center,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.bodyMedium?.copyWith(fontSize: 13, fontWeight: FontWeight.w600, color: AppColor.red),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
+                      ),
+                    ],
+                  );
+                },
+                error: (message, imageUrl) {
+                  return Row(
+                    children: [
+                      Expanded(
+                        child: SizedBox(
+                          height: 400,
+                          child: ListView.separated(
+                            separatorBuilder: (context, index) => AppSizes.w(10),
+                            scrollDirection: Axis.horizontal,
+                            itemCount: (imageUrl.length) + 1,
+                            itemBuilder: (context, index) {
+                              if (index == 0) {
+                                return const Addpostercard();
+                              }
+                              final imageIndex = index - 1;
+                              final image = (imageUrl.length) > imageIndex ? imageUrl[imageIndex] : null;
+                              final eventId = context.read<TeventCubit>().state.maybeWhen(
+                                orElse: () => '',
+                                updateState: (event) => event?.id,
+                              );
+                              return (image != null && eventId != null && eventId.isNotEmpty)
+                                  ? EventMediaBox(imageUrl: image, eventId: eventId)
+                                  : const SizedBox.shrink();
+                            },
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              );
+            },
+          ),
         ),
       ],
     );

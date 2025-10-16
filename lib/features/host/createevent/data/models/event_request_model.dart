@@ -8,20 +8,22 @@ class EventRequestModel with _$EventRequestModel {
   const factory EventRequestModel({
     @JsonKey(name: 'title') String? title,
     @JsonKey(name: 'description') String? description,
+    @JsonKey(name: 'isExternalEvent') bool? isExternalEvent, // <-- add this
+    @JsonKey(name: 'hostname') String? hostname,
+    @JsonKey(name: 'hostNumber') String? hostNumber,
+    @JsonKey(name: 'hostEmailAddress') String? hostEmailAddress,
     @JsonKey(name: 'date') Date? date,
     @JsonKey(name: 'location') Location? location,
-    @JsonKey(name: 'category') String? category,
     @JsonKey(name: 'tags') List<String>? tags,
     @JsonKey(name: 'capacity') int? capacity,
     @JsonKey(name: 'visibility') String? visibility,
     @JsonKey(name: 'socialLinks') SocialLinks? socialLinks,
+    @JsonKey(name: 'paymentProviders') List<dynamic>? paymentProviders, // <-- add this
     @JsonKey(name: 'eventType') String? eventType,
     @JsonKey(name: 'repeats') int? repeats,
-    @JsonKey(name: 'ticketsVariation') String? ticketsVariation,
-    @JsonKey(name: 'hostname') String? hostname,
-    @JsonKey(name: 'hostNumber') String? hostNumber,
-    @JsonKey(name: 'hostEmailAddress') String? hostEmailAddress,
+    @JsonKey(name: 'category') String? category,
     @JsonKey(name: 'currency') String? currency,
+    @JsonKey(name: 'ticketsVariation') String? ticketsVariation,
   }) = _EventRequestModel;
 
   factory EventRequestModel.fromJson(Map<String, dynamic> json) => _$EventRequestModelFromJson(json);

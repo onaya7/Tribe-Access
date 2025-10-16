@@ -3,7 +3,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:tribe/core/error/failure.dart';
 import 'package:tribe/features/host/createevent/data/models/event_request_model.dart';
-import 'package:tribe/features/host/createevent/data/models/event_response_model.dart';
+import 'package:tribe/features/host/createevent/data/models/event_response_model.dart' hide Location;
 import 'package:tribe/features/host/createevent/domain/usecases/createevent_usecase.dart';
 
 part 'createevent_cubit.freezed.dart';

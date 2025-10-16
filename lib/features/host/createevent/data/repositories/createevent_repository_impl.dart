@@ -48,8 +48,8 @@ class CreateEventRepositoryImpl implements CreateEventRepository {
   }
 
   @override
-  Future<Either<Failure, bool>> uploadEventImage({required String eventId, required List<File> pathUrl}) {
-    return EitherSafeRunner()<bool>(
+  Future<Either<Failure, List<String>>> uploadEventImage({required String eventId, required List<File> pathUrl}) {
+    return EitherSafeRunner()<List<String>>(
       safeCallback: () async {
         final response = await datasource.uploadEventImage(eventId: eventId, pathUrl: pathUrl);
         return response;
@@ -58,7 +58,7 @@ class CreateEventRepositoryImpl implements CreateEventRepository {
   }
 
   @override
-  Future<Either<Failure, bool>> deleteEventImage({required String eventId, required File pathUrl}) {
+  Future<Either<Failure, bool>> deleteEventImage({required String eventId, required String pathUrl}) {
     return EitherSafeRunner()<bool>(
       safeCallback: () async {
         final response = await datasource.deleteEventImage(eventId: eventId, pathUrl: pathUrl);
