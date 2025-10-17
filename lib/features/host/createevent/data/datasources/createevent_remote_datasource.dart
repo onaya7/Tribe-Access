@@ -15,6 +15,7 @@ import 'package:tribe/features/host/createevent/data/models/event_request_model.
 import 'package:tribe/features/host/createevent/data/models/event_response_model.dart';
 import 'package:tribe/utils/internet_safe_runner.dart';
 import 'package:tribe/utils/logger.dart';
+import 'package:video_compress/video_compress.dart';
 
 abstract class CreateEventRemoteDatasource {
   Future<EventResponseModel> createEvent({required EventRequestModel body});
@@ -110,32 +111,76 @@ class CreateEventRemoteDatasourceImpl implements CreateEventRemoteDatasource {
     );
   }
 
-  @override
-  Future<List<String>> uploadEventImage({required String eventId, required List<File> pathUrl}) {
-    return internetSafeRunner<List<String>>(
-      safeCallback: () async {
-        final userToken = await localDataStorage.getAccessToken();
-        final user = await localDataStorage.getUserDetails();
-        final photos = await Future.wait(
-          pathUrl.map((file) async {
-            final mimeType = UiHelpers.checkTheMimeType(file);
-            return MultipartFile.fromFile(file.path, contentType: DioMediaType.parse(mimeType));
-          }),
-        );
-        logger.i('Uploading ${photos.length} images for event $eventId');
-        logger.i(photos);
-        final body = FormData.fromMap({'eventId': eventId, 'pictures': photos});
-        final result = await client.postRequest(
-          language: user.languagePreference ?? 'en',
-          token: 'Bearer $userToken',
-          path: AppUrl.uploadEventImage,
-          body: body,
-        );
-        final data = (result.response.data['data']['uploadedImageUrls'] as List).map((e) => e.toString()).toList();
-        return data;
-      },
-    );
-  }
+  // @override
+  // Future<List<String>> uploadEventImage({required String eventId, required List<File> pathUrl}) {
+  //   return internetSafeRunner<List<String>>(
+  //     safeCallback: () async {
+  //       final userToken = await localDataStorage.getAccessToken();
+  //       final user = await localDataStorage.getUserDetails();
+  //       final photos = await Future.wait(
+  //         pathUrl.map((file) async {
+  //           final mimeType = UiHelpers.checkTheMimeType(file);
+  //           return MultipartFile.fromFile(file.path, contentType: DioMediaType.parse(mimeType));
+  //         }),
+  //       );
+  //       logger.i('Uploading ${photos.length} images for event $eventId');
+  //       logger.i(photos);
+  //       final body = FormData.fromMap({'eventId': eventId, 'pictures': photos});
+  //       final result = await client.postRequest(
+  //         language: user.languagePreference ?? 'en',
+  //         token: 'Bearer $userToken',
+  //         path: AppUrl.uploadEventImage,
+  //         body: body,
+  //       );
+  //       final data = (result.response.data['data']['uploadedImageUrls'] as List).map((e) => e.toString()).toList();
+  //       return data;
+  //     },
+  //   );
+  // }
+
+@override
+Future<List<String>> uploadEventImage({required String eventId, required List<File> pathUrl}) {
+  return internetSafeRunner<List<String>>(
+    safeCallback: () async {
+      final userToken = await localDataStorage.getAccessToken();
+      final user = await localDataStorage.getUserDetails();
+      
+      final photos = await Future.wait(
+        pathUrl.map((file) async {
+          // Convert video to mp4 if needed
+          var fileToUpload = file;
+          final extension = file.path.split('.').last.toLowerCase();
+          
+          if (['mov', 'avi', 'mkv', 'webm'].contains(extension)) {
+            logger.i('Converting $extension to mp4');
+            final mediaInfo = await VideoCompress.compressVideo(
+              file.path,
+              quality: VideoQuality.MediumQuality,
+              includeAudio: true,
+            );
+            if (mediaInfo?.file != null) {
+              fileToUpload = mediaInfo!.file!;
+            }
+          }
+          
+          final mimeType = UiHelpers.checkTheMimeType(fileToUpload);
+          return MultipartFile.fromFile(fileToUpload.path, contentType: DioMediaType.parse(mimeType));
+        }),
+      );
+      
+      logger.i('Uploading ${photos.length} files for event $eventId');
+      final body = FormData.fromMap({'eventId': eventId, 'pictures': photos});
+      final result = await client.postRequest(
+        language: user.languagePreference ?? 'en',
+        token: 'Bearer $userToken',
+        path: AppUrl.uploadEventImage,
+        body: body,
+      );
+      final data = (result.response.data['data']['uploadedImageUrls'] as List).map((e) => e.toString()).toList();
+      return data;
+    },
+  );
+}
 
   @override
   Future<bool> deleteEventImage({required String eventId, required String pathUrl}) {

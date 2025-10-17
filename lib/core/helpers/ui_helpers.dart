@@ -285,8 +285,18 @@ class UiHelpers {
       case 'svg':
       case 'svgz':
         return 'image/svg+xml';
+      case 'mp4':
+        return 'video/mp4';
+      case 'mov':
+        return 'video/quicktime';
+      case 'avi':
+        return 'video/x-msvideo';
+      case 'mkv':
+        return 'video/x-matroska';
+      case 'webm':
+        return 'video/webm';
       default:
-        return 'application/octet-stream'; // Default MIME type
+        return 'application/octet-stream';
     }
   }
 

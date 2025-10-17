@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tribe/core/components/custom_cachedimage.dart';
 import 'package:tribe/core/components/custom_ripple.dart';
+import 'package:tribe/core/components/custom_videoplayer.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/features/host/createevent/presentation/cubit/deleteeventimage_cubit.dart';
@@ -15,12 +16,22 @@ class EventMediaBox extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        CustomCachedImage.rectangle(
-          borderRadius: BorderRadius.circular(8),
-          height: 360,
-          width: 230,
-          imageUrl: imageUrl,
-        ),
+        if (imageUrl.contains('mp4'))
+           ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: SizedBox(
+                height: 360,
+                width: 230,
+                child: CustomVideoPlayer(videoUrl: imageUrl, videoSourceType: VideoSourceType.network),
+              ),
+            )
+        else
+          CustomCachedImage.rectangle(
+            borderRadius: BorderRadius.circular(8),
+            height: 360,
+            width: 230,
+            imageUrl: imageUrl,
+          ),
         AppSizes.h(10),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
