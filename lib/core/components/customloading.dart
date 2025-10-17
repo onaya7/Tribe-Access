@@ -29,8 +29,10 @@ class CustomLoading extends StatelessWidget {
             ),
           ),
           AppSizes.h(10),
-          Text(title.toString(), style: Theme.of(context).textTheme.headlineMedium),
-          AppSizes.h(10),
+          if (title != null) ...[
+            Text(title.toString(), style: Theme.of(context).textTheme.headlineMedium),
+            AppSizes.h(10),
+          ],
           Text(subtitile.toString(), style: Theme.of(context).textTheme.bodySmall),
         ],
       ),

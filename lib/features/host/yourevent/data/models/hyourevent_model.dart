@@ -25,7 +25,7 @@ class Event with _$Event {
     @JsonKey(name: 'location') Location? location,
     @JsonKey(name: 'tags') List<String>? tags,
     @JsonKey(name: 'capacity') int? capacity,
-    @JsonKey(name: 'tickets') List<String>? tickets,
+    @JsonKey(name: 'tickets') List<HTicket>? tickets,
     @JsonKey(name: 'imageUrls') List<dynamic>? imageUrls,
     @JsonKey(name: 'visibility') String? visibility,
     @JsonKey(name: 'status') String? status,
@@ -84,6 +84,20 @@ class SocialLinks with _$SocialLinks {
   }) = _SocialLinks;
 
   factory SocialLinks.fromJson(Map<String, dynamic> json) => _$SocialLinksFromJson(json);
+}
+
+@freezed
+class HTicket with _$HTicket {
+  const factory HTicket({
+    @JsonKey(name: '_id') String? id,
+    @JsonKey(name: 'name') String? name,
+    @JsonKey(name: 'price') int? price,
+    @JsonKey(name: 'status') String? status,
+    @JsonKey(name: 'ticketType') String? ticketType,
+    @JsonKey(name: 'ticketSchedules') List<dynamic>? ticketSchedules,
+  }) = _HTicket;
+
+  factory HTicket.fromJson(Map<String, dynamic> json) => _$HTicketFromJson(json);
 }
 
 @freezed

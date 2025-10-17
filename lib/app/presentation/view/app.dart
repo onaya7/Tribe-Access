@@ -13,6 +13,7 @@ import 'package:tribe/core/shared/location/presentation/cubit/getplacedetails_cu
 import 'package:tribe/core/shared/location/presentation/cubit/getplaces_cubit.dart';
 import 'package:tribe/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:tribe/features/host/createevent/presentation/cubit/createevent_cubit.dart';
+import 'package:tribe/features/host/createevent/presentation/cubit/createticket_cubit.dart';
 import 'package:tribe/features/host/createevent/presentation/cubit/deleteeventimage_cubit.dart';
 import 'package:tribe/features/host/createevent/presentation/cubit/editevent_cubit.dart';
 import 'package:tribe/features/host/createevent/presentation/cubit/gettickets_cubit.dart';
@@ -24,6 +25,11 @@ import 'package:tribe/features/host/yourevent/presentation/cubit/geteventstats_c
 import 'package:tribe/features/host/yourevent/presentation/cubit/getyourevent_cubit.dart';
 import 'package:tribe/features/user/home/presentation/bloc/home_bloc.dart';
 import 'package:tribe/features/user/profile/presentation/bloc/profile_bloc.dart';
+import 'package:tribe/features/user/profile/presentation/cubit/connectexistingstripe_cubit.dart';
+import 'package:tribe/features/user/profile/presentation/cubit/connecttostripe_cubit.dart';
+import 'package:tribe/features/user/profile/presentation/cubit/disconnectfromstripe_cubit.dart';
+import 'package:tribe/features/user/profile/presentation/cubit/getstripeonboarding_cubit.dart';
+import 'package:tribe/features/user/profile/presentation/cubit/getuserpayouts_cubit.dart';
 import 'package:tribe/features/user/radar/presentation/bloc/radarbloc/radar_bloc.dart';
 import 'package:tribe/features/user/yourevent/presentation/bloc/yourevent_bloc.dart';
 import 'package:tribe/features/user/yourevent/presentation/cubit/scanticket_cubit.dart';
@@ -59,6 +65,12 @@ class App extends StatelessWidget {
         BlocProvider<DeleteeventimageCubit>(create: (context) => sl<DeleteeventimageCubit>()),
         BlocProvider<TeventCubit>(create: (context) => sl<TeventCubit>()),
         BlocProvider<GetticketsCubit>(create: (context) => sl<GetticketsCubit>()),
+        BlocProvider<CreateticketCubit>(create: (context) => sl<CreateticketCubit>()),
+        BlocProvider<GetuserpayoutsCubit>(create: (context) => sl<GetuserpayoutsCubit>()),
+        BlocProvider<GetstripeonboardingCubit>(create: (context) => sl<GetstripeonboardingCubit>()),
+        BlocProvider<ConnecttostripeCubit>(create: (context) => sl<ConnecttostripeCubit>()),
+        BlocProvider<ConnectexistingstripeCubit>(create: (context) => sl<ConnectexistingstripeCubit>()),
+        BlocProvider<DisconnectfromstripeCubit>(create: (context) => sl<DisconnectfromstripeCubit>()),
       ],
       child: BlocBuilder<ProfileBloc, ProfileState>(
         builder: (context, state) {

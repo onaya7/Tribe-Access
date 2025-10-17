@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:dartz/dartz.dart';
 import 'package:tribe/core/error/failure.dart';
 import 'package:tribe/features/auth/data/models/auth_model.dart';
+import 'package:tribe/features/user/profile/data/models/payout_model.dart';
 
 abstract class ProfileRepository {
   Future<Either<Failure, bool>> deletePhoto();
@@ -30,4 +31,14 @@ abstract class ProfileRepository {
   Future<Either<Failure, AuthModel>> getUser();
 
   Future<Either<Failure, bool>> deleteUser();
+
+  Future<Either<Failure, List<Payoutmodel>>> getUserPayouts();
+
+  Future<Either<Failure, bool>> getStripeOnboardingStatus();
+
+  Future<Either<Failure, String>> connectToStripe();
+
+  Future<Either<Failure, String>> connectExistingStripe();
+
+  Future<Either<Failure, bool>> disconnectFromStripe();
 }

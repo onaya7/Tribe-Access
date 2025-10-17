@@ -141,7 +141,13 @@ class _HostCreateEventViewState extends State<HostCreateEventView> {
                           _onFormStepCompleted(2, isCompleted);
                         },
                       ),
-                      if (_isPaidEvent) const EventStep3(),
+                      if (_isPaidEvent)
+                        EventStep3(
+                          formCompleted: ({required bool isCompleted}) {
+                            logger.i('Step 3 completed: $isCompleted');
+                            _onFormStepCompleted(3, isCompleted);
+                          },
+                        ),
                     ],
                     onPageChanged: (index) {
                       setState(() {

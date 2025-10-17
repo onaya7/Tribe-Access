@@ -248,8 +248,8 @@ class Profile extends StatelessWidget {
   }
 
   void Function()? onBillingAndPayments(BuildContext context, int index) => switch (index) {
-    0 => () {},
-    1 => () {},
+    0 => () => UiHelpers.navigateToPage(context, RoutesName.payoutHistoryRoute),
+    1 => () => UiHelpers.navigateToPage(context, RoutesName.payoutSettingRoute),
     _ => null,
   };
 

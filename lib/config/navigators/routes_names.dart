@@ -55,6 +55,8 @@ class RoutesName {
   static const String accountDeletionRoute = 'accountDeletionView';
   static const String confirmDeletionRoute = 'confirmDeletionView';
   static const String scanticketRoute = 'scanticketView';
+  static const String payoutHistoryRoute = 'payoutHistoryView';
+  static const String payoutSettingRoute = 'payoutSettingView';
 
   // Host View -----------------------------------------------------------------
   // Host Tabs

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tribe/core/components/custom_bottomsheet.dart';
 import 'package:tribe/core/components/custom_refreshindicator.dart';
-import 'package:tribe/core/components/customstate_widgets.dart';
+import 'package:tribe/core/components/customloading.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
@@ -14,7 +14,8 @@ import 'package:tribe/features/user/yourevent/data/models/paidticket_model.dart'
 import 'package:tribe/utils/logger.dart';
 
 class EventStep3 extends StatefulWidget {
-  const EventStep3({super.key});
+  const EventStep3({required this.formCompleted, super.key});
+  final void Function({required bool isCompleted}) formCompleted;
 
   @override
   State<EventStep3> createState() => _EventStep3State();
@@ -31,11 +32,13 @@ class _EventStep3State extends State<EventStep3> {
   Widget build(BuildContext context) {
     return BlocConsumer<GetticketsCubit, GetticketsState>(
       listener: (context, state) {
-        state.maybeWhen(orElse: () {}, error: (message, data) => UiHelpers.showToast(context, 'error', message));
+        state.maybeWhen(orElse: () {}, success: (data) {
+          widget.formCompleted(isCompleted: true);
+        }, error: (message, data) => UiHelpers.showToast(context, 'error', message));
       },
       builder: (context, state) {
         return state.maybeWhen(
-          orElse: () => const LoadingIndicator(),
+          orElse: () => const CustomLoading(subtitile: 'Please wait while we get your tickets'),
           success: _buildBody,
           error: (message, data) => _buildBody(data),
         );

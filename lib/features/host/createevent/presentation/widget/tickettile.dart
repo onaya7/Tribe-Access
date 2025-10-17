@@ -35,42 +35,42 @@ class TicketTile extends StatelessWidget {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                 onSelected: _handleAction,
                 itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
-                  PopupMenuItem<String>(
-                    value: 'Edit',
-                    child: SizedBox(
-                      width: 120,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            'Edit',
-                            style: Theme.of(
-                              context,
-                            ).textTheme.bodyMedium?.copyWith(fontSize: 14, color: AppColor.white),
-                          ),
-                          Assets.icons.edit.svg(width: 15, height: 15),
-                        ],
-                      ),
-                    ),
-                  ),
-                  PopupMenuItem<String>(
-                    value: 'Duplicate',
-                    child: SizedBox(
-                      width: 120,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            'Duplicate',
-                            style: Theme.of(
-                              context,
-                            ).textTheme.bodyMedium?.copyWith(fontSize: 14, color: AppColor.white),
-                          ),
-                          Assets.icons.duplicate.svg(width: 15, height: 15), // Add your duplicate icon
-                        ],
-                      ),
-                    ),
-                  ),
+                  // PopupMenuItem<String>(
+                  //   value: 'Edit',
+                  //   child: SizedBox(
+                  //     width: 120,
+                  //     child: Row(
+                  //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //       children: [
+                  //         Text(
+                  //           'Edit',
+                  //           style: Theme.of(
+                  //             context,
+                  //           ).textTheme.bodyMedium?.copyWith(fontSize: 14, color: AppColor.white),
+                  //         ),
+                  //         Assets.icons.edit.svg(width: 15, height: 15),
+                  //       ],
+                  //     ),
+                  //   ),
+                  // ),
+                  // PopupMenuItem<String>(
+                  //   value: 'Duplicate',
+                  //   child: SizedBox(
+                  //     width: 120,
+                  //     child: Row(
+                  //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //       children: [
+                  //         Text(
+                  //           'Duplicate',
+                  //           style: Theme.of(
+                  //             context,
+                  //           ).textTheme.bodyMedium?.copyWith(fontSize: 14, color: AppColor.white),
+                  //         ),
+                  //         Assets.icons.duplicate.svg(width: 15, height: 15), // Add your duplicate icon
+                  //       ],
+                  //     ),
+                  //   ),
+                  // ),
                   PopupMenuItem<String>(
                     value: 'Delete',
                     child: SizedBox(

@@ -522,19 +522,25 @@ class UiHelpers {
     }
   }
 
-  // Helper to launch url
-  static Future<void> launchUrl(String url) async {
-    if (await canLaunchUrl(Uri.parse(url))) {
-      await launchUrl(url);
-    } else {
-      logger.e('Could not launch $url');
-    }
-  }
-
   static String cleanAddress(String address) {
     // This regex matches plus codes that often appear at the beginning of Google addresses
     final plusCodePattern = RegExp(r'^\s*[A-Z0-9]{4,6}\+[A-Z0-9]{2,3}(,|\s)');
     // Remove the plus code if found at the beginning
     return address.replaceFirst(plusCodePattern, '').trim();
+  }
+
+  // Helper to launch url
+  static Future<void> launchURLtoExternalApplication(String? urlString) async {
+    if (urlString == null) return;
+
+    final url = Uri.tryParse(urlString);
+    if (url == null) return;
+
+    try {
+      logger.i('Launching URL: $url');
+      await launchUrl(url, mode: LaunchMode.externalApplication);
+    } catch (e) {
+      debugPrint('Could not launch $url: $e');
+    }
   }
 }

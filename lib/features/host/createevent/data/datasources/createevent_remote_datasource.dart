@@ -10,6 +10,7 @@ import 'package:tribe/core/local_data/local_data_storage.dart';
 import 'package:tribe/core/network_info/api_client.dart';
 import 'package:tribe/core/network_info/network_info.dart';
 import 'package:tribe/core/services/location/location_service.dart';
+import 'package:tribe/features/host/createevent/data/models/cticket_request_model.dart';
 import 'package:tribe/features/host/createevent/data/models/event_request_model.dart';
 import 'package:tribe/features/host/createevent/data/models/event_response_model.dart';
 import 'package:tribe/utils/internet_safe_runner.dart';
@@ -21,6 +22,7 @@ abstract class CreateEventRemoteDatasource {
   Future<bool> publishEvent({required String eventId});
   Future<List<String>> uploadEventImage({required String eventId, required List<File> pathUrl});
   Future<bool> deleteEventImage({required String eventId, required String pathUrl});
+  Future<bool> createTicket({required CTicketRequestModel body});
 }
 
 final PrettyDioLogger _prettyDioLogger = PrettyDioLogger(requestHeader: true, requestBody: true);
@@ -147,6 +149,23 @@ class CreateEventRemoteDatasourceImpl implements CreateEventRemoteDatasource {
           query: {},
         );
         return result.response.statusCode == 200;
+      },
+    );
+  }
+
+  @override
+  Future<bool> createTicket({required CTicketRequestModel body}) {
+    return internetSafeRunner<bool>(
+      safeCallback: () async {
+        final userToken = await localDataStorage.getAccessToken();
+        final user = await localDataStorage.getUserDetails();
+        final result = await client.postRequest(
+          language: user.languagePreference ?? 'en',
+          token: 'Bearer $userToken',
+          path: AppUrl.createTicket,
+          body: body.toJson(),
+        );
+        return result.response.statusCode == 201;
       },
     );
   }

@@ -45,7 +45,11 @@ class AppUrl {
   static String updateUserNotificationPreference = '/api/v1/user/update-user-notification-preference';
   static String getUser = '/api/v1/user/get-user';
   static String deleteUser = '/api/v1/user/delete-user';
-
+  static String getUserPayouts = '/api/v1/payment/stripe-connect/payouts';
+  static String stripeOnboardingStatus = '/api/v1/payment/stripe-connect/status';
+  static String connectToStripe = '/api/v1/payment/stripe-connect';
+  static String connectExistingStripe = '/api/v1/payment/stripe-connect/oauth-link';
+  static String disconnectFromStripe = '/api/v1/payment/stripe-connect/unlink';
 
   // Create Event Endpoints ------------------------------------------------------------
   static String createEvent = '/api/v1/events/create';
@@ -53,6 +57,7 @@ class AppUrl {
   static String publishEvent(String eventId) => '/api/v1/events/publish/$eventId';
   static String uploadEventImage = '/api/v1/events/upload-event-image';
   static String deleteEventImage = '/api/v1/events/delete-event-image';
+  static String createTicket = '/api/v1/tickets/create';
 
   // Google Maps Endpoints ------------------------------------------------------------
   static const getPlaces = 'https://maps.googleapis.com/maps/api/place/autocomplete/json';

@@ -27,6 +27,8 @@ import 'package:tribe/features/user/profile/presentation/view/dataprivacy_view.d
 import 'package:tribe/features/user/profile/presentation/view/editprofile_view.dart';
 import 'package:tribe/features/user/profile/presentation/view/language_view.dart';
 import 'package:tribe/features/user/profile/presentation/view/notifications_view.dart';
+import 'package:tribe/features/user/profile/presentation/view/payouthistory_view.dart';
+import 'package:tribe/features/user/profile/presentation/view/payoutsetting_view.dart';
 import 'package:tribe/features/user/profile/presentation/view/preferredinterest_view.dart';
 import 'package:tribe/features/user/profile/presentation/view/profile.dart';
 import 'package:tribe/features/user/profile/presentation/view/profilephoto_view.dart';
@@ -186,6 +188,21 @@ class RoutesGenerator {
           return const ScanticketView();
         },
       ),
+      GoRoute(
+        path: RoutesPath.payoutHistoryRoute,
+        name: RoutesName.payoutHistoryRoute,
+        builder: (context, state) {
+          return const PayouthistoryView();
+        },
+      ),
+      GoRoute(
+        path: RoutesPath.payoutSettingRoute,
+        name: RoutesName.payoutSettingRoute,
+        builder: (context, state) {
+          return const PayoutsettingView();
+        },
+      ),
+
       GoRoute(
         path: RoutesPath.deepLinkErrorRoute,
         name: RoutesName.deepLinkErrorRoute,

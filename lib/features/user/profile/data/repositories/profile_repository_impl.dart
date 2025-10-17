@@ -7,6 +7,7 @@ import 'package:tribe/core/local_data/local_data_storage.dart';
 import 'package:tribe/features/auth/data/models/auth_model.dart';
 import 'package:tribe/features/auth/data/models/user_model.dart';
 import 'package:tribe/features/user/profile/data/datasources/profile_remote_datasource.dart';
+import 'package:tribe/features/user/profile/data/models/payout_model.dart';
 import 'package:tribe/features/user/profile/domain/repositories/profile_repository.dart';
 import 'package:tribe/utils/either_safe_runner.dart';
 
@@ -168,6 +169,56 @@ class ProfileRepositoryImpl implements ProfileRepository {
     return EitherSafeRunner()<bool>(
       safeCallback: () async {
         final result = await datasource.deleteUser();
+        return result;
+      },
+    );
+  }
+
+  @override
+  Future<Either<Failure, List<Payoutmodel>>> getUserPayouts() {
+    return EitherSafeRunner()<List<Payoutmodel>>(
+      safeCallback: () async {
+        final result = await datasource.getUserPayouts();
+        return result;
+      },
+    );
+  }
+
+  @override
+  Future<Either<Failure, bool>> getStripeOnboardingStatus() {
+    return EitherSafeRunner()<bool>(
+      safeCallback: () async {
+        final result = await datasource.getStripeOnboardingStatus();
+        return result;
+      },
+    );
+  }
+
+  @override
+  Future<Either<Failure, String>> connectToStripe() {
+    return EitherSafeRunner()<String>(
+      safeCallback: () async {
+        final result = await datasource.connectToStripe();
+        return result;
+      },
+    );
+  }
+
+  @override
+  Future<Either<Failure, String>> connectExistingStripe() {
+    return EitherSafeRunner()<String>(
+      safeCallback: () async {
+        final result = await datasource.connectExistingStripe();
+        return result;
+      },
+    );
+  }
+
+  @override
+  Future<Either<Failure, bool>> disconnectFromStripe() {
+    return EitherSafeRunner()<bool>(
+      safeCallback: () async {
+        final result = await datasource.disconnectFromStripe();
         return result;
       },
     );

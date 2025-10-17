@@ -5,6 +5,7 @@ import 'package:injectable/injectable.dart';
 import 'package:tribe/core/error/failure.dart';
 import 'package:tribe/core/local_data/local_data_storage.dart';
 import 'package:tribe/features/host/createevent/data/datasources/createevent_remote_datasource.dart';
+import 'package:tribe/features/host/createevent/data/models/cticket_request_model.dart';
 import 'package:tribe/features/host/createevent/data/models/event_request_model.dart';
 import 'package:tribe/features/host/createevent/data/models/event_response_model.dart';
 import 'package:tribe/features/host/createevent/domain/repositories/createevent_repository.dart';
@@ -62,6 +63,16 @@ class CreateEventRepositoryImpl implements CreateEventRepository {
     return EitherSafeRunner()<bool>(
       safeCallback: () async {
         final response = await datasource.deleteEventImage(eventId: eventId, pathUrl: pathUrl);
+        return response;
+      },
+    );
+  }
+
+  @override
+  Future<Either<Failure, bool>> createTicket({required CTicketRequestModel body}) {
+    return EitherSafeRunner()<bool>(
+      safeCallback: () async {
+        final response = await datasource.createTicket(body: body);
         return response;
       },
     );

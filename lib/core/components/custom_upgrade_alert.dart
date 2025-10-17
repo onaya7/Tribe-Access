@@ -46,7 +46,7 @@ class CustomUpgradeAlert {
                     SizedBox(
                       width: 250,
                       child: CustomButton(
-                        onPressed: () => UiHelpers.launchUrl(storeUrl),
+                        onPressed: () => UiHelpers.launchURLtoExternalApplication(storeUrl),
                         text: 'Update Now',
                         borderRadius: 10,
                       ),
@@ -56,7 +56,7 @@ class CustomUpgradeAlert {
                       children: [
                         Expanded(
                           child: CustomButton(
-                            onPressed: () => UiHelpers.launchUrl(storeUrl),
+                            onPressed: () => UiHelpers.launchURLtoExternalApplication(storeUrl),
                             text: 'Update Now',
                             borderRadius: 10,
                           ),
