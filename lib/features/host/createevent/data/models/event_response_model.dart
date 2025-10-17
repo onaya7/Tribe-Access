@@ -5,14 +5,7 @@ part 'event_response_model.g.dart';
 
 @freezed
 class EventResponseModel with _$EventResponseModel {
-  const factory EventResponseModel({@JsonKey(name: 'newEvent') NewEvent? newEvent}) = _EventResponseModel;
-
-  factory EventResponseModel.fromJson(Map<String, dynamic> json) => _$EventResponseModelFromJson(json);
-}
-
-@freezed
-class NewEvent with _$NewEvent {
-  const factory NewEvent({
+  const factory EventResponseModel({
     @JsonKey(name: 'title') String? title,
     @JsonKey(name: 'description') String? description,
     @JsonKey(name: 'isExternalEvent') bool? isExternalEvent,
@@ -41,9 +34,9 @@ class NewEvent with _$NewEvent {
     @JsonKey(name: 'updatedAt') DateTime? updatedAt,
     @JsonKey(name: '__v') int? v,
     @JsonKey(name: 'id') String? newEventId,
-  }) = _NewEvent;
+  }) = _EventResponseModel;
 
-  factory NewEvent.fromJson(Map<String, dynamic> json) => _$NewEventFromJson(json);
+  factory EventResponseModel.fromJson(Map<String, dynamic> json) => _$EventResponseModelFromJson(json);
 }
 
 @freezed

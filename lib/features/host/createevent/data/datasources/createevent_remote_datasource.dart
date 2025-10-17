@@ -69,7 +69,7 @@ class CreateEventRemoteDatasourceImpl implements CreateEventRemoteDatasource {
           path: AppUrl.createEvent,
           body: body.toJson(),
         );
-        final data = result.response.data['data'] as Map<String, dynamic>;
+        final data = result.response.data['data']['newEvent'] as Map<String, dynamic>;
         return EventResponseModel.fromJson(data);
       },
     );
@@ -87,7 +87,7 @@ class CreateEventRemoteDatasourceImpl implements CreateEventRemoteDatasource {
           path: AppUrl.editEvent(eventId),
           body: body.toJson(),
         );
-        final data = result.response.data['data'] as Map<String, dynamic>;
+        final data = result.response.data['data']['updatedEvent'] as Map<String, dynamic>;
         return EventResponseModel.fromJson(data);
       },
     );

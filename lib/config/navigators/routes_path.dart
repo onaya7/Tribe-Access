@@ -72,6 +72,9 @@ class RoutesPath {
   // Create Event
   static const String eventStateRoute = '/eventStateView';
 
+  // Edit Event
+  static const String hostEditEventRoute = '/hostEditEventView';
+
   // DeepLink
   static const String deepLinkErrorRoute = '/deepLinkErrorView';
 

@@ -141,7 +141,7 @@ class _HostHomeViewState extends State<HostHomeView> {
                                 title: 'View All Events',
                                 onTap: () => UiHelpers.goToPage(context, RoutesPath.hostYourEventTab),
                               ),
-                              Hometile(title: 'Guestlist', onTap: () {}),
+                              // Hometile(title: 'Guestlist', onTap: () {}),
                             ],
                           ),
                         ),

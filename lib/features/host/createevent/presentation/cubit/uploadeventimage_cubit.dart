@@ -14,7 +14,6 @@ part 'uploadeventimage_state.dart';
 class UploadeventimageCubit extends Cubit<UploadeventimageState> {
   UploadeventimageCubit(this._uploadEventImageUsecase, this._getEventDetailsUsecase)
     : super(const UploadeventimageState.initial());
-
   final UploadEventImageUsecase _uploadEventImageUsecase;
   final GetEventDetailsUsecase _getEventDetailsUsecase;
 

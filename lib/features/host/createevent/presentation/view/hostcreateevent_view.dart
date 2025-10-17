@@ -60,10 +60,10 @@ class _HostCreateEventViewState extends State<HostCreateEventView> {
           listener: (context, state) {
             state.maybeWhen(
               orElse: () => null,
-              success: (data) => {
-                context.read<TeventCubit>().updateEventId(data.newEvent?.id ?? ''),
-                context.read<UploadeventimageCubit>().updateEventImage(eventId: data.newEvent?.id ?? ''),
-                _pageController.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut),
+              success: (data) {
+                context.read<TeventCubit>().updateEventId(data.id ?? '');
+                context.read<UploadeventimageCubit>().updateEventImage(eventId: data.id ?? '');
+                _pageController.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
               },
               error: (message) => UiHelpers.showToast(context, 'error', message),
             );

@@ -14,6 +14,7 @@ import 'package:tribe/features/auth/presentation/view/splash_view.dart';
 import 'package:tribe/features/auth/presentation/view/topic_view.dart';
 import 'package:tribe/features/auth/presentation/view/welcome_view.dart';
 import 'package:tribe/features/host/createevent/presentation/view/hostcreateevent_view.dart';
+import 'package:tribe/features/host/createevent/presentation/view/hosteditevent_view.dart';
 import 'package:tribe/features/host/createevent/presentation/widget/event_states.dart';
 import 'package:tribe/features/host/home/presentation/view/hosthome_view.dart';
 import 'package:tribe/features/host/yourevent/presentation/view/hostyourevent_view.dart';
@@ -200,6 +201,16 @@ class RoutesGenerator {
         name: RoutesName.payoutSettingRoute,
         builder: (context, state) {
           return const PayoutsettingView();
+        },
+      ),
+
+      GoRoute(
+        path: RoutesPath.hostEditEventRoute,
+        name: RoutesName.hostEditEventRoute,
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>? ?? {};
+          final eventId = extra['eventId'] as String? ?? '';
+          return HostEditEventView(eventId: eventId);
         },
       ),
 

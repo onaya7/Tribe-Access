@@ -141,7 +141,14 @@ class _ManageEventViewState extends State<ManageEventView> {
                           pathParameters: {'eventId': widget.eventId},
                         ),
                       ),
-                      Hometile(title: 'Edit Event', onTap: () {}),
+                      Hometile(
+                        title: 'Edit Event',
+                        onTap: () => UiHelpers.navigateToPage(
+                          context,
+                          RoutesName.hostEditEventRoute,
+                          extra: {'eventId': widget.eventId},
+                        ),
+                      ),
                     ],
                   ),
                 ),
