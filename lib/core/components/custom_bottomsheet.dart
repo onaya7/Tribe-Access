@@ -32,18 +32,22 @@ class CustomBottomSheet {
       ),
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       enableDrag: enableDrag,
       barrierColor: Colors.white10,
       useRootNavigator: true,
       backgroundColor: backgroundColor ?? Theme.of(context).scaffoldBackgroundColor,
       builder: (BuildContext context) {
-        return ReusableBottomSheet(
-          title: title,
-          showTitle: showTitle,
-          isScrollable: isScrollable,
-          maxHeight: maxHeight,
-          showDragHandle: showDragHandle,
-          child: child,
+        return Padding(
+        padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+          child: ReusableBottomSheet(
+            title: title,
+            showTitle: showTitle,
+            isScrollable: isScrollable,
+            maxHeight: maxHeight,
+            showDragHandle: showDragHandle,
+            child: child,
+          ),
         );
       },
     );
@@ -79,30 +83,28 @@ class _ReusableBottomSheetState extends State<ReusableBottomSheet> {
     final screenHeight = AppSizes.screenHeight(context);
     final maxSheetHeight = screenHeight * widget.maxHeight;
 
-    return SafeArea(
-      child: Container(
-        constraints: BoxConstraints(maxHeight: maxSheetHeight),
-        width: AppSizes.screenWidth(context),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Drag handle
-            if (widget.showDragHandle) _buildDragHandle(),
-      
-            // Title section
-            if (widget.showTitle) _buildTitleSection(),
-      
-            // Content
-            Flexible(
-              child: widget.isScrollable
-                  ? SingleChildScrollView(
-                      padding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
-                      child: widget.child,
-                    )
-                  : Padding(padding: const EdgeInsets.only(left: 16, right: 16, bottom: 16), child: widget.child),
-            ),
-          ],
-        ),
+    return Container(
+      constraints: BoxConstraints(maxHeight: maxSheetHeight),
+      width: AppSizes.screenWidth(context),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Drag handle
+          if (widget.showDragHandle) _buildDragHandle(),
+    
+          // Title section
+          if (widget.showTitle) _buildTitleSection(),
+    
+          // Content
+          Flexible(
+            child: widget.isScrollable
+                ? SingleChildScrollView(
+                    padding: const EdgeInsets.only(left: 16, right: 16, bottom: 25),
+                    child: widget.child,
+                  )
+                : Padding(padding: const EdgeInsets.only(left: 16, right: 16, bottom: 16), child: widget.child),
+          ),
+        ],
       ),
     );
   }

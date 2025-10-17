@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tribe/config/navigators/routes_names.dart';
+import 'package:tribe/core/components/custom_bottomsheet.dart';
 import 'package:tribe/core/components/custom_refreshindicator.dart';
 import 'package:tribe/core/components/customstate_widgets.dart';
 import 'package:tribe/core/constants/app_color.dart';
 import 'package:tribe/core/constants/app_size.dart';
 import 'package:tribe/core/helpers/ui_helpers.dart';
 import 'package:tribe/features/host/createevent/presentation/cubit/gettickets_cubit.dart';
+import 'package:tribe/features/host/createevent/presentation/widget/createticket_bs.dart';
 import 'package:tribe/features/host/createevent/presentation/widget/event_states.dart';
 import 'package:tribe/features/host/createevent/presentation/widget/tickettile.dart';
 import 'package:tribe/features/user/yourevent/data/models/paidticket_model.dart';
@@ -60,11 +61,8 @@ class _EventStep3State extends State<EventStep3> {
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 20, fontWeight: FontWeight.w600),
               ),
               GestureDetector(
-                onTap: () => UiHelpers.navigateToPage(
-                  context,
-                  RoutesName.eventStateRoute,
-                  extra: {'status': EventStatus.created.name, 'id': 'ji0020'},
-                ),
+                onTap: () =>
+                    CustomBottomSheet.show(context, title: 'Add New Ticket', child: const CreateTicketBottomSheet()),
                 child: const Icon(Icons.add_circle_outline, color: AppColor.white, size: 18),
               ),
             ],
